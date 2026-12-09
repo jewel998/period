@@ -135,10 +135,11 @@ service cloud.firestore {
     // anything. A key that is not a day of the month, such as "32", is refused by `hasOnly`.
     function validMood(m) {
       return m is map
-        && m.keys().hasOnly(['score', 'emotions', 'energy', 'stress'])
+        && m.keys().hasOnly(['score', 'emotions', 'energy', 'stress', 'updatedAt'])
         && (!('score' in m) || intBetween(m.score, 1, 5))
         && (!('energy' in m) || intBetween(m.energy, 1, 5))
         && (!('stress' in m) || intBetween(m.stress, 1, 5))
+        && (!('updatedAt' in m) || m.updatedAt is number)
         && (!('emotions' in m) || (m.emotions is map && m.emotions.size() <= 10));
     }
     function validBbt(b) {
@@ -150,6 +151,7 @@ service cloud.firestore {
     function validDay(x) {
       return x is map
         && x.keys().hasOnly(['flow', 'startOverride', 'symptoms', 'mood', 'bbt', 'note', 'tz', 'updatedAt'])
+        && (!('updatedAt' in x) || x.updatedAt is number)
         && (!('flow' in x) || x.flow in ['spotting', 'light', 'medium', 'heavy'])
         && (!('startOverride' in x) || x.startOverride in ['start', 'not-start'])
         && (!('symptoms' in x) || (x.symptoms is map && x.symptoms.size() <= 40))
