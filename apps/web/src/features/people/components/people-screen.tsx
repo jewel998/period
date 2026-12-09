@@ -6,6 +6,7 @@ import { Surface } from "@period/ui/components/surface";
 import { useState } from "react";
 
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { useProfile } from "../../../hooks/use-profile.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { useSessionStore } from "../../../stores/session-store.ts";
@@ -32,6 +33,7 @@ function friendProblemText(
     many: string;
     pending: string;
     asked: string;
+    refused: string;
     offline: string;
   },
 ) {
@@ -46,6 +48,8 @@ function friendProblemText(
       return words.pending;
     case "already-asked":
       return words.asked;
+    case "refused":
+      return words.refused;
     default:
       return words.offline;
   }
@@ -58,6 +62,7 @@ function problemText(
     many: string;
     signIn: string;
     need: string;
+    refused: string;
     offline: string;
     other: string;
   },
@@ -71,6 +76,8 @@ function problemText(
       return words.signIn;
     case "missing-dependency":
       return words.need;
+    case "refused":
+      return words.refused;
     case "offline":
       return words.offline;
     default:
@@ -88,6 +95,7 @@ export function PeopleScreen() {
   const { t, i18n } = useLingui();
   const today = useClockStore((s) => s.today);
   const status = useSessionStore((s) => s.status);
+  const { profile } = useProfile();
   const shares = useShares();
   const support = useSupportSignal();
   const friends = useFriends();
@@ -100,12 +108,16 @@ export function PeopleScreen() {
   // Who is online is judged at the time the friends were read.
   const [openedAt] = useState(() => Date.now());
   const nowMs = friends.friends.dataUpdatedAt || openedAt;
+  // Sharing her cycle is for someone who tracks one. Someone who does not can still see what others share with her.
+  const tracks = profile?.tracksCycle === true;
+  const mine = shares.mine.data ?? [];
 
   const words = {
     email: t`Type the full address of their Google account.`,
     many: t`You can share with up to five people at a time. Stop one to invite another.`,
     signIn: t`Sign in again first, then try once more. This is asked for before sharing your fertile days.`,
     need: t`Some of what you ticked needs another switch first.`,
+    refused: t`The account refused that. Sign out and in again, then try once more.`,
     offline: t`That did not go through. Check your connection and try again.`,
     other: t`That did not work. Try again.`,
   };
@@ -116,6 +128,7 @@ export function PeopleScreen() {
     many: t`You can have up to 20 friends. Remove one to add another.`,
     pending: t`You have 10 requests waiting. Take one back to send another.`,
     asked: t`You already asked this person. They have not answered yet.`,
+    refused: t`The account refused that. Sign out and in again, then try once more.`,
     offline: t`That did not go through. Check your connection and try again.`,
   };
 
@@ -143,48 +156,68 @@ export function PeopleScreen() {
             <Trans>Sharing needs an account</Trans>
           </p>
           <p className="text-md text-tertiary">
-            <Trans>
-              Sign in from Settings to share with a partner or a parent, or to add friends. You
-              choose what each person sees, and you can stop at any time.
-            </Trans>
+            {tracks ? (
+              <Trans>
+                Sign in from Settings to share with a partner or a parent, or to add friends. You
+                choose what each person sees, and you can stop at any time.
+              </Trans>
+            ) : (
+              <Trans>
+                Sign in from Settings to add friends, or to see what someone shares with you. You
+                choose who can see anything, and you can stop at any time.
+              </Trans>
+            )}
           </p>
         </Surface>
       ) : (
         <>
-          <section aria-label={t`People you share with`} className="flex flex-col gap-3">
-            {(shares.mine.data ?? []).map(({ share, scopes }) => (
-              <ShareCard
-                key={share.id}
-                name={share.label || share.inviteeEmail}
-                status={share.status}
-                scopes={scopes}
-                onScopes={(next) => void shares.setScopes(share, next)}
-                onPause={() => void shares.setStatus(share, "pause")}
-                onResume={() => void shares.setStatus(share, "resume")}
-                onStop={() =>
-                  void shares.setStatus(share, share.status === "pending" ? "cancel" : "stop")
-                }
-              />
-            ))}
-            {shares.mine.data?.length === 0 && (
-              <p className="text-md text-tertiary">
-                <Trans>You are not sharing with anyone yet.</Trans>
-              </p>
-            )}
-            <Button
-              size="lg"
-              color="secondary"
-              iconLeading={<Icon name="plus" />}
-              onPress={() => {
-                setCreated(null);
-                setInviting(true);
-              }}
-            >
-              <Trans>Invite someone</Trans>
-            </Button>
-          </section>
+          {(tracks || mine.length > 0) && (
+            <section aria-label={t`People you share with`} className="flex flex-col gap-3">
+              {mine.map(({ share, scopes }) => (
+                <ShareCard
+                  key={share.id}
+                  name={share.label || share.inviteeEmail}
+                  status={share.status}
+                  scopes={scopes}
+                  onScopes={(next) => void shares.setScopes(share, next)}
+                  onPause={() => void shares.setStatus(share, "pause")}
+                  onResume={() => void shares.setStatus(share, "resume")}
+                  onStop={() =>
+                    void shares.setStatus(share, share.status === "pending" ? "cancel" : "stop")
+                  }
+                />
+              ))}
+              {tracks && mine.length === 0 && (
+                <p className="text-md text-tertiary">
+                  <Trans>You are not sharing with anyone yet.</Trans>
+                </p>
+              )}
+              {tracks && (
+                <Button
+                  size="lg"
+                  color="secondary"
+                  iconLeading={<Icon name="plus" />}
+                  onPress={() => {
+                    setCreated(null);
+                    setInviting(true);
+                  }}
+                >
+                  <Trans>Invite someone</Trans>
+                </Button>
+              )}
+            </section>
+          )}
 
-          {support.count > 0 && (
+          {!tracks && mine.length === 0 && (
+            <p className="text-md text-tertiary">
+              <Trans>
+                Sharing your cycle is for people who track one. You can still see what others share
+                with you, and add friends.
+              </Trans>
+            </p>
+          )}
+
+          {tracks && support.count > 0 && (
             <SupportSignalCard
               count={support.count}
               sent={support.sent}
@@ -240,7 +273,8 @@ export function PeopleScreen() {
             />
           )}
           <FriendsCard
-            friends={friends.friends.data ?? []}
+            friends={friends.friends.data?.friends ?? []}
+            waiting={friends.friends.data?.waiting ?? 0}
             nowMs={nowMs}
             onAdd={() => setAddingFriend(true)}
             onRemove={(id) => void friends.remove(id)}

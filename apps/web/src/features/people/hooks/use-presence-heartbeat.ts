@@ -65,7 +65,10 @@ export function usePresenceHeartbeat(): void {
       void service
         .friendUids("server")
         .catch(() => [])
-        .then(() => {
+        .then(async () => {
+          // A friend who said yes to her request is added now, so the two of them see each other without her having to
+          // open People first.
+          await service.settleSent().catch(() => false);
           listKnown.current = true;
           if (!stopped && visible()) beat(true);
         });

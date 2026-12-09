@@ -25,13 +25,16 @@ export function useFriends() {
     enabled: service !== null,
     refetchInterval: FRIEND_REFRESH_SECONDS * 1000,
     queryFn: async () => {
-      if (!service) return [];
+      if (!service) return { friends: [], waiting: 0 };
       await service.settleSent().catch(() => false);
       const found = await service.friends();
-      return found.flatMap((f) => {
-        const friend = stripFriend(f.uid, f.card, f.presence);
-        return friend ? [friend] : [];
-      });
+      return {
+        friends: found.friends.flatMap((f) => {
+          const friend = stripFriend(f.uid, f.card, f.presence);
+          return friend ? [friend] : [];
+        }),
+        waiting: found.waiting,
+      };
     },
   });
 

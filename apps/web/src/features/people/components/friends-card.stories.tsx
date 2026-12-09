@@ -55,10 +55,15 @@ export const Default: Story = {
 };
 
 export const Variants: Story = {
-  render: (args) => <FriendsCard {...args} friends={[]} seeMood={false} appearOffline />,
+  render: (args) => (
+    <FriendsCard {...args} friends={[]} seeMood={false} appearOffline waiting={2} />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText(/No friends yet/)).toBeVisible();
+    await expect(
+      canvas.getByText("2 friends will show here when they open the app."),
+    ).toBeVisible();
     await expect(
       canvas.getByRole("checkbox", { name: "Friends can see my mood" }),
     ).not.toBeChecked();

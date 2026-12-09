@@ -22,6 +22,9 @@ const asha = {
   tracksCycle: true,
 };
 
+const month = (days: unknown[], moods: unknown[] = []) =>
+  ({ kind: "month", month: "2026-12", days, moods }) as const;
+
 function setup() {
   const stores = {
     profile: createProfileStore(memoryStorage(), "2026-12-09"),
@@ -188,9 +191,6 @@ describe("the owner local port", () => {
   });
 
   describe("when two devices changed the same day, the later change wins", () => {
-    const month = (days: unknown[], moods: unknown[] = []) =>
-      ({ kind: "month", month: "2026-12", days, moods }) as const;
-
     it("keeps a day she changed later than the account's, and says the account is out of date", () => {
       const { stores, port } = setup();
       stores.cycle.getState().replaceDays([{ date: "2026-12-08", flow: "heavy", updatedAt: 2000 }]);

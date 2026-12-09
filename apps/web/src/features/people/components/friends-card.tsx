@@ -17,6 +17,8 @@ type FriendsCardProps = {
   /** Friends see her as offline. */
   appearOffline: boolean;
   onAppearOffline: (on: boolean) => void;
+  /** Friends she has accepted who have not yet added her back, so they cannot be shown yet. */
+  waiting?: number;
 };
 
 /**
@@ -33,6 +35,7 @@ export function FriendsCard({
   onSeeMood,
   appearOffline,
   onAppearOffline,
+  waiting = 0,
 }: FriendsCardProps) {
   const { t } = useLingui();
   const headingId = useId();
@@ -48,6 +51,15 @@ export function FriendsCard({
             No friends yet. A friend sees your name, your avatar, whether you are online and the
             mood you logged today. Nothing about your cycle.
           </Trans>
+        </p>
+      )}
+      {waiting > 0 && (
+        <p className="text-sm text-tertiary">
+          {waiting === 1 ? (
+            <Trans>1 friend will show here when they open the app.</Trans>
+          ) : (
+            <Trans>{waiting} friends will show here when they open the app.</Trans>
+          )}
         </p>
       )}
       <fieldset className="flex flex-col gap-2">
