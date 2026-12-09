@@ -44,13 +44,15 @@ function write(storage: KeyValueStorage, logs: readonly MoodLog[]) {
  * The mood logs, kept on this device. It is the one place they are read and written, so saving them to
  * Firestore later means changing this store and no screen. Storage is passed in so tests can use a plain object.
  */
-export function createMoodStore(storage: KeyValueStorage) {
+export function createMoodStore(storage: KeyValueStorage, now?: () => number) {
   return create<MoodState>()((set, get) => ({
     logs: parseStoredMoods(read(storage)),
     logMood: (date, category) => {
       const logs = [
         ...get().logs.filter((l) => l.date !== date),
-        moodLogForCategory(date, category),
+        now
+          ? { ...moodLogForCategory(date, category), updatedAt: now() }
+          : moodLogForCategory(date, category),
       ].toSorted((a, b) => a.date.localeCompare(b.date));
       write(storage, logs);
       set({ logs });

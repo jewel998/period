@@ -54,7 +54,9 @@ function write(storage: KeyValueStorage, key: string, value: unknown) {
  * written, so saving them to Firestore later means changing this store and no screen. Damaged data is
  * dropped. Storage is passed in so tests can use a plain object.
  */
-export function createCycleStore(storage: KeyValueStorage) {
+export function createCycleStore(storage: KeyValueStorage, now?: () => number) {
+  /** The day as she changed it, with the time of the change when the store has a clock. */
+  const stamped = (entry: DayEntry): DayEntry => (now ? { ...entry, updatedAt: now() } : entry);
   return create<CycleState>()((set, get) => ({
     profile: parseStoredCycleProfile(readJson(storage, CYCLE_PROFILE_KEY)),
     days: parseStoredDays(readJson(storage, DAYS_KEY)).toSorted((a, b) =>
@@ -65,8 +67,8 @@ export function createCycleStore(storage: KeyValueStorage) {
       set({ profile });
     },
     logDay: (entry) => {
-      const days = [...get().days.filter((d) => d.date !== entry.date), entry].toSorted((a, b) =>
-        a.date.localeCompare(b.date),
+      const days = [...get().days.filter((d) => d.date !== entry.date), stamped(entry)].toSorted(
+        (a, b) => a.date.localeCompare(b.date),
       );
       write(storage, DAYS_KEY, days);
       set({ days });
@@ -74,7 +76,7 @@ export function createCycleStore(storage: KeyValueStorage) {
     logPeriodDay: (entry, startedDaysAgo = 0) => {
       const byDate = new Map(get().days.map((d) => [d.date, d]));
       for (const planned of planPeriodDays(get().days, entry, startedDaysAgo)) {
-        byDate.set(planned.date, planned);
+        byDate.set(planned.date, stamped(planned));
       }
       const days = [...byDate.values()].toSorted((a, b) => a.date.localeCompare(b.date));
       write(storage, DAYS_KEY, days);

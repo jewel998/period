@@ -8,6 +8,10 @@ const FLOWS: readonly Flow[] = ["spotting", "light", "medium", "heavy"];
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+/** A time a change was made, in milliseconds. Anything else is not one. */
+export const isStamp = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0;
+
 const range = (value: Record<string, unknown>) => ({
   shortest: Number(value.shortest),
   usual: Number(value.usual),
@@ -42,6 +46,7 @@ export function parseStoredDays(raw: unknown): DayEntry[] {
     if (item.startOverride === "start" || item.startOverride === "not-start") {
       entry.startOverride = item.startOverride;
     }
+    if (isStamp(item.updatedAt)) entry.updatedAt = item.updatedAt;
     days.push(entry);
   }
   return days;

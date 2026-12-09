@@ -187,6 +187,56 @@ describe("the owner local port", () => {
     });
   });
 
+  describe("when two devices changed the same day, the later change wins", () => {
+    const month = (days: unknown[], moods: unknown[] = []) =>
+      ({ kind: "month", month: "2026-12", days, moods }) as const;
+
+    it("keeps a day she changed later than the account's, and says the account is out of date", () => {
+      const { stores, port } = setup();
+      stores.cycle.getState().replaceDays([{ date: "2026-12-08", flow: "heavy", updatedAt: 2000 }]);
+      const result = port.apply(
+        month([{ date: "2026-12-08", flow: "light", updatedAt: 1000 }]),
+        "replace",
+      );
+      expect(result).toEqual({ keptNewer: true });
+      expect(stores.cycle.getState().days).toEqual([
+        { date: "2026-12-08", flow: "heavy", updatedAt: 2000 },
+      ]);
+    });
+
+    it("takes the account's day when it was changed later, or when the times are equal or unknown", () => {
+      const { stores, port } = setup();
+      stores.cycle.getState().replaceDays([
+        { date: "2026-12-01", flow: "heavy", updatedAt: 1000 },
+        { date: "2026-12-02", flow: "heavy", updatedAt: 1000 },
+        { date: "2026-12-03", flow: "heavy" },
+      ]);
+      const result = port.apply(
+        month([
+          { date: "2026-12-01", flow: "light", updatedAt: 2000 },
+          { date: "2026-12-02", flow: "light", updatedAt: 1000 },
+          { date: "2026-12-03", flow: "light" },
+        ]),
+        "replace",
+      );
+      expect(result).toEqual({ keptNewer: false });
+      expect(stores.cycle.getState().days.map((d) => d.flow)).toEqual(["light", "light", "light"]);
+    });
+
+    it("does the same for moods, and when combining chooses the later day too", () => {
+      const { stores, port } = setup();
+      stores.moods.getState().replaceLogs([{ date: "2026-12-08", score: 5, updatedAt: 3000 }]);
+      expect(
+        port.apply(month([], [{ date: "2026-12-08", score: 1, updatedAt: 1000 }]), "replace"),
+      ).toEqual({ keptNewer: true });
+      expect(stores.moods.getState().logs[0]?.score).toBe(5);
+
+      stores.cycle.getState().replaceDays([{ date: "2026-12-08", flow: "heavy", updatedAt: 1000 }]);
+      port.apply(month([{ date: "2026-12-08", flow: "light", updatedAt: 2000 }]), "fill");
+      expect(stores.cycle.getState().days[0]?.flow).toBe("light");
+    });
+  });
+
   it("clears everything it holds", () => {
     const { stores, port, clearPattern } = setup();
     stores.profile.getState().save({

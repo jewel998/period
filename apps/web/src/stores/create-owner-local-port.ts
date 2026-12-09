@@ -3,7 +3,12 @@ import type { CyclePattern } from "@period/core/types/cycle-pattern";
 import type { DayEntry } from "@period/core/types/day-entry";
 import type { LocalDate } from "@period/core/types/local-date";
 import type { MoodLog } from "@period/core/types/mood";
-import type { ApplyMode, OwnerLocalPort, RemoteChange } from "@period/data/types/owner-sync";
+import type {
+  ApplyMode,
+  ApplyResult,
+  OwnerLocalPort,
+  RemoteChange,
+} from "@period/data/types/owner-sync";
 
 import {
   parseStoredCycleProfile,
@@ -38,14 +43,45 @@ function splitMonth<T extends { date: string }>(list: readonly T[], month: strin
   };
 }
 
-/** What a month holds once the account's entries meet the device's, by `mode`. */
-function meet<T extends { date: string }>(
+/** The version of one day or mood that wins: the one changed later. Equal or unknown times favour `first`. */
+function latest<T extends { updatedAt?: number }>(first: T, second: T): T {
+  const a = first.updatedAt;
+  const b = second.updatedAt;
+  return b !== undefined && (a === undefined || b > a) ? second : first;
+}
+
+/**
+ * What a month holds once the account's entries meet the device's.
+ * `replace`: the account's entries are used, except that an entry the device changed later than the account's copy is
+ * kept, and `keptNewer` says so. An entry only the device has is dropped, because the account is the truth when
+ * nothing of the device's is waiting to be sent.
+ * `fill`: the device's entries are kept and the account's others are added, and where both have a day the one
+ * changed later wins.
+ */
+function meet<T extends { date: string; updatedAt?: number }>(
   here: readonly T[],
   remote: readonly T[],
   mode: ApplyMode,
-): T[] {
-  if (mode === "replace") return [...remote];
-  return [...here, ...remote.filter((r) => !here.some((h) => h.date === r.date))];
+): { list: T[]; keptNewer: boolean } {
+  let keptNewer = false;
+  if (mode === "replace") {
+    const list = remote.map((r) => {
+      const h = here.find((x) => x.date === r.date);
+      if (!h) return r;
+      const winner = latest(r, h);
+      if (winner === h && JSON.stringify(h) !== JSON.stringify(r)) keptNewer = true;
+      return winner;
+    });
+    return { list, keptNewer };
+  }
+  const merged = here.map((h) => {
+    const r = remote.find((x) => x.date === h.date);
+    return r ? latest(h, r) : h;
+  });
+  return {
+    list: [...merged, ...remote.filter((r) => !here.some((h) => h.date === r.date))],
+    keptNewer,
+  };
 }
 
 /**
@@ -70,11 +106,17 @@ function unitePatterns(here: CyclePattern, remote: CyclePattern): CyclePattern {
 export function createOwnerLocalPort(deps: OwnerLocalDeps): OwnerLocalPort {
   const { profile, cycle, moods, pattern } = deps;
 
-  function applyMonth(month: string, rawDays: unknown[], rawMoods: unknown[], mode: ApplyMode) {
+  function applyMonth(
+    month: string,
+    rawDays: unknown[],
+    rawMoods: unknown[],
+    mode: ApplyMode,
+  ): ApplyResult {
     const days = cycle.getState().days;
     const dayParts = splitMonth<DayEntry>(days, month);
     const remoteDays = parseStoredDays(rawDays).filter((d) => d.date.startsWith(month));
-    const nextDays = [...dayParts.elsewhere, ...meet(dayParts.inMonth, remoteDays, mode)];
+    const metDays = meet(dayParts.inMonth, remoteDays, mode);
+    const nextDays = [...dayParts.elsewhere, ...metDays.list];
     if (
       !same(
         nextDays.toSorted((a, b) => a.date.localeCompare(b.date)),
@@ -87,7 +129,8 @@ export function createOwnerLocalPort(deps: OwnerLocalDeps): OwnerLocalPort {
     const logs = moods.getState().logs;
     const moodParts = splitMonth<MoodLog>(logs, month);
     const remoteMoods = parseStoredMoods(rawMoods).filter((m) => m.date.startsWith(month));
-    const nextMoods = [...moodParts.elsewhere, ...meet(moodParts.inMonth, remoteMoods, mode)];
+    const metMoods = meet(moodParts.inMonth, remoteMoods, mode);
+    const nextMoods = [...moodParts.elsewhere, ...metMoods.list];
     if (
       !same(
         nextMoods.toSorted((a, b) => a.date.localeCompare(b.date)),
@@ -96,6 +139,7 @@ export function createOwnerLocalPort(deps: OwnerLocalDeps): OwnerLocalPort {
     ) {
       moods.getState().replaceLogs(nextMoods);
     }
+    return { keptNewer: metDays.keptNewer || metMoods.keptNewer };
   }
 
   return {
@@ -143,8 +187,7 @@ export function createOwnerLocalPort(deps: OwnerLocalDeps): OwnerLocalPort {
           return;
         }
         case "month":
-          applyMonth(change.month, change.days, change.moods, mode);
-          return;
+          return applyMonth(change.month, change.days, change.moods, mode);
       }
     },
     clear: () => {

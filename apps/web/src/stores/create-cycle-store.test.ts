@@ -33,6 +33,15 @@ describe("the cycle store", () => {
     expect(createCycleStore(storage).getState().days).toEqual(store.getState().days);
   });
 
+  it("stamps a day with the time of the change when the store has a clock, and reads the stamp back", () => {
+    const storage = memoryStorage();
+    let time = 1000;
+    const store = createCycleStore(storage, () => (time += 1));
+    store.getState().logDay({ date: "2026-12-03", flow: "heavy" });
+    expect(store.getState().days).toEqual([{ date: "2026-12-03", flow: "heavy", updatedAt: 1001 }]);
+    expect(createCycleStore(storage).getState().days[0]?.updatedAt).toBe(1001);
+  });
+
   it("removes a day", () => {
     const store = createCycleStore(memoryStorage());
     store.getState().logDay({ date: "2026-12-01", flow: "light" });
