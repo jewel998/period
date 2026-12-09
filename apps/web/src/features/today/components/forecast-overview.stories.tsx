@@ -68,9 +68,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText(/days until your period/)).toBeVisible();
+    await expect(canvas.getByText(/days to your period/)).toBeVisible();
     await expect(canvas.getByText(/Cycle day 8 of about/)).toBeVisible();
-    await expect(canvas.getByText(/It could start any day from/)).toBeVisible();
+    await expect(canvas.getByText("Next period")).toBeInTheDocument();
     await userEvent.click(canvas.getByText("Why this?"));
     await expect(canvas.getByText(/ranges are wide/)).toBeVisible();
   },
@@ -96,8 +96,8 @@ export const Variants: Story = {
     await expect(args.onConfirmStart).toHaveBeenCalledWith("2026-12-03");
     await userEvent.click(canvas.getByRole("button", { name: "Not yet" }));
     await expect(args.onNotStarted).toHaveBeenCalledWith("2026-12-03");
-    await expect(canvas.getByText("Your period is 6 days later than expected")).toBeVisible();
-    await expect(canvas.getByText("Have you had a period you did not log?")).toBeVisible();
+    await expect(canvas.getByText("Period 6 days late")).toBeVisible();
+    await expect(canvas.getByText("Did you miss logging a period?")).toBeVisible();
     await expect(canvas.getByText("No period logged yet")).toBeVisible();
     await expect(canvas.getByText("Predictions are paused")).toBeVisible();
     await userEvent.click(canvas.getAllByRole("button", { name: "Log a period" })[0]!);

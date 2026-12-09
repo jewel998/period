@@ -6,7 +6,7 @@ import type { LocalDate } from "@period/core/types/local-date";
 import { diffDays } from "@period/core/utils/date/local-date";
 import { Surface } from "@period/ui/components/surface";
 
-import { formatCivilDate } from "../../../utils/format-date.ts";
+import { formatCivilDate, formatCivilRange } from "../../../utils/format-date.ts";
 import { cycleStrip } from "../utils/cycle-strip.ts";
 import { CycleStripView } from "./cycle-strip-view.tsx";
 
@@ -38,8 +38,7 @@ export function ForecastOverview({
 }: ForecastOverviewProps) {
   const { t, i18n } = useLingui();
   const date = (d: LocalDate) => formatCivilDate(d, i18n.locale);
-  const range = (from: LocalDate, to: LocalDate) =>
-    from === to ? date(from) : t`${date(from)} to ${date(to)}`;
+  const range = (from: LocalDate, to: LocalDate) => formatCivilRange(from, to, i18n.locale);
   const next = forecast.nextStarts[0];
   const assumed = forecast.prompts.find((p) => p.kind === "assumed-start");
   // The forecast lists fertile days for more than one cycle. Show only the first run of consecutive days.
@@ -58,13 +57,18 @@ export function ForecastOverview({
   }[forecast.confidence];
   const confidenceWord = {
     high: t`Steady`,
-    medium: t`Some variation`,
-    low: t`A rough guess`,
+    medium: t`Varies`,
+    low: t`Rough guess`,
   }[forecast.confidence];
   const confidenceLevel = { high: 3, medium: 2, low: 1 }[forecast.confidence];
   const strip = cycleStrip(forecast);
   const inPeriod = forecast.cycleDay !== null && forecast.cycleDay <= forecast.period.expectedDays;
   const daysToNext = next ? diffDays(next.median, forecast.asOf) : null;
+
+  const fertileRange =
+    forecast.status === "ok" && firstFertile && lastFertile
+      ? range(firstFertile.date, lastFertile.date)
+      : null;
 
   return (
     <Surface
@@ -76,11 +80,6 @@ export function ForecastOverview({
           <p className="font-display text-display-sm text-primary">
             <Trans>No period logged yet</Trans>
           </p>
-          <p className="text-md text-tertiary">
-            <Trans>
-              Log when your last period started and the app can begin to estimate the next one.
-            </Trans>
-          </p>
           <Button size="lg" onPress={onLog}>
             <Trans>Log a period</Trans>
           </Button>
@@ -88,125 +87,84 @@ export function ForecastOverview({
       )}
 
       {forecast.status === "paused" && (
-        <>
-          <p className="font-display text-display-sm text-primary">
-            <Trans>Predictions are paused</Trans>
-          </p>
-          <p className="text-md text-tertiary">
-            <Trans>You can still log how you feel and what you notice.</Trans>
-          </p>
-        </>
+        <p className="font-display text-display-sm text-primary">
+          <Trans>Predictions are paused</Trans>
+        </p>
       )}
 
-      {(forecast.status === "ok" ||
-        forecast.status === "late" ||
-        forecast.status === "maybe-missed") && (
+      {forecast.status === "ok" && next && daysToNext !== null && (
         <>
-          {forecast.status === "ok" && next && daysToNext !== null && (
-            <div className="flex items-end gap-4">
-              <p className="font-display text-display-2xl leading-none text-brand-secondary">
-                {inPeriod ? forecast.cycleDay : Math.max(daysToNext, 0)}
-              </p>
-              <div className="flex min-w-0 flex-col gap-0.5 pb-1">
-                <p className="text-lg font-semibold text-primary">
-                  {inPeriod ? (
-                    <Trans>day of your period</Trans>
-                  ) : daysToNext <= 0 ? (
-                    <Trans>Your period is due today</Trans>
-                  ) : (
-                    <Plural
-                      value={daysToNext}
-                      one="day until your period"
-                      other="days until your period"
-                    />
-                  )}
-                </p>
-                <p className="text-sm text-tertiary">
-                  {inPeriod ? (
-                    <Trans>Usually {forecast.period.expectedDays} days of bleeding</Trans>
-                  ) : (
-                    <Trans>Expected {date(next.median)}</Trans>
-                  )}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {forecast.status !== "ok" && forecast.cycleDay !== null && (
-            <p className="font-display text-display-lg text-brand-secondary">
-              <Trans>Day {forecast.cycleDay}</Trans>
+          <div className="flex items-center gap-4">
+            <p className="font-display text-display-2xl leading-none text-brand-secondary">
+              {inPeriod ? forecast.cycleDay : Math.max(daysToNext, 0)}
             </p>
-          )}
+            <p className="text-lg font-semibold text-primary">
+              {inPeriod ? (
+                <Trans>Period day</Trans>
+              ) : daysToNext <= 0 ? (
+                <Trans>Period due today</Trans>
+              ) : (
+                <Plural value={daysToNext} one="day to your period" other="days to your period" />
+              )}
+            </p>
+          </div>
 
-          {forecast.status === "ok" && strip && (
+          {strip && (
             <CycleStripView
               strip={strip}
-              labels={{
-                summary: strip.fertile
+              summary={
+                strip.fertile
                   ? t`Cycle day ${strip.today} of about ${strip.total}. Period on days 1 to ${strip.period.to}. Fertile days ${strip.fertile.from} to ${strip.fertile.to}.`
-                  : t`Cycle day ${strip.today} of about ${strip.total}. Period on days 1 to ${strip.period.to}.`,
-                period: t`Period`,
-                fertile: t`Fertile`,
-                today: t`Today`,
-              }}
+                  : t`Cycle day ${strip.today} of about ${strip.total}. Period on days 1 to ${strip.period.to}.`
+              }
             />
           )}
 
-          {forecast.status === "ok" && next && (
-            <p className="text-sm text-secondary">
-              {!inPeriod && next.likely.from !== next.likely.to ? (
-                <Trans>
-                  It could start any day from {date(next.likely.from)} to {date(next.likely.to)}.
-                </Trans>
-              ) : inPeriod ? (
-                <Trans>The next one is expected {date(next.median)}.</Trans>
-              ) : null}
-            </p>
-          )}
+          <ul className="flex flex-wrap gap-2 text-sm font-medium text-primary">
+            <li className="flex items-center gap-1.5 surface-inner bg-primary px-2.5 py-1.5">
+              <span
+                aria-hidden="true"
+                className="size-3 rounded-full bg-[var(--color-brand-500)]"
+              />
+              <span className="sr-only">
+                <Trans>Next period</Trans>
+              </span>
+              {range(next.likely.from, next.likely.to)}
+            </li>
+            {fertileRange && (
+              <li className="flex items-center gap-1.5 surface-inner bg-primary px-2.5 py-1.5">
+                <span
+                  aria-hidden="true"
+                  className="size-3 rounded-full bg-[var(--color-bg-success-solid)]"
+                />
+                <span className="sr-only">
+                  <Trans>Fertile days</Trans>
+                </span>
+                {fertileRange}
+              </li>
+            )}
+          </ul>
+        </>
+      )}
 
-          {forecast.status === "late" && (
-            <div className="flex flex-col gap-1">
-              <p className="text-md font-semibold text-primary">
-                {forecast.late && forecast.late.days > 0 ? (
-                  <Plural
-                    value={forecast.late.days}
-                    one="Your period is # day later than expected"
-                    other="Your period is # days later than expected"
-                  />
-                ) : (
-                  <Trans>Your period is due</Trans>
-                )}
-              </p>
-              <p className="text-sm text-tertiary">
-                <Trans>Cycles vary and this is common. You can log it when it starts.</Trans>
-              </p>
-            </div>
+      {forecast.status === "late" && (
+        <p className="font-display text-display-sm text-primary">
+          {forecast.late && forecast.late.days > 0 ? (
+            <Plural value={forecast.late.days} one="Period # day late" other="Period # days late" />
+          ) : (
+            <Trans>Period due</Trans>
           )}
+        </p>
+      )}
 
-          {forecast.status === "maybe-missed" && (
-            <div className="flex flex-col gap-2">
-              <p className="text-md font-semibold text-primary">
-                <Trans>Have you had a period you did not log?</Trans>
-              </p>
-              <p className="text-sm text-tertiary">
-                <Trans>It has been a while since the last one you logged.</Trans>
-              </p>
-              <Button size="md" color="secondary" onPress={onLog}>
-                <Trans>Log a period</Trans>
-              </Button>
-            </div>
-          )}
-
-          {forecast.status === "ok" && firstFertile && lastFertile && (
-            <div className="flex flex-col gap-0.5">
-              <p className="text-md text-primary">
-                <Trans>Fertile days, likely {range(firstFertile.date, lastFertile.date)}</Trans>
-              </p>
-              <p className="text-sm text-tertiary">
-                <Trans>An estimate only. It is not a way to prevent pregnancy.</Trans>
-              </p>
-            </div>
-          )}
+      {forecast.status === "maybe-missed" && (
+        <>
+          <p className="font-display text-display-sm text-primary">
+            <Trans>Did you miss logging a period?</Trans>
+          </p>
+          <Button size="md" color="secondary" onPress={onLog}>
+            <Trans>Log a period</Trans>
+          </Button>
         </>
       )}
 
@@ -214,11 +172,6 @@ export function ForecastOverview({
         <div className="flex flex-col gap-2 surface-inner bg-primary p-3">
           <p className="text-md font-semibold text-primary">
             <Trans>Did your period start around {date(assumed.at)}?</Trans>
-          </p>
-          <p className="text-sm text-tertiary">
-            <Trans>
-              It was due about then and nothing was logged, so the forecast assumes it did.
-            </Trans>
           </p>
           <div className="flex gap-2">
             <Button size="md" onPress={() => onConfirmStart(assumed.at)}>
@@ -246,7 +199,7 @@ export function ForecastOverview({
               />
             ))}
           </span>
-          <Trans>Forecast: {confidenceWord}</Trans>
+          {confidenceWord}
         </p>
       )}
 
@@ -256,6 +209,33 @@ export function ForecastOverview({
         </summary>
         <ul className="flex list-disc flex-col gap-2 pb-2 pl-5 text-tertiary">
           {forecast.status !== "no-data" && forecast.status !== "paused" && <li>{confidence}</li>}
+          {next && forecast.status === "ok" && (
+            <li>
+              <Trans>
+                The expected start is {date(next.median)}. The range is where it could fall.
+              </Trans>
+            </li>
+          )}
+          {forecast.status === "late" && (
+            <li>
+              <Trans>Cycles vary and this is common. You can log it when it starts.</Trans>
+            </li>
+          )}
+          {assumed && (
+            <li>
+              <Trans>
+                It was due about then and nothing was logged, so the forecast assumes it did.
+              </Trans>
+            </li>
+          )}
+          {fertileRange && (
+            <li>
+              <Trans>Fertile days are an estimate. They are not a way to prevent pregnancy.</Trans>
+            </li>
+          )}
+          <li>
+            <Trans>Usually {forecast.period.expectedDays} days of bleeding.</Trans>
+          </li>
           {forecast.reasons.map((reason) => (
             <li key={reason.code}>
               <ReasonText reason={reason} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatCivilDate } from "./format-date.ts";
+import { formatCivilDate, formatCivilRange } from "./format-date.ts";
 
 describe("formatCivilDate", () => {
   it("writes the date for the language", () => {
@@ -18,5 +18,13 @@ describe("formatCivilDate", () => {
     expect(formatCivilDate("2026-01-01", "en-GB")).toBe("1 January");
     expect(formatCivilDate("2026-12-31", "en-GB")).toBe("31 December");
     expect(formatCivilDate("2028-02-29", "en-GB", { year: true })).toBe("29 February 2028");
+  });
+});
+
+describe("formatCivilRange", () => {
+  it("writes one short range, and one date when both are the same day", () => {
+    expect(formatCivilRange("2026-12-28", "2026-12-30", "en")).toMatch(/Dec\s*28\s*[–-]\s*30/);
+    expect(formatCivilRange("2026-12-30", "2027-01-02", "en")).toMatch(/Dec\s*30.*Jan\s*2/);
+    expect(formatCivilRange("2026-12-28", "2026-12-28", "en")).toBe("Dec 28");
   });
 });
