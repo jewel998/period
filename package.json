@@ -13,7 +13,7 @@
     "check:cycles": "depcruise packages apps --config .dependency-cruiser.cjs",
     "check:graph": "node tools/check-workspace-graph.mjs",
     "check:structure": "node tools/check-structure.mjs",
-    "test:tools": "node --test tools/",
+    "test:tools": "node --test \"tools/*.test.mjs\"",
     "lint": "oxlint --deny-warnings",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
