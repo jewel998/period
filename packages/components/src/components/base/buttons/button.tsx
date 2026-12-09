@@ -241,15 +241,16 @@ export const Button: {
         "aria-busy": loading ? true : undefined,
         "data-icon-only": isIcon ? true : undefined,
         ...props,
-        // While the action runs the button stays in the tab order, so focus is not lost, and presses do nothing.
-        ...(loading ? { onPress: undefined } : {}),
-        isDisabled: disabled,
+        // A button that is loading is disabled too, so nothing can press it while its action runs.
+        isDisabled: disabled || loading,
         className: cx(
             styles.common.root,
             styles.sizes[size].root,
             styles.colors[color].root,
             isLinkType && styles.sizes[size].linkRoot,
             (loading || (href && (disabled || loading))) && "pointer-events-none",
+            // Disabled, but not faded, so the spinner stays clear.
+            loading && "disabled:opacity-100",
             // If in `loading` state, hide everything except the loading icon (and text if `showTextWhileLoading` is true).
             loading && (showTextWhileLoading ? "[&>*:not([data-icon=loading]):not([data-text])]:hidden" : "[&>*:not([data-icon=loading])]:invisible"),
             className,

@@ -42,7 +42,7 @@ export function IconButton({
         )}
         aria-busy={isLoading ? true : undefined}
         {...props}
-        {...(isLoading ? { onPress: undefined } : {})}
+        isDisabled={isLoading || props.isDisabled}
       >
         {isLoading ? (
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5.5">

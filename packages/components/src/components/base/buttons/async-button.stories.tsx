@@ -22,17 +22,19 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** While the action runs the button shows a spinner and ignores presses, and it keeps its size. */
+/** While the action runs the button shows a spinner, is disabled, and keeps its size. */
 export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Save" });
     const before = button.getBoundingClientRect().width;
     await userEvent.click(button);
-    // A second press while it runs is ignored. The button no longer takes the pointer, so the page's own click is used.
+    // A second press while it runs does nothing, even one made by the page itself.
     button.click();
     await expect(args.onPress).toHaveBeenCalledTimes(1);
     await expect(button).toHaveAttribute("data-loading");
+    // A loading button is disabled too.
+    await expect(button).toBeDisabled();
     await expect(button.getBoundingClientRect().width).toBe(before);
     await waitFor(() => expect(button).not.toHaveAttribute("data-loading"));
   },
