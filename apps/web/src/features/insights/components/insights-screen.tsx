@@ -10,6 +10,7 @@ import { useProfile } from "../../../hooks/use-profile.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { useMoodStore } from "../../../stores/mood-store.ts";
+import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { cycleLengths, periodLengths, summarise } from "../utils/cycle-stats.ts";
 import { CycleLengths } from "./cycle-lengths.tsx";
 import { MoodByPhase } from "./mood-by-phase.tsx";
@@ -27,6 +28,9 @@ export function InsightsScreen() {
   const cycle = useCycleStore((s) => s.profile);
   const days = useCycleStore((s) => s.days);
   const moods = useMoodStore((s) => s.logs);
+  // Chart or table is her choice, kept for next time and shared by both insights.
+  const asTable = usePrefsStore((s) => s.insightsTable);
+  const setPrefs = usePrefsStore((s) => s.set);
 
   const starts = useMemo(
     () => (cycle ? detectPeriodStarts(days, cycle, today) : []),
@@ -69,7 +73,12 @@ export function InsightsScreen() {
             label: t`Cycle`,
             content: (
               <>
-                <CycleLengths lengths={lengths} summary={summarise(lengths.map((l) => l.length))} />
+                <CycleLengths
+                  lengths={lengths}
+                  summary={summarise(lengths.map((l) => l.length))}
+                  asTable={asTable}
+                  onAsTable={(next) => setPrefs({ insightsTable: next })}
+                />
                 <PeriodLength summary={summarise(periodLengths(starts))} />
               </>
             ),
@@ -77,7 +86,13 @@ export function InsightsScreen() {
           {
             id: "mood",
             label: t`Mood`,
-            content: <MoodByPhase profile={moodProfile} />,
+            content: (
+              <MoodByPhase
+                profile={moodProfile}
+                asTable={asTable}
+                onAsTable={(next) => setPrefs({ insightsTable: next })}
+              />
+            ),
           },
         ]}
       />

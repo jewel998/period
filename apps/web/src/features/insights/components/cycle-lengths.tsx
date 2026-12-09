@@ -2,7 +2,6 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Checkbox } from "@period/components/base/checkbox/checkbox";
 import { Surface } from "@period/ui/components/surface";
-import { useState } from "react";
 
 import { formatCivilDate } from "../../../utils/format-date.ts";
 import type { CycleLength, Summary } from "../utils/cycle-stats.ts";
@@ -11,6 +10,9 @@ type CycleLengthsProps = {
   /** The finished cycles, oldest first. Only the most recent are drawn. */
   lengths: readonly CycleLength[];
   summary: Summary | null;
+  /** Show the numbers as a table instead of a chart. */
+  asTable: boolean;
+  onAsTable: (asTable: boolean) => void;
 };
 
 /** How many cycles the chart shows. */
@@ -18,12 +20,11 @@ const SHOWN = 12;
 
 /**
  * How long each cycle was, as bars with their numbers beside them, and the average with the shortest and
- * longest. Every value is also in a table, which she can switch to, so the chart is never the only way to
- * read it. Cycles that were skipped or split by a missed log are left out, and the note says so.
+ * longest. Every value is also in a table, which she can switch to and which is remembered, so the chart is never
+ * the only way to read it. Cycles that were skipped or split by a missed log are left out, and the note says so.
  */
-export function CycleLengths({ lengths, summary }: CycleLengthsProps) {
+export function CycleLengths({ lengths, summary, asTable, onAsTable }: CycleLengthsProps) {
   const { t, i18n } = useLingui();
-  const [asTable, setAsTable] = useState(false);
   const shown = lengths.slice(-SHOWN);
   const max = Math.max(...shown.map((l) => l.length), 1);
   const day = (d: string) => formatCivilDate(d, i18n.locale);
@@ -51,7 +52,7 @@ export function CycleLengths({ lengths, summary }: CycleLengthsProps) {
 
       {shown.length > 0 && (
         <>
-          <Checkbox isSelected={asTable} onChange={setAsTable}>
+          <Checkbox isSelected={asTable} onChange={onAsTable}>
             <Trans>Show as a table</Trans>
           </Checkbox>
           {asTable ? (

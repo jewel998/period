@@ -1150,14 +1150,16 @@ that is long becomes pages with a stepper, as the calendar does by month.
 Logged and unlogged days must never look alike, because one is a fact and the other is the app's guess.
 `calendarDayState` (in `core`, tested) gives each day exactly one state, most certain first:
 
-| State             | Meaning                                    | Drawn as                                       | Said as (accessible name)     |
-| ----------------- | ------------------------------------------ | ---------------------------------------------- | ----------------------------- |
-| Logged period     | She logged bleeding                        | Solid fill                                     | "period, logged"              |
-| Assumed period    | Due, never logged, so assumed (not stored) | Dotted outline, light tint and a question mark | "period, assumed, not logged" |
-| Likely period     | Forecast, middle 50%                       | Solid outline, light tint                      | "period, likely"              |
-| Possible period   | Forecast, middle 90%                       | Dashed outline, diagonal hatch                 | "period, possible"            |
-| Fertile, likely   | Forecast, 50% or more                      | Teal tint, underline                           | "fertile, likely"             |
-| Fertile, possible | Forecast, 15% or more                      | Teal dots, dashed outline                      | "fertile, possible"           |
+| State             | Meaning                                                                | Drawn as                                       | Said as (accessible name)     |
+| ----------------- | ---------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------- |
+| Logged period     | She logged bleeding                                                    | Solid fill                                     | "period, logged"              |
+| Assumed period    | Due, never logged, so assumed (not stored)                             | Dotted outline, light tint and a question mark | "period, assumed, not logged" |
+| Likely period     | Forecast: her usual period length from the median start                | Solid outline, light tint                      | "period, likely"              |
+| Possible period   | Forecast: the days the start could shift to (the middle 50% of starts) | Dashed outline, diagonal hatch                 | "period, possible"            |
+| Fertile, likely   | Forecast, 50% or more                                                  | Teal tint, underline                           | "fertile, likely"             |
+| Fertile, possible | Forecast, 15% or more                                                  | Teal dots, dashed outline                      | "fertile, possible"           |
+
+The widest range (the middle 90% of starts) is not drawn: it is wide when her history is thin, and a wide band reads as "anywhere". Spotting counts as part of a period when it touches bleeding (a run of logged flow days with at least one light, medium or heavy day), and spotting on its own is not a period. Logging flow completes the period around it (`planPeriodDays`): days between it and a logged flow day up to six apart are filled with the lighter flow, and "when did this period start" goes back up to seven days.
 
 Tapping an assumed day opens the question: **it started that day** (becomes logged), **it started another
 day** (opens the log sheet), or **it has not come yet** (stops the assumption and shows the period as late).

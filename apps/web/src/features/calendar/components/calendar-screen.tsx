@@ -42,6 +42,7 @@ export function CalendarScreen() {
   const cycle = useCycleStore((s) => s.profile);
   const days = useCycleStore((s) => s.days);
   const logDay = useCycleStore((s) => s.logDay);
+  const logPeriodDay = useCycleStore((s) => s.logPeriodDay);
   const removeDay = useCycleStore((s) => s.removeDay);
   const forecast = useForecast();
   const { date, sheet } = route.useSearch();
@@ -164,7 +165,7 @@ export function CalendarScreen() {
         today={today}
         date={selected ?? undefined}
         entry={selected ? entries.get(selected) : undefined}
-        onSave={logDay}
+        onSave={logPeriodDay}
         onClear={removeDay}
       />
     </>

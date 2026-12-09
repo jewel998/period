@@ -24,8 +24,9 @@ const FALLBACK_AVATAR = { class: "human", traits: defaultHumanTraits("non-binary
 const route = getRouteApi("/");
 
 /**
- * Today: the date, what the cycle forecast says (for someone who tracks a cycle), a way to log a day, and
- * how she feels, which is saved for the day. Someone who does not track a cycle sees the mood picker alone. The log sheet is in the
+ * Today: the date, how she feels (first, so it is one tap from opening the app, and saved for the day), what the cycle
+ * forecast says and a way to log a day (for someone who tracks a cycle). Someone who does not track a cycle sees the mood
+ * picker alone. The log sheet is in the
  * address (`?sheet=log`), so the back button closes it.
  */
 export function TodayScreen() {
@@ -34,6 +35,7 @@ export function TodayScreen() {
   const { profile } = useProfile();
   const forecast = useForecast();
   const logDay = useCycleStore((s) => s.logDay);
+  const logPeriodDay = useCycleStore((s) => s.logPeriodDay);
   const removeDay = useCycleStore((s) => s.removeDay);
   const { sheet } = route.useSearch();
   const navigate = route.useNavigate();
@@ -57,21 +59,6 @@ export function TodayScreen() {
         {formatCivilDate(today, i18n.locale, { weekday: true })}
       </ScreenIntro>
 
-      {tracks && forecast && (
-        <ForecastOverview
-          forecast={forecast}
-          onLog={() => setSheet("log")}
-          onConfirmStart={(at) => logDay({ date: at, startOverride: "start" })}
-          onNotStarted={(at) => void predictor.answer(at, "not-started")}
-        />
-      )}
-
-      {tracks && (
-        <Button size="lg" color="secondary" onPress={() => setSheet("log")}>
-          <Trans>Log a day</Trans>
-        </Button>
-      )}
-
       <Surface aria-label={t`How do you feel`} className="flex flex-col gap-3">
         <MoodPicker
           avatar={avatar}
@@ -88,12 +75,27 @@ export function TodayScreen() {
         )}
       </Surface>
 
+      {tracks && forecast && (
+        <ForecastOverview
+          forecast={forecast}
+          onLog={() => setSheet("log")}
+          onConfirmStart={(at) => logDay({ date: at, startOverride: "start" })}
+          onNotStarted={(at) => void predictor.answer(at, "not-started")}
+        />
+      )}
+
+      {tracks && (
+        <Button size="lg" color="secondary" onPress={() => setSheet("log")}>
+          <Trans>Log a day</Trans>
+        </Button>
+      )}
+
       {tracks && (
         <LogDaySheet
           isOpen={sheet === "log"}
           onOpenChange={(open) => setSheet(open ? "log" : undefined)}
           today={today}
-          onSave={logDay}
+          onSave={logPeriodDay}
           onClear={removeDay}
         />
       )}

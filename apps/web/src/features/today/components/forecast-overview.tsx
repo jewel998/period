@@ -7,6 +7,8 @@ import { diffDays } from "@period/core/utils/date/local-date";
 import { Surface } from "@period/ui/components/surface";
 
 import { formatCivilDate } from "../../../utils/format-date.ts";
+import { cycleStrip } from "../utils/cycle-strip.ts";
+import { CycleStripView } from "./cycle-strip-view.tsx";
 
 type ForecastOverviewProps = {
   forecast: Forecast;
@@ -21,10 +23,11 @@ type ForecastOverviewProps = {
 };
 
 /**
- * What the forecast says today, in plain words and never as a verdict. It shows a day count and the likely
- * range for the next period, with the wider possible range under it. Late, possibly missed and paused each
- * have their own wording, and a late period never mentions pregnancy. Every number comes from the forecast,
- * and "Why this?" lists the reasons behind it.
+ * What the forecast says today, readable at a glance and never as a verdict. A big number says how many days to the
+ * next period (or which day of the period she is on), a strip shows the whole cycle with the period, the fertile days
+ * and today on it, and one line gives the expected date with the few days it could shift by. Late, possibly missed
+ * and paused each have their own wording, and a late period never mentions pregnancy. Every number comes from the
+ * forecast, and "Why this?" lists the reasons behind it.
  */
 export function ForecastOverview({
   forecast,
@@ -53,6 +56,15 @@ export function ForecastOverview({
     medium: t`Medium: some history, and some variation.`,
     low: t`Low: not much history yet, or it varies a lot.`,
   }[forecast.confidence];
+  const confidenceWord = {
+    high: t`Steady`,
+    medium: t`Some variation`,
+    low: t`A rough guess`,
+  }[forecast.confidence];
+  const confidenceLevel = { high: 3, medium: 2, low: 1 }[forecast.confidence];
+  const strip = cycleStrip(forecast);
+  const inPeriod = forecast.cycleDay !== null && forecast.cycleDay <= forecast.period.expectedDays;
+  const daysToNext = next ? diffDays(next.median, forecast.asOf) : null;
 
   return (
     <Surface
@@ -90,21 +102,66 @@ export function ForecastOverview({
         forecast.status === "late" ||
         forecast.status === "maybe-missed") && (
         <>
-          {forecast.cycleDay !== null && (
+          {forecast.status === "ok" && next && daysToNext !== null && (
+            <div className="flex items-end gap-4">
+              <p className="font-display text-display-2xl leading-none text-brand-secondary">
+                {inPeriod ? forecast.cycleDay : Math.max(daysToNext, 0)}
+              </p>
+              <div className="flex min-w-0 flex-col gap-0.5 pb-1">
+                <p className="text-lg font-semibold text-primary">
+                  {inPeriod ? (
+                    <Trans>day of your period</Trans>
+                  ) : daysToNext <= 0 ? (
+                    <Trans>Your period is due today</Trans>
+                  ) : (
+                    <Plural
+                      value={daysToNext}
+                      one="day until your period"
+                      other="days until your period"
+                    />
+                  )}
+                </p>
+                <p className="text-sm text-tertiary">
+                  {inPeriod ? (
+                    <Trans>Usually {forecast.period.expectedDays} days of bleeding</Trans>
+                  ) : (
+                    <Trans>Expected {date(next.median)}</Trans>
+                  )}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {forecast.status !== "ok" && forecast.cycleDay !== null && (
             <p className="font-display text-display-lg text-brand-secondary">
               <Trans>Day {forecast.cycleDay}</Trans>
             </p>
           )}
 
+          {forecast.status === "ok" && strip && (
+            <CycleStripView
+              strip={strip}
+              labels={{
+                summary: strip.fertile
+                  ? t`Cycle day ${strip.today} of about ${strip.total}. Period on days 1 to ${strip.period.to}. Fertile days ${strip.fertile.from} to ${strip.fertile.to}.`
+                  : t`Cycle day ${strip.today} of about ${strip.total}. Period on days 1 to ${strip.period.to}.`,
+                period: t`Period`,
+                fertile: t`Fertile`,
+                today: t`Today`,
+              }}
+            />
+          )}
+
           {forecast.status === "ok" && next && (
-            <div className="flex flex-col gap-1">
-              <p className="text-md font-semibold text-primary">
-                <Trans>Next period, most likely {range(next.likely.from, next.likely.to)}</Trans>
-              </p>
-              <p className="text-sm text-tertiary">
-                <Trans>It could start between {range(next.possible.from, next.possible.to)}.</Trans>
-              </p>
-            </div>
+            <p className="text-sm text-secondary">
+              {!inPeriod && next.likely.from !== next.likely.to ? (
+                <Trans>
+                  It could start any day from {date(next.likely.from)} to {date(next.likely.to)}.
+                </Trans>
+              ) : inPeriod ? (
+                <Trans>The next one is expected {date(next.median)}.</Trans>
+              ) : null}
+            </p>
           )}
 
           {forecast.status === "late" && (
@@ -141,7 +198,7 @@ export function ForecastOverview({
           )}
 
           {forecast.status === "ok" && firstFertile && lastFertile && (
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-0.5">
               <p className="text-md text-primary">
                 <Trans>Fertile days, likely {range(firstFertile.date, lastFertile.date)}</Trans>
               </p>
@@ -150,10 +207,6 @@ export function ForecastOverview({
               </p>
             </div>
           )}
-
-          <p className="text-sm text-tertiary">
-            <Trans>Usually {forecast.period.expectedDays} days of bleeding.</Trans>
-          </p>
         </>
       )}
 
@@ -179,8 +232,21 @@ export function ForecastOverview({
       )}
 
       {forecast.status !== "no-data" && forecast.status !== "paused" && (
-        <p className="text-sm text-secondary">
-          <Trans>Confidence: {confidence}</Trans>
+        <p className="flex items-center gap-2 text-sm text-secondary">
+          <span aria-hidden="true" className="flex items-end gap-0.5">
+            {[1, 2, 3].map((level) => (
+              <span
+                key={level}
+                className={
+                  level <= confidenceLevel
+                    ? "w-1.5 rounded-xs bg-[var(--color-brand-500)]"
+                    : "w-1.5 rounded-xs bg-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]"
+                }
+                style={{ height: `${level * 5 + 3}px` }}
+              />
+            ))}
+          </span>
+          <Trans>Forecast: {confidenceWord}</Trans>
         </p>
       )}
 
@@ -189,6 +255,7 @@ export function ForecastOverview({
           <Trans>Why this?</Trans>
         </summary>
         <ul className="flex list-disc flex-col gap-2 pb-2 pl-5 text-tertiary">
+          {forecast.status !== "no-data" && forecast.status !== "paused" && <li>{confidence}</li>}
           {forecast.reasons.map((reason) => (
             <li key={reason.code}>
               <ReasonText reason={reason} />

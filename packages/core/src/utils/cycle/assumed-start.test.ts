@@ -170,7 +170,33 @@ describe("the calendar tells logged days from assumed ones", () => {
   it("marks forecast days as likely or possible", () => {
     const next = forecast.nextStarts[0]!;
     expect(calendarDayState(next.median, starts, forecast)).toBe("likely-period");
-    expect(calendarDayState(next.possible.from, starts, forecast)).toMatch(/period/);
+    // The best guess is her usual period length from the median start, and nothing past it.
+    const expected = forecast.period.expectedDays;
+    expect(calendarDayState(addDays(next.median, expected - 1), starts, forecast)).toBe(
+      "likely-period",
+    );
+    // The days the start could shift to are lighter, and the widest range is not drawn at all.
+    expect(["likely-period", "possible-period"]).toContain(
+      calendarDayState(next.likely.from, starts, forecast),
+    );
+    expect(calendarDayState(next.possible.from, starts, forecast)).not.toMatch(/period/);
+  });
+
+  it("draws a much narrower forecast than the widest range", () => {
+    const next = forecast.nextStarts[0]!;
+    const expected = forecast.period.expectedDays;
+    let drawn = 0;
+    for (let d = -60; d <= 120; d += 1) {
+      if (
+        /^(likely|possible)-period$/.test(
+          calendarDayState(addDays(next.median, d), starts, forecast),
+        )
+      ) {
+        drawn += 1;
+      }
+    }
+    const widest = diffDays(next.possible.to, next.possible.from) + 1 + expected - 1;
+    expect(drawn).toBeLessThan(widest);
   });
 
   it("never gives one day two states, and logged beats assumed", () => {

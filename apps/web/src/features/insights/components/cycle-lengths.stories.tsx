@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { useState } from "react";
+import { expect, fn, userEvent, within } from "storybook/test";
 
 import { summarise } from "../utils/cycle-stats.ts";
 import { CycleLengths } from "./cycle-lengths.tsx";
@@ -15,7 +16,17 @@ const lengths = [
 const meta = {
   title: "Insights/CycleLengths",
   component: CycleLengths,
-  args: { lengths, summary: summarise(lengths.map((l) => l.length)) },
+  args: {
+    lengths,
+    summary: summarise(lengths.map((l) => l.length)),
+    asTable: false,
+    onAsTable: fn(),
+  },
+  // The checkbox is the screen's saved choice. Here it is a plain state, so the story can switch to the table.
+  render: function Render(args) {
+    const [asTable, setAsTable] = useState(args.asTable);
+    return <CycleLengths {...args} asTable={asTable} onAsTable={setAsTable} />;
+  },
   decorators: [
     (Story) => (
       <main className="mx-auto max-w-md p-4">

@@ -54,4 +54,26 @@ describe("the preferences store", () => {
     store.getState().set({ units: "imperial" });
     expect(store.getState().units).toBe("imperial");
   });
+
+  it("follows her mood and her pattern for colours until she says otherwise", () => {
+    expect(DEFAULT_PREFS.adaptive).toBe("logged+predicted");
+    expect(DEFAULT_PREFS.insightsTable).toBe(false);
+  });
+
+  it('moves an older saved "off" to the new default once, and keeps a choice she makes after', () => {
+    const storage = memoryStorage({
+      [PREFS_KEY]: JSON.stringify({ adaptive: "off", mode: "dark" }),
+    });
+    const store = createPrefsStore(storage);
+    expect(store.getState()).toMatchObject({ adaptive: "logged+predicted", mode: "dark" });
+
+    store.getState().set({ adaptive: "off" });
+    expect(createPrefsStore(storage).getState().adaptive).toBe("off");
+  });
+
+  it("remembers whether she wants the insights as a table", () => {
+    const storage = memoryStorage();
+    createPrefsStore(storage).getState().set({ insightsTable: true });
+    expect(createPrefsStore(storage).getState().insightsTable).toBe(true);
+  });
 });

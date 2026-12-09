@@ -9,7 +9,8 @@ import { addDays } from "../date/local-date.ts";
  *
  * - `logged-period`: she logged bleeding on or after a start she logged.
  * - `assumed-period`: a period was due, nothing was logged, and the app assumes it happened.
- * - `likely-period`, `possible-period`: forecast, still to come.
+ * - `likely-period`: the best guess for the next period, as many days as her period usually lasts from the median
+ *   start. `possible-period`: the days around it that the start could shift to (the likely range).
  * - `fertile-likely`, `fertile-possible`: forecast fertile days.
  */
 export type CalendarDayState =
@@ -39,10 +40,12 @@ export function calendarDayState(
 
   const next = forecast.nextStarts[0];
   if (next && forecast.status !== "paused") {
+    // The best guess is one run of her usual length from the median start, so the calendar shows where the period is
+    // most likely to be. The days around it, which the start could shift to, are lighter. The widest range, which
+    // holds the start nine times in ten, is not drawn: it is wide when her history is thin, and a wide band on the
+    // calendar reads as "anywhere". The forecast text and the day's own sheet still give it.
+    if (date >= next.median && date <= addDays(next.median, expected - 1)) return "likely-period";
     if (date >= next.likely.from && date <= addDays(next.likely.to, expected - 1)) {
-      return "likely-period";
-    }
-    if (date >= next.possible.from && date <= addDays(next.possible.to, expected - 1)) {
       return "possible-period";
     }
   }

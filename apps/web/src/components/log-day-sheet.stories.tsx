@@ -39,7 +39,7 @@ async function pick(field: RegExp, option: string) {
 
 /**
  * Opens with today and a medium flow. A day in the future is refused. Saving a heavy day that was the first
- * of a period hands back the entry, and "No bleeding" clears a day. The sheet closes after saving.
+ * of a period hands back the entry with how many days before it the period started, and "No bleeding" clears a day. The sheet closes after saving.
  */
 export const Default: Story = {
   play: async ({ canvasElement, args }) => {
@@ -56,12 +56,12 @@ export const Default: Story = {
     await userEvent.click(
       within(dialog).getByRole("checkbox", { name: "This was the first day of a period" }),
     );
+    await pick(/When did this period start/, "3 days before");
     await userEvent.click(within(dialog).getByRole("button", { name: "Save" }));
-    await expect(args.onSave).toHaveBeenCalledWith({
-      date: "2026-12-08",
-      flow: "heavy",
-      startOverride: "start",
-    });
+    await expect(args.onSave).toHaveBeenCalledWith(
+      { date: "2026-12-08", flow: "heavy", startOverride: "start" },
+      3,
+    );
     await waitFor(() => expect(within(document.body).queryByRole("dialog")).toBeNull());
 
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Log a day" }));

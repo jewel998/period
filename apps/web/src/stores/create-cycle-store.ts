@@ -1,6 +1,7 @@
 import type { CycleProfile } from "@period/core/types/cycle-profile";
 import type { DayEntry } from "@period/core/types/day-entry";
 import type { LocalDate } from "@period/core/types/local-date";
+import { planPeriodDays } from "@period/core/utils/cycle/plan-period-days";
 import { create } from "zustand";
 
 import { parseStoredCycleProfile, parseStoredDays } from "../utils/parse-stored-cycle.ts";
@@ -18,6 +19,11 @@ type CycleState = {
   setProfile: (profile: CycleProfile) => void;
   /** Adds a logged day, or replaces the one for that date. */
   logDay: (entry: DayEntry) => void;
+  /**
+   * Logs a day of flow and completes the period around it: the days back to where it started (`startedDaysAgo`), and
+   * the days between it and nearby logged days. Days already logged are left alone. See `planPeriodDays`.
+   */
+  logPeriodDay: (entry: DayEntry, startedDaysAgo?: number) => void;
   /** Removes whatever was logged for a date. */
   removeDay: (date: LocalDate) => void;
   /** Takes the whole list of logged days at once, for example from the account. */
@@ -62,6 +68,15 @@ export function createCycleStore(storage: KeyValueStorage) {
       const days = [...get().days.filter((d) => d.date !== entry.date), entry].toSorted((a, b) =>
         a.date.localeCompare(b.date),
       );
+      write(storage, DAYS_KEY, days);
+      set({ days });
+    },
+    logPeriodDay: (entry, startedDaysAgo = 0) => {
+      const byDate = new Map(get().days.map((d) => [d.date, d]));
+      for (const planned of planPeriodDays(get().days, entry, startedDaysAgo)) {
+        byDate.set(planned.date, planned);
+      }
+      const days = [...byDate.values()].toSorted((a, b) => a.date.localeCompare(b.date));
       write(storage, DAYS_KEY, days);
       set({ days });
     },

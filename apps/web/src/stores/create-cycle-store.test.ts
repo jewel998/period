@@ -52,4 +52,25 @@ describe("the cycle store", () => {
     storage.data.set(DAYS_KEY, "{broken");
     expect(createCycleStore(storage).getState().days).toEqual([]);
   });
+
+  it("logs a period she did not log as it happened, and fills the gap to an earlier day", () => {
+    const store = createCycleStore(memoryStorage());
+    store.getState().logDay({ date: "2026-12-01", flow: "heavy" });
+    store.getState().logPeriodDay({ date: "2026-12-05", flow: "light" }, 1);
+    expect(store.getState().days.map((d) => [d.date, d.flow])).toEqual([
+      ["2026-12-01", "heavy"],
+      ["2026-12-02", "light"],
+      ["2026-12-03", "light"],
+      ["2026-12-04", "light"],
+      ["2026-12-05", "light"],
+    ]);
+  });
+
+  it("keeps days she already logged when it fills in", () => {
+    const store = createCycleStore(memoryStorage());
+    store.getState().logDay({ date: "2026-12-03", flow: "heavy" });
+    store.getState().logPeriodDay({ date: "2026-12-05", flow: "light" }, 3);
+    expect(store.getState().days.find((d) => d.date === "2026-12-03")?.flow).toBe("heavy");
+    expect(store.getState().days).toHaveLength(4);
+  });
 });

@@ -62,14 +62,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Eight days into a cycle: the day count, the likely and possible range for the next period, and the fertile
- * days. "Why this?" opens the reasons behind the forecast.
+ * Eight days into a cycle: how many days to the next period as one big number, the strip with the period, the fertile
+ * days and today on it, and the few days the start could shift by. "Why this?" opens the reasons behind it.
  */
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Day 8")).toBeVisible();
-    await expect(canvas.getByText(/Next period, most likely/)).toBeVisible();
+    await expect(canvas.getByText(/days until your period/)).toBeVisible();
+    await expect(canvas.getByText(/Cycle day 8 of about/)).toBeVisible();
+    await expect(canvas.getByText(/It could start any day from/)).toBeVisible();
     await userEvent.click(canvas.getByText("Why this?"));
     await expect(canvas.getByText(/ranges are wide/)).toBeVisible();
   },

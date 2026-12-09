@@ -8,21 +8,45 @@ import { diffDays } from "../date/local-date.ts";
 const BLEEDING = new Set(["light", "medium", "heavy"]);
 
 /**
+ * The days that belong to a period. Logged flow days that sit within `bleedGapTolerance` days of each other form a
+ * run, and a run is a period when it holds at least one day of real bleeding (light, medium or heavy). Spotting in
+ * such a run is part of the period: the spotting before the flow starts it, and the spotting as it tails off ends
+ * it. Spotting on its own, with no bleeding near it, is not a period.
+ */
+function periodDays(days: readonly DayEntry[], tolerance: number): LocalDate[] {
+  const flowDays = days
+    .filter((d) => d.flow !== undefined)
+    .toSorted((a, b) => a.date.localeCompare(b.date));
+  const result: LocalDate[] = [];
+  let run: DayEntry[] = [];
+  const close = () => {
+    if (run.some((d) => d.flow !== undefined && BLEEDING.has(d.flow))) {
+      result.push(...run.map((d) => d.date));
+    }
+    run = [];
+  };
+  for (const day of flowDays) {
+    const last = run.at(-1);
+    if (last && diffDays(day.date, last.date) - 1 > tolerance) close();
+    run.push(day);
+  }
+  close();
+  return result;
+}
+
+/**
  * Period starts and lengths from logged days.
  *
  * Consecutive bleeding days, allowing `bleedGapTolerance` days without bleeding, form one run and
- * the first day of a run is a start. Spotting does not count as bleeding. A start the person
- * marked `start` is added, one marked `not-start` is removed.
+ * the first day of a run is a start. Spotting counts when it is part of such a run (see `periodDays`). A start the
+ * person marked `start` is added, one marked `not-start` is removed.
  */
 export function detectPeriodStarts(
   days: readonly DayEntry[],
   profile: Pick<CycleProfile, "bleedGapTolerance">,
   today: LocalDate,
 ): StartRecord[] {
-  const bleeding = days
-    .filter((d) => d.flow !== undefined && BLEEDING.has(d.flow))
-    .map((d) => d.date)
-    .toSorted();
+  const bleeding = periodDays(days, profile.bleedGapTolerance);
   const bleedSet = new Set(bleeding);
 
   const starts = new Set<LocalDate>();

@@ -10,12 +10,14 @@ import {
 import type { MoodProfile } from "@period/core/types/mood";
 import { Surface } from "@period/ui/components/surface";
 import { MOOD_NAMES } from "@period/ui/constants/trait-messages";
-import { useState } from "react";
 
 import { MOOD_FILLS, PHASE_NAMES } from "../constants/phase-names.ts";
 
 type MoodByPhaseProps = {
   profile: MoodProfile;
+  /** Show the numbers as a table instead of a chart. */
+  asTable: boolean;
+  onAsTable: (asTable: boolean) => void;
 };
 
 /** A phase has enough logs to draw when it has been logged in enough cycles, enough times. */
@@ -27,9 +29,8 @@ const hasEnough = (stats: MoodProfile[keyof MoodProfile]) =>
  * predictor learns. A part of the cycle with too few logs says so instead of drawing a guess. The chart has a
  * table view with every percentage, and every mood has a name in the key.
  */
-export function MoodByPhase({ profile }: MoodByPhaseProps) {
+export function MoodByPhase({ profile, asTable, onAsTable }: MoodByPhaseProps) {
   const { t, i18n } = useLingui();
-  const [asTable, setAsTable] = useState(false);
   const percent = new Intl.NumberFormat(i18n.locale, {
     style: "percent",
     maximumFractionDigits: 0,
@@ -65,7 +66,7 @@ export function MoodByPhase({ profile }: MoodByPhaseProps) {
               </li>
             ))}
           </ul>
-          <Checkbox isSelected={asTable} onChange={setAsTable}>
+          <Checkbox isSelected={asTable} onChange={onAsTable}>
             <Trans>Show as a table</Trans>
           </Checkbox>
 

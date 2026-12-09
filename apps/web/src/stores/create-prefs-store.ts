@@ -21,6 +21,8 @@ export type Prefs = {
   discreet: boolean;
   /** The day she chose "Not today", so mood colours rest until the next day. */
   notToday: LocalDate | null;
+  /** Insights show their numbers as a table instead of a chart. Off until she asks for it. */
+  insightsTable: boolean;
 };
 
 export type PrefsState = Prefs & { set: (patch: Partial<Prefs>) => void };
@@ -28,12 +30,13 @@ export type PrefsState = Prefs & { set: (patch: Partial<Prefs>) => void };
 export const DEFAULT_PREFS: Prefs = {
   mode: "system",
   theme: null,
-  adaptive: "off",
+  adaptive: "logged+predicted",
   lang: null,
   units: "metric",
   textWeight: "regular",
   discreet: false,
   notToday: null,
+  insightsTable: false,
 };
 
 /** The key `public/theme-boot.js` reads before first paint, so a saved look never flashes. */
@@ -50,6 +53,15 @@ export function createPrefsStore(storage: KeyValueStorage) {
   return create<PrefsState>()(
     persist((set) => ({ ...DEFAULT_PREFS, set: (patch) => set(patch) }), {
       name: PREFS_KEY,
+      // Version 1 turned colours that follow her mood on by default. Before it, "off" was what everyone got, so a
+      // saved "off" from version 0 is moved to the new default once. Anything she chooses after that stays.
+      version: 1,
+      migrate: (stored, version) => {
+        const state = stored as PrefsState;
+        return version < 1 && state.adaptive === "off"
+          ? { ...state, adaptive: DEFAULT_PREFS.adaptive }
+          : state;
+      },
       storage: {
         getItem: (name) => {
           try {
@@ -57,15 +69,25 @@ export function createPrefsStore(storage: KeyValueStorage) {
             if (!raw) return null;
             const parsed: unknown = JSON.parse(raw);
             if (typeof parsed !== "object" || parsed === null) return null;
-            return { state: { ...DEFAULT_PREFS, ...parsed } as PrefsState, version: 0 };
+            const version = "v" in parsed && typeof parsed.v === "number" ? parsed.v : 0;
+            return { state: { ...DEFAULT_PREFS, ...parsed } as PrefsState, version };
           } catch {
             return null;
           }
         },
         setItem: (name, value) => {
           try {
-            const { mode, theme, adaptive, lang, units, textWeight, discreet, notToday } =
-              value.state;
+            const {
+              mode,
+              theme,
+              adaptive,
+              lang,
+              units,
+              textWeight,
+              discreet,
+              notToday,
+              insightsTable,
+            } = value.state;
             storage.setItem(
               name,
               JSON.stringify({
@@ -77,6 +99,8 @@ export function createPrefsStore(storage: KeyValueStorage) {
                 textWeight,
                 discreet,
                 notToday,
+                insightsTable,
+                v: value.version,
               }),
             );
           } catch {

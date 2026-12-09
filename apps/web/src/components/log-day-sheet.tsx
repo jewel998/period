@@ -1,9 +1,12 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { BottomSheet } from "@period/components/base/bottom-sheet/bottom-sheet";
 import { Button } from "@period/components/base/buttons/button";
 import { Checkbox } from "@period/components/base/checkbox/checkbox";
+import { Select } from "@period/components/base/select/select";
 import type { DayEntry, Flow } from "@period/core/types/day-entry";
 import type { LocalDate } from "@period/core/types/local-date";
+import { MAX_STARTED_DAYS_AGO } from "@period/core/utils/cycle/plan-period-days";
 import { diffDays } from "@period/core/utils/date/local-date";
 import { Icon } from "@period/ui/components/icon";
 import { OptionGrid } from "@period/ui/components/option-grid";
@@ -22,8 +25,11 @@ type LogDaySheetProps = {
   date?: LocalDate;
   /** What is already logged for that day, so the form starts on it. */
   entry?: DayEntry;
-  /** Saves the day, replacing whatever was logged for it. */
-  onSave: (entry: DayEntry) => void;
+  /**
+   * Saves the day, replacing whatever was logged for it. `startedDaysAgo` is how many days before it the period began,
+   * for days that were not logged as they happened, and the caller logs those days too.
+   */
+  onSave: (entry: DayEntry, startedDaysAgo: number) => void;
   /** Removes whatever was logged for the day. */
   onClear: (date: LocalDate) => void;
 };
@@ -73,6 +79,8 @@ function LogForm({
   });
   const [flow, setFlow] = useState<FlowChoice>(entry ? (entry.flow ?? "none") : "medium");
   const [isStart, setIsStart] = useState(entry?.startOverride === "start");
+  // Days before this one that the period already lasted, so a period she did not log is one save, not one for each day.
+  const [startedDaysAgo, setStartedDaysAgo] = useState("0");
   const [tried, setTried] = useState(false);
 
   const todayYear = Number(today.slice(0, 4));
@@ -91,11 +99,14 @@ function LogForm({
     if (dateError || !date) return;
     if (flow === "none" && !isStart) onClear(date);
     else {
-      onSave({
-        date,
-        ...(flow === "none" ? {} : { flow }),
-        ...(isStart ? { startOverride: "start" as const } : {}),
-      });
+      onSave(
+        {
+          date,
+          ...(flow === "none" ? {} : { flow }),
+          ...(isStart ? { startOverride: "start" as const } : {}),
+        },
+        flow === "none" ? 0 : Number(startedDaysAgo),
+      );
     }
     onDone();
   }
@@ -140,6 +151,30 @@ function LogForm({
           }))}
         />
       </div>
+
+      {flow !== "none" && (
+        <div className="flex flex-col gap-1.5">
+          <Select
+            label={t`When did this period start?`}
+            placeholder={t`Choose`}
+            options={Array.from({ length: MAX_STARTED_DAYS_AGO + 1 }, (_, i) => ({
+              id: String(i),
+              label:
+                i === 0
+                  ? t`On this day`
+                  : plural(i, { one: "# day before", other: "# days before" }),
+            }))}
+            value={startedDaysAgo}
+            onChange={setStartedDaysAgo}
+          />
+          <p className="text-sm text-tertiary">
+            <Trans>
+              The days in between are filled in with the same flow, and so are any gaps up to a week
+              to the days you logged before.
+            </Trans>
+          </p>
+        </div>
+      )}
 
       <Checkbox isSelected={isStart} onChange={setIsStart}>
         <Trans>This was the first day of a period</Trans>

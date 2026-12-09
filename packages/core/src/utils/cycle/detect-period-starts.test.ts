@@ -41,10 +41,31 @@ describe("detectPeriodStarts", () => {
     expect(detectPeriodStarts(split, { bleedGapTolerance: 3 }, "2024-06-01")).toHaveLength(1);
   });
 
-  it("does not treat spotting as a period", () => {
+  it("does not treat spotting on its own as a period", () => {
     expect(
       detectPeriodStarts(days("2024-01-01", ["spotting", "spotting"]), profile, "2024-06-01"),
     ).toEqual([]);
+  });
+
+  it("counts spotting that leads into a period as part of it, so the period starts with the spotting", () => {
+    const log = days("2024-01-01", ["spotting", "spotting", "heavy", "medium", "light"]);
+    expect(detectPeriodStarts(log, profile, "2024-06-01")).toEqual([
+      { date: "2024-01-01", periodDays: 5 },
+    ]);
+  });
+
+  it("counts spotting as the period tails off", () => {
+    const log = days("2024-01-01", ["heavy", "medium", "light", "spotting", "spotting"]);
+    expect(detectPeriodStarts(log, profile, "2024-06-01")).toEqual([
+      { date: "2024-01-01", periodDays: 5 },
+    ]);
+  });
+
+  it("leaves out spotting that is too far from any bleeding to belong to the period", () => {
+    const log = [...days("2024-01-01", ["heavy", "medium"]), ...days("2024-01-12", ["spotting"])];
+    expect(detectPeriodStarts(log, profile, "2024-06-01")).toEqual([
+      { date: "2024-01-01", periodDays: 2 },
+    ]);
   });
 
   it("leaves the length open while the period is ongoing", () => {
