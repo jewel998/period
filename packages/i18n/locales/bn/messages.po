@@ -306,6 +306,10 @@ msgstr "অবতার বদলান"
 msgid "Change this day"
 msgstr "এই দিনটি বদলান"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:33
+msgid "Checking your account. If it has your details, you will not need to set up again."
+msgstr "আপনার অ্যাকাউন্ট দেখা হচ্ছে। তাতে আপনার তথ্য থাকলে আবার সেট আপ করতে হবে না।"
+
 #: ../../apps/web/src/components/log-day-sheet.tsx:165
 msgid "Choose"
 msgstr "বেছে নিন"
@@ -368,7 +372,7 @@ msgstr "রং আপনার মেজাজ অনুসরণ করছে �
 msgid "Combine them"
 msgstr "একসঙ্গে মেলান"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:82
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "চালিয়ে যান"
@@ -743,6 +747,10 @@ msgstr "আপনার চক্র কতটা নিয়মিত?"
 msgid "How should the app learn?"
 msgstr "অ্যাপ কীভাবে শিখবে?"
 
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:86
+msgid "I already have an account"
+msgstr "আমার আগে থেকেই অ্যাকাউন্ট আছে"
+
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:55
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:100
 msgid "I don't know"
@@ -932,6 +940,10 @@ msgstr "লুক"
 msgid "Looking at your invite…"
 msgstr "আপনার আমন্ত্রণ দেখা হচ্ছে…"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:30
+msgid "Looking for your details"
+msgstr "আপনার তথ্য খোঁজা হচ্ছে"
+
 #: ../ui/src/constants/trait-messages.ts:12
 msgid "Low"
 msgstr "মন খারাপ"
@@ -983,7 +995,7 @@ msgstr "এক-পাতার চোখ"
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:57
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:64
 msgid "Month"
 msgstr "মাস"
 
@@ -1362,8 +1374,8 @@ msgstr "সেভ হয়েছে। আপনার পূর্বাভা
 msgid "Saving to your account…"
 msgstr "আপনার অ্যাকাউন্টে সেভ হচ্ছে…"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:58
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:66
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:73
 msgid "Select"
 msgstr "নির্বাচন করুন"
 
@@ -1378,6 +1390,10 @@ msgstr "অনুরোধ পাঠান"
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:38
 msgid "Sent. They will see it today when they open the app."
 msgstr "পাঠানো হয়েছে। তাঁরা আজ অ্যাপ খুললে এটি দেখবেন।"
+
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:39
+msgid "Set up without waiting"
+msgstr "অপেক্ষা না করে সেট আপ করুন"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
@@ -1903,7 +1919,7 @@ msgstr "আপনার অ্যাকাউন্টে সেভ শুরু
 msgid "Waiting for them to accept"
 msgstr "তাঁদের গ্রহণ করার অপেক্ষায়"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:52
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:59
 msgid "We ask once, to make sure the app is right for you."
 msgstr "অ্যাপটি আপনার জন্য ঠিক কিনা নিশ্চিত করতে আমরা একবারই জিজ্ঞাসা করি।"
 
@@ -1948,7 +1964,7 @@ msgstr "আপনার শেষ পিরিয়ড কবে শুরু �
 msgid "When my period is likely"
 msgstr "আমার পিরিয়ড কখন হতে পারে"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:49
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:56
 msgid "When were you born?"
 msgstr "আপনার জন্ম কবে?"
 
@@ -1971,7 +1987,7 @@ msgstr "এটি কেন?"
 
 #: ../../apps/web/src/components/date-selects.tsx:46
 #: ../../apps/web/src/components/date-selects.tsx:47
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:72
 msgid "Year"
 msgstr "বছর"
 

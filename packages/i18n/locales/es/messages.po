@@ -306,6 +306,10 @@ msgstr "Cambiar avatar"
 msgid "Change this day"
 msgstr "Cambiar este día"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:33
+msgid "Checking your account. If it has your details, you will not need to set up again."
+msgstr "Estamos mirando tu cuenta. Si tiene tus datos, no tendrás que configurar de nuevo."
+
 #: ../../apps/web/src/components/log-day-sheet.tsx:165
 msgid "Choose"
 msgstr "Elegir"
@@ -368,7 +372,7 @@ msgstr "Los colores no siguen tu estado de ánimo, así que la app usa tu propia
 msgid "Combine them"
 msgstr "Combínalos"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:82
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "Continuar"
@@ -743,6 +747,10 @@ msgstr "¿Qué tan regular es tu ciclo?"
 msgid "How should the app learn?"
 msgstr "¿Cómo debe aprender la app?"
 
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:86
+msgid "I already have an account"
+msgstr "Ya tengo una cuenta"
+
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:55
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:100
 msgid "I don't know"
@@ -932,6 +940,10 @@ msgstr "Aspecto"
 msgid "Looking at your invite…"
 msgstr "Mirando tu invitación…"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:30
+msgid "Looking for your details"
+msgstr "Buscando tus datos"
+
 #: ../ui/src/constants/trait-messages.ts:12
 msgid "Low"
 msgstr "Bajón"
@@ -983,7 +995,7 @@ msgstr "Ojos rasgados"
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:57
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:64
 msgid "Month"
 msgstr "Mes"
 
@@ -1362,8 +1374,8 @@ msgstr "Guardado. Tu pronóstico se ha actualizado."
 msgid "Saving to your account…"
 msgstr "Guardando en tu cuenta…"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:58
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:66
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:73
 msgid "Select"
 msgstr "Seleccionar"
 
@@ -1378,6 +1390,10 @@ msgstr "Enviar una solicitud"
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:38
 msgid "Sent. They will see it today when they open the app."
 msgstr "Enviado. Lo verán hoy cuando abran la app."
+
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:39
+msgid "Set up without waiting"
+msgstr "Configurar sin esperar"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
@@ -1903,7 +1919,7 @@ msgstr "Esperando conexión para empezar a guardar en tu cuenta. No se pierde na
 msgid "Waiting for them to accept"
 msgstr "Esperando a que acepten"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:52
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:59
 msgid "We ask once, to make sure the app is right for you."
 msgstr "Preguntamos una sola vez, para asegurarnos de que la app es adecuada para ti."
 
@@ -1948,7 +1964,7 @@ msgstr "¿Cuándo empezó tu último periodo?"
 msgid "When my period is likely"
 msgstr "Cuándo es probable mi periodo"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:49
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:56
 msgid "When were you born?"
 msgstr "¿Cuándo naciste?"
 
@@ -1971,7 +1987,7 @@ msgstr "¿Por qué esto?"
 
 #: ../../apps/web/src/components/date-selects.tsx:46
 #: ../../apps/web/src/components/date-selects.tsx:47
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:72
 msgid "Year"
 msgstr "Año"
 

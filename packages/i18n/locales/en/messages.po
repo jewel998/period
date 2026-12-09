@@ -306,6 +306,10 @@ msgstr "Change avatar"
 msgid "Change this day"
 msgstr "Change this day"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:33
+msgid "Checking your account. If it has your details, you will not need to set up again."
+msgstr "Checking your account. If it has your details, you will not need to set up again."
+
 #: ../../apps/web/src/components/log-day-sheet.tsx:165
 msgid "Choose"
 msgstr "Choose"
@@ -368,7 +372,7 @@ msgstr "Colours do not follow your mood, so the app wears your own palette."
 msgid "Combine them"
 msgstr "Combine them"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:82
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "Continue"
@@ -743,6 +747,10 @@ msgstr "How regular is your cycle?"
 msgid "How should the app learn?"
 msgstr "How should the app learn?"
 
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:86
+msgid "I already have an account"
+msgstr "I already have an account"
+
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:55
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:100
 msgid "I don't know"
@@ -932,6 +940,10 @@ msgstr "Look"
 msgid "Looking at your invite…"
 msgstr "Looking at your invite…"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:30
+msgid "Looking for your details"
+msgstr "Looking for your details"
+
 #: ../ui/src/constants/trait-messages.ts:12
 msgid "Low"
 msgstr "Low"
@@ -983,7 +995,7 @@ msgstr "Monolid eyes"
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:57
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:64
 msgid "Month"
 msgstr "Month"
 
@@ -1362,8 +1374,8 @@ msgstr "Saved. Your forecast has been updated."
 msgid "Saving to your account…"
 msgstr "Saving to your account…"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:58
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:66
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:73
 msgid "Select"
 msgstr "Select"
 
@@ -1378,6 +1390,10 @@ msgstr "Send a request"
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:38
 msgid "Sent. They will see it today when they open the app."
 msgstr "Sent. They will see it today when they open the app."
+
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:39
+msgid "Set up without waiting"
+msgstr "Set up without waiting"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
@@ -1903,7 +1919,7 @@ msgstr "Waiting for a connection to start saving to your account. Nothing is los
 msgid "Waiting for them to accept"
 msgstr "Waiting for them to accept"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:52
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:59
 msgid "We ask once, to make sure the app is right for you."
 msgstr "We ask once, to make sure the app is right for you."
 
@@ -1948,7 +1964,7 @@ msgstr "When did your last period start?"
 msgid "When my period is likely"
 msgstr "When my period is likely"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:49
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:56
 msgid "When were you born?"
 msgstr "When were you born?"
 
@@ -1971,7 +1987,7 @@ msgstr "Why this?"
 
 #: ../../apps/web/src/components/date-selects.tsx:46
 #: ../../apps/web/src/components/date-selects.tsx:47
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:72
 msgid "Year"
 msgstr "Year"
 

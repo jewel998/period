@@ -306,6 +306,10 @@ msgstr "अवतार बदलें"
 msgid "Change this day"
 msgstr "यह दिन बदलें"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:33
+msgid "Checking your account. If it has your details, you will not need to set up again."
+msgstr "आपका खाता देखा जा रहा है। अगर उसमें आपकी जानकारी है, तो दोबारा सेट अप नहीं करना पड़ेगा।"
+
 #: ../../apps/web/src/components/log-day-sheet.tsx:165
 msgid "Choose"
 msgstr "चुनें"
@@ -368,7 +372,7 @@ msgstr "रंग आपके मूड के हिसाब से नही
 msgid "Combine them"
 msgstr "इन्हें मिलाएँ"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:82
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "आगे बढ़ें"
@@ -743,6 +747,10 @@ msgstr "आपका चक्र कितना नियमित है?"
 msgid "How should the app learn?"
 msgstr "ऐप को कैसे सीखना चाहिए?"
 
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:86
+msgid "I already have an account"
+msgstr "मेरे पास पहले से खाता है"
+
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:55
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:100
 msgid "I don't know"
@@ -932,6 +940,10 @@ msgstr "लुक"
 msgid "Looking at your invite…"
 msgstr "आपका निमंत्रण देखा जा रहा है…"
 
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:30
+msgid "Looking for your details"
+msgstr "आपकी जानकारी खोजी जा रही है"
+
 #: ../ui/src/constants/trait-messages.ts:12
 msgid "Low"
 msgstr "उदास"
@@ -983,7 +995,7 @@ msgstr "एक पलक वाली आँखें"
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:57
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:64
 msgid "Month"
 msgstr "महीना"
 
@@ -1362,8 +1374,8 @@ msgstr "सहेज लिया। आपका अनुमान अपड�
 msgid "Saving to your account…"
 msgstr "आपके खाते में सहेजा जा रहा है…"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:58
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:66
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:73
 msgid "Select"
 msgstr "चुनें"
 
@@ -1378,6 +1390,10 @@ msgstr "अनुरोध भेजें"
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:38
 msgid "Sent. They will see it today when they open the app."
 msgstr "भेज दिया। वे आज ऐप खोलने पर इसे देखेंगे।"
+
+#: ../../apps/web/src/features/onboarding/components/restoring.tsx:39
+msgid "Set up without waiting"
+msgstr "इंतज़ार किए बिना सेट अप करें"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
@@ -1903,7 +1919,7 @@ msgstr "आपके खाते में सहेजना शुरू क�
 msgid "Waiting for them to accept"
 msgstr "उनके स्वीकार करने का इंतज़ार है"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:52
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:59
 msgid "We ask once, to make sure the app is right for you."
 msgstr "हम यह एक बार पूछते हैं, ताकि पक्का हो सके कि ऐप आपके लिए सही है।"
 
@@ -1948,7 +1964,7 @@ msgstr "आपका पिछला पीरियड कब शुरू ह�
 msgid "When my period is likely"
 msgstr "मेरा पीरियड कब संभव है"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:49
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:56
 msgid "When were you born?"
 msgstr "आपका जन्म कब हुआ था?"
 
@@ -1971,7 +1987,7 @@ msgstr "यह क्यों?"
 
 #: ../../apps/web/src/components/date-selects.tsx:46
 #: ../../apps/web/src/components/date-selects.tsx:47
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:72
 msgid "Year"
 msgstr "साल"
 
