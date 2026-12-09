@@ -238,8 +238,10 @@ service cloud.firestore {
     function dependenciesLive(id, scope) {
       return !(scope in ['phase', 'fertility-window']) || grantLive(id, 'period-window');
     }
+    // `existsAfter` also sees a grant written in the same batch, so the period window and the phase can be turned on
+    // together. `exists` would not.
     function dependenciesExist(id, scope) {
-      return !(scope in ['phase', 'fertility-window']) || exists(grantDoc(id, 'period-window'));
+      return !(scope in ['phase', 'fertility-window']) || existsAfter(grantDoc(id, 'period-window'));
     }
     // The signed-in Google account must be the address the owner typed. A leaked link alone opens nothing.
     function emailMatches(address) {
@@ -426,11 +428,14 @@ service cloud.firestore {
     }
     // Who her friends are. Only she reads it. The card and the presence hold no list, so a friend cannot see who the
     // other friends are. The two rules below look this document up, which is one extra billed read for each read.
+    // `confirmedUids` are the friends whose card she has read at least once, so she knows they added her too. A friend
+    // who is not confirmed has not added her yet, and an unreadable card means "not yet" and not "removed her".
     function validFriendList(d) {
-      return d.keys().hasOnly(['v', 'friendUids'])
+      return d.keys().hasOnly(['v', 'friendUids', 'confirmedUids'])
         && d.keys().hasAll(['v', 'friendUids'])
         && d.v is int
-        && d.friendUids is list && d.friendUids.size() <= 20;
+        && d.friendUids is list && d.friendUids.size() <= 20
+        && (!('confirmedUids' in d) || (d.confirmedUids is list && d.confirmedUids.size() <= 20));
     }
     function isFriendOf(uid) {
       return signedIn()
