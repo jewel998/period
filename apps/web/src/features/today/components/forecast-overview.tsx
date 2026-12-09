@@ -73,7 +73,7 @@ export function ForecastOverview({
   return (
     <Surface
       aria-label={label ?? t`Your cycle today`}
-      className="flex flex-col gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]!"
+      className="flex flex-col items-center gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]! text-center"
     >
       {forecast.status === "no-data" && (
         <>
@@ -94,7 +94,7 @@ export function ForecastOverview({
 
       {forecast.status === "ok" && next && daysToNext !== null && (
         <>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col items-center gap-1">
             <p className="font-display text-display-2xl leading-none text-brand-secondary">
               {inPeriod ? forecast.cycleDay : Math.max(daysToNext, 0)}
             </p>
@@ -120,7 +120,7 @@ export function ForecastOverview({
             />
           )}
 
-          <ul className="flex flex-wrap gap-2 text-sm font-medium text-primary">
+          <ul className="flex flex-wrap justify-center gap-2 text-sm font-medium text-primary">
             <li className="flex items-center gap-1.5 surface-inner bg-primary px-2.5 py-1.5">
               <span
                 aria-hidden="true"
@@ -169,7 +169,7 @@ export function ForecastOverview({
       )}
 
       {assumed && (
-        <div className="flex flex-col gap-2 surface-inner bg-primary p-3">
+        <div className="flex w-full flex-col items-center gap-2 surface-inner bg-primary p-3">
           <p className="text-md font-semibold text-primary">
             <Trans>Did your period start around {date(assumed.at)}?</Trans>
           </p>
@@ -184,30 +184,32 @@ export function ForecastOverview({
         </div>
       )}
 
-      {forecast.status !== "no-data" && forecast.status !== "paused" && (
-        <p className="flex items-center gap-2 text-sm text-secondary">
-          <span aria-hidden="true" className="flex items-end gap-0.5">
-            {[1, 2, 3].map((level) => (
-              <span
-                key={level}
-                className={
-                  level <= confidenceLevel
-                    ? "w-1.5 rounded-xs bg-[var(--color-brand-500)]"
-                    : "w-1.5 rounded-xs bg-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]"
-                }
-                style={{ height: `${level * 5 + 3}px` }}
-              />
-            ))}
+      <details className="w-full text-sm text-secondary">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-center gap-2 py-3">
+          {forecast.status !== "no-data" && forecast.status !== "paused" && (
+            <>
+              <span aria-hidden="true" className="flex items-end gap-0.5">
+                {[1, 2, 3].map((level) => (
+                  <span
+                    key={level}
+                    className={
+                      level <= confidenceLevel
+                        ? "w-1.5 rounded-xs bg-[var(--color-brand-500)]"
+                        : "w-1.5 rounded-xs bg-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]"
+                    }
+                    style={{ height: `${level * 5 + 3}px` }}
+                  />
+                ))}
+              </span>
+              <span>{confidenceWord}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span className="font-semibold text-brand-primary">
+            <Trans>Why this?</Trans>
           </span>
-          {confidenceWord}
-        </p>
-      )}
-
-      <details className="text-sm text-secondary">
-        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-brand-primary">
-          <Trans>Why this?</Trans>
         </summary>
-        <ul className="flex list-disc flex-col gap-2 pb-2 pl-5 text-tertiary">
+        <ul className="flex list-disc flex-col gap-2 pb-2 pl-5 text-left text-tertiary">
           {forecast.status !== "no-data" && forecast.status !== "paused" && <li>{confidence}</li>}
           {next && forecast.status === "ok" && (
             <li>

@@ -19,7 +19,7 @@ const slot = (from: number, to: number, total: number) => ({
  */
 export function CycleStripView({ strip, summary }: CycleStripViewProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex w-full flex-col gap-2">
       <p className="sr-only">{summary}</p>
       <div aria-hidden="true" className="relative h-6">
         <div className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-[color-mix(in_srgb,var(--color-brand-500)_14%,var(--color-bg-primary))]" />

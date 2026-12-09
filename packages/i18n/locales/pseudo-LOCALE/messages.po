@@ -34,19 +34,19 @@ msgstr ""
 msgid "{APP_NAME} is for people aged {MIN_AGE} and over. Thank you for being honest with us. If you have questions about your body, a parent, a school nurse or a doctor is a good place to start."
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:268
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:270
 msgid "{count, plural, one {# odd gap between periods was left out, because a period may have gone unlogged.} other {# odd gaps between periods were left out, because periods may have gone unlogged.}}"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:275
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:277
 msgid "{count, plural, one {A period was due and not logged, so the forecast assumes it started on its expected day.} other {Periods were due and not logged, so the forecast assumes they started on their expected days.}}"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:261
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:263
 msgid "{count, plural, one {Based on only # logged cycle so far, so the ranges are wide.} other {Based on only # logged cycles so far, so the ranges are wide.}}"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:291
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:293
 msgid "{days, plural, one {Ovulation is estimated # day before the next period, a typical figure.} other {Ovulation is estimated # days before the next period, a typical figure.}}"
 msgstr ""
 
@@ -336,7 +336,7 @@ msgstr ""
 msgid "Cycle setup"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:221
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:223
 msgid "Cycles vary and this is common. You can log it when it starts."
 msgstr ""
 
@@ -492,7 +492,7 @@ msgstr ""
 msgid "Fertile days"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:233
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:235
 msgid "Fertile days are an estimate. They are not a way to prevent pregnancy."
 msgstr ""
 
@@ -598,7 +598,7 @@ msgstr ""
 msgid "Hormonal contraception"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:287
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:289
 msgid "Hormonal contraception can change your cycle, so estimates are less certain."
 msgstr ""
 
@@ -662,7 +662,7 @@ msgstr ""
 msgid "Irritable"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:281
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:283
 msgid "It has been a long time since a logged period, so one may have gone unlogged."
 msgstr ""
 
@@ -676,7 +676,7 @@ msgstr ""
 msgid "It varies a lot"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:226
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:228
 msgid "It was due about then and nothing was logged, so the forecast assumes it did."
 msgstr ""
 
@@ -839,7 +839,7 @@ msgstr ""
 msgid "Mood through your cycle"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:266
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:268
 msgid "Mostly based on the numbers you gave, until there is more history."
 msgstr ""
 
@@ -896,7 +896,7 @@ msgstr ""
 msgid "No friends yet. You choose who can see anything, and you can stop at any time."
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:257
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:259
 msgid "No period has been logged yet."
 msgstr ""
 
@@ -988,7 +988,7 @@ msgstr ""
 msgid "Perimenopause"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:289
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:291
 msgid "Perimenopause makes cycles less predictable, so the ranges are wider."
 msgstr ""
 
@@ -1045,7 +1045,7 @@ msgstr ""
 msgid "Predictions are paused"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:259
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:261
 msgid "Predictions are paused while pregnancy mode is on."
 msgstr ""
 
@@ -1313,15 +1313,15 @@ msgid "The discreet look is on, so the app stays grey."
 msgstr ""
 
 #. placeholder {0}: date(next.median)
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:214
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:216
 msgid "The expected start is {0}. The range is where it could fall."
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:296
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:298
 msgid "The fertile window is hidden because the estimate is not certain enough."
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:298
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:300
 msgid "The fertile window is shown with low certainty."
 msgstr ""
 
@@ -1403,7 +1403,7 @@ msgid "Usual"
 msgstr ""
 
 #. placeholder {0}: forecast.period.expectedDays
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:237
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:239
 msgid "Usually {0} days of bleeding."
 msgstr ""
 
@@ -1457,7 +1457,7 @@ msgstr ""
 msgid "Why this colour?"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:208
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:209
 msgid "Why this?"
 msgstr ""
 
@@ -1546,7 +1546,7 @@ msgstr ""
 msgid "Your cycle"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:283
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:285
 msgid "Your cycle length varies, so the ranges are wider."
 msgstr ""
 
@@ -1554,7 +1554,7 @@ msgstr ""
 msgid "Your cycle today"
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:285
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:287
 msgid "Your cycles are very irregular, so only ranges are shown."
 msgstr ""
 
@@ -1596,7 +1596,7 @@ msgstr ""
 msgid "Your own logs point to this colour for this part of your cycle."
 msgstr ""
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:273
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:275
 msgid "Your period is later than expected, so the fertile window is hidden."
 msgstr ""
 
