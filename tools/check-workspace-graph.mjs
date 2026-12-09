@@ -1,6 +1,6 @@
 // Package-level layering: which workspace packages may depend on which, and no cycles.
 // Adding a package means adding it to ALLOWED, which is the point: layering is a decision.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -88,10 +88,14 @@ export function checkWorkspaceGraph(manifests, allowed = ALLOWED) {
   return problems;
 }
 
-function readManifests(root) {
+/**
+ * The package.json of every package under `packages` and `apps`. A folder with none is not a package, and is skipped:
+ * switching branches leaves folders behind that hold only ignored files, such as `node_modules` or `dist`.
+ */
+export function readManifests(root) {
   return ["packages", "apps"].flatMap((group) =>
     readdirSync(join(root, group), { withFileTypes: true })
-      .filter((e) => e.isDirectory())
+      .filter((e) => e.isDirectory() && existsSync(join(root, group, e.name, "package.json")))
       .map((e) => JSON.parse(readFileSync(join(root, group, e.name, "package.json"), "utf8"))),
   );
 }

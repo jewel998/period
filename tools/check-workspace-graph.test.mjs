@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { checkWorkspaceGraph } from "./check-workspace-graph.mjs";
+import { checkWorkspaceGraph, readManifests } from "./check-workspace-graph.mjs";
 
 const pkg = (name, deps = []) => ({
   name,
@@ -65,5 +68,26 @@ describe("workspace graph", () => {
       checkWorkspaceGraph([{ name: "a", dependencies: { react: "^19.0.0" } }], ALLOWED),
       [],
     );
+  });
+});
+
+describe("reading the manifests", () => {
+  it("skips a folder with no package.json, such as one left behind by a branch switch", () => {
+    const root = mkdtempSync(join(tmpdir(), "graph-"));
+    try {
+      mkdirSync(join(root, "packages", "real"), { recursive: true });
+      writeFileSync(
+        join(root, "packages", "real", "package.json"),
+        JSON.stringify({ name: "real" }),
+      );
+      mkdirSync(join(root, "packages", "left-over", "node_modules"), { recursive: true });
+      mkdirSync(join(root, "apps"), { recursive: true });
+      assert.deepEqual(
+        readManifests(root).map((m) => m.name),
+        ["real"],
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
