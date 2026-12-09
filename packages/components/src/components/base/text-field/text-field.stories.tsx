@@ -47,6 +47,15 @@ export const Variants: Story = {
             <TextField label="With a hint" hint="Shown to friends." value="Asha" onChange={() => {}} />
             <TextField label="With an error" error="Enter a name" value="" onChange={() => {}} />
             <TextField label="Disabled" value="Asha" onChange={() => {}} isDisabled />
+            <TextField label="An address" type="email" value="" onChange={() => {}} />
         </div>
     ),
+    play: async ({ canvasElement }) => {
+        // An address field has the email keyboard, and the browser neither capitalises nor corrects what is typed.
+        const field = within(canvasElement).getByRole("textbox", { name: "An address" });
+        await expect(field).toHaveAttribute("type", "email");
+        await expect(field).toHaveAttribute("inputmode", "email");
+        await expect(field).toHaveAttribute("autocapitalize", "none");
+        await expect(field).toHaveAttribute("spellcheck", "false");
+    },
 };

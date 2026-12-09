@@ -14,6 +14,11 @@ type TextFieldProps = {
     error?: string;
     /** The most characters the field takes. */
     maxLength?: number;
+    /**
+     * `email` gives the keyboard an @ and a dot, stops the first letter becoming a capital and the text being
+     * corrected, and lets the browser know it is an address. Text by default.
+     */
+    type?: "text" | "email";
     autoComplete?: string;
     isRequired?: boolean;
     isDisabled?: boolean;
@@ -32,6 +37,7 @@ export function TextField({
     hint,
     error,
     maxLength,
+    type = "text",
     autoComplete,
     isRequired,
     isDisabled,
@@ -46,11 +52,15 @@ export function TextField({
             isDisabled={isDisabled}
             autoComplete={autoComplete}
             maxLength={maxLength}
+            type={type}
             validationBehavior="aria"
             className={cx("group flex flex-col gap-1.5", className)}
         >
             <Label className="text-sm font-medium text-secondary">{label}</Label>
             <Input
+                {...(type === "email"
+                    ? { inputMode: "email" as const, autoCapitalize: "none", autoCorrect: "off", spellCheck: false }
+                    : {})}
                 className={({ isFocused, isInvalid, isDisabled: disabled }) =>
                     cx(
                         "min-h-11 w-full rounded-lg bg-primary px-3.5 text-md text-primary ring-1 ring-primary transition duration-100 ease-linear ring-inset placeholder:text-tertiary",

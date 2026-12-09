@@ -237,8 +237,12 @@ export const Button: {
 
     const commonProps = {
         "data-loading": loading ? true : undefined,
+        // Tells a screen reader the action is running. The label stays as it was, only hidden on screen.
+        "aria-busy": loading ? true : undefined,
         "data-icon-only": isIcon ? true : undefined,
         ...props,
+        // While the action runs the button stays in the tab order, so focus is not lost, and presses do nothing.
+        ...(loading ? { onPress: undefined } : {}),
         isDisabled: disabled,
         className: cx(
             styles.common.root,
@@ -257,5 +261,5 @@ export const Button: {
         return <AriaLink {...commonProps} href={disabled ? undefined : href} />;
     }
 
-    return <AriaButton {...commonProps} type={commonProps.type || "button"} isPending={loading} />;
+    return <AriaButton {...commonProps} type={commonProps.type || "button"} />;
 };

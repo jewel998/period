@@ -11,6 +11,8 @@ type IconButtonProps = Omit<ButtonProps, "children" | "aria-label"> & {
   /** What the button does, as a full phrase ("Add a friend", not "Add"). Required: an icon has no name. */
   label: string;
   variant?: "plain" | "solid";
+  /** The action is running. The icon is replaced by a spinner and the button ignores presses until it is done. */
+  isLoading?: boolean;
 };
 
 const base =
@@ -25,6 +27,7 @@ export function IconButton({
   icon,
   label,
   variant = "plain",
+  isLoading = false,
   className,
   ...props
 }: IconButtonProps) {
@@ -37,9 +40,26 @@ export function IconButton({
           variants[variant],
           typeof className === "string" ? className : undefined,
         )}
+        aria-busy={isLoading ? true : undefined}
         {...props}
+        {...(isLoading ? { onPress: undefined } : {})}
       >
-        <Icon name={icon} />
+        {isLoading ? (
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="size-5.5">
+            <circle className="stroke-current opacity-30" cx="10" cy="10" r="8" strokeWidth="2" />
+            <circle
+              className="origin-center animate-spin stroke-current"
+              cx="10"
+              cy="10"
+              r="8"
+              strokeWidth="2"
+              strokeDasharray="12.5 50"
+              strokeLinecap="round"
+            />
+          </svg>
+        ) : (
+          <Icon name={icon} />
+        )}
       </Button>
     </Tooltip>
   );
