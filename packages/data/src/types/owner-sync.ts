@@ -31,12 +31,20 @@ export type RemoteChange =
  */
 export type ApplyMode = "replace" | "fill";
 
+export interface ApplyResult {
+  keptNewer: boolean;
+}
+
 /** What the sync needs from the app's stores. The stores sit behind it, so the sync and its tests never touch them. */
 export interface OwnerLocalPort {
   snapshot: () => LocalSnapshot;
   /** Calls `listener` after any change to the data above, however it came about. Returns a stop function. */
   subscribe: (listener: () => void) => () => void;
-  apply: (change: RemoteChange, mode: ApplyMode) => void;
+  /**
+   * Takes a change from the account. `keptNewer` says the device kept a day or mood of its own because it was changed
+   * later than the account's version, so the account's copy is out of date and the device should send its own.
+   */
+  apply: (change: RemoteChange, mode: ApplyMode) => ApplyResult | void;
   /** Removes everything above from the device. Used when she chooses her account's data over the device's. */
   clear: () => void;
 }

@@ -73,6 +73,15 @@ export interface OwnerSync {
   stop: () => void;
 }
 
+/** Only the days and moods of one month (`2026-12`) from a snapshot. */
+function monthOnly(snapshot: LocalSnapshot, month: string): LocalSnapshot {
+  return {
+    ...EMPTY_SNAPSHOT,
+    days: snapshot.days.filter((d) => d.date.startsWith(month)),
+    moods: snapshot.moods.filter((m) => m.date.startsWith(month)),
+  };
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -130,12 +139,19 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
   function take(doc: OwnerDoc, data: DocData | null, mode: ApplyMode) {
     // A document the account does not have says nothing, and must never empty what is on the device.
     if (!data) return;
+    const change = toChange(doc, data);
+    let keptNewer = false;
     applying = true;
     try {
-      local.apply(toChange(doc, data), mode);
+      keptNewer = local.apply(change, mode)?.keptNewer === true;
     } finally {
       applying = false;
       known = local.snapshot();
+    }
+    // The account's copy of some days is older than the device's own. It is sent, so every device ends with the newer one.
+    if (keptNewer && change.kind === "month" && batcher) {
+      const month = monthOnly(local.snapshot(), change.month);
+      for (const c of localChanges(uid, EMPTY_SNAPSHOT, month)) batcher.queue(c.doc, c.patch);
     }
   }
 

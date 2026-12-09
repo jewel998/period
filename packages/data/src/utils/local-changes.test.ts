@@ -13,6 +13,27 @@ import {
 const UID = "abc";
 const snapshot = (part: Partial<LocalSnapshot>): LocalSnapshot => ({ ...EMPTY_SNAPSHOT, ...part });
 
+describe("the time of a change", () => {
+  it("goes into the day's patch, and comes back out of the month", () => {
+    const [change] = localChanges(
+      UID,
+      EMPTY_SNAPSHOT,
+      snapshot({ days: [{ date: "2026-12-08", flow: "heavy", updatedAt: 1234 }] }),
+    );
+    expect(change?.patch).toEqual({
+      days: { "08": { flow: "heavy", startOverride: remove(), updatedAt: 1234 } },
+    });
+    expect(
+      daysFromMonth("2026-12", { days: { "08": { flow: "heavy", updatedAt: 1234 } } }),
+    ).toEqual([{ date: "2026-12-08", flow: "heavy", startOverride: undefined, updatedAt: 1234 }]);
+    expect(
+      moodsFromMonth("2026-12", { days: { "08": { mood: { score: 4, updatedAt: 99 } } } }),
+    ).toEqual([
+      { date: "2026-12-08", score: 4, energy: undefined, emotions: undefined, updatedAt: 99 },
+    ]);
+  });
+});
+
 describe("localChanges", () => {
   it("writes nothing when nothing changed", () => {
     const now = snapshot({ days: [{ date: "2026-12-08", flow: "heavy" }] });
@@ -28,14 +49,16 @@ describe("localChanges", () => {
     expect(rest).toEqual([]);
     expect(change?.doc.path).toBe("users/abc/months/2026-12");
     expect(change?.patch).toEqual({
-      days: { "08": { flow: "light", startOverride: remove() } },
+      days: { "08": { flow: "light", startOverride: remove(), updatedAt: remove() } },
     });
   });
 
   it("removes a day's flow when the day is taken away, and leaves its mood", () => {
     const prev = snapshot({ days: [{ date: "2026-12-08", flow: "heavy" }] });
     const [change] = localChanges(UID, prev, snapshot({}));
-    expect(change?.patch).toEqual({ days: { "08": { flow: remove(), startOverride: remove() } } });
+    expect(change?.patch).toEqual({
+      days: { "08": { flow: remove(), startOverride: remove(), updatedAt: remove() } },
+    });
   });
 
   it("writes a mood as its own part of the day", () => {
@@ -45,7 +68,9 @@ describe("localChanges", () => {
       snapshot({ moods: [{ date: "2026-12-08", score: 4 }] }),
     );
     expect(change?.patch).toEqual({
-      days: { "08": { mood: { score: 4, energy: remove(), emotions: remove() } } },
+      days: {
+        "08": { mood: { score: 4, energy: remove(), emotions: remove(), updatedAt: remove() } },
+      },
     });
   });
 
@@ -109,7 +134,7 @@ describe("reading the account's documents", () => {
 
   it("lists the moods, with known emotion tags only", () => {
     expect(moodsFromMonth("2026-12", month)).toEqual([
-      { date: "2026-12-08", score: 4, energy: undefined, emotions: ["calm"] },
+      { date: "2026-12-08", score: 4, energy: undefined, emotions: ["calm"], updatedAt: undefined },
       { date: "2026-12-09", score: 2, energy: undefined, emotions: undefined },
     ]);
   });

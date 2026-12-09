@@ -218,6 +218,23 @@ describe("the owner sync", () => {
     expect(store.serverDoc(monthDoc(UID, "2026-12").path)).toBeNull();
   });
 
+  it("sends its own day again when it was changed later than the account's copy", async () => {
+    const local = fakeLocal({ days: [{ date: "2026-12-08", flow: "heavy", updatedAt: 2000 }] });
+    // As the app's stores do, the device keeps its own, later version, and says so.
+    local.port.apply = (change) => (change.kind === "month" ? { keptNewer: true } : undefined);
+    const { store, sync } = setup(local, true);
+    await sync.start();
+    await settle();
+    store.writeFromElsewhere(otherDevice("2026-12", { "08": { flow: "light", updatedAt: 1000 } }));
+    await settle();
+    await sync.flush();
+    await settle();
+
+    expect(store.serverDoc(monthDoc(UID, "2026-12").path)?.days).toMatchObject({
+      "08": { flow: "heavy", updatedAt: 2000 },
+    });
+  });
+
   it("marks the device in doubt when she changes something, and clear once the account has it", async () => {
     const local = fakeLocal({ profile: asha });
     const { sync, dirty } = setup(local);

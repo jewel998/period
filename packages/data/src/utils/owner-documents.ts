@@ -63,7 +63,11 @@ export function dayToPatch(entry: DayEntry): MonthPatch {
     month,
     patch: {
       days: {
-        [day]: { flow: entry.flow ?? remove(), startOverride: entry.startOverride ?? remove() },
+        [day]: {
+          flow: entry.flow ?? remove(),
+          startOverride: entry.startOverride ?? remove(),
+          updatedAt: entry.updatedAt ?? remove(),
+        },
       },
     },
   };
@@ -71,7 +75,12 @@ export function dayToPatch(entry: DayEntry): MonthPatch {
 
 export function removedDayToPatch(date: string): MonthPatch {
   const { month, day } = split(date);
-  return { month, patch: { days: { [day]: { flow: remove(), startOverride: remove() } } } };
+  return {
+    month,
+    patch: {
+      days: { [day]: { flow: remove(), startOverride: remove(), updatedAt: remove() } },
+    },
+  };
 }
 
 /**
@@ -90,6 +99,7 @@ export function moodToPatch(log: MoodLog): MonthPatch {
             score: log.score,
             energy: log.energy ?? remove(),
             emotions: emotions ?? remove(),
+            updatedAt: log.updatedAt ?? remove(),
           },
         },
       },
@@ -125,7 +135,12 @@ export function daysFromMonth(month: string, doc: DocData): unknown[] {
   for (const [day, value] of Object.entries(daysOf(doc))) {
     if (!isRecord(value)) continue;
     if (value.flow === undefined && value.startOverride === undefined) continue;
-    result.push({ date: `${month}-${day}`, flow: value.flow, startOverride: value.startOverride });
+    result.push({
+      date: `${month}-${day}`,
+      flow: value.flow,
+      startOverride: value.startOverride,
+      updatedAt: value.updatedAt,
+    });
   }
   return result;
 }
@@ -135,7 +150,7 @@ export function moodsFromMonth(month: string, doc: DocData): unknown[] {
   const result: unknown[] = [];
   for (const [day, value] of Object.entries(daysOf(doc))) {
     if (!isRecord(value) || !isRecord(value.mood)) continue;
-    const { score, energy, emotions } = value.mood;
+    const { score, energy, emotions, updatedAt } = value.mood;
     const tags = isRecord(emotions)
       ? Object.keys(emotions).filter((tag) => (EMOTION_TAGS as readonly string[]).includes(tag))
       : [];
@@ -144,6 +159,7 @@ export function moodsFromMonth(month: string, doc: DocData): unknown[] {
       score,
       energy,
       emotions: tags.length > 0 ? tags : undefined,
+      updatedAt,
     });
   }
   return result;
