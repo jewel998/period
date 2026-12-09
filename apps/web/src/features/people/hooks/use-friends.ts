@@ -61,11 +61,11 @@ export function useFriends() {
     outgoing,
     send: async (email: string): Promise<FriendProblem | null> => {
       if (!service || !me) return "offline";
-      const result = await service
-        .saveCard(me)
-        .then((saved) => (saved ? service.send(email, me) : null));
+      // The request carries her name and avatar itself, so it does not wait for her card. The card is kept up to date
+      // on its own, and a failure to write it must not stop the request or be reported as one.
+      const result = await service.send(email, me);
+      void service.saveCard(me);
       await reload();
-      if (!result) return "offline";
       return result.ok ? null : result.reason;
     },
     answer: async (request: FriendRequestRecord, answer: "accepted" | "declined" | "blocked") => {
