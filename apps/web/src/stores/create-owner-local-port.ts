@@ -1,3 +1,4 @@
+import { PATTERN_MAX_STARTS } from "@period/core/constants/cycle-limits";
 import type { CyclePattern } from "@period/core/types/cycle-pattern";
 import type { DayEntry } from "@period/core/types/day-entry";
 import type { LocalDate } from "@period/core/types/local-date";
@@ -45,6 +46,21 @@ function meet<T extends { date: string }>(
 ): T[] {
   if (mode === "replace") return [...remote];
   return [...here, ...remote.filter((r) => !here.some((h) => h.date === r.date))];
+}
+
+/**
+ * The learned history from two devices, joined. A list is written to the account whole, so one device's write would
+ * otherwise drop the starts only the other knew. Both lists are kept, the account's version of a start is used where
+ * both have it, and the newest starts are kept up to the limit. The predictor settles recent starts again from the
+ * days, so a start she corrected is not brought back for long.
+ */
+function unitePatterns(here: CyclePattern, remote: CyclePattern): CyclePattern {
+  const byDate = new Map(here.starts.map((s) => [s.date, s]));
+  for (const start of remote.starts) byDate.set(start.date, start);
+  const starts = [...byDate.values()]
+    .toSorted((a, b) => a.date.localeCompare(b.date))
+    .slice(-PATTERN_MAX_STARTS);
+  return { version: 1, starts, notes: { ...here.notes, ...remote.notes } };
 }
 
 /**
@@ -118,9 +134,11 @@ export function createOwnerLocalPort(deps: OwnerLocalDeps): OwnerLocalPort {
           return;
         }
         case "pattern": {
-          const next = parseStoredPattern(change.stored);
+          const remote = parseStoredPattern(change.stored);
           const current = pattern.getState().pattern;
-          if (!next || (mode === "fill" && current) || same(next, current)) return;
+          if (!remote || (mode === "fill" && current)) return;
+          const next = current && mode === "replace" ? unitePatterns(current, remote) : remote;
+          if (same(next, current)) return;
           deps.savePattern(next);
           return;
         }

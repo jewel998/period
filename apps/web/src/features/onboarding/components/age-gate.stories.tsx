@@ -52,3 +52,14 @@ export const Default: Story = {
     await expect(args.onPassed).toHaveBeenCalledTimes(1);
   },
 };
+
+/** Someone who already has an account can sign in here instead of answering, and her details come from the account. */
+export const Variants: Story = {
+  args: { onSignIn: fn() },
+  play: async ({ canvasElement, args }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole("button", { name: "I already have an account" }),
+    );
+    await expect(args.onSignIn).toHaveBeenCalledTimes(1);
+  },
+};

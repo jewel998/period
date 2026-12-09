@@ -150,6 +150,43 @@ describe("the owner local port", () => {
     expect(savePattern).toHaveBeenCalledTimes(1);
   });
 
+  it("joins a learned history from the account with the device's, so neither loses a start", () => {
+    const { stores, savePattern, port } = setup();
+    stores.pattern.setState({
+      pattern: {
+        version: 1,
+        starts: [
+          { date: "2026-08-01", periodDays: 5 },
+          { date: "2026-09-01", periodDays: 5 },
+        ],
+        notes: { "2026-09-01": "real" },
+      },
+    });
+    port.apply(
+      {
+        kind: "pattern",
+        stored: {
+          version: 1,
+          starts: [
+            { date: "2026-09-01", periodDays: 4 },
+            { date: "2026-10-01", periodDays: 5 },
+          ],
+          notes: {},
+        },
+      },
+      "replace",
+    );
+    expect(savePattern).toHaveBeenCalledWith({
+      version: 1,
+      starts: [
+        { date: "2026-08-01", periodDays: 5 },
+        { date: "2026-09-01", periodDays: 4 },
+        { date: "2026-10-01", periodDays: 5 },
+      ],
+      notes: { "2026-09-01": "real" },
+    });
+  });
+
   it("clears everything it holds", () => {
     const { stores, port, clearPattern } = setup();
     stores.profile.getState().save({

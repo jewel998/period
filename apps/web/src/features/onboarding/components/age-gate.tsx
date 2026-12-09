@@ -14,13 +14,20 @@ type AgeGateProps = {
   today: YearMonth;
   onPassed: () => void;
   onBlocked: () => void;
+  /**
+   * Signs in with Google, for someone who already has an account and so has nothing to answer here: her account holds
+   * her details. Left out when this copy of the app has no account to sign in to.
+   */
+  onSignIn?: () => void;
+  /** The sign-in window is open. */
+  signingIn?: boolean;
 };
 
 /**
  * A neutral age screen: it asks for a birth month and year without saying which age is allowed.
  * The month and year are lists that open under the field, so they look the same on every device.
  */
-export function AgeGate({ today, onPassed, onBlocked }: AgeGateProps) {
+export function AgeGate({ today, onPassed, onBlocked, onSignIn, signingIn = false }: AgeGateProps) {
   const { t, i18n } = useLingui();
   const titleId = useId();
   const hintId = useId();
@@ -74,6 +81,11 @@ export function AgeGate({ today, onPassed, onBlocked }: AgeGateProps) {
       <Button type="submit" size="lg" isDisabled={month === "" || year === ""}>
         <Trans>Continue</Trans>
       </Button>
+      {onSignIn && (
+        <Button type="button" size="lg" color="tertiary" isDisabled={signingIn} onPress={onSignIn}>
+          <Trans>I already have an account</Trans>
+        </Button>
+      )}
     </form>
   );
 }

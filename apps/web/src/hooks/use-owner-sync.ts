@@ -12,6 +12,24 @@ import { calendarMonths } from "../utils/calendar-months.ts";
 /** Which account this device has already settled with. Another account on the same device is settled afresh. */
 export const SYNC_SETTLED_KEY = "period:sync-settled";
 
+/**
+ * Set while the device may hold a change the account has not confirmed: she changed something while the sync was not
+ * running (signed out, offline, or before it had started), or the page closed before the account took it. The next
+ * start then meets the account first, so a change made offline on two devices ends up on both.
+ */
+export const SYNC_DIRTY_KEY = "period:sync-dirty";
+
+const isDirty = () => localStorage.getItem(SYNC_DIRTY_KEY) === "1";
+function setDirty(dirty: boolean) {
+  try {
+    if (dirty === isDirty()) return;
+    if (dirty) localStorage.setItem(SYNC_DIRTY_KEY, "1");
+    else localStorage.removeItem(SYNC_DIRTY_KEY);
+  } catch {
+    // Storage can be full or blocked. The sync still works, and the next start just does not meet the account first.
+  }
+}
+
 /** The running sync, so the Account section can pass on her choice. `null` while signed out. */
 let active: OwnerSync | null = null;
 
@@ -27,6 +45,15 @@ export function chooseSync(choice: OwnerSyncChoice): Promise<void> {
 export function useRegisterOwnerSync(): void {
   const status = useSessionStore((s) => s.status);
   const uid = useSessionStore((s) => s.user?.uid ?? null);
+
+  // Anything she changes while no sync is running has not reached her account, so the device is marked.
+  useEffect(
+    () =>
+      ownerLocal.subscribe(() => {
+        if (active === null) setDirty(true);
+      }),
+    [],
+  );
 
   useEffect(() => {
     const config = readAppFirebaseConfig();
@@ -48,6 +75,9 @@ export function useRegisterOwnerSync(): void {
         months: () => calendarMonths(useClockStore.getState().today),
         wasSettled: () => localStorage.getItem(SYNC_SETTLED_KEY) === uid,
         markSettled: () => localStorage.setItem(SYNC_SETTLED_KEY, uid),
+        deviceOwner: () => localStorage.getItem(SYNC_SETTLED_KEY),
+        isDirty,
+        setDirty,
         later: (run, ms) => {
           const timer = setTimeout(run, ms);
           return () => clearTimeout(timer);

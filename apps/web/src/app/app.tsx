@@ -1,21 +1,23 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { AgeBlocked } from "../features/onboarding/components/age-blocked.tsx";
 import { AgeGate } from "../features/onboarding/components/age-gate.tsx";
 import { OnboardingFlow } from "../features/onboarding/components/onboarding-flow.tsx";
+import { Restoring } from "../features/onboarding/components/restoring.tsx";
 import { useAgeGate } from "../features/onboarding/hooks/use-age-gate.ts";
 import { usePresenceHeartbeat } from "../features/people/hooks/use-presence-heartbeat.ts";
 import { usePublishViews } from "../features/people/hooks/use-publish-views.ts";
 import { CycleSetup } from "../features/setup/components/cycle-setup.tsx";
-import { useRegisterAuth } from "../hooks/use-auth.ts";
+import { useAuth, useRegisterAuth } from "../hooks/use-auth.ts";
 import { useRegisterOwnerSync } from "../hooks/use-owner-sync.ts";
 import { useProfile } from "../hooks/use-profile.ts";
 import { useRegisterPwa } from "../hooks/use-register-pwa.ts";
 import { useClockStore } from "../stores/clock-store.ts";
 import { useCycleStore } from "../stores/cycle-store.ts";
+import { useSyncStore } from "../stores/sync-store.ts";
 import { createAppRouter } from "./router.ts";
 
 function Centered({ children }: { children: ReactNode }) {
@@ -61,6 +63,15 @@ export function App() {
   const cycleProfile = useCycleStore((s) => s.profile);
   const setCycleProfile = useCycleStore((s) => s.setProfile);
   const logDay = useCycleStore((s) => s.logDay);
+  const auth = useAuth();
+  const syncState = useSyncStore((s) => s.state);
+  const [skipRestore, setSkipRestore] = useState(false);
+
+  // Someone with her details on file already answered the age question when she made them, so the screen is not asked
+  // again on a new device.
+  useEffect(() => {
+    if (profile && status === "unknown") pass();
+  }, [profile, status, pass]);
 
   if (status === "blocked") {
     return (
@@ -70,10 +81,27 @@ export function App() {
     );
   }
 
-  if (status === "unknown") {
+  // Just signed in on a new device: the account is checked for her details before she is asked anything.
+  const checking =
+    auth.status === "signed-in" && !profile && (syncState === "idle" || syncState === "restoring");
+  if (checking && !skipRestore) {
     return (
       <Centered>
-        <AgeGate today={today} onPassed={pass} onBlocked={block} />
+        <Restoring onSkip={() => setSkipRestore(true)} />
+      </Centered>
+    );
+  }
+
+  if (status === "unknown" && !profile) {
+    return (
+      <Centered>
+        <AgeGate
+          today={today}
+          onPassed={pass}
+          onBlocked={block}
+          onSignIn={auth.availability === "ready" ? () => void auth.signIn() : undefined}
+          signingIn={auth.status === "signing-in"}
+        />
       </Centered>
     );
   }
