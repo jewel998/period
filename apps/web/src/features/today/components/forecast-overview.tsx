@@ -104,7 +104,7 @@ export function ForecastOverview({
   return (
     <Surface
       aria-label={label ?? t`Your cycle today`}
-      className="flex flex-col gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]!"
+      className="@container flex flex-col gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]!"
     >
       {forecast.status === "no-data" && (
         <>
@@ -130,8 +130,8 @@ export function ForecastOverview({
               {inPeriod ? forecast.cycleDay : Math.max(daysToNext, 0)}
             </p>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-md font-semibold text-primary">
+              <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
+                <p className="min-w-[7rem] flex-1 text-md font-semibold text-primary">
                   {inPeriod ? (
                     <Trans>Period day</Trans>
                   ) : daysToNext <= 0 ? (
@@ -176,6 +176,7 @@ export function ForecastOverview({
           {strip && (
             <CycleStripView
               strip={strip}
+              inPeriod={inPeriod}
               summary={
                 strip.fertile
                   ? t`Cycle day ${strip.today} of about ${strip.total}. Period on days 1 to ${strip.period.to}. Fertile days ${strip.fertile.from} to ${strip.fertile.to}.`
