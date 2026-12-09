@@ -108,7 +108,7 @@ msgstr "जो अंतर छूटे हुए लॉग या स्पॉ
 msgid "A look only sets a starting hairstyle. Every choice stays yours to change."
 msgstr "लुक सिर्फ़ शुरुआती हेयरस्टाइल तय करता है। हर चुनाव बदलना आपके हाथ में है।"
 
-#: ../../apps/web/src/components/update-toast.tsx:28
+#: ../../apps/web/src/components/update-toast.tsx:29
 msgid "A new version is ready. Update when you are ready to reload."
 msgstr "नया वर्शन तैयार है। जब आप चाहें, अपडेट करके ऐप फिर से लोड कर लें।"
 
@@ -117,7 +117,7 @@ msgid "About you"
 msgstr "आपके बारे में"
 
 #: ../../apps/web/src/features/people/components/friend-requests-card.tsx:71
-#: ../../apps/web/src/features/people/components/join-screen.tsx:127
+#: ../../apps/web/src/features/people/components/join-screen.tsx:129
 msgid "Accept"
 msgstr "स्वीकार करें"
 
@@ -168,7 +168,7 @@ msgid "An estimate of your fertile days. Asks you to sign in again first."
 msgstr "आपके उपजाऊ दिनों का अनुमान। इसके लिए पहले दोबारा साइन इन करना पड़ता है।"
 
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
-#: ../../apps/web/src/features/people/components/join-screen.tsx:62
+#: ../../apps/web/src/features/people/components/join-screen.tsx:63
 msgid "An invite"
 msgstr "एक निमंत्रण"
 
@@ -388,7 +388,7 @@ msgstr "रंग आपके मूड के हिसाब से नही
 msgid "Combine them"
 msgstr "इन्हें मिलाएँ"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:82
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:93
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "आगे बढ़ें"
@@ -764,7 +764,7 @@ msgstr "आपका चक्र कितना नियमित है?"
 msgid "How should the app learn?"
 msgstr "ऐप को कैसे सीखना चाहिए?"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:86
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:97
 msgid "I already have an account"
 msgstr "मेरे पास पहले से खाता है"
 
@@ -777,7 +777,7 @@ msgstr "मुझे नहीं पता"
 msgid "I track a menstrual cycle"
 msgstr "मैं मासिक चक्र ट्रैक करती हूँ"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:108
+#: ../../apps/web/src/features/people/components/join-screen.tsx:110
 msgid "If you accept, you will be able to see:"
 msgstr "स्वीकार करने पर आप यह देख पाएँगे:"
 
@@ -807,7 +807,7 @@ msgstr "इंस्टॉल करें"
 msgid "Install the app"
 msgstr "ऐप इंस्टॉल करें"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:65
+#: ../../apps/web/src/features/people/components/join-screen.tsx:66
 msgid "Invite"
 msgstr "निमंत्रण"
 
@@ -874,7 +874,7 @@ msgstr "बड़ी आँखें"
 msgid "Last period"
 msgstr "पिछला पीरियड"
 
-#: ../../apps/web/src/components/update-toast.tsx:40
+#: ../../apps/web/src/components/update-toast.tsx:41
 msgid "Later"
 msgstr "बाद में"
 
@@ -962,7 +962,7 @@ msgstr "सबसे लंबा"
 msgid "Look"
 msgstr "लुक"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:85
+#: ../../apps/web/src/features/people/components/join-screen.tsx:87
 msgid "Looking at your invite…"
 msgstr "आपका निमंत्रण देखा जा रहा है…"
 
@@ -1021,7 +1021,7 @@ msgstr "एक पलक वाली आँखें"
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:64
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
 msgid "Month"
 msgstr "महीना"
 
@@ -1125,7 +1125,7 @@ msgstr "कोई नहीं"
 msgid "Not enough logs yet"
 msgstr "अभी काफ़ी लॉग नहीं हैं"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:135
+#: ../../apps/web/src/features/people/components/join-screen.tsx:137
 msgid "Not now"
 msgstr "अभी नहीं"
 
@@ -1154,7 +1154,7 @@ msgstr "अभी दिखाने के लिए कुछ नहीं ह
 msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
 msgstr "कुछ दर्ज नहीं हुआ, इसलिए ऐप ने मान लिया कि ऐसा हुआ। उसे बताएँ कि असल में क्या हुआ।"
 
-#: ../../apps/web/src/components/update-toast.tsx:40
+#: ../../apps/web/src/components/update-toast.tsx:41
 msgid "OK"
 msgstr "ठीक है"
 
@@ -1401,8 +1401,8 @@ msgstr "सहेज लिया। आपका अनुमान अपड�
 msgid "Saving to your account…"
 msgstr "आपके खाते में सहेजा जा रहा है…"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:73
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:76
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:84
 msgid "Select"
 msgstr "चुनें"
 
@@ -1475,7 +1475,7 @@ msgstr "दोस्त जोड़ने, या यह देखने के
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "किसी साथी या माता-पिता के साथ साझा करने, या दोस्त जोड़ने के लिए सेटिंग्स से साइन इन करें। हर व्यक्ति क्या देखे, यह आप तय करते हैं, और आप कभी भी रोक सकते हैं।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:79
+#: ../../apps/web/src/features/people/components/join-screen.tsx:80
 #: ../../apps/web/src/features/settings/components/account-section.tsx:165
 msgid "Sign in with Google"
 msgstr "Google से साइन इन करें"
@@ -1484,6 +1484,7 @@ msgstr "Google से साइन इन करें"
 msgid "Sign out"
 msgstr "साइन आउट करें"
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:19
 #: ../../apps/web/src/features/settings/components/account-section.tsx:55
 msgid "Sign-in is not available right now. Nothing is wrong with your data."
 msgstr "साइन-इन अभी उपलब्ध नहीं है। आपके डेटा में कोई गड़बड़ी नहीं है।"
@@ -1548,7 +1549,7 @@ msgstr "त्वचा का रंग 8"
 msgid "Skin tone 9"
 msgstr "त्वचा का रंग 9"
 
-#: ../../apps/web/src/components/app-shell.tsx:24
+#: ../../apps/web/src/components/app-shell.tsx:23
 msgid "Skip to the content"
 msgstr "सीधे कंटेंट पर जाएँ"
 
@@ -1569,7 +1570,7 @@ msgstr "आपने जो चुना है उसमें से कुछ
 msgid "Someone"
 msgstr "कोई"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:63
+#: ../../apps/web/src/features/people/components/join-screen.tsx:64
 msgid "Someone would like to share part of their cycle with you."
 msgstr "कोई अपने साइकिल का कुछ हिस्सा आपके साथ साझा करना चाहता है।"
 
@@ -1693,18 +1694,19 @@ msgstr "हमें अपने चक्र के बारे में अ
 msgid "That date has not happened yet"
 msgstr "वह तारीख़ अभी आई नहीं है"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:48
+#: ../../apps/web/src/features/people/components/join-screen.tsx:49
 #: ../../apps/web/src/features/people/components/people-screen.tsx:123
 #: ../../apps/web/src/features/people/components/people-screen.tsx:134
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "यह नहीं हो पाया। अपना कनेक्शन जाँचें और फिर कोशिश करें।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:123
+#: ../../apps/web/src/features/people/components/join-screen.tsx:125
 msgid "That did not go through. Try again."
 msgstr "यह नहीं हो पाया। फिर कोशिश करें।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:97
+#: ../../apps/web/src/components/sign-in-problem.tsx:20
+#: ../../apps/web/src/features/people/components/join-screen.tsx:99
 #: ../../apps/web/src/features/people/components/people-screen.tsx:124
 #: ../../apps/web/src/features/settings/components/account-section.tsx:56
 msgid "That did not work. Try again."
@@ -1727,7 +1729,7 @@ msgstr "खाते ने इसे नहीं माना। साइन 
 msgid "The address may be old, or mistyped."
 msgstr "पता पुराना हो सकता है, या गलत लिखा गया हो।"
 
-#: ../../apps/web/src/components/update-toast.tsx:30
+#: ../../apps/web/src/components/update-toast.tsx:31
 msgid "The app is saved on this device and works without a connection."
 msgstr "ऐप इस फ़ोन में सहेजा गया है और बिना कनेक्शन के भी चलता है।"
 
@@ -1772,6 +1774,10 @@ msgstr "वह नाम जो आपके साथ शेयर करने
 msgid "The people you share with, and the friends you choose."
 msgstr "जिनके साथ आप साझा करती हैं, और आपके चुने हुए दोस्त।"
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:17
+msgid "The sign-in window was closed before it finished. Try again."
+msgstr "साइन-इन की विंडो पूरा होने से पहले बंद हो गई। फिर से कोशिश करें।"
+
 #: ../../apps/web/src/features/settings/components/region-section.tsx:56
 #: ../../apps/web/src/features/settings/components/region-section.tsx:57
 msgid "The week starts on"
@@ -1790,7 +1796,7 @@ msgstr "उनके उपजाऊ दिन संभवतः {days} है�
 msgid "Their Google email address"
 msgstr "उनका Google ईमेल पता"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:112
+#: ../../apps/web/src/features/people/components/join-screen.tsx:114
 msgid "their name and avatar"
 msgstr "उनका नाम और अवतार"
 
@@ -1802,7 +1808,7 @@ msgstr "उनका अगला पीरियड संभवतः {likely}
 msgid "Their period is a few days away."
 msgstr "उनका पीरियड कुछ ही दिनों में आने वाला है।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:119
+#: ../../apps/web/src/features/people/components/join-screen.tsx:121
 msgid "They can pause or stop this at any time, and so can you."
 msgstr "वे इसे कभी भी रोक या बंद कर सकते हैं, और आप भी।"
 
@@ -1834,19 +1840,19 @@ msgstr "पतली भौंहें"
 msgid "This day has not happened yet, so it cannot be logged."
 msgstr "यह दिन अभी आया नहीं है, इसलिए इसे दर्ज नहीं किया जा सकता।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:44
+#: ../../apps/web/src/features/people/components/join-screen.tsx:45
 msgid "This invite could not be found. Ask for a new one."
 msgstr "यह निमंत्रण नहीं मिला। नया निमंत्रण माँगें।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:46
+#: ../../apps/web/src/features/people/components/join-screen.tsx:47
 msgid "This invite has already been used."
 msgstr "यह निमंत्रण पहले ही इस्तेमाल हो चुका है।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:47
+#: ../../apps/web/src/features/people/components/join-screen.tsx:48
 msgid "This invite has run out. Ask for a new one."
 msgstr "यह निमंत्रण समाप्त हो गया है। नया निमंत्रण माँगें।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:45
+#: ../../apps/web/src/features/people/components/join-screen.tsx:46
 msgid "This invite is for a different Google account, or it no longer exists. Sign in with the address it was made for."
 msgstr "यह निमंत्रण किसी दूसरे Google खाते के लिए है, या अब मौजूद नहीं है। उसी पते से साइन इन करें जिसके लिए यह बना था।"
 
@@ -1854,7 +1860,7 @@ msgstr "यह निमंत्रण किसी दूसरे Google ख�
 msgid "This is your choice. You can change it later in Settings."
 msgstr "यह आपका चुनाव है। आप इसे बाद में सेटिंग्स में बदल सकती हैं।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:68
+#: ../../apps/web/src/features/people/components/join-screen.tsx:69
 msgid "This link is not an invite. Ask for a new one."
 msgstr "यह लिंक निमंत्रण नहीं है। नया निमंत्रण माँगें।"
 
@@ -1907,7 +1913,7 @@ msgstr "उनके Google खाते का पूरा पता लिख
 msgid "Typical"
 msgstr "आम"
 
-#: ../../apps/web/src/components/update-toast.tsx:36
+#: ../../apps/web/src/components/update-toast.tsx:37
 msgid "Update now"
 msgstr "अभी अपडेट करें"
 
@@ -1915,7 +1921,7 @@ msgstr "अभी अपडेट करें"
 msgid "Upturned eyes"
 msgstr "ऊपर मुड़ी आँखें"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:101
+#: ../../apps/web/src/features/people/components/join-screen.tsx:103
 msgid "Use another Google account"
 msgstr "दूसरे Google खाते का उपयोग करें"
 
@@ -1969,7 +1975,7 @@ msgstr "आपके खाते में सहेजना शुरू क�
 msgid "Waiting for them to accept"
 msgstr "उनके स्वीकार करने का इंतज़ार है"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:59
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:70
 msgid "We ask once, to make sure the app is right for you."
 msgstr "हम यह एक बार पूछते हैं, ताकि पक्का हो सके कि ऐप आपके लिए सही है।"
 
@@ -2022,7 +2028,7 @@ msgstr "आपका पिछला पीरियड कब शुरू ह�
 msgid "When my period is likely"
 msgstr "मेरा पीरियड कब संभव है"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:56
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:67
 msgid "When were you born?"
 msgstr "आपका जन्म कब हुआ था?"
 
@@ -2045,7 +2051,7 @@ msgstr "यह क्यों?"
 
 #: ../../apps/web/src/components/date-selects.tsx:46
 #: ../../apps/web/src/components/date-selects.tsx:47
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:72
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:83
 msgid "Year"
 msgstr "साल"
 
@@ -2086,6 +2092,7 @@ msgstr "आप अभी किसी के साथ साझा नहीं
 msgid "You are offline. Changes stay on this device and are sent when you are back."
 msgstr "आप ऑफ़लाइन हैं। बदलाव इस फ़ोन में रहते हैं और आपके वापस आने पर भेज दिए जाएँगे।"
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:18
 #: ../../apps/web/src/features/settings/components/account-section.tsx:54
 #: ../../apps/web/src/features/settings/components/account-section.tsx:170
 msgid "You are offline. Connect to the internet to sign in."
@@ -2122,7 +2129,7 @@ msgstr "आपके 10 अनुरोध इंतज़ार में ह�
 msgid "You logged {0} today, so the app is in {1}."
 msgstr "आपने आज {0} दर्ज किया, इसलिए ऐप {1} में है।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:73
+#: ../../apps/web/src/features/people/components/join-screen.tsx:74
 msgid "You need a Google account to accept. Sign in with the address this invite was sent to. Nothing is shared with you until you accept."
 msgstr "स्वीकार करने के लिए आपके पास Google खाता होना चाहिए। उसी पते से साइन इन करें जिस पर यह निमंत्रण भेजा गया था। स्वीकार करने तक आपके साथ कुछ साझा नहीं होता।"
 
@@ -2146,6 +2153,7 @@ msgstr "आपके खाते में आपकी जानकारी �
 msgid "Your birthday"
 msgstr "आपका जन्मदिन"
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:16
 #: ../../apps/web/src/features/settings/components/account-section.tsx:53
 msgid "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
 msgstr "आपके ब्राउज़र ने साइन-इन विंडो रोक दी। इस साइट के लिए पॉप-अप की अनुमति दें और फिर कोशिश करें।"

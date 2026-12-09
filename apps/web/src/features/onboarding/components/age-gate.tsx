@@ -1,9 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@period/components/base/buttons/button";
 import { Select } from "@period/components/base/select/select";
+import type { SignInFailure } from "@period/firebase/types/auth";
 import type { FormEvent } from "react";
 import { useId, useState } from "react";
 
+import { SignInProblem } from "../../../components/sign-in-problem.tsx";
 import { APP_NAME } from "../../../constants/brand.ts";
 import { monthNames } from "../../../utils/month-names.ts";
 import { MIN_AGE } from "../constants/age.ts";
@@ -21,13 +23,22 @@ type AgeGateProps = {
   onSignIn?: () => void;
   /** The sign-in window is open. */
   signingIn?: boolean;
+  /** Why the last sign-in did not happen, shown under its button. */
+  signInFailure?: SignInFailure | null;
 };
 
 /**
  * A neutral age screen: it asks for a birth month and year without saying which age is allowed.
  * The month and year are lists that open under the field, so they look the same on every device.
  */
-export function AgeGate({ today, onPassed, onBlocked, onSignIn, signingIn = false }: AgeGateProps) {
+export function AgeGate({
+  today,
+  onPassed,
+  onBlocked,
+  onSignIn,
+  signingIn = false,
+  signInFailure = null,
+}: AgeGateProps) {
   const { t, i18n } = useLingui();
   const titleId = useId();
   const hintId = useId();
@@ -86,6 +97,7 @@ export function AgeGate({ today, onPassed, onBlocked, onSignIn, signingIn = fals
           <Trans>I already have an account</Trans>
         </Button>
       )}
+      {onSignIn && <SignInProblem failure={signInFailure} />}
     </form>
   );
 }

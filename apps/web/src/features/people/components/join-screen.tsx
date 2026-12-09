@@ -8,6 +8,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { SignInProblem } from "../../../components/sign-in-problem.tsx";
 import { useAuth } from "../../../hooks/use-auth.ts";
 import { SCOPE_NAMES } from "../constants/scope-names.ts";
 import { useShareService } from "../hooks/use-share-service.ts";
@@ -78,6 +79,7 @@ export function JoinScreen() {
             <AsyncButton size="lg" onPress={() => auth.signIn()}>
               <Trans>Sign in with Google</Trans>
             </AsyncButton>
+            <SignInProblem failure={auth.failure} />
           </>
         ) : !looked ? (
           <div aria-busy="true" className="flex flex-col gap-3">

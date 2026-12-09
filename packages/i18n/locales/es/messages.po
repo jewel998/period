@@ -108,7 +108,7 @@ msgstr "Un intervalo que parece un registro omitido o un manchado se deja fuera 
 msgid "A look only sets a starting hairstyle. Every choice stays yours to change."
 msgstr "Un aspecto solo define un peinado inicial. Todo lo puedes cambiar a tu gusto."
 
-#: ../../apps/web/src/components/update-toast.tsx:28
+#: ../../apps/web/src/components/update-toast.tsx:29
 msgid "A new version is ready. Update when you are ready to reload."
 msgstr "Hay una versión nueva. Actualiza cuando quieras recargar."
 
@@ -117,7 +117,7 @@ msgid "About you"
 msgstr "Sobre ti"
 
 #: ../../apps/web/src/features/people/components/friend-requests-card.tsx:71
-#: ../../apps/web/src/features/people/components/join-screen.tsx:127
+#: ../../apps/web/src/features/people/components/join-screen.tsx:129
 msgid "Accept"
 msgstr "Aceptar"
 
@@ -168,7 +168,7 @@ msgid "An estimate of your fertile days. Asks you to sign in again first."
 msgstr "Una estimación de tus días fértiles. Antes te pide volver a iniciar sesión."
 
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
-#: ../../apps/web/src/features/people/components/join-screen.tsx:62
+#: ../../apps/web/src/features/people/components/join-screen.tsx:63
 msgid "An invite"
 msgstr "Una invitación"
 
@@ -388,7 +388,7 @@ msgstr "Los colores no siguen tu estado de ánimo, así que la app usa tu propia
 msgid "Combine them"
 msgstr "Combínalos"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:82
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:93
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "Continuar"
@@ -764,7 +764,7 @@ msgstr "¿Qué tan regular es tu ciclo?"
 msgid "How should the app learn?"
 msgstr "¿Cómo debe aprender la app?"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:86
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:97
 msgid "I already have an account"
 msgstr "Ya tengo una cuenta"
 
@@ -777,7 +777,7 @@ msgstr "No lo sé"
 msgid "I track a menstrual cycle"
 msgstr "Hago seguimiento de un ciclo menstrual"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:108
+#: ../../apps/web/src/features/people/components/join-screen.tsx:110
 msgid "If you accept, you will be able to see:"
 msgstr "Si aceptas, podrás ver:"
 
@@ -807,7 +807,7 @@ msgstr "Instalar"
 msgid "Install the app"
 msgstr "Instalar la app"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:65
+#: ../../apps/web/src/features/people/components/join-screen.tsx:66
 msgid "Invite"
 msgstr "Invitación"
 
@@ -874,7 +874,7 @@ msgstr "Ojos grandes"
 msgid "Last period"
 msgstr "Periodo anterior"
 
-#: ../../apps/web/src/components/update-toast.tsx:40
+#: ../../apps/web/src/components/update-toast.tsx:41
 msgid "Later"
 msgstr "Más tarde"
 
@@ -962,7 +962,7 @@ msgstr "Más largo"
 msgid "Look"
 msgstr "Aspecto"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:85
+#: ../../apps/web/src/features/people/components/join-screen.tsx:87
 msgid "Looking at your invite…"
 msgstr "Mirando tu invitación…"
 
@@ -1021,7 +1021,7 @@ msgstr "Ojos rasgados"
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:64
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
 msgid "Month"
 msgstr "Mes"
 
@@ -1125,7 +1125,7 @@ msgstr "Ninguno"
 msgid "Not enough logs yet"
 msgstr "Aún no hay suficientes registros"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:135
+#: ../../apps/web/src/features/people/components/join-screen.tsx:137
 msgid "Not now"
 msgstr "Ahora no"
 
@@ -1154,7 +1154,7 @@ msgstr "No hay nada que mostrar por ahora."
 msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
 msgstr "No se registró nada, así que la app supuso que sí. Cuéntale lo que pasó en realidad."
 
-#: ../../apps/web/src/components/update-toast.tsx:40
+#: ../../apps/web/src/components/update-toast.tsx:41
 msgid "OK"
 msgstr "OK"
 
@@ -1401,8 +1401,8 @@ msgstr "Guardado. Tu pronóstico se ha actualizado."
 msgid "Saving to your account…"
 msgstr "Guardando en tu cuenta…"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:73
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:76
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:84
 msgid "Select"
 msgstr "Seleccionar"
 
@@ -1475,7 +1475,7 @@ msgstr "Inicia sesión desde Ajustes para añadir amistades o ver lo que alguien
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "Inicia sesión desde Ajustes para compartir con tu pareja o con un familiar, o para añadir amistades. Tú eliges qué ve cada persona y puedes parar en cualquier momento."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:79
+#: ../../apps/web/src/features/people/components/join-screen.tsx:80
 #: ../../apps/web/src/features/settings/components/account-section.tsx:165
 msgid "Sign in with Google"
 msgstr "Iniciar sesión con Google"
@@ -1484,6 +1484,7 @@ msgstr "Iniciar sesión con Google"
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:19
 #: ../../apps/web/src/features/settings/components/account-section.tsx:55
 msgid "Sign-in is not available right now. Nothing is wrong with your data."
 msgstr "Ahora mismo no se puede iniciar sesión. Tus datos están bien."
@@ -1548,7 +1549,7 @@ msgstr "Tono de piel 8"
 msgid "Skin tone 9"
 msgstr "Tono de piel 9"
 
-#: ../../apps/web/src/components/app-shell.tsx:24
+#: ../../apps/web/src/components/app-shell.tsx:23
 msgid "Skip to the content"
 msgstr "Saltar al contenido"
 
@@ -1569,7 +1570,7 @@ msgstr "Algo de lo que marcaste necesita antes otro interruptor."
 msgid "Someone"
 msgstr "Alguien"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:63
+#: ../../apps/web/src/features/people/components/join-screen.tsx:64
 msgid "Someone would like to share part of their cycle with you."
 msgstr "Alguien quiere compartir contigo una parte de su ciclo."
 
@@ -1693,18 +1694,19 @@ msgstr "Cuéntanos sobre tu ciclo con tus propias palabras. La app aprende de lo
 msgid "That date has not happened yet"
 msgstr "Esa fecha aún no ha llegado"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:48
+#: ../../apps/web/src/features/people/components/join-screen.tsx:49
 #: ../../apps/web/src/features/people/components/people-screen.tsx:123
 #: ../../apps/web/src/features/people/components/people-screen.tsx:134
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "No se pudo completar. Revisa tu conexión e inténtalo de nuevo."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:123
+#: ../../apps/web/src/features/people/components/join-screen.tsx:125
 msgid "That did not go through. Try again."
 msgstr "No se pudo completar. Inténtalo de nuevo."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:97
+#: ../../apps/web/src/components/sign-in-problem.tsx:20
+#: ../../apps/web/src/features/people/components/join-screen.tsx:99
 #: ../../apps/web/src/features/people/components/people-screen.tsx:124
 #: ../../apps/web/src/features/settings/components/account-section.tsx:56
 msgid "That did not work. Try again."
@@ -1727,7 +1729,7 @@ msgstr "La cuenta lo rechazó. Cierra sesión, vuelve a iniciarla y prueba otra 
 msgid "The address may be old, or mistyped."
 msgstr "Puede que la dirección sea antigua o tenga un error."
 
-#: ../../apps/web/src/components/update-toast.tsx:30
+#: ../../apps/web/src/components/update-toast.tsx:31
 msgid "The app is saved on this device and works without a connection."
 msgstr "La app está guardada en este dispositivo y funciona sin conexión."
 
@@ -1772,6 +1774,10 @@ msgstr "El nombre que verán las personas con quienes compartes."
 msgid "The people you share with, and the friends you choose."
 msgstr "Las personas con las que compartes y las amistades que eliges."
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:17
+msgid "The sign-in window was closed before it finished. Try again."
+msgstr "La ventana de inicio de sesión se cerró antes de terminar. Inténtalo de nuevo."
+
 #: ../../apps/web/src/features/settings/components/region-section.tsx:56
 #: ../../apps/web/src/features/settings/components/region-section.tsx:57
 msgid "The week starts on"
@@ -1790,7 +1796,7 @@ msgstr "Sus días fértiles son probablemente {days}."
 msgid "Their Google email address"
 msgstr "Su dirección de correo de Google"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:112
+#: ../../apps/web/src/features/people/components/join-screen.tsx:114
 msgid "their name and avatar"
 msgstr "su nombre y su avatar"
 
@@ -1802,7 +1808,7 @@ msgstr "Su próximo periodo es probablemente {likely}."
 msgid "Their period is a few days away."
 msgstr "Su periodo llega en unos pocos días."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:119
+#: ../../apps/web/src/features/people/components/join-screen.tsx:121
 msgid "They can pause or stop this at any time, and so can you."
 msgstr "Pueden pausar o detener esto en cualquier momento, y tú también."
 
@@ -1834,19 +1840,19 @@ msgstr "Cejas finas"
 msgid "This day has not happened yet, so it cannot be logged."
 msgstr "Este día aún no ha llegado, así que no se puede registrar."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:44
+#: ../../apps/web/src/features/people/components/join-screen.tsx:45
 msgid "This invite could not be found. Ask for a new one."
 msgstr "No se encontró esta invitación. Pide una nueva."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:46
+#: ../../apps/web/src/features/people/components/join-screen.tsx:47
 msgid "This invite has already been used."
 msgstr "Esta invitación ya se usó."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:47
+#: ../../apps/web/src/features/people/components/join-screen.tsx:48
 msgid "This invite has run out. Ask for a new one."
 msgstr "Esta invitación caducó. Pide una nueva."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:45
+#: ../../apps/web/src/features/people/components/join-screen.tsx:46
 msgid "This invite is for a different Google account, or it no longer exists. Sign in with the address it was made for."
 msgstr "Esta invitación es para otra cuenta de Google, o ya no existe. Inicia sesión con la dirección para la que se hizo."
 
@@ -1854,7 +1860,7 @@ msgstr "Esta invitación es para otra cuenta de Google, o ya no existe. Inicia s
 msgid "This is your choice. You can change it later in Settings."
 msgstr "Es tu decisión. Puedes cambiarla más tarde en Ajustes."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:68
+#: ../../apps/web/src/features/people/components/join-screen.tsx:69
 msgid "This link is not an invite. Ask for a new one."
 msgstr "Este enlace no es una invitación. Pide una nueva."
 
@@ -1907,7 +1913,7 @@ msgstr "Escribe la dirección completa de su cuenta de Google."
 msgid "Typical"
 msgstr "Típico"
 
-#: ../../apps/web/src/components/update-toast.tsx:36
+#: ../../apps/web/src/components/update-toast.tsx:37
 msgid "Update now"
 msgstr "Actualizar ahora"
 
@@ -1915,7 +1921,7 @@ msgstr "Actualizar ahora"
 msgid "Upturned eyes"
 msgstr "Ojos hacia arriba"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:101
+#: ../../apps/web/src/features/people/components/join-screen.tsx:103
 msgid "Use another Google account"
 msgstr "Usar otra cuenta de Google"
 
@@ -1969,7 +1975,7 @@ msgstr "Esperando conexión para empezar a guardar en tu cuenta. No se pierde na
 msgid "Waiting for them to accept"
 msgstr "Esperando a que acepten"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:59
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:70
 msgid "We ask once, to make sure the app is right for you."
 msgstr "Preguntamos una sola vez, para asegurarnos de que la app es adecuada para ti."
 
@@ -2022,7 +2028,7 @@ msgstr "¿Cuándo empezó tu último periodo?"
 msgid "When my period is likely"
 msgstr "Cuándo es probable mi periodo"
 
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:56
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:67
 msgid "When were you born?"
 msgstr "¿Cuándo naciste?"
 
@@ -2045,7 +2051,7 @@ msgstr "¿Por qué esto?"
 
 #: ../../apps/web/src/components/date-selects.tsx:46
 #: ../../apps/web/src/components/date-selects.tsx:47
-#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:72
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:83
 msgid "Year"
 msgstr "Año"
 
@@ -2086,6 +2092,7 @@ msgstr "Todavía no compartes con nadie."
 msgid "You are offline. Changes stay on this device and are sent when you are back."
 msgstr "Estás sin conexión. Los cambios se quedan en este dispositivo y se envían cuando vuelvas a conectarte."
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:18
 #: ../../apps/web/src/features/settings/components/account-section.tsx:54
 #: ../../apps/web/src/features/settings/components/account-section.tsx:170
 msgid "You are offline. Connect to the internet to sign in."
@@ -2122,7 +2129,7 @@ msgstr "Tienes 10 solicitudes en espera. Retira una para enviar otra."
 msgid "You logged {0} today, so the app is in {1}."
 msgstr "Registraste {0} hoy, así que la app está en {1}."
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:73
+#: ../../apps/web/src/features/people/components/join-screen.tsx:74
 msgid "You need a Google account to accept. Sign in with the address this invite was sent to. Nothing is shared with you until you accept."
 msgstr "Necesitas una cuenta de Google para aceptar. Inicia sesión con la dirección a la que se envió esta invitación. No se comparte nada contigo hasta que aceptes."
 
@@ -2146,6 +2153,7 @@ msgstr "Tu cuenta tiene tus datos, pero esta versión de la app no pudo leerlos.
 msgid "Your birthday"
 msgstr "Tu fecha de nacimiento"
 
+#: ../../apps/web/src/components/sign-in-problem.tsx:16
 #: ../../apps/web/src/features/settings/components/account-section.tsx:53
 msgid "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
 msgstr "Tu navegador bloqueó la ventana de inicio de sesión. Permite las ventanas emergentes para este sitio e inténtalo de nuevo."

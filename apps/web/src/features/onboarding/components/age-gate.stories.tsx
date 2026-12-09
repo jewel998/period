@@ -53,13 +53,16 @@ export const Default: Story = {
   },
 };
 
-/** Someone who already has an account can sign in here instead of answering, and her details come from the account. */
+/**
+ * Someone who already has an account can sign in here instead of answering, and her details come from the account.
+ * When the sign-in does not happen, a sentence under the button says why. Pick a reason in "signInFailure" to see it.
+ */
 export const Variants: Story = {
-  args: { onSignIn: fn() },
+  args: { onSignIn: fn(), signInFailure: "popup-blocked" },
   play: async ({ canvasElement, args }) => {
-    await userEvent.click(
-      within(canvasElement).getByRole("button", { name: "I already have an account" }),
-    );
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("status")).toHaveTextContent("blocked the sign-in window");
+    await userEvent.click(canvas.getByRole("button", { name: "I already have an account" }));
     await expect(args.onSignIn).toHaveBeenCalledTimes(1);
   },
 };
