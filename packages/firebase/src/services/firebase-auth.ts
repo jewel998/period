@@ -8,12 +8,10 @@ import {
   type User,
 } from "firebase/auth";
 
+import { APP_NAME } from "../constants/app-name.ts";
 import type { AuthService, SessionUser } from "../types/auth.ts";
 import type { FirebaseConfig } from "../types/firebase-config.ts";
 import { createAuthService } from "./auth-service.ts";
-
-/** The app is named, so another page on the same site that also uses Firebase can never share its state. */
-const APP_NAME = "period";
 
 function sessionUser(user: User): SessionUser {
   return { uid: user.uid, email: user.email, emailVerified: user.emailVerified };

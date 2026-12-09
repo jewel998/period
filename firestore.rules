@@ -123,11 +123,12 @@ service cloud.firestore {
 
     // ---- Manifest: users/{uid}/meta/manifest ----------------------------------------------------------------
     // One counter for each document the app keeps a copy of. The app reads this one document to learn what changed.
+    // A month adds one counter, so 300 is about 20 years of months and the settings documents.
     function validManifest(d) {
       return d.keys().hasOnly(['v', 'rev', 'updatedAt'])
         && d.v is int
         && d.rev is map
-        && d.rev.size() <= 40;
+        && d.rev.size() <= 300;
     }
 
     // ---- Months: users/{uid}/months/{YYYY-MM} -------------------------------------------------------------------
