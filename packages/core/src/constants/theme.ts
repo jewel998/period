@@ -3,6 +3,9 @@ import type { MoodCategory } from "../types/profile.ts";
 /** The discreet-mode palette. Fixed: never configurable, never in anyone's `moodMap`. */
 export const MONO_THEME_ID = "mono";
 
+/** The palette she makes from a colour of her own. It is not in `packages/tokens/themes`: its colours are worked out when it is used. */
+export const CUSTOM_THEME_ID = "custom";
+
 /** The palette the app wears until she picks another. It is the colour of the base theme styles. */
 export const DEFAULT_THEME_ID = "lavender";
 

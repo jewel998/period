@@ -1,4 +1,4 @@
-import { MAX_PERIOD_DAYS } from "../../constants/cycle-limits.ts";
+import { MAX_PERIOD_DAYS, MIN_CYCLE_DAYS } from "../../constants/cycle-limits.ts";
 import type { StartRecord } from "../../types/cycle-pattern.ts";
 import type { CycleProfile } from "../../types/cycle-profile.ts";
 import type { DayEntry } from "../../types/day-entry.ts";
@@ -39,7 +39,7 @@ function periodDays(days: readonly DayEntry[], tolerance: number): LocalDate[] {
  *
  * Consecutive bleeding days, allowing `bleedGapTolerance` days without bleeding, form one run and
  * the first day of a run is a start. Spotting counts when it is part of such a run (see `periodDays`). A start the
- * person marked `start` is added, one marked `not-start` is removed.
+ * person marked `not-start` is removed, and one marked `start` is added when it can be one (see below).
  */
 export function detectPeriodStarts(
   days: readonly DayEntry[],
@@ -57,9 +57,20 @@ export function detectPeriodStarts(
     }
     previous = date;
   }
+  // A start she took away stays away, and then a start she marked herself is only kept when it can be one: not so close
+  // to another start that the two would make a cycle shorter than any real one. Without this, marking the day after a
+  // start as a start too would give a cycle of one day. Taking the old start away first is how she moves a start to a
+  // later day.
   for (const d of days) {
-    if (d.startOverride === "start") starts.add(d.date);
     if (d.startOverride === "not-start") starts.delete(d.date);
+  }
+  const marked = days
+    .filter((d) => d.startOverride === "start" && !starts.has(d.date))
+    .map((d) => d.date)
+    .toSorted();
+  for (const date of marked) {
+    const tooClose = [...starts].some((s) => Math.abs(diffDays(date, s)) < MIN_CYCLE_DAYS);
+    if (!tooClose) starts.add(date);
   }
 
   const sorted = [...starts].toSorted();

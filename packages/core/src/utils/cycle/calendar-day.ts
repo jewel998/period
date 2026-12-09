@@ -10,7 +10,10 @@ import { addDays } from "../date/local-date.ts";
  * - `logged-period`: she logged bleeding on or after a start she logged.
  * - `assumed-period`: a period was due, nothing was logged, and the app assumes it happened.
  * - `likely-period`: the best guess for the next period, as many days as her period usually lasts from the median
- *   start. `possible-period`: the days around it that the start could shift to (the likely range).
+ *   start. `possible-period`: the days around it that the start could shift to (the middle half of the chances).
+ *   `less-likely-period`: the days past those that the start could still fall on (the middle nine in ten), drawn very
+ *   lightly, because the start falls outside the marked days about half the time and the calendar must not say more
+ *   than that.
  * - `fertile-likely`, `fertile-possible`: forecast fertile days.
  */
 export type CalendarDayState =
@@ -18,6 +21,7 @@ export type CalendarDayState =
   | "assumed-period"
   | "likely-period"
   | "possible-period"
+  | "less-likely-period"
   | "fertile-likely"
   | "fertile-possible"
   | "none";
@@ -40,13 +44,15 @@ export function calendarDayState(
 
   const next = forecast.nextStarts[0];
   if (next && forecast.status !== "paused") {
-    // The best guess is one run of her usual length from the median start, so the calendar shows where the period is
-    // most likely to be. The days around it, which the start could shift to, are lighter. The widest range, which
-    // holds the start nine times in ten, is not drawn: it is wide when her history is thin, and a wide band on the
-    // calendar reads as "anywhere". The forecast text and the day's own sheet still give it.
+    // The best guess is one run of her usual length from the median start. The days around it, which the start could
+    // shift to, are lighter. The widest range holds the start nine times in ten, and is drawn lightest of all: the
+    // middle half alone holds it only about half the time, so leaving the rest out would promise too much.
     if (date >= next.median && date <= addDays(next.median, expected - 1)) return "likely-period";
     if (date >= next.likely.from && date <= addDays(next.likely.to, expected - 1)) {
       return "possible-period";
+    }
+    if (date >= next.possible.from && date <= addDays(next.possible.to, expected - 1)) {
+      return "less-likely-period";
     }
   }
   const fertile = forecast.fertile.days.find((d) => d.date === date);
@@ -60,6 +66,7 @@ export const CALENDAR_DAY_WORDS: Record<CalendarDayState, string | null> = {
   "assumed-period": "period, assumed, not logged",
   "likely-period": "period, likely",
   "possible-period": "period, possible",
+  "less-likely-period": "period, less likely",
   "fertile-likely": "fertile, likely",
   "fertile-possible": "fertile, possible",
   none: null,

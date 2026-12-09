@@ -70,3 +70,16 @@ export function planPeriodDays(
   }
   return plan;
 }
+
+/**
+ * Whether a day of flow is logged close enough to `date` that the days between them are filled in on their own, so the
+ * app already knows where this period began and has no need to ask. The day itself does not count.
+ */
+export function hasNearbyPeriod(logged: readonly DayEntry[], date: LocalDate): boolean {
+  return logged.some(
+    (d) =>
+      d.flow !== undefined &&
+      d.date !== date &&
+      Math.abs(diffDays(d.date, date)) <= MAX_FILL_DAYS + 1,
+  );
+}

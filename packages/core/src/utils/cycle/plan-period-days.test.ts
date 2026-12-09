@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { DayEntry } from "../../types/day-entry.ts";
-import { planPeriodDays } from "./plan-period-days.ts";
+import { hasNearbyPeriod, planPeriodDays } from "./plan-period-days.ts";
 
 const dates = (plan: DayEntry[]) => plan.map((d) => d.date).toSorted();
 
@@ -82,5 +82,23 @@ describe("planPeriodDays", () => {
     const logged: DayEntry[] = [{ date: "2026-12-04", flow: "spotting" }];
     const plan = planPeriodDays(logged, { date: "2026-12-07", flow: "heavy" });
     expect(plan.find((d) => d.date === "2026-12-05")?.flow).toBe("spotting");
+  });
+});
+
+describe("hasNearbyPeriod", () => {
+  const logged: DayEntry[] = [{ date: "2026-09-12", flow: "medium" }];
+
+  it("is true for a day next to, or within a week of, a logged day of flow", () => {
+    expect(hasNearbyPeriod(logged, "2026-09-13")).toBe(true);
+    expect(hasNearbyPeriod(logged, "2026-09-19")).toBe(true);
+    expect(hasNearbyPeriod(logged, "2026-09-05")).toBe(true);
+  });
+
+  it("is false when nothing is close, for the day itself, and for days without flow", () => {
+    expect(hasNearbyPeriod(logged, "2026-09-25")).toBe(false);
+    expect(hasNearbyPeriod(logged, "2026-09-12")).toBe(false);
+    expect(hasNearbyPeriod([{ date: "2026-09-12", startOverride: "start" }], "2026-09-13")).toBe(
+      false,
+    );
   });
 });

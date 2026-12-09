@@ -84,4 +84,36 @@ describe("detectPeriodStarts", () => {
     const starts = detectPeriodStarts(log, profile, "2024-06-01").map((s) => s.date);
     expect(starts).toEqual(["2024-01-20"]);
   });
+
+  it("ignores a start marked inside a period that began earlier, so there is no one-day cycle", () => {
+    const log: DayEntry[] = [
+      ...days("2024-01-01", ["heavy", "medium", "medium"]),
+      { date: "2024-01-02", flow: "medium", startOverride: "start" },
+    ];
+    expect(detectPeriodStarts(log, profile, "2024-06-01")).toEqual([
+      { date: "2024-01-01", periodDays: 3 },
+    ]);
+  });
+
+  it("ignores a start marked the day after another, or closer than the shortest cycle", () => {
+    const log: DayEntry[] = [
+      { date: "2024-01-01", flow: "heavy" },
+      { date: "2024-01-02", startOverride: "start" },
+      { date: "2024-01-08", startOverride: "start" },
+    ];
+    expect(detectPeriodStarts(log, profile, "2024-06-01").map((s) => s.date)).toEqual([
+      "2024-01-01",
+    ]);
+  });
+
+  it("keeps a start she marked when it is a real cycle away, with or without flow logged", () => {
+    const log: DayEntry[] = [
+      ...days("2024-01-01", ["heavy", "medium"]),
+      { date: "2024-01-29", startOverride: "start" },
+    ];
+    expect(detectPeriodStarts(log, profile, "2024-06-01").map((s) => s.date)).toEqual([
+      "2024-01-01",
+      "2024-01-29",
+    ]);
+  });
 });

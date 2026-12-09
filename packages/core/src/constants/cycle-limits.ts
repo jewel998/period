@@ -83,7 +83,6 @@ export const FERTILE_POSSIBLE = 0.15;
 export const FERTILE_MIN_PEAK = 0.3;
 /** Valid cycles needed before the fertile window is shown without a regularity statement. */
 export const FERTILE_MIN_CYCLES = 2;
-
 // --- Quantiles shown to the person --------------------------------------------------------------
 export const LIKELY_QUANTILES = [0.25, 0.75] as const;
 export const POSSIBLE_QUANTILES = [0.05, 0.95] as const;

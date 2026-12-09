@@ -30,6 +30,7 @@ export interface FertileDay {
   date: LocalDate;
   /** Chance that this day is inside the fertile window (five days before ovulation, and the day). */
   probability: number;
+  /** `likely` is a chance of 50% or more, or, when her cycles vary so much that no day gets there, the days nearest the best one. */
   level: "likely" | "possible";
 }
 

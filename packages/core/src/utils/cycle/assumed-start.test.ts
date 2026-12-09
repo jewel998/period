@@ -175,28 +175,35 @@ describe("the calendar tells logged days from assumed ones", () => {
     expect(calendarDayState(addDays(next.median, expected - 1), starts, forecast)).toBe(
       "likely-period",
     );
-    // The days the start could shift to are lighter, and the widest range is not drawn at all.
+    // The days the start could shift to are lighter, and the widest range is drawn lightest of all.
     expect(["likely-period", "possible-period"]).toContain(
       calendarDayState(next.likely.from, starts, forecast),
     );
-    expect(calendarDayState(next.possible.from, starts, forecast)).not.toMatch(/period/);
+    expect(["likely-period", "possible-period", "less-likely-period"]).toContain(
+      calendarDayState(next.possible.from, starts, forecast),
+    );
+    expect(calendarDayState(addDays(next.possible.to, expected), starts, forecast)).not.toMatch(
+      /^(likely|possible|less-likely)-period$/,
+    );
+    expect(calendarDayState(addDays(next.possible.from, -1), starts, forecast)).not.toMatch(
+      /^(likely|possible|less-likely)-period$/,
+    );
   });
 
-  it("draws a much narrower forecast than the widest range", () => {
+  it("draws the widest range too, and the more certain days are never the lighter state", () => {
     const next = forecast.nextStarts[0]!;
     const expected = forecast.period.expectedDays;
-    let drawn = 0;
+    const states = new Set<string>();
     for (let d = -60; d <= 120; d += 1) {
-      if (
-        /^(likely|possible)-period$/.test(
-          calendarDayState(addDays(next.median, d), starts, forecast),
-        )
-      ) {
-        drawn += 1;
-      }
+      states.add(calendarDayState(addDays(next.median, d), starts, forecast));
     }
-    const widest = diffDays(next.possible.to, next.possible.from) + 1 + expected - 1;
-    expect(drawn).toBeLessThan(widest);
+    expect(states.has("less-likely-period")).toBe(true);
+    // Every day of the widest range is marked as one of the three, and the likely days are the usual length.
+    for (let d = 0; d < diffDays(next.possible.to, next.possible.from) + expected; d += 1) {
+      expect(calendarDayState(addDays(next.possible.from, d), starts, forecast)).toMatch(
+        /^(likely|possible|less-likely)-period$/,
+      );
+    }
   });
 
   it("never gives one day two states, and logged beats assumed", () => {

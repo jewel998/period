@@ -263,4 +263,24 @@ describe("mergeStarts", () => {
     );
     expect(mergeStarts(many, [], "2030-01-01").length).toBe(36);
   });
+
+  it("calls no day likely when her cycles vary and no day reaches 50%", () => {
+    const starts = [
+      { date: "2026-09-10", periodDays: 5 },
+      { date: "2026-10-08", periodDays: 5 },
+      { date: "2026-11-05", periodDays: 5 },
+    ];
+    // Late in the cycle, after this cycle's window has passed, only the next one is left to show.
+    const result = predictNext({
+      starts,
+      notes: {},
+      profile: { ...defaultProfile(), regularity: "varies" },
+      today: "2026-11-28",
+    });
+    const days = result.fertile.days;
+    expect(days.length).toBeGreaterThan(0);
+    expect(Math.max(...days.map((d) => d.probability))).toBeLessThan(0.5);
+    // The label must follow the chance. A day under 50% is never promoted to "likely" to look more certain.
+    expect(days.every((d) => d.level === "possible")).toBe(true);
+  });
 });
