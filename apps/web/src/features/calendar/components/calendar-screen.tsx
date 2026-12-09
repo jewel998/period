@@ -15,6 +15,7 @@ import { useProfile } from "../../../hooks/use-profile.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { predictor } from "../../../stores/predictor.ts";
+import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { firstWeekday } from "../../../utils/first-weekday.ts";
 import { LEGEND_STATES } from "../constants/day-state-names.ts";
 import { shiftMonth } from "../utils/month-grid.ts";
@@ -42,6 +43,8 @@ export function CalendarScreen() {
   const cycle = useCycleStore((s) => s.profile);
   const days = useCycleStore((s) => s.days);
   const logDay = useCycleStore((s) => s.logDay);
+  // Her own choice of first day wins over the language's.
+  const weekStart = usePrefsStore((s) => s.weekStart);
   const logPeriodDay = useCycleStore((s) => s.logPeriodDay);
   const removeDay = useCycleStore((s) => s.removeDay);
   const forecast = useForecast();
@@ -129,7 +132,7 @@ export function CalendarScreen() {
           year={shown.year}
           month={shown.month}
           today={today}
-          firstDay={firstWeekday(i18n.locale)}
+          firstDay={weekStart ?? firstWeekday(i18n.locale)}
           stateOf={stateOf}
           hasEntry={(d) => entries.has(d)}
           onSelect={(d) => open(d, "day")}
@@ -149,6 +152,7 @@ export function CalendarScreen() {
         state={selectedState}
         entry={selected ? entries.get(selected) : undefined}
         assumedStart={assumed}
+        startsHere={selected !== null && starts.some((s) => s.date === selected)}
         onLog={() => open(selected ?? undefined, "log")}
         onRemove={() => {
           if (selected) removeDay(selected);
@@ -165,6 +169,7 @@ export function CalendarScreen() {
         today={today}
         date={selected ?? undefined}
         entry={selected ? entries.get(selected) : undefined}
+        logged={days}
         onSave={logPeriodDay}
         onClear={removeDay}
       />

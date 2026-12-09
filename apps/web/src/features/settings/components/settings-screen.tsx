@@ -1,9 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { CUSTOM_THEME_ID } from "@period/core/constants/theme";
+import { LOCALES } from "@period/i18n/constants/locales";
+import { activate } from "@period/i18n/services/activate";
+import { releasedLocaleIds } from "@period/i18n/utils/locales";
+import { negotiateLocale } from "@period/i18n/utils/negotiate";
 import { SectionTabs } from "@period/ui/components/section-tabs";
 import { themes } from "virtual:period-themes";
 
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
 import { useAuth } from "../../../hooks/use-auth.ts";
+import { useForecast } from "../../../hooks/use-forecast.ts";
 import { useOnline } from "../../../hooks/use-online.ts";
 import { chooseSync } from "../../../hooks/use-owner-sync.ts";
 import { useProfile } from "../../../hooks/use-profile.ts";
@@ -15,6 +21,7 @@ import { useMoodStore } from "../../../stores/mood-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { useSyncStore } from "../../../stores/sync-store.ts";
 import { isStandalone } from "../../../utils/is-standalone.ts";
+import { buildCalendarFile, calendarFileName } from "../utils/build-calendar-file.ts";
 import { buildExport, exportFileName } from "../utils/build-export.ts";
 import { deleteLocalData } from "../utils/delete-local-data.ts";
 import { AccountSection } from "./account-section.tsx";
@@ -23,10 +30,11 @@ import { CycleSection } from "./cycle-section.tsx";
 import { DataSection } from "./data-section.tsx";
 import { InstallSection } from "./install-section.tsx";
 import { ProfileSection } from "./profile-section.tsx";
+import { RegionSection } from "./region-section.tsx";
 
 /** Hands the browser a file to save, without sending anything anywhere. */
-function download(name: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+function download(name: string, text: string, type = "application/json") {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement("a");
   link.href = url;
   link.download = name;
@@ -54,6 +62,7 @@ export function SettingsScreen() {
   const pending = useSyncStore((s) => s.pending);
   const syncFailed = useSyncStore((s) => s.errors.length > 0);
   const view = useThemeView();
+  const forecast = useForecast();
   const howToInstall = isStandalone()
     ? "none"
     : pwa.canInstall
@@ -98,18 +107,33 @@ export function SettingsScreen() {
       id: "look",
       label: t`Look`,
       content: (
-        <AppearanceSection
-          mode={prefs.mode}
-          theme={prefs.theme}
-          palettes={themes}
-          adaptive={prefs.adaptive}
-          discreet={prefs.discreet}
-          view={view}
-          onMode={(mode) => prefs.set({ mode })}
-          onTheme={(theme) => prefs.set({ theme })}
-          onAdaptive={(adaptive) => prefs.set({ adaptive })}
-          onDiscreet={(discreet) => prefs.set({ discreet })}
-        />
+        <>
+          <AppearanceSection
+            mode={prefs.mode}
+            theme={prefs.theme}
+            palettes={themes}
+            customSeed={prefs.customSeed}
+            adaptive={prefs.adaptive}
+            discreet={prefs.discreet}
+            view={view}
+            onMode={(mode) => prefs.set({ mode })}
+            onTheme={(theme) => prefs.set({ theme })}
+            onAdaptive={(adaptive) => prefs.set({ adaptive })}
+            onDiscreet={(discreet) => prefs.set({ discreet })}
+            onCustomSeed={(customSeed) => prefs.set({ customSeed, theme: CUSTOM_THEME_ID })}
+          />
+          <RegionSection
+            weekStart={prefs.weekStart}
+            onWeekStart={(weekStart) => prefs.set({ weekStart })}
+            lang={prefs.lang}
+            languages={LOCALES.filter((l) => l.status === "released")}
+            onLang={(lang) => {
+              prefs.set({ lang });
+              // The words change at once, and so do the page's language, direction and fonts.
+              void activate(lang ?? negotiateLocale(navigator.languages, releasedLocaleIds()));
+            }}
+          />
+        </>
       ),
     },
     {
@@ -120,6 +144,21 @@ export function SettingsScreen() {
           <InstallSection how={howToInstall} onInstall={pwa.install} />
           <DataSection
             signedIn={auth.status === "signed-in"}
+            onCalendarFile={
+              profile?.tracksCycle && forecast
+                ? () => {
+                    // A discreet look gives the events plain names, so her calendar never says what they are.
+                    const file = buildCalendarFile({
+                      forecast,
+                      names: prefs.discreet
+                        ? { period: t`Reminder`, fertile: t`Reminder` }
+                        : { period: t`Period (expected)`, fertile: t`Fertile days (estimate)` },
+                      now: new Date(),
+                    });
+                    if (file) download(calendarFileName(today), file, "text/calendar");
+                  }
+                : undefined
+            }
             onExport={() =>
               download(
                 exportFileName(today),

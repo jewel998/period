@@ -2,6 +2,7 @@ import { defaultProfile } from "@period/core/utils/cycle/default-profile";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
+import { pickOption } from "../../../utils/pick-option.ts";
 import { CycleSection } from "./cycle-section.tsx";
 
 const meta = {
@@ -31,18 +32,18 @@ export const Default: Story = {
     const next = () => userEvent.click(canvas.getByRole("button", { name: "Next" }));
     await expect(canvas.getByText("Step 1 of 4")).toBeVisible();
 
-    await userEvent.click(canvas.getByRole("radio", { name: "I don't know" }));
+    await pickOption(canvasElement, "How regular is your cycle?", "I don't know");
     await next();
     await expect(canvas.queryByRole("textbox", { name: "Usual" })).toBeNull();
     await expect(canvas.getByText(/You said you do not know/)).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Back" }));
-    await userEvent.click(canvas.getByRole("radio", { name: "Fairly regular" }));
+    await pickOption(canvasElement, "How regular is your cycle?", "Fairly regular");
     await next();
     await expect(canvas.getAllByRole("textbox", { name: "Usual" })).toHaveLength(2);
 
     await next();
-    await userEvent.click(canvas.getByRole("radio", { name: "Hormonal contraception" }));
-    await userEvent.click(canvas.getByRole("radio", { name: "Use only my numbers" }));
+    await pickOption(canvasElement, "Which of these fits you now?", "Hormonal contraception");
+    await pickOption(canvasElement, "How should the app learn?", "Use only my numbers");
 
     await next();
     await expect(canvas.queryByRole("button", { name: "Next" })).toBeNull();

@@ -7,6 +7,8 @@ import { AgeBlocked } from "../features/onboarding/components/age-blocked.tsx";
 import { AgeGate } from "../features/onboarding/components/age-gate.tsx";
 import { OnboardingFlow } from "../features/onboarding/components/onboarding-flow.tsx";
 import { useAgeGate } from "../features/onboarding/hooks/use-age-gate.ts";
+import { usePresenceHeartbeat } from "../features/people/hooks/use-presence-heartbeat.ts";
+import { usePublishViews } from "../features/people/hooks/use-publish-views.ts";
 import { CycleSetup } from "../features/setup/components/cycle-setup.tsx";
 import { useRegisterAuth } from "../hooks/use-auth.ts";
 import { useRegisterOwnerSync } from "../hooks/use-owner-sync.ts";
@@ -24,12 +26,26 @@ function Centered({ children }: { children: ReactNode }) {
   );
 }
 
+/** Keeps what the people she shares with may see up to date. It draws nothing. */
+function PublishViews() {
+  usePublishViews();
+  return null;
+}
+
+/** Tells her friends she is here, and keeps her card up to date. It draws nothing. */
+function PresenceHeartbeat() {
+  usePresenceHeartbeat();
+  return null;
+}
+
 /** The app once the age screen is passed: the query client and the router with the five tabs. */
 function Routed() {
   const [queryClient] = useState(() => new QueryClient());
   const [router] = useState(() => createAppRouter(queryClient));
   return (
     <QueryClientProvider client={queryClient}>
+      <PublishViews />
+      <PresenceHeartbeat />
       <RouterProvider router={router} />
     </QueryClientProvider>
   );

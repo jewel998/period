@@ -2,11 +2,10 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { BottomSheet } from "@period/components/base/bottom-sheet/bottom-sheet";
 import { Button } from "@period/components/base/buttons/button";
-import { Checkbox } from "@period/components/base/checkbox/checkbox";
 import { Select } from "@period/components/base/select/select";
 import type { DayEntry, Flow } from "@period/core/types/day-entry";
 import type { LocalDate } from "@period/core/types/local-date";
-import { MAX_STARTED_DAYS_AGO } from "@period/core/utils/cycle/plan-period-days";
+import { hasNearbyPeriod, MAX_STARTED_DAYS_AGO } from "@period/core/utils/cycle/plan-period-days";
 import { diffDays } from "@period/core/utils/date/local-date";
 import { Icon } from "@period/ui/components/icon";
 import { OptionGrid } from "@period/ui/components/option-grid";
@@ -25,6 +24,8 @@ type LogDaySheetProps = {
   date?: LocalDate;
   /** What is already logged for that day, so the form starts on it. */
   entry?: DayEntry;
+  /** Every day she has logged, so the form knows when this day belongs to a period it already has. */
+  logged: readonly DayEntry[];
   /**
    * Saves the day, replacing whatever was logged for it. `startedDaysAgo` is how many days before it the period began,
    * for days that were not logged as they happened, and the caller logs those days too.
@@ -66,6 +67,7 @@ function LogForm({
   today,
   date: startDate,
   entry,
+  logged,
   onSave,
   onClear,
   onDone,
@@ -78,7 +80,6 @@ function LogForm({
     year: String(Number(shown.slice(0, 4))),
   });
   const [flow, setFlow] = useState<FlowChoice>(entry ? (entry.flow ?? "none") : "medium");
-  const [isStart, setIsStart] = useState(entry?.startOverride === "start");
   // Days before this one that the period already lasted, so a period she did not log is one save, not one for each day.
   const [startedDaysAgo, setStartedDaysAgo] = useState("0");
   const [tried, setTried] = useState(false);
@@ -93,19 +94,24 @@ function LogForm({
         ? t`Choose a date in the past year`
         : undefined;
 
+  // A day next to days she already logged is part of that period, and the app fills in what is between. It only asks
+  // when the day would begin a period of its own, because only then could she have missed the days before.
+  const connected = date ? hasNearbyPeriod(logged, date) : false;
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setTried(true);
     if (dateError || !date) return;
-    if (flow === "none" && !isStart) onClear(date);
+    if (flow === "none" && !entry?.startOverride) onClear(date);
     else {
       onSave(
         {
           date,
           ...(flow === "none" ? {} : { flow }),
-          ...(isStart ? { startOverride: "start" as const } : {}),
+          // A start she confirmed earlier (the "did your period start" question) is kept as it was.
+          ...(entry?.startOverride ? { startOverride: entry.startOverride } : {}),
         },
-        flow === "none" ? 0 : Number(startedDaysAgo),
+        flow === "none" || connected ? 0 : Number(startedDaysAgo),
       );
     }
     onDone();
@@ -152,7 +158,7 @@ function LogForm({
         />
       </div>
 
-      {flow !== "none" && (
+      {flow !== "none" && !connected && (
         <div className="flex flex-col gap-1.5">
           <Select
             label={t`When did this period start?`}
@@ -176,10 +182,6 @@ function LogForm({
         </div>
       )}
 
-      <Checkbox isSelected={isStart} onChange={setIsStart}>
-        <Trans>This was the first day of a period</Trans>
-      </Checkbox>
-
       <Button type="submit" size="lg">
         <Trans>Save</Trans>
       </Button>
@@ -188,7 +190,9 @@ function LogForm({
 }
 
 /**
- * Logs one day: which day, how much bleeding, and whether it was the first day of a period. The fields
+ * Logs one day: which day and how much bleeding. It asks when the period began only when the day would begin one of its
+ * own, and not when it sits next to days that are already logged. The first day of a
+ * period is never asked: it is worked out from the days that have flow, so a day cannot be called a start by hand. The fields
  * start fresh each time the sheet opens, on today with a medium flow, or on the day and entry it is given. "No bleeding" clears the day.
  */
 export function LogDaySheet({
@@ -197,6 +201,7 @@ export function LogDaySheet({
   today,
   date,
   entry,
+  logged,
   onSave,
   onClear,
 }: LogDaySheetProps) {
@@ -212,6 +217,7 @@ export function LogDaySheet({
         today={today}
         date={date}
         entry={entry}
+        logged={logged}
         onSave={onSave}
         onClear={onClear}
         onDone={() => onOpenChange(false)}

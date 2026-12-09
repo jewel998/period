@@ -16,6 +16,7 @@ const meta = {
     state: "none",
     entry: undefined,
     assumedStart: null,
+    startsHere: false,
     onLog: fn(),
     onRemove: fn(),
     onConfirmStart: fn(),
@@ -30,6 +31,7 @@ const meta = {
         "assumed-period",
         "likely-period",
         "possible-period",
+        "less-likely-period",
         "fertile-likely",
         "fertile-possible",
       ],
@@ -68,6 +70,7 @@ export const Default: Story = {
   args: {
     state: "logged-period",
     entry: { date: "2026-12-03", flow: "medium", startOverride: "start" },
+    startsHere: true,
   },
   play: async ({ canvasElement, args }) => {
     const sheet = await open(canvasElement);
@@ -75,7 +78,7 @@ export const Default: Story = {
       expect(sheet.getByRole("dialog", { name: "Thursday, December 3" })).toBeVisible(),
     );
     await expect(sheet.getByText("Period, logged")).toBeVisible();
-    await expect(sheet.getByText(/Medium flow/)).toBeVisible();
+    await expect(sheet.getByText(/Medium flow · first day of a period/)).toBeVisible();
     await userEvent.click(sheet.getByRole("button", { name: "Change this day" }));
     await expect(args.onLog).toHaveBeenCalledTimes(1);
     await userEvent.click(sheet.getByRole("button", { name: "Remove this log" }));

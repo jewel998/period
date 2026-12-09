@@ -12,6 +12,7 @@ import { Surface } from "@period/ui/components/surface";
 import { MOOD_NAMES } from "@period/ui/constants/trait-messages";
 
 import { MOOD_FILLS, PHASE_NAMES } from "../constants/phase-names.ts";
+import { ShareBar } from "./share-bar.tsx";
 
 type MoodByPhaseProps = {
   profile: MoodProfile;
@@ -26,8 +27,9 @@ const hasEnough = (stats: MoodProfile[keyof MoodProfile]) =>
 
 /**
  * How she has felt in each part of her cycle, as the share of each mood, from the same profile that the mood
- * predictor learns. A part of the cycle with too few logs says so instead of drawing a guess. The chart has a
- * table view with every percentage, and every mood has a name in the key.
+ * predictor learns. A part of the cycle with too few logs says so instead of drawing a guess. The bars carry no
+ * numbers: each part shows its share in a tooltip on hover, focus or tap. The table view has every percentage, and
+ * every mood has a name in the key.
  */
 export function MoodByPhase({ profile, asTable, onAsTable }: MoodByPhaseProps) {
   const { t, i18n } = useLingui();
@@ -114,24 +116,14 @@ export function MoodByPhase({ profile, asTable, onAsTable }: MoodByPhaseProps) {
                   <li key={phase} className="flex flex-col gap-1">
                     <span className="text-sm font-medium text-primary">{name}</span>
                     {hasEnough(stats) ? (
-                      <>
-                        <span aria-hidden="true" className="flex h-5 gap-0.5">
-                          {MOOD_CATEGORIES.filter((c) => stats.share[c] > 0).map((category) => (
-                            <span
-                              key={category}
-                              className={cx("rounded-full", MOOD_FILLS[category])}
-                              style={{ flex: `${stats.share[category]} 1 0` }}
-                            />
-                          ))}
-                        </span>
-                        <span className="text-sm text-tertiary">
-                          {MOOD_CATEGORIES.filter((c) => stats.share[c] > 0)
-                            .map(
-                              (c) => `${i18n._(MOOD_NAMES[c])} ${percent.format(stats.share[c])}`,
-                            )
-                            .join(", ")}
-                        </span>
-                      </>
+                      <ShareBar
+                        segments={MOOD_CATEGORIES.filter((c) => stats.share[c] > 0).map((c) => ({
+                          id: c,
+                          fill: MOOD_FILLS[c],
+                          share: stats.share[c],
+                          label: `${i18n._(MOOD_NAMES[c])} ${percent.format(stats.share[c])}`,
+                        }))}
+                      />
                     ) : (
                       <span className="text-sm text-tertiary">
                         <Trans>Not enough logs yet</Trans>

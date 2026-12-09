@@ -1,19 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@period/components/base/buttons/button";
+import { Select } from "@period/components/base/select/select";
 import { SETUP_LIMITS } from "@period/core/constants/cycle-limits";
 import type { CycleProfile, LengthRange, Regularity } from "@period/core/types/cycle-profile";
 import type { LocalDate } from "@period/core/types/local-date";
 import { checkCycleProfile } from "@period/core/utils/cycle/check-cycle-profile";
 import { defaultProfile } from "@period/core/utils/cycle/default-profile";
 import { diffDays } from "@period/core/utils/date/local-date";
-import { OptionGrid } from "@period/ui/components/option-grid";
 import { RangeStepper } from "@period/ui/components/range-stepper";
 import { Stepper } from "@period/ui/components/stepper";
 import { useRef, useState } from "react";
 
 import { type DateParts, DateSelects } from "../../../components/date-selects.tsx";
 import { PageHeading } from "../../../components/page-heading.tsx";
-import { TextOption } from "../../../components/text-option.tsx";
 import { dateFromParts } from "../../../utils/date-parts.ts";
 
 type CycleSetupProps = {
@@ -90,27 +89,15 @@ export function CycleSetup({ today, onSave }: CycleSetupProps) {
             title: t`How regular is your cycle?`,
             canContinue: choice !== null,
             content: (
-              <OptionGrid<Choice>
+              <Select<Choice>
                 label={t`How regular is your cycle?`}
+                placeholder={t`Choose one`}
                 value={choice}
                 onChange={setChoice}
-                columns={3}
                 options={[
-                  {
-                    value: "regular",
-                    label: t`Fairly regular`,
-                    preview: <TextOption>{t`Fairly regular`}</TextOption>,
-                  },
-                  {
-                    value: "varies",
-                    label: t`It varies a lot`,
-                    preview: <TextOption>{t`It varies a lot`}</TextOption>,
-                  },
-                  {
-                    value: "unknown",
-                    label: t`I don't know`,
-                    preview: <TextOption>{t`I don't know`}</TextOption>,
-                  },
+                  { id: "regular", label: t`Fairly regular` },
+                  { id: "varies", label: t`It varies a lot` },
+                  { id: "unknown", label: t`I don't know` },
                 ]}
               />
             ),

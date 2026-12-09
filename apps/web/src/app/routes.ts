@@ -67,10 +67,21 @@ const settingsRoute = createRoute({
   ),
 });
 
+/** Where an invite link opens. It is not a tab. */
+const joinRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/join",
+  component: lazyRouteComponent(
+    () => import("../features/people/components/join-screen.tsx"),
+    "JoinScreen",
+  ),
+});
+
 export const routeTree = rootRoute.addChildren([
   todayRoute,
   calendarRoute,
   insightsRoute,
   peopleRoute,
   settingsRoute,
+  joinRoute,
 ]);

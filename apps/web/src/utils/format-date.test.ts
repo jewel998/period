@@ -28,3 +28,16 @@ describe("formatCivilRange", () => {
     expect(formatCivilRange("2026-12-28", "2026-12-28", "en")).toBe("Dec 28");
   });
 });
+
+describe("formatCivilDate, short", () => {
+  it("uses the short month name", () => {
+    expect(formatCivilDate("2026-10-06", "en", { short: true })).toBe("Oct 6");
+    expect(formatCivilDate("2026-10-06", "en")).toBe("October 6");
+  });
+});
+
+describe("formatCivilRange across a year end", () => {
+  it("does not add the years", () => {
+    expect(formatCivilRange("2026-12-27", "2027-01-01", "en")).toBe("Dec 27 – Jan 1");
+  });
+});

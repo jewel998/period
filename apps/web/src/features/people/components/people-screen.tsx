@@ -1,28 +1,284 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { FriendStrip } from "@period/ui/components/friend-strip";
+import { BottomSheet } from "@period/components/base/bottom-sheet/bottom-sheet";
+import { Button } from "@period/components/base/buttons/button";
+import { Icon } from "@period/ui/components/icon";
 import { Surface } from "@period/ui/components/surface";
 import { useState } from "react";
 
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { useClockStore } from "../../../stores/clock-store.ts";
+import { usePrefsStore } from "../../../stores/prefs-store.ts";
+import { useSessionStore } from "../../../stores/session-store.ts";
+import { useFriends } from "../hooks/use-friends.ts";
+import { useShares } from "../hooks/use-shares.ts";
+import { useSupportSignal } from "../hooks/use-support-signal.ts";
+import { inviteLink } from "../utils/invite-link.ts";
+import { avatarFromIdentity, nameFromIdentity, viewLines } from "../utils/view-lines.ts";
+import { AddFriendForm } from "./add-friend-form.tsx";
+import { FriendRequestsCard } from "./friend-requests-card.tsx";
+import { FriendsCard } from "./friends-card.tsx";
+import { InviteForm, type InviteInput } from "./invite-form.tsx";
+import { InviteLinkCard } from "./invite-link-card.tsx";
+import { ShareCard } from "./share-card.tsx";
+import { SharedWithMeCard } from "./shared-with-me-card.tsx";
+import { SupportSignalCard } from "./support-signal-card.tsx";
 
-/** People: partners, guardians and friends. The lists come with sharing and friends. */
+/** What went wrong, as a sentence that says what she can do. */
+function friendProblemText(
+  reason: string,
+  words: {
+    email: string;
+    own: string;
+    many: string;
+    pending: string;
+    asked: string;
+    offline: string;
+  },
+) {
+  switch (reason) {
+    case "bad-email":
+      return words.email;
+    case "own-email":
+      return words.own;
+    case "too-many-friends":
+      return words.many;
+    case "too-many-pending":
+      return words.pending;
+    case "already-asked":
+      return words.asked;
+    default:
+      return words.offline;
+  }
+}
+
+function problemText(
+  reason: string,
+  words: {
+    email: string;
+    many: string;
+    signIn: string;
+    need: string;
+    offline: string;
+    other: string;
+  },
+) {
+  switch (reason) {
+    case "bad-email":
+      return words.email;
+    case "too-many-shares":
+      return words.many;
+    case "needs-recent-sign-in":
+      return words.signIn;
+    case "missing-dependency":
+      return words.need;
+    case "offline":
+      return words.offline;
+    default:
+      return words.other;
+  }
+}
+
+/**
+ * People: the partners and guardians she shares with, what each can see (switches she can turn off at any time), the
+ * people who share with her, and friends. Sharing needs an account, because the invite is tied to a Google address.
+ * Everything she shares is a small set of dates and words, and the screen says in plain sentences what each switch lets
+ * the other person see.
+ */
 export function PeopleScreen() {
-  const { t } = useLingui();
-  // The strip needs the time to decide who is online. With no friends yet it never matters.
-  const [nowMs] = useState(() => Date.now());
+  const { t, i18n } = useLingui();
+  const today = useClockStore((s) => s.today);
+  const status = useSessionStore((s) => s.status);
+  const shares = useShares();
+  const support = useSupportSignal();
+  const friends = useFriends();
+  const seeMood = usePrefsStore((s) => s.friendsSeeMood);
+  const appearOffline = usePrefsStore((s) => s.appearOffline);
+  const setPrefs = usePrefsStore((s) => s.set);
+  const [inviting, setInviting] = useState(false);
+  const [addingFriend, setAddingFriend] = useState(false);
+  const [created, setCreated] = useState<{ link: string; email: string } | null>(null);
+  // Who is online is judged at the time the friends were read.
+  const [openedAt] = useState(() => Date.now());
+  const nowMs = friends.friends.dataUpdatedAt || openedAt;
+
+  const words = {
+    email: t`Type the full address of their Google account.`,
+    many: t`You can share with up to five people at a time. Stop one to invite another.`,
+    signIn: t`Sign in again first, then try once more. This is asked for before sharing your fertile days.`,
+    need: t`Some of what you ticked needs another switch first.`,
+    offline: t`That did not go through. Check your connection and try again.`,
+    other: t`That did not work. Try again.`,
+  };
+
+  const friendWords = {
+    email: t`Type the full address of their Google account.`,
+    own: t`That is your own address.`,
+    many: t`You can have up to 20 friends. Remove one to add another.`,
+    pending: t`You have 10 requests waiting. Take one back to send another.`,
+    asked: t`You already asked this person. They have not answered yet.`,
+    offline: t`That did not go through. Check your connection and try again.`,
+  };
+
+  async function create(input: InviteInput): Promise<string | null> {
+    const result = await shares.create(input);
+    if (!result.ok) return problemText(result.reason, words);
+    setCreated({
+      link: inviteLink(location.origin, import.meta.env.BASE_URL, result.token),
+      email: input.email.trim().toLowerCase(),
+    });
+    return null;
+  }
+
+  const signedIn = status === "signed-in";
+
   return (
     <>
       <ScreenIntro title={<Trans>People</Trans>}>
-        <Trans>Partners, guardians and friends will appear here.</Trans>
+        <Trans>The people you share with, and the friends you choose.</Trans>
       </ScreenIntro>
-      <Surface aria-label={t`Friends`} className="flex flex-col gap-3">
-        <FriendStrip friends={[]} nowMs={nowMs} />
-        <p className="text-sm text-tertiary">
-          <Trans>
-            No friends yet. You choose who can see anything, and you can stop at any time.
-          </Trans>
-        </p>
-      </Surface>
+
+      {!signedIn || !shares.available ? (
+        <Surface aria-label={t`Sharing`} className="flex flex-col gap-2">
+          <p className="font-display text-display-sm text-primary">
+            <Trans>Sharing needs an account</Trans>
+          </p>
+          <p className="text-md text-tertiary">
+            <Trans>
+              Sign in from Settings to share with a partner or a parent, or to add friends. You
+              choose what each person sees, and you can stop at any time.
+            </Trans>
+          </p>
+        </Surface>
+      ) : (
+        <>
+          <section aria-label={t`People you share with`} className="flex flex-col gap-3">
+            {(shares.mine.data ?? []).map(({ share, scopes }) => (
+              <ShareCard
+                key={share.id}
+                name={share.label || share.inviteeEmail}
+                status={share.status}
+                scopes={scopes}
+                onScopes={(next) => void shares.setScopes(share, next)}
+                onPause={() => void shares.setStatus(share, "pause")}
+                onResume={() => void shares.setStatus(share, "resume")}
+                onStop={() =>
+                  void shares.setStatus(share, share.status === "pending" ? "cancel" : "stop")
+                }
+              />
+            ))}
+            {shares.mine.data?.length === 0 && (
+              <p className="text-md text-tertiary">
+                <Trans>You are not sharing with anyone yet.</Trans>
+              </p>
+            )}
+            <Button
+              size="lg"
+              color="secondary"
+              iconLeading={<Icon name="plus" />}
+              onPress={() => {
+                setCreated(null);
+                setInviting(true);
+              }}
+            >
+              <Trans>Invite someone</Trans>
+            </Button>
+          </section>
+
+          {support.count > 0 && (
+            <SupportSignalCard
+              count={support.count}
+              sent={support.sent}
+              onSend={support.send}
+              onWithdraw={support.withdraw}
+            />
+          )}
+
+          {(shares.withMe.data ?? []).length > 0 && (
+            <section aria-label={t`People sharing with you`} className="flex flex-col gap-3">
+              {(shares.withMe.data ?? []).map(({ share, views }) => (
+                <SharedWithMeCard
+                  key={share.id}
+                  name={nameFromIdentity(views.identity) ?? t`Someone`}
+                  avatar={avatarFromIdentity(views.identity)}
+                  lines={viewLines(views, i18n.locale, today)}
+                  onLeave={() => void shares.leave(share)}
+                />
+              ))}
+            </section>
+          )}
+        </>
+      )}
+
+      {signedIn && friends.available && (
+        <>
+          {((friends.incoming.data ?? []).length > 0 ||
+            (friends.outgoing.data ?? []).length > 0) && (
+            <FriendRequestsCard
+              incoming={(friends.incoming.data ?? []).map((r) => ({
+                id: r.id,
+                name: nameFromIdentity(r.fromCard) ?? t`Someone`,
+                avatar: avatarFromIdentity(r.fromCard),
+                email: r.fromEmail,
+              }))}
+              outgoing={(friends.outgoing.data ?? []).map((r) => ({ id: r.id, email: r.toEmail }))}
+              onAccept={(id) => {
+                const request = friends.incoming.data?.find((r) => r.id === id);
+                if (request) void friends.answer(request, "accepted");
+              }}
+              onDecline={(id) => {
+                const request = friends.incoming.data?.find((r) => r.id === id);
+                if (request) void friends.answer(request, "declined");
+              }}
+              onBlock={(id) => {
+                const request = friends.incoming.data?.find((r) => r.id === id);
+                if (request) void friends.answer(request, "blocked");
+              }}
+              onCancel={(id) => {
+                const request = friends.outgoing.data?.find((r) => r.id === id);
+                if (request) void friends.cancel(request);
+              }}
+            />
+          )}
+          <FriendsCard
+            friends={friends.friends.data ?? []}
+            nowMs={nowMs}
+            onAdd={() => setAddingFriend(true)}
+            onRemove={(id) => void friends.remove(id)}
+            seeMood={seeMood}
+            onSeeMood={(on) => setPrefs({ friendsSeeMood: on })}
+            appearOffline={appearOffline}
+            onAppearOffline={(on) => setPrefs({ appearOffline: on })}
+          />
+        </>
+      )}
+
+      <BottomSheet
+        isOpen={addingFriend}
+        onOpenChange={setAddingFriend}
+        title={t`Add a friend`}
+        closeLabel={t`Close`}
+      >
+        <AddFriendForm
+          appLink={`${location.origin}${import.meta.env.BASE_URL}`}
+          onSend={async (email) => {
+            const problem = await friends.send(email);
+            return problem ? friendProblemText(problem, friendWords) : null;
+          }}
+        />
+      </BottomSheet>
+
+      <BottomSheet
+        isOpen={inviting}
+        onOpenChange={setInviting}
+        title={t`Invite someone`}
+        closeLabel={t`Close`}
+      >
+        {created ? (
+          <InviteLinkCard link={created.link} email={created.email} />
+        ) : (
+          <InviteForm onCreate={create} />
+        )}
+      </BottomSheet>
     </>
   );
 }

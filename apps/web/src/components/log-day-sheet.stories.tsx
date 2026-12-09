@@ -8,7 +8,14 @@ const meta = {
   title: "App/LogDaySheet",
   component: LogDaySheet,
   parameters: { layout: "fullscreen" },
-  args: { isOpen: false, onOpenChange: fn(), today: "2026-12-09", onSave: fn(), onClear: fn() },
+  args: {
+    isOpen: false,
+    onOpenChange: fn(),
+    today: "2026-12-09",
+    logged: [],
+    onSave: fn(),
+    onClear: fn(),
+  },
   render: (args) => <Demo {...args} />,
 } satisfies Meta<typeof LogDaySheet>;
 
@@ -53,15 +60,13 @@ export const Default: Story = {
 
     await pick(/Day/, "8");
     await userEvent.click(within(dialog).getByRole("radio", { name: "Heavy" }));
-    await userEvent.click(
-      within(dialog).getByRole("checkbox", { name: "This was the first day of a period" }),
-    );
+    // There is no "first day of a period" box: the start is worked out from the days that have flow.
+    await expect(
+      within(dialog).queryByRole("checkbox", { name: /first day of a period/ }),
+    ).toBeNull();
     await pick(/When did this period start/, "3 days before");
     await userEvent.click(within(dialog).getByRole("button", { name: "Save" }));
-    await expect(args.onSave).toHaveBeenCalledWith(
-      { date: "2026-12-08", flow: "heavy", startOverride: "start" },
-      3,
-    );
+    await expect(args.onSave).toHaveBeenCalledWith({ date: "2026-12-08", flow: "heavy" }, 3);
     await waitFor(() => expect(within(document.body).queryByRole("dialog")).toBeNull());
 
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Log a day" }));
@@ -69,5 +74,20 @@ export const Default: Story = {
     await userEvent.click(within(again).getByRole("radio", { name: "No bleeding" }));
     await userEvent.click(within(again).getByRole("button", { name: "Save" }));
     await expect(args.onClear).toHaveBeenCalledWith("2026-12-09");
+  },
+};
+
+/**
+ * A day next to days she already logged is part of that period, so the sheet does not ask when the period started:
+ * it fills in what is between on its own.
+ */
+export const Variants: Story = {
+  args: { logged: [{ date: "2026-12-07", flow: "heavy" }] },
+  play: async ({ canvasElement, args }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Log a day" }));
+    const dialog = await within(document.body).findByRole("dialog", { name: "Log a day" });
+    await expect(within(dialog).queryByText("When did this period start?")).toBeNull();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+    await expect(args.onSave).toHaveBeenCalledWith({ date: "2026-12-09", flow: "medium" }, 0);
   },
 };

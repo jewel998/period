@@ -16,10 +16,12 @@ const STATES: Record<string, CalendarDayState> = {
   "2026-12-12": "fertile-possible",
   "2026-12-13": "fertile-likely",
   "2026-12-14": "fertile-likely",
+  "2026-12-25": "less-likely-period",
   "2026-12-26": "possible-period",
   "2026-12-27": "likely-period",
   "2026-12-28": "likely-period",
   "2026-12-29": "possible-period",
+  "2026-12-30": "less-likely-period",
 };
 
 const meta = {

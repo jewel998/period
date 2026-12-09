@@ -29,7 +29,7 @@ export function CycleStripView({ strip, summary }: CycleStripViewProps) {
         />
         {strip.fertile && (
           <div
-            className="absolute top-1/2 h-3 -translate-y-1/2 rounded-full bg-[var(--color-bg-success-solid)]"
+            className="absolute top-1/2 h-3 -translate-y-1/2 rounded-full bg-[var(--color-fertile)]"
             style={slot(strip.fertile.from, strip.fertile.to, strip.total)}
           />
         )}

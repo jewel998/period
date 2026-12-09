@@ -43,7 +43,11 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText(/average 29 days, between 27 and 33/)).toBeVisible();
+    await expect(
+      canvas.getByText(
+        /usually run about 29 days. The shortest was 27 days and the longest was 33 days/,
+      ),
+    ).toBeVisible();
     await expect(
       within(canvas.getByRole("list", { name: "Length of each cycle" })).getAllByRole("listitem"),
     ).toHaveLength(5);

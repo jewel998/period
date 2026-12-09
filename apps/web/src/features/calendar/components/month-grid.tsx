@@ -86,6 +86,8 @@ export function MonthGrid({
     focusDay(target);
   }
 
+  // The number on a day is written in the language's own digits, like the date in its name, so the two always agree.
+  const dayNumber = new Intl.NumberFormat(i18n.locale);
   const weekdayLong = new Intl.DateTimeFormat(i18n.locale, { weekday: "long", timeZone: "UTC" });
   const weekdayNarrow = new Intl.DateTimeFormat(i18n.locale, {
     weekday: "narrow",
@@ -154,7 +156,7 @@ export function MonthGrid({
                         "z-[1] font-semibold outline-2 outline-offset-1 outline-[var(--color-brand-600)]",
                     )}
                   >
-                    {Number(day.date.slice(8))}
+                    {dayNumber.format(Number(day.date.slice(8)))}
                     {hasEntry(day.date) && state !== "logged-period" && (
                       <span
                         aria-hidden="true"

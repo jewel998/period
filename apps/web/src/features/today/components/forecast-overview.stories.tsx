@@ -71,6 +71,14 @@ export const Default: Story = {
     await expect(canvas.getByText(/days to your period/)).toBeVisible();
     await expect(canvas.getByText(/Cycle day 8 of about/)).toBeVisible();
     await expect(canvas.getByText("Next period")).toBeInTheDocument();
+    // The confidence bars say what they mean when they are hovered, focused or tapped.
+    const meter = canvas.getByRole("button", { name: "Forecast: Rough guess" });
+    await userEvent.hover(meter);
+    await expect(await within(document.body).findByRole("tooltip")).toHaveTextContent(
+      /not much history yet/,
+    );
+    await userEvent.unhover(meter);
+    await expect(within(document.body).queryByRole("tooltip")).toBeNull();
     await userEvent.click(canvas.getByText("Why this?"));
     await expect(canvas.getByText(/ranges are wide/)).toBeVisible();
   },

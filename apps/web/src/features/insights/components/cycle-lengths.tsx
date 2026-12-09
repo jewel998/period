@@ -19,15 +19,16 @@ type CycleLengthsProps = {
 const SHOWN = 12;
 
 /**
- * How long each cycle was, as bars with their numbers beside them, and the average with the shortest and
- * longest. Every value is also in a table, which she can switch to and which is remembered, so the chart is never
- * the only way to read it. Cycles that were skipped or split by a missed log are left out, and the note says so.
+ * How long each cycle was, as bars with their numbers beside them, and the average with the shortest and longest.
+ * The bars carry no dates: a screen reader still hears when each cycle started, and the table lists them. Every value
+ * is also in the table, which she can switch to and which is remembered, so the chart is never the only way to read
+ * it. Cycles that were skipped or split by a missed log are left out, and the note says so.
  */
 export function CycleLengths({ lengths, summary, asTable, onAsTable }: CycleLengthsProps) {
   const { t, i18n } = useLingui();
   const shown = lengths.slice(-SHOWN);
   const max = Math.max(...shown.map((l) => l.length), 1);
-  const day = (d: string) => formatCivilDate(d, i18n.locale);
+  const day = (d: string) => formatCivilDate(d, i18n.locale, { short: true });
 
   return (
     <Surface aria-labelledby="insights-cycles" className="flex flex-col gap-3">
@@ -37,10 +38,15 @@ export function CycleLengths({ lengths, summary, asTable, onAsTable }: CycleLeng
 
       {summary ? (
         <p className="text-md text-secondary">
-          {plural(summary.average, {
-            one: `Your cycles average # day, between ${summary.shortest} and ${summary.longest}.`,
-            other: `Your cycles average # days, between ${summary.shortest} and ${summary.longest}.`,
-          })}
+          {summary.shortest === summary.longest
+            ? plural(summary.average, {
+                one: "Every cycle you've logged was # day long.",
+                other: "Every cycle you've logged was # days long.",
+              })
+            : plural(summary.average, {
+                one: `Your cycles usually run about # day. The shortest was ${summary.shortest} days and the longest was ${summary.longest} days.`,
+                other: `Your cycles usually run about # days. The shortest was ${summary.shortest} days and the longest was ${summary.longest} days.`,
+              })}
         </p>
       ) : (
         <p className="text-md text-tertiary">
@@ -84,9 +90,9 @@ export function CycleLengths({ lengths, summary, asTable, onAsTable }: CycleLeng
               {shown.map((l) => (
                 <li
                   key={l.start}
-                  className="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-2 text-sm"
+                  className="grid grid-cols-[1fr_2.5rem] items-center gap-2 text-sm"
                 >
-                  <span className="text-tertiary">{day(l.start)}</span>
+                  <span className="sr-only">{t`Started ${day(l.start)}`}</span>
                   <span aria-hidden="true" className="h-4 rounded-full bg-secondary">
                     <span
                       className="block h-full rounded-full bg-brand-solid/60"

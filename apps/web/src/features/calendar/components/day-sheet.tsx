@@ -28,6 +28,8 @@ type DaySheetProps = {
   entry: DayEntry | undefined;
   /** When the day is part of an assumed period, the day that period is assumed to have started. */
   assumedStart: LocalDate | null;
+  /** The day is where a period counts as starting. A start she marked that the app ignored does not count. */
+  startsHere: boolean;
   /** Opens the log sheet for this day. */
   onLog: () => void;
   onRemove: () => void;
@@ -50,6 +52,7 @@ export function DaySheet({
   state,
   entry,
   assumedStart,
+  startsHere,
   onLog,
   onRemove,
   onConfirmStart,
@@ -82,7 +85,7 @@ export function DaySheet({
           {entry && (
             <p className="text-md text-tertiary">
               {entry.flow ? i18n._(FLOW_NAMES[entry.flow]) : t`No bleeding`}
-              {entry.startOverride === "start" && <> · {t`first day of a period`}</>}
+              {startsHere && <> · {t`first day of a period`}</>}
             </p>
           )}
 

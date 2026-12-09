@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Checkbox } from "@period/components/base/checkbox/checkbox";
 import { NumberStepper } from "@period/components/base/number-stepper/number-stepper";
+import { Select } from "@period/components/base/select/select";
 import {
   DEFAULT_LUTEAL_DAYS,
   LUTEAL_RANGE,
@@ -13,13 +14,9 @@ import type {
   Regularity,
 } from "@period/core/types/cycle-profile";
 import { checkCycleProfile } from "@period/core/utils/cycle/check-cycle-profile";
-import { OptionGrid } from "@period/ui/components/option-grid";
 import { RangeStepper } from "@period/ui/components/range-stepper";
 import { Stepper } from "@period/ui/components/stepper";
-import type { ReactNode } from "react";
 import { useState } from "react";
-
-import { TextOption } from "../../../components/text-option.tsx";
 
 type CycleSectionProps = {
   profile: CycleProfile;
@@ -35,18 +32,6 @@ const MODES: readonly CycleMode[] = [
   "perimenopause",
 ];
 const LEARNING: readonly LearningMode[] = ["auto", "profile-only"];
-
-/** A choice with its question written above it. The group itself is named for a screen reader. */
-function Question({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <p aria-hidden="true" className="text-sm font-medium text-secondary">
-        {label}
-      </p>
-      {children}
-    </div>
-  );
-}
 
 /**
  * Your cycle, as the app understands it, in four short steps: how regular it is, your numbers, how the
@@ -98,16 +83,12 @@ export function CycleSection({ profile, onSave }: CycleSectionProps) {
           id: "regularity",
           title: t`How regular is your cycle?`,
           content: (
-            <OptionGrid<Regularity>
+            <Select<Regularity>
               label={t`How regular is your cycle?`}
+              placeholder={t`How regular is your cycle?`}
               value={draft.regularity}
               onChange={(regularity) => set({ regularity })}
-              columns={2}
-              options={REGULARITIES.map((value) => ({
-                value,
-                label: regularityNames[value],
-                preview: <TextOption>{regularityNames[value]}</TextOption>,
-              }))}
+              options={REGULARITIES.map((id) => ({ id, label: regularityNames[id] }))}
             />
           ),
         },
@@ -146,32 +127,20 @@ export function CycleSection({ profile, onSave }: CycleSectionProps) {
           title: t`Right now`,
           content: (
             <>
-              <Question label={t`Which of these fits you now?`}>
-                <OptionGrid<CycleMode>
-                  label={t`Which of these fits you now?`}
-                  value={draft.mode}
-                  onChange={(mode) => set({ mode })}
-                  columns={2}
-                  options={MODES.map((value) => ({
-                    value,
-                    label: modeNames[value],
-                    preview: <TextOption>{modeNames[value]}</TextOption>,
-                  }))}
-                />
-              </Question>
-              <Question label={t`How should the app learn?`}>
-                <OptionGrid<LearningMode>
-                  label={t`How should the app learn?`}
-                  value={draft.learning}
-                  onChange={(learning) => set({ learning })}
-                  columns={2}
-                  options={LEARNING.map((value) => ({
-                    value,
-                    label: learningNames[value],
-                    preview: <TextOption>{learningNames[value]}</TextOption>,
-                  }))}
-                />
-              </Question>
+              <Select<CycleMode>
+                label={t`Which of these fits you now?`}
+                placeholder={t`Which of these fits you now?`}
+                value={draft.mode}
+                onChange={(mode) => set({ mode })}
+                options={MODES.map((id) => ({ id, label: modeNames[id] }))}
+              />
+              <Select<LearningMode>
+                label={t`How should the app learn?`}
+                placeholder={t`How should the app learn?`}
+                value={draft.learning}
+                onChange={(learning) => set({ learning })}
+                options={LEARNING.map((id) => ({ id, label: learningNames[id] }))}
+              />
             </>
           ),
         },

@@ -6,7 +6,7 @@ import { DataSection } from "./data-section.tsx";
 const meta = {
   title: "Settings/DataSection",
   component: DataSection,
-  args: { signedIn: false, onExport: fn(), onDelete: fn() },
+  args: { signedIn: false, onExport: fn(), onCalendarFile: fn(), onDelete: fn() },
   decorators: [
     (Story) => (
       <main className="mx-auto max-w-md p-4">
@@ -25,6 +25,8 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Download my data" }));
     await expect(args.onExport).toHaveBeenCalledTimes(1);
+    await userEvent.click(canvas.getByRole("button", { name: "Add to my calendar" }));
+    await expect(args.onCalendarFile).toHaveBeenCalledTimes(1);
 
     await userEvent.click(canvas.getByRole("button", { name: "Delete my data" }));
     const sheet = within(document.body);

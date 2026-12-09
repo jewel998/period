@@ -21,8 +21,16 @@ export type Prefs = {
   discreet: boolean;
   /** The day she chose "Not today", so mood colours rest until the next day. */
   notToday: LocalDate | null;
+  /** The colour she made her own palette from, as `#rrggbb`, or `null`. The palette named `custom` is made from it. */
+  customSeed: string | null;
+  /** The day the calendar's week starts on, 1 (Monday) to 7 (Sunday), or `null` to follow the language. */
+  weekStart: number | null;
   /** Insights show their numbers as a table instead of a chart. Off until she asks for it. */
   insightsTable: boolean;
+  /** Friends see the mood she logged today, while she is online. On unless she turns it off. */
+  friendsSeeMood: boolean;
+  /** Friends see her as offline, whatever she is doing. */
+  appearOffline: boolean;
 };
 
 export type PrefsState = Prefs & { set: (patch: Partial<Prefs>) => void };
@@ -36,7 +44,11 @@ export const DEFAULT_PREFS: Prefs = {
   textWeight: "regular",
   discreet: false,
   notToday: null,
+  customSeed: null,
+  weekStart: null,
   insightsTable: false,
+  friendsSeeMood: true,
+  appearOffline: false,
 };
 
 /** The key `public/theme-boot.js` reads before first paint, so a saved look never flashes. */
@@ -86,7 +98,11 @@ export function createPrefsStore(storage: KeyValueStorage) {
               textWeight,
               discreet,
               notToday,
+              customSeed,
+              weekStart,
               insightsTable,
+              friendsSeeMood,
+              appearOffline,
             } = value.state;
             storage.setItem(
               name,
@@ -99,7 +115,11 @@ export function createPrefsStore(storage: KeyValueStorage) {
                 textWeight,
                 discreet,
                 notToday,
+                customSeed,
+                weekStart,
                 insightsTable,
+                friendsSeeMood,
+                appearOffline,
                 v: value.version,
               }),
             );

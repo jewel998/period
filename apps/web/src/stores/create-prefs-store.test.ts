@@ -76,4 +76,11 @@ describe("the preferences store", () => {
     createPrefsStore(storage).getState().set({ insightsTable: true });
     expect(createPrefsStore(storage).getState().insightsTable).toBe(true);
   });
+
+  it("remembers the day she says the week starts on, and follows the language by default", () => {
+    expect(DEFAULT_PREFS.weekStart).toBeNull();
+    const storage = memoryStorage();
+    createPrefsStore(storage).getState().set({ weekStart: 7 });
+    expect(createPrefsStore(storage).getState().weekStart).toBe(7);
+  });
 });

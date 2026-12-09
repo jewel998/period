@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
+import { pickOption } from "../../../utils/pick-option.ts";
 import { OnboardingFlow } from "./onboarding-flow.tsx";
 
 const meta = {
@@ -43,7 +44,11 @@ export const Default: Story = {
     await pick(canvas, /Day/, "20");
     await pick(canvas, /Month/, "December");
     await pick(canvas, /Year/, "2012");
-    await userEvent.click(canvas.getByRole("radio", { name: "No, I only want to track mood" }));
+    await pickOption(
+      canvasElement,
+      "Do you track a menstrual cycle?",
+      "No, I only want to track mood",
+    );
     await userEvent.click(canvas.getByRole("button", { name: "Continue" }));
     await expect(args.onTooYoung).toHaveBeenCalledTimes(1);
 

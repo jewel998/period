@@ -10,12 +10,14 @@ type DataSectionProps = {
   signedIn: boolean;
   /** Gives her a file with everything the app keeps. */
   onExport: () => void;
+  /** Gives her a calendar file with the next periods and fertile days. Left out when there is no forecast. */
+  onCalendarFile?: () => void;
   /** Removes everything from this device. Only called after she confirms. */
   onDelete: () => void;
 };
 
 /** Your data: a download of everything, and deleting everything from this device after a confirmation. */
-export function DataSection({ signedIn, onExport, onDelete }: DataSectionProps) {
+export function DataSection({ signedIn, onExport, onCalendarFile, onDelete }: DataSectionProps) {
   const { t } = useLingui();
   const [confirming, setConfirming] = useState(false);
   return (
@@ -38,6 +40,16 @@ export function DataSection({ signedIn, onExport, onDelete }: DataSectionProps) 
       <Button color="secondary" size="lg" iconLeading={<Icon name="download" />} onPress={onExport}>
         <Trans>Download my data</Trans>
       </Button>
+      {onCalendarFile && (
+        <Button
+          color="secondary"
+          size="lg"
+          iconLeading={<Icon name="calendar" />}
+          onPress={onCalendarFile}
+        >
+          <Trans>Add to my calendar</Trans>
+        </Button>
+      )}
       <Button
         color="secondary-destructive"
         size="lg"

@@ -1,7 +1,7 @@
 import type { MoodProfile, PhaseMoodStats } from "@period/core/types/mood";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { MoodByPhase } from "./mood-by-phase.tsx";
 
@@ -52,7 +52,31 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText(/Low 50%/)).toBeVisible();
+    // The bars carry no numbers. A part says its share when it is hovered, focused or tapped.
+    await expect(canvas.queryByText(/Low 50%/)).toBeNull();
+    const low = canvas.getAllByRole("button", { name: /^Low 50%$/ })[0]!;
+    await userEvent.hover(low);
+    await waitFor(() =>
+      expect(
+        within(document.body).getByText(/Low 50%/, { selector: '[data-slot="tooltip"]' }),
+      ).toBeVisible(),
+    );
+    await userEvent.unhover(low);
+    await expect(canvas.queryByText(/Low 50%/)).toBeNull();
+    // The keyboard gets the same words from focus.
+    const second = canvas.getAllByRole("button", { name: /%$/ })[1]!;
+    second.focus();
+    await waitFor(() =>
+      expect(
+        within(document.body).getByText(/\d+%/, { selector: '[data-slot="tooltip"]' }),
+      ).toBeVisible(),
+    );
+    second.blur();
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByText(/\d+%/, { selector: '[data-slot="tooltip"]' }),
+      ).toBeNull(),
+    );
     await expect(canvas.getAllByText("Not enough logs yet")).toHaveLength(1);
 
     await userEvent.click(canvas.getByRole("checkbox", { name: "Show as a table" }));

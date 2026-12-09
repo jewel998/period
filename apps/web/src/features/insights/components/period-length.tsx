@@ -17,10 +17,17 @@ export function PeriodLength({ summary }: PeriodLengthProps) {
       </h2>
       <p className="text-md text-secondary">
         {summary ? (
-          plural(summary.average, {
-            one: `Your periods last # day on average, from ${summary.shortest} to ${summary.longest}.`,
-            other: `Your periods last # days on average, from ${summary.shortest} to ${summary.longest}.`,
-          })
+          summary.shortest === summary.longest ? (
+            plural(summary.average, {
+              one: "Every period you've logged lasted # day.",
+              other: "Every period you've logged lasted # days.",
+            })
+          ) : (
+            plural(summary.average, {
+              one: `Your periods usually last about # day. The shortest was ${summary.shortest} days and the longest was ${summary.longest} days.`,
+              other: `Your periods usually last about # days. The shortest was ${summary.shortest} days and the longest was ${summary.longest} days.`,
+            })
+          )
         ) : (
           <Trans>Log the days you bleed and the length of your periods will show here.</Trans>
         )}

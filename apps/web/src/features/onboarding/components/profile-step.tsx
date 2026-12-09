@@ -1,15 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@period/components/base/buttons/button";
+import { Select } from "@period/components/base/select/select";
 import { TextField } from "@period/components/base/text-field/text-field";
 import { DISPLAY_NAME_MAX } from "@period/core/constants/avatars";
 import type { LocalDate } from "@period/core/types/local-date";
 import { isOldEnough } from "@period/core/utils/profile/profile-rules";
-import { OptionGrid } from "@period/ui/components/option-grid";
 import type { FormEvent } from "react";
 import { useState } from "react";
 
 import { type DateParts, DateSelects } from "../../../components/date-selects.tsx";
-import { TextOption } from "../../../components/text-option.tsx";
 import { dateFromParts } from "../../../utils/date-parts.ts";
 import type { ProfileDraft } from "../types/profile-draft.ts";
 import { birthYearOptions } from "../utils/age.ts";
@@ -103,25 +102,14 @@ export function ProfileStep({ today, initial, onNext, onTooYoung }: ProfileStepP
       </fieldset>
 
       <div className="flex flex-col gap-1.5">
-        <p aria-hidden="true" className="text-sm font-medium text-secondary">
-          <Trans>Do you track a menstrual cycle?</Trans>
-        </p>
-        <OptionGrid<Tracks>
+        <Select<Tracks>
           label={t`Do you track a menstrual cycle?`}
+          placeholder={t`Select one`}
           value={tracks}
           onChange={setTracks}
-          columns={2}
           options={[
-            {
-              value: "yes",
-              label: t`Yes, I track a cycle`,
-              preview: <TextOption>{t`Yes, I track a cycle`}</TextOption>,
-            },
-            {
-              value: "no",
-              label: t`No, I only want to track mood`,
-              preview: <TextOption>{t`No, I only want to track mood`}</TextOption>,
-            },
+            { id: "yes", label: t`Yes, I track a cycle` },
+            { id: "no", label: t`No, I only want to track mood` },
           ]}
         />
         <p className="text-sm text-tertiary">

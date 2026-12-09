@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
+import { pickOption } from "../../../utils/pick-option.ts";
 import { CycleSetup } from "./cycle-setup.tsx";
 
 const meta = {
@@ -36,12 +37,12 @@ export const Default: Story = {
     const next = () => userEvent.click(canvas.getByRole("button", { name: "Next" }));
     await expect(canvas.getByRole("button", { name: "Next" })).toBeDisabled();
 
-    await userEvent.click(canvas.getByRole("radio", { name: "I don't know" }));
+    await pickOption(canvasElement, "How regular is your cycle?", "I don't know");
     await next();
     await expect(canvas.queryByRole("textbox", { name: "Usual" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Back" }));
 
-    await userEvent.click(canvas.getByRole("radio", { name: "It varies a lot" }));
+    await pickOption(canvasElement, "How regular is your cycle?", "It varies a lot");
     await next();
     await expect(canvas.getAllByRole("textbox", { name: "Usual" })).toHaveLength(2);
     const cycleUsual = canvas.getAllByRole("textbox", { name: "Usual" })[0]!;

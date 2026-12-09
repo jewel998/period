@@ -21,7 +21,7 @@ vi.hoisted(() => {
 });
 
 describe("the router", () => {
-  it("has the five tabs as paths, with no prefix in the route itself", () => {
+  it("has the five tabs and the invite page as paths, with no prefix in the route itself", () => {
     const router = createAppRouter(new QueryClient(), {
       history: createMemoryHistory({ initialEntries: ["/"] }),
       basepath: "",
@@ -30,6 +30,7 @@ describe("the router", () => {
       "/",
       "/calendar",
       "/insights",
+      "/join",
       "/people",
       "/settings",
     ]);

@@ -5,6 +5,8 @@ import type { Forecast, Reason } from "@period/core/types/forecast";
 import type { LocalDate } from "@period/core/types/local-date";
 import { diffDays } from "@period/core/utils/date/local-date";
 import { Surface } from "@period/ui/components/surface";
+import { Tooltip } from "@period/ui/components/tooltip";
+import { useId, useState } from "react";
 
 import { formatCivilDate, formatCivilRange } from "../../../utils/format-date.ts";
 import { cycleStrip } from "../utils/cycle-strip.ts";
@@ -37,6 +39,8 @@ export function ForecastOverview({
   label,
 }: ForecastOverviewProps) {
   const { t, i18n } = useLingui();
+  const [open, setOpen] = useState(false);
+  const reasonsId = useId();
   const date = (d: LocalDate) => formatCivilDate(d, i18n.locale);
   const range = (from: LocalDate, to: LocalDate) => formatCivilRange(from, to, i18n.locale);
   const next = forecast.nextStarts[0];
@@ -70,10 +74,37 @@ export function ForecastOverview({
       ? range(firstFertile.date, lastFertile.date)
       : null;
 
+  const meter = (
+    <Tooltip text={confidence} tap className="inline-flex">
+      {(describedBy) => (
+        <button
+          type="button"
+          aria-label={t`Forecast: ${confidenceWord}`}
+          aria-describedby={describedBy}
+          className="flex min-h-6 min-w-6 items-end justify-center rounded-md p-1 outline-offset-2 focus-visible:outline-2 focus-visible:outline-[var(--color-brand-700)]"
+        >
+          <span aria-hidden="true" className="flex items-end gap-0.5">
+            {[1, 2, 3].map((level) => (
+              <span
+                key={level}
+                className={
+                  level <= confidenceLevel
+                    ? "w-1.5 rounded-xs bg-[var(--color-brand-500)]"
+                    : "w-1.5 rounded-xs bg-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]"
+                }
+                style={{ height: `${level * 5 + 3}px` }}
+              />
+            ))}
+          </span>
+        </button>
+      )}
+    </Tooltip>
+  );
+
   return (
     <Surface
       aria-label={label ?? t`Your cycle today`}
-      className="flex flex-col items-center gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]! text-center"
+      className="flex flex-col gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]!"
     >
       {forecast.status === "no-data" && (
         <>
@@ -94,19 +125,52 @@ export function ForecastOverview({
 
       {forecast.status === "ok" && next && daysToNext !== null && (
         <>
-          <div className="flex flex-col items-center gap-1">
+          <div className="flex items-start gap-4">
             <p className="font-display text-display-2xl leading-none text-brand-secondary">
               {inPeriod ? forecast.cycleDay : Math.max(daysToNext, 0)}
             </p>
-            <p className="text-lg font-semibold text-primary">
-              {inPeriod ? (
-                <Trans>Period day</Trans>
-              ) : daysToNext <= 0 ? (
-                <Trans>Period due today</Trans>
-              ) : (
-                <Plural value={daysToNext} one="day to your period" other="days to your period" />
-              )}
-            </p>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-md font-semibold text-primary">
+                  {inPeriod ? (
+                    <Trans>Period day</Trans>
+                  ) : daysToNext <= 0 ? (
+                    <Trans>Period due today</Trans>
+                  ) : (
+                    <Plural
+                      value={daysToNext}
+                      one="day to your period"
+                      other="days to your period"
+                    />
+                  )}
+                </p>
+                {meter}
+              </div>
+              <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-primary">
+                <li className="flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    className="size-2.5 shrink-0 rounded-full bg-[var(--color-brand-500)]"
+                  />
+                  <span className="sr-only">
+                    <Trans>Next period</Trans>
+                  </span>
+                  {range(next.likely.from, next.likely.to)}
+                </li>
+                {fertileRange && (
+                  <li className="flex items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className="size-2.5 shrink-0 rounded-full bg-[var(--color-fertile)]"
+                    />
+                    <span className="sr-only">
+                      <Trans>Fertile days</Trans>
+                    </span>
+                    {fertileRange}
+                  </li>
+                )}
+              </ul>
+            </div>
           </div>
 
           {strip && (
@@ -119,31 +183,6 @@ export function ForecastOverview({
               }
             />
           )}
-
-          <ul className="flex flex-wrap justify-center gap-2 text-sm font-medium text-primary">
-            <li className="flex items-center gap-1.5 surface-inner bg-primary px-2.5 py-1.5">
-              <span
-                aria-hidden="true"
-                className="size-3 rounded-full bg-[var(--color-brand-500)]"
-              />
-              <span className="sr-only">
-                <Trans>Next period</Trans>
-              </span>
-              {range(next.likely.from, next.likely.to)}
-            </li>
-            {fertileRange && (
-              <li className="flex items-center gap-1.5 surface-inner bg-primary px-2.5 py-1.5">
-                <span
-                  aria-hidden="true"
-                  className="size-3 rounded-full bg-[var(--color-bg-success-solid)]"
-                />
-                <span className="sr-only">
-                  <Trans>Fertile days</Trans>
-                </span>
-                {fertileRange}
-              </li>
-            )}
-          </ul>
         </>
       )}
 
@@ -169,7 +208,7 @@ export function ForecastOverview({
       )}
 
       {assumed && (
-        <div className="flex w-full flex-col items-center gap-2 surface-inner bg-primary p-3">
+        <div className="flex flex-col gap-2 surface-inner bg-primary p-3">
           <p className="text-md font-semibold text-primary">
             <Trans>Did your period start around {date(assumed.at)}?</Trans>
           </p>
@@ -184,32 +223,23 @@ export function ForecastOverview({
         </div>
       )}
 
-      <details className="w-full text-sm text-secondary">
-        <summary className="flex min-h-11 cursor-pointer items-center justify-center gap-2 py-3">
-          {forecast.status !== "no-data" && forecast.status !== "paused" && (
-            <>
-              <span aria-hidden="true" className="flex items-end gap-0.5">
-                {[1, 2, 3].map((level) => (
-                  <span
-                    key={level}
-                    className={
-                      level <= confidenceLevel
-                        ? "w-1.5 rounded-xs bg-[var(--color-brand-500)]"
-                        : "w-1.5 rounded-xs bg-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]"
-                    }
-                    style={{ height: `${level * 5 + 3}px` }}
-                  />
-                ))}
-              </span>
-              <span>{confidenceWord}</span>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
-          <span className="font-semibold text-brand-primary">
+      {forecast.status !== "no-data" && forecast.status !== "paused" && (
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={reasonsId}
+            onClick={() => setOpen((value) => !value)}
+            className="min-h-11 text-sm font-semibold text-brand-primary"
+          >
             <Trans>Why this?</Trans>
-          </span>
-        </summary>
-        <ul className="flex list-disc flex-col gap-2 pb-2 pl-5 text-left text-tertiary">
+          </button>
+          {forecast.status !== "ok" && meter}
+        </div>
+      )}
+
+      {open && (
+        <ul id={reasonsId} className="flex list-disc flex-col gap-2 pl-5 text-sm text-tertiary">
           {forecast.status !== "no-data" && forecast.status !== "paused" && <li>{confidence}</li>}
           {next && forecast.status === "ok" && (
             <li>
@@ -244,7 +274,7 @@ export function ForecastOverview({
             </li>
           ))}
         </ul>
-      </details>
+      )}
     </Surface>
   );
 }

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
 
+import { pickOption } from "../../../utils/pick-option.ts";
 import { AppearanceSection } from "./appearance-section.tsx";
 
 const meta = {
@@ -16,6 +17,7 @@ const meta = {
     ],
     adaptive: "off",
     discreet: false,
+    customSeed: null,
     view: {
       decision: { themeId: "lavender", reason: "off" },
       loggedToday: null,
@@ -25,6 +27,7 @@ const meta = {
     onTheme: fn(),
     onAdaptive: fn(),
     onDiscreet: fn(),
+    onCustomSeed: fn(),
   },
   decorators: [
     (Story) => (
@@ -52,7 +55,13 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("radio", { name: "Sage" }));
     await expect(args.onTheme).toHaveBeenCalledWith("sage");
 
-    await userEvent.click(canvas.getByRole("radio", { name: "Logged, and my pattern" }));
+    // Her own colour: picking one hands it over, and then it is a palette of its own in the list.
+    fireEvent.input(canvas.getByLabelText("Make a palette from my own colour"), {
+      target: { value: "#2f7d57" },
+    });
+    await expect(args.onCustomSeed).toHaveBeenCalledWith("#2f7d57");
+
+    await pickOption(canvasElement, "Let colours follow how I feel", "Logged, and my pattern");
     await expect(args.onAdaptive).toHaveBeenCalledWith("logged+predicted");
     await userEvent.click(canvas.getByRole("checkbox", { name: /Discreet look/ }));
     await expect(args.onDiscreet).toHaveBeenCalledWith(true);
