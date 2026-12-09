@@ -7,8 +7,22 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: ../../apps/web/src/features/people/constants/scope-names.ts:7
+msgid "\"I could use support\" signal"
+msgstr "\"I could use support\" signal"
+
+#. placeholder {0}: summary.average
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:42
+msgid "{0, plural, one {Every cycle you've logged was # day long.} other {Every cycle you've logged was # days long.}}"
+msgstr "{0, plural, one {Every cycle you've logged was # day long.} other {Every cycle you've logged was # days long.}}"
+
+#. placeholder {0}: summary.average
+#: ../../apps/web/src/features/insights/components/period-length.tsx:21
+msgid "{0, plural, one {Every period you've logged lasted # day.} other {Every period you've logged lasted # days.}}"
+msgstr "{0, plural, one {Every period you've logged lasted # day.} other {Every period you've logged lasted # days.}}"
+
 #. placeholder {0}: forecast.late.days
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:153
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:192
 msgid "{0, plural, one {Period # day late} other {Period # days late}}"
 msgstr "{0, plural, one {Period # day late} other {Period # days late}}"
 
@@ -17,44 +31,52 @@ msgstr "{0, plural, one {Period # day late} other {Period # days late}}"
 #. placeholder {2}: summary.longest
 #. placeholder {3}: summary.shortest
 #. placeholder {4}: summary.longest
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:40
-msgid "{0, plural, one {Your cycles average # day, between {1} and {2}.} other {Your cycles average # days, between {3} and {4}.}}"
-msgstr "{0, plural, one {Your cycles average # day, between {1} and {2}.} other {Your cycles average # days, between {3} and {4}.}}"
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:46
+msgid "{0, plural, one {Your cycles usually run about # day. The shortest was {1} days and the longest was {2} days.} other {Your cycles usually run about # days. The shortest was {3} days and the longest was {4} days.}}"
+msgstr "{0, plural, one {Your cycles usually run about # day. The shortest was {1} days and the longest was {2} days.} other {Your cycles usually run about # days. The shortest was {3} days and the longest was {4} days.}}"
 
 #. placeholder {0}: summary.average
 #. placeholder {1}: summary.shortest
 #. placeholder {2}: summary.longest
 #. placeholder {3}: summary.shortest
 #. placeholder {4}: summary.longest
-#: ../../apps/web/src/features/insights/components/period-length.tsx:20
-msgid "{0, plural, one {Your periods last # day on average, from {1} to {2}.} other {Your periods last # days on average, from {3} to {4}.}}"
-msgstr "{0, plural, one {Your periods last # day on average, from {1} to {2}.} other {Your periods last # days on average, from {3} to {4}.}}"
+#: ../../apps/web/src/features/insights/components/period-length.tsx:26
+msgid "{0, plural, one {Your periods usually last about # day. The shortest was {1} days and the longest was {2} days.} other {Your periods usually last about # days. The shortest was {3} days and the longest was {4} days.}}"
+msgstr "{0, plural, one {Your periods usually last about # day. The shortest was {1} days and the longest was {2} days.} other {Your periods usually last about # days. The shortest was {3} days and the longest was {4} days.}}"
 
 #: ../../apps/web/src/features/onboarding/components/age-blocked.tsx:17
 msgid "{APP_NAME} is for people aged {MIN_AGE} and over. Thank you for being honest with us. If you have questions about your body, a parent, a school nurse or a doctor is a good place to start."
 msgstr "{APP_NAME} is for people aged {MIN_AGE} and over. Thank you for being honest with us. If you have questions about your body, a parent, a school nurse or a doctor is a good place to start."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:270
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:300
 msgid "{count, plural, one {# odd gap between periods was left out, because a period may have gone unlogged.} other {# odd gaps between periods were left out, because periods may have gone unlogged.}}"
 msgstr "{count, plural, one {# odd gap between periods was left out, because a period may have gone unlogged.} other {# odd gaps between periods were left out, because periods may have gone unlogged.}}"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:277
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:307
 msgid "{count, plural, one {A period was due and not logged, so the forecast assumes it started on its expected day.} other {Periods were due and not logged, so the forecast assumes they started on their expected days.}}"
 msgstr "{count, plural, one {A period was due and not logged, so the forecast assumes it started on its expected day.} other {Periods were due and not logged, so the forecast assumes they started on their expected days.}}"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:263
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:293
 msgid "{count, plural, one {Based on only # logged cycle so far, so the ranges are wide.} other {Based on only # logged cycles so far, so the ranges are wide.}}"
 msgstr "{count, plural, one {Based on only # logged cycle so far, so the ranges are wide.} other {Based on only # logged cycles so far, so the ranges are wide.}}"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:293
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:323
 msgid "{days, plural, one {Ovulation is estimated # day before the next period, a typical figure.} other {Ovulation is estimated # days before the next period, a typical figure.}}"
 msgstr "{days, plural, one {Ovulation is estimated # day before the next period, a typical figure.} other {Ovulation is estimated # days before the next period, a typical figure.}}"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:107
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:20
+msgid "{days, plural, one {Period # day late.} other {Period # days late.}}"
+msgstr "{days, plural, one {Period # day late.} other {Period # days late.}}"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:34
+msgid "{daysToNext, plural, one {# day to your period.} other {# days to your period.}}"
+msgstr "{daysToNext, plural, one {# day to your period.} other {# days to your period.}}"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:140
 msgid "{daysToNext, plural, one {day to your period} other {days to your period}}"
 msgstr "{daysToNext, plural, one {day to your period} other {days to your period}}"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:165
+#: ../../apps/web/src/components/log-day-sheet.tsx:171
 msgid "{i, plural, one {# day before} other {# days before}}"
 msgstr "{i, plural, one {# day before} other {# days before}}"
 
@@ -70,7 +92,7 @@ msgstr "{name}, online"
 msgid "{name}, online, {moodName}"
 msgstr "{name}, online, {moodName}"
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:107
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:113
 msgid "A gap that looks like a missed log or like spotting is left out, so it does not skew the average."
 msgstr "A gap that looks like a missed log or like spotting is left out, so it does not skew the average."
 
@@ -86,6 +108,16 @@ msgstr "A new version is ready. Update when you are ready to reload."
 msgid "About you"
 msgstr "About you"
 
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:62
+#: ../../apps/web/src/features/people/components/join-screen.tsx:117
+msgid "Accept"
+msgstr "Accept"
+
+#. placeholder {0}: request.name
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:59
+msgid "Accept {0}"
+msgstr "Accept {0}"
+
 #: ../../apps/web/src/features/settings/components/account-section.tsx:60
 msgid "Account"
 msgstr "Account"
@@ -94,6 +126,7 @@ msgstr "Account"
 msgid "Add"
 msgstr "Add"
 
+#: ../../apps/web/src/features/people/components/people-screen.tsx:258
 #: ../ui/src/components/friend-strip.tsx:61
 msgid "Add a friend"
 msgstr "Add a friend"
@@ -101,6 +134,10 @@ msgstr "Add a friend"
 #: ../../apps/web/src/features/settings/components/install-section.tsx:25
 msgid "Add the app to your home screen. It opens on its own and works offline."
 msgstr "Add the app to your home screen. It opens on its own and works offline."
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:50
+msgid "Add to my calendar"
+msgstr "Add to my calendar"
 
 #: ../ui/src/constants/trait-messages.ts:23
 msgid "Afro puff"
@@ -118,21 +155,38 @@ msgstr "Almond eyes"
 msgid "Amber eyes"
 msgstr "Amber eyes"
 
+#: ../../apps/web/src/features/people/constants/scope-names.ts:20
+msgid "An estimate of your fertile days. Asks you to sign in again first."
+msgstr "An estimate of your fertile days. Asks you to sign in again first."
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
+#: ../../apps/web/src/features/people/components/join-screen.tsx:60
+msgid "An invite"
+msgstr "An invite"
+
 #: ../../apps/web/src/components/avatar-picker.tsx:96
 msgid "Animal"
 msgstr "Animal"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:117
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:141
 msgid "App"
 msgstr "App"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:81
+#: ../../apps/web/src/features/people/components/friends-card.tsx:59
+msgid "Appear offline"
+msgstr "Appear offline"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:88
 msgid "Appearance"
 msgstr "Appearance"
 
 #: ../ui/src/constants/trait-messages.ts:93
 msgid "Arched brows"
 msgstr "Arched brows"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:34
+msgid "Ask for support"
+msgstr "Ask for support"
 
 #: ../ui/src/constants/trait-messages.ts:35
 msgid "Auburn"
@@ -162,6 +216,15 @@ msgstr "Black"
 #: ../ui/src/constants/trait-messages.ts:81
 msgid "Black eyes"
 msgstr "Black eyes"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:78
+msgid "Block"
+msgstr "Block"
+
+#. placeholder {0}: request.name
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:75
+msgid "Block {0}"
+msgstr "Block {0}"
 
 #: ../ui/src/constants/trait-messages.ts:37
 msgid "Blonde"
@@ -209,12 +272,12 @@ msgid "Buzz cut"
 msgstr "Buzz cut"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:34
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:73
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:105
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:76
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:108
 msgid "Calendar"
 msgstr "Calendar"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:76
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:79
 msgid "Calendar is off"
 msgstr "Calendar is off"
 
@@ -226,6 +289,10 @@ msgstr "Calm"
 msgid "Cancel"
 msgstr "Cancel"
 
+#: ../../apps/web/src/features/people/components/share-card.tsx:81
+msgid "Cancel the invite"
+msgstr "Cancel the invite"
+
 #: ../ui/src/constants/trait-messages.ts:115
 msgid "Cat"
 msgstr "Cat"
@@ -235,19 +302,19 @@ msgstr "Cat"
 msgid "Change avatar"
 msgstr "Change avatar"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:123
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:126
 msgid "Change this day"
 msgstr "Change this day"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:159
+#: ../../apps/web/src/components/log-day-sheet.tsx:165
 msgid "Choose"
 msgstr "Choose"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:93
+#: ../../apps/web/src/components/log-day-sheet.tsx:94
 msgid "Choose a date in the past year"
 msgstr "Choose a date in the past year"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:55
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:54
 msgid "Choose a date in the past year, or clear it"
 msgstr "Choose a date in the past year, or clear it"
 
@@ -255,15 +322,16 @@ msgstr "Choose a date in the past year, or clear it"
 msgid "Choose Add to Home Screen."
 msgstr "Choose Add to Home Screen."
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:62
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:61
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:94
 msgid "Choose one"
 msgstr "Choose one"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:89
+#: ../../apps/web/src/components/log-day-sheet.tsx:90
 msgid "Choose the full date"
 msgstr "Choose the full date"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:51
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:50
 msgid "Choose the full date, or clear it if you do not remember"
 msgstr "Choose the full date, or clear it if you do not remember"
 
@@ -271,26 +339,28 @@ msgstr "Choose the full date, or clear it if you do not remember"
 msgid "Choose your avatar"
 msgstr "Choose your avatar"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:58
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:57
 msgid "Choose your full birthday"
 msgstr "Choose your full birthday"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:168
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:155
 msgid "Clear"
 msgstr "Clear"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:209
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:70
-#: ../../apps/web/src/features/settings/components/data-section.tsx:54
+#: ../../apps/web/src/components/log-day-sheet.tsx:214
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
+#: ../../apps/web/src/features/people/components/people-screen.tsx:259
+#: ../../apps/web/src/features/people/components/people-screen.tsx:274
+#: ../../apps/web/src/features/settings/components/data-section.tsx:66
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:93
 msgid "Close"
 msgstr "Close"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:96
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:102
 msgid "Colour palette"
 msgstr "Colour palette"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:69
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:76
 msgid "Colours do not follow your mood, so the app wears your own palette."
 msgstr "Colours do not follow your mood, so the app wears your own palette."
 
@@ -299,23 +369,36 @@ msgid "Combine them"
 msgstr "Combine them"
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:138
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
 msgid "Continue"
 msgstr "Continue"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:56
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:44
+msgid "Copied"
+msgstr "Copied"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:56
+msgid "Copy the app address"
+msgstr "Copy the app address"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:44
+msgid "Copy the link"
+msgstr "Copy the link"
 
 #: ../ui/src/constants/trait-messages.ts:22
 msgid "Curly"
 msgstr "Curly"
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:73
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:92
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:101
 msgid "Cycle"
 msgstr "Cycle"
 
 #. placeholder {0}: strip.today
 #. placeholder {1}: strip.total
 #. placeholder {2}: strip.period.to
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:118
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:182
 msgid "Cycle day {0} of about {1}. Period on days 1 to {2}."
 msgstr "Cycle day {0} of about {1}. Period on days 1 to {2}."
 
@@ -324,23 +407,23 @@ msgstr "Cycle day {0} of about {1}. Period on days 1 to {2}."
 #. placeholder {2}: strip.period.to
 #. placeholder {3}: strip.fertile.from
 #. placeholder {4}: strip.fertile.to
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:117
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:181
 msgid "Cycle day {0} of about {1}. Period on days 1 to {2}. Fertile days {3} to {4}."
 msgstr "Cycle day {0} of about {1}. Period on days 1 to {2}. Fertile days {3} to {4}."
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:35
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:36
 msgid "Cycle length"
 msgstr "Cycle length"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:83
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:82
 msgid "Cycle setup"
 msgstr "Cycle setup"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:223
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:253
 msgid "Cycles vary and this is common. You can log it when it starts."
 msgstr "Cycles vary and this is common. You can log it when it starts."
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:56
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:63
 msgid "Dark"
 msgstr "Dark"
 
@@ -352,7 +435,7 @@ msgstr "Dark brown"
 msgid "Dark brown eyes"
 msgstr "Dark brown eyes"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:126
+#: ../../apps/web/src/components/log-day-sheet.tsx:132
 msgid "Date"
 msgstr "Date"
 
@@ -361,66 +444,75 @@ msgstr "Date"
 msgid "Day"
 msgstr "Day"
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:98
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:104
 msgid "days"
 msgstr "days"
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:67
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:195
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:209
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:73
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:164
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:178
 msgid "Days"
 msgstr "Days"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:128
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:132
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:109
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:119
 msgid "Days between the starts of periods"
 msgstr "Days between the starts of periods"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:185
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:154
 msgid "Days from ovulation to the next period"
 msgstr "Days from ovulation to the next period"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:135
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:139
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:116
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:126
 msgid "Days of bleeding"
 msgstr "Days of bleeding"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:206
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:175
 msgid "Days without bleeding that still count as the same period"
 msgstr "Days without bleeding that still count as the same period"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:70
+msgid "Decline"
+msgstr "Decline"
+
+#. placeholder {0}: request.name
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:67
+msgid "Decline {0}"
+msgstr "Decline {0}"
 
 #: ../ui/src/constants/trait-messages.ts:118
 msgid "Deer"
 msgstr "Deer"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:53
+#: ../../apps/web/src/features/settings/components/data-section.tsx:65
 msgid "Delete everything?"
 msgstr "Delete everything?"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:47
+#: ../../apps/web/src/features/settings/components/data-section.tsx:59
 msgid "Delete my data"
 msgstr "Delete my data"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:163
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:202
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:15
 msgid "Did you miss logging a period?"
 msgstr "Did you miss logging a period?"
 
 #. placeholder {0}: date(assumed.at)
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:174
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:213
 msgid "Did your period start around {0}?"
 msgstr "Did your period start around {0}?"
 
 #. placeholder {0}: day(assumedStart)
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:92
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:95
 msgid "Did your period start on {0}?"
 msgstr "Did your period start on {0}?"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:121
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:132
 msgid "Discreet look: keep the app grey"
 msgstr "Discreet look: keep the app grey"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:107
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:110
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:106
 msgid "Do you track a menstrual cycle?"
 msgstr "Do you track a menstrual cycle?"
 
@@ -428,7 +520,7 @@ msgstr "Do you track a menstrual cycle?"
 msgid "Done"
 msgstr "Done"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:39
+#: ../../apps/web/src/features/settings/components/data-section.tsx:41
 msgid "Download my data"
 msgstr "Download my data"
 
@@ -444,12 +536,12 @@ msgstr "Early before your next period"
 msgid "Energetic"
 msgstr "Energetic"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:56
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:55
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:33
 msgid "Enter the name you want people to see"
 msgstr "Enter the name you want people to see"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:33
+#: ../../apps/web/src/features/settings/components/data-section.tsx:35
 msgid "Everything is kept on this device only. You can take a copy or remove it all."
 msgstr "Everything is kept on this device only. You can take a copy or remove it all."
 
@@ -477,9 +569,8 @@ msgstr "Facial hair"
 msgid "Facial hair colour"
 msgstr "Facial hair colour"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:67
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:101
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:102
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:52
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:98
 msgid "Fairly regular"
 msgstr "Fairly regular"
 
@@ -488,34 +579,46 @@ msgid "Feminine"
 msgstr "Feminine"
 
 #: ../../apps/web/src/features/insights/constants/phase-names.ts:10
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:141
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:167
 msgid "Fertile days"
 msgstr "Fertile days"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:235
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:155
+msgid "Fertile days (estimate)"
+msgstr "Fertile days (estimate)"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:265
 msgid "Fertile days are an estimate. They are not a way to prevent pregnancy."
 msgstr "Fertile days are an estimate. They are not a way to prevent pregnancy."
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:11
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:50
+msgid "Fertile days are likely {fertile}."
+msgstr "Fertile days are likely {fertile}."
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:12
 msgid "Fertile, likely"
 msgstr "Fertile, likely"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:12
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:13
 msgid "Fertile, possible"
 msgstr "Fertile, possible"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:180
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:149
 msgid "Fine tuning"
 msgstr "Fine tuning"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:85
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:88
 msgid "first day of a period"
 msgstr "first day of a period"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:138
-#: ../../apps/web/src/components/log-day-sheet.tsx:141
+#: ../../apps/web/src/components/log-day-sheet.tsx:144
+#: ../../apps/web/src/components/log-day-sheet.tsx:147
 msgid "Flow"
 msgstr "Flow"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:82
+msgid "Forecast: {confidenceWord}"
+msgstr "Forecast: {confidenceWord}"
 
 #: ../ui/src/constants/trait-messages.ts:113
 msgid "Fox"
@@ -525,14 +628,22 @@ msgstr "Fox"
 msgid "Freckles"
 msgstr "Freckles"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:18
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:45
+msgid "Friend requests"
+msgstr "Friend requests"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:42
 #: ../ui/src/components/friend-strip.tsx:33
 msgid "Friends"
 msgstr "Friends"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:81
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:80
 msgid "Friends and the people you share with see this. Up to {DISPLAY_NAME_MAX} characters."
 msgstr "Friends and the people you share with see this. Up to {DISPLAY_NAME_MAX} characters."
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:56
+msgid "Friends can see my mood"
+msgstr "Friends can see my mood"
 
 #: ../ui/src/constants/trait-messages.ts:109
 msgid "Full beard"
@@ -574,6 +685,10 @@ msgstr "Hair style"
 msgid "Happy"
 msgstr "Happy"
 
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:62
+msgid "Happy House"
+msgstr "Happy House"
+
 #: ../ui/src/constants/trait-messages.ts:85
 msgid "Hazel eyes"
 msgstr "Hazel eyes"
@@ -582,7 +697,7 @@ msgstr "Hazel eyes"
 msgid "Headscarf"
 msgstr "Headscarf"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:119
+#: ../../apps/web/src/components/log-day-sheet.tsx:125
 msgid "Heavy"
 msgstr "Heavy"
 
@@ -590,47 +705,56 @@ msgstr "Heavy"
 msgid "Heavy flow"
 msgstr "Heavy flow"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:54
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:58
 msgid "High: your history is steady."
 msgstr "High: your history is steady."
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:75
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:60
 msgid "Hormonal contraception"
 msgstr "Hormonal contraception"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:289
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:319
 msgid "Hormonal contraception can change your cycle, so estimates are less certain."
 msgstr "Hormonal contraception can change your cycle, so estimates are less certain."
 
-#: ../../apps/web/src/features/today/components/today-screen.tsx:62
+#: ../../apps/web/src/features/people/components/invite-form.tsx:80
+#: ../../apps/web/src/features/people/components/invite-form.tsx:81
+msgid "How are they related to you"
+msgstr "How are they related to you"
+
+#: ../../apps/web/src/features/today/components/today-screen.tsx:67
 msgid "How do you feel"
 msgstr "How do you feel"
 
-#: ../../apps/web/src/features/today/components/today-screen.tsx:67
+#: ../../apps/web/src/features/today/components/today-screen.tsx:72
 msgid "How do you feel today"
 msgstr "How do you feel today"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:99
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:102
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:90
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:94
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:84
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:87
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:88
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:89
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:93
 msgid "How regular is your cycle?"
 msgstr "How regular is your cycle?"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:162
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:164
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:138
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:139
 msgid "How should the app learn?"
 msgstr "How should the app learn?"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:70
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:111
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:112
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:55
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:100
 msgid "I don't know"
 msgstr "I don't know"
 
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:86
 msgid "I track a menstrual cycle"
 msgstr "I track a menstrual cycle"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:98
+msgid "If you accept, you will be able to see:"
+msgstr "If you accept, you will be able to see:"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:35
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:48
@@ -658,25 +782,33 @@ msgstr "Install"
 msgid "Install the app"
 msgstr "Install the app"
 
+#: ../../apps/web/src/features/people/components/join-screen.tsx:63
+msgid "Invite"
+msgstr "Invite"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:183
+#: ../../apps/web/src/features/people/components/people-screen.tsx:273
+msgid "Invite someone"
+msgstr "Invite someone"
+
 #: ../ui/src/constants/trait-messages.ts:13
 msgid "Irritable"
 msgstr "Irritable"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:283
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:313
 msgid "It has been a long time since a logged period, so one may have gone unlogged."
 msgstr "It has been a long time since a logged period, so one may have gone unlogged."
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:103
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:106
 msgid "It started another day"
 msgstr "It started another day"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:68
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:106
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:107
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:53
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:99
 msgid "It varies a lot"
 msgstr "It varies a lot"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:228
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:258
 msgid "It was due about then and nothing was logged, so the forecast assumes it did."
 msgstr "It was due about then and nothing was logged, so the forecast assumes it did."
 
@@ -684,7 +816,7 @@ msgstr "It was due about then and nothing was logged, so the forecast assumes it
 msgid "Just before your next period"
 msgstr "Just before your next period"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:75
+#: ../../apps/web/src/features/settings/components/data-section.tsx:87
 msgid "Keep my data"
 msgstr "Keep my data"
 
@@ -696,6 +828,19 @@ msgstr "Keeps this device's version when both have the same day. Nothing is lost
 msgid "Kind of avatar"
 msgstr "Kind of avatar"
 
+#: ../../apps/web/src/features/settings/components/region-section.tsx:44
+#: ../../apps/web/src/features/settings/components/region-section.tsx:45
+msgid "Language"
+msgstr "Language"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:40
+msgid "Language and calendar"
+msgstr "Language and calendar"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:30
+msgid "Language default"
+msgstr "Language default"
+
 #: ../ui/src/constants/trait-messages.ts:71
 msgid "Large eyes"
 msgstr "Large eyes"
@@ -704,26 +849,26 @@ msgstr "Large eyes"
 msgid "Later"
 msgstr "Later"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:79
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:64
 msgid "Learn from what I log"
 msgstr "Learn from what I log"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:159
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:146
 msgid "Leave it empty if you do not remember."
 msgstr "Leave it empty if you do not remember."
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:60
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:83
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:66
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:89
 msgid "Length of each cycle"
 msgstr "Length of each cycle"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:105
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:108
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:124
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:125
 msgid "Let colours follow how I feel"
 msgstr "Let colours follow how I feel"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:117
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:55
+#: ../../apps/web/src/components/log-day-sheet.tsx:123
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:62
 msgid "Light"
 msgstr "Light"
 
@@ -735,41 +880,37 @@ msgstr "Light flow"
 msgid "Light freckles"
 msgstr "Light freckles"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:84
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:91
 msgid "Light or dark"
 msgstr "Light or dark"
-
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:54
-msgid "Like my device"
-msgstr "Like my device"
 
 #: ../ui/src/constants/trait-messages.ts:27
 msgid "Locs"
 msgstr "Locs"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:208
-#: ../../apps/web/src/features/today/components/today-screen.tsx:89
+#: ../../apps/web/src/components/log-day-sheet.tsx:213
+#: ../../apps/web/src/features/today/components/today-screen.tsx:95
 msgid "Log a day"
 msgstr "Log a day"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:84
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:166
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:115
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:205
 msgid "Log a period"
 msgstr "Log a period"
 
-#: ../../apps/web/src/features/insights/components/period-length.tsx:25
+#: ../../apps/web/src/features/insights/components/period-length.tsx:32
 msgid "Log the days you bleed and the length of your periods will show here."
 msgstr "Log the days you bleed and the length of your periods will show here."
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:47
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:53
 msgid "Log the start of a few periods and the length of your cycles will be charted here."
 msgstr "Log the start of a few periods and the length of your cycles will be charted here."
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:123
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:126
 msgid "Log this day"
 msgstr "Log this day"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:61
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:68
 msgid "Logged, and my pattern"
 msgstr "Logged, and my pattern"
 
@@ -781,23 +922,35 @@ msgstr "Long"
 msgid "Longest"
 msgstr "Longest"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:99
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:108
 #: ../ui/src/components/avatar-builder.tsx:153
 #: ../ui/src/components/avatar-builder.tsx:274
 msgid "Look"
 msgstr "Look"
 
+#: ../../apps/web/src/features/people/components/join-screen.tsx:82
+msgid "Looking at your invite…"
+msgstr "Looking at your invite…"
+
 #: ../ui/src/constants/trait-messages.ts:12
 msgid "Low"
 msgstr "Low"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:56
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:60
 msgid "Low: not much history yet, or it varies a lot."
 msgstr "Low: not much history yet, or it varies a lot."
 
 #: ../../apps/web/src/components/bottom-nav.tsx:41
 msgid "Main"
 msgstr "Main"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:120
+msgid "Make a palette from my own colour"
+msgstr "Make a palette from my own colour"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:110
+msgid "Make an invite link"
+msgstr "Make an invite link"
 
 #: ../ui/src/constants/trait-messages.ts:66
 msgid "Many freckles"
@@ -807,7 +960,7 @@ msgstr "Many freckles"
 msgid "Masculine"
 msgstr "Masculine"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:118
+#: ../../apps/web/src/components/log-day-sheet.tsx:124
 msgid "Medium"
 msgstr "Medium"
 
@@ -815,9 +968,13 @@ msgstr "Medium"
 msgid "Medium flow"
 msgstr "Medium flow"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:55
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:59
 msgid "Medium: some history, and some variation."
 msgstr "Medium: some history, and some variation."
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:31
+msgid "Monday"
+msgstr "Monday"
 
 #: ../ui/src/constants/trait-messages.ts:77
 msgid "Monolid eyes"
@@ -825,7 +982,7 @@ msgstr "Monolid eyes"
 
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:57
 msgid "Month"
 msgstr "Month"
@@ -835,11 +992,11 @@ msgstr "Month"
 msgid "Mood"
 msgstr "Mood"
 
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:43
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:45
 msgid "Mood through your cycle"
 msgstr "Mood through your cycle"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:268
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:298
 msgid "Mostly based on the numbers you gave, until there is more history."
 msgstr "Mostly based on the numbers you gave, until there is more history."
 
@@ -847,7 +1004,11 @@ msgstr "Mostly based on the numbers you gave, until there is more history."
 msgid "Moustache"
 msgstr "Moustache"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:60
+#: ../../apps/web/src/features/people/constants/scope-names.ts:19
+msgid "My fertile days"
+msgstr "My fertile days"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:67
 msgid "My logged mood"
 msgstr "My logged mood"
 
@@ -863,7 +1024,7 @@ msgstr "Narrow eyes"
 msgid "Neutral"
 msgstr "Neutral"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:59
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:66
 msgid "Never"
 msgstr "Never"
 
@@ -871,16 +1032,16 @@ msgstr "Never"
 msgid "Next"
 msgstr "Next"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:122
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:125
 msgid "Next month"
 msgstr "Next month"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:130
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:156
 msgid "Next period"
 msgstr "Next period"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:115
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:84
+#: ../../apps/web/src/components/log-day-sheet.tsx:121
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:87
 msgid "No bleeding"
 msgstr "No bleeding"
 
@@ -892,54 +1053,65 @@ msgstr "No facial hair"
 msgid "No freckles"
 msgstr "No freckles"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:21
-msgid "No friends yet. You choose who can see anything, and you can stop at any time."
-msgstr "No friends yet. You choose who can see anything, and you can stop at any time."
+#: ../../apps/web/src/features/people/components/friends-card.tsx:47
+msgid "No friends yet. A friend sees your name, your avatar, whether you are online and the mood you logged today. Nothing about your cycle."
+msgstr "No friends yet. A friend sees your name, your avatar, whether you are online and the mood you logged today. Nothing about your cycle."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:259
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:289
 msgid "No period has been logged yet."
 msgstr "No period has been logged yet."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:81
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:112
 msgid "No period logged yet"
 msgstr "No period logged yet"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:124
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:13
+msgid "No period logged yet."
+msgstr "No period logged yet."
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:111
 msgid "No problem. We will start from typical figures and learn from what you log. You can enter your own numbers later in Settings."
 msgstr "No problem. We will start from typical figures and learn from what you log. You can enter your own numbers later in Settings."
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:122
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:123
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:112
 msgid "No, I only want to track mood"
 msgstr "No, I only want to track mood"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:149
+#: ../../apps/web/src/components/log-day-sheet.tsx:155
 msgid "None"
 msgstr "None"
 
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:98
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:137
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:100
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:129
 msgid "Not enough logs yet"
 msgstr "Not enough logs yet"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:120
+msgid "Not now"
+msgstr "Not now"
 
 #: ../../apps/web/src/features/today/components/mood-colour-note.tsx:27
 msgid "Not today"
 msgstr "Not today"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:110
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:181
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:113
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:220
 msgid "Not yet"
 msgstr "Not yet"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:76
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:79
 msgid "Nothing is expected or logged for this day."
 msgstr "Nothing is expected or logged for this day."
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:75
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:82
 msgid "Nothing is logged for today yet, so the app wears your own palette."
 msgstr "Nothing is logged for today yet, so the app wears your own palette."
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:95
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:36
+msgid "Nothing to show right now."
+msgstr "Nothing to show right now."
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:98
 msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
 msgstr "Nothing was logged, so the app assumed it did. Tell it what really happened."
 
@@ -947,13 +1119,25 @@ msgstr "Nothing was logged, so the app assumed it did. Tell it what really happe
 msgid "OK"
 msgstr "OK"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:164
+#: ../../apps/web/src/components/log-day-sheet.tsx:170
 msgid "On this day"
 msgstr "On this day"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:96
+#: ../../apps/web/src/features/people/constants/scope-names.ts:8
+msgid "One tap tells them you could use support today. No reason is given."
+msgstr "One tap tells them you could use support today. No reason is given."
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:16
+msgid "One word for today: period, before my period, or neither."
+msgstr "One word for today: period, before my period, or neither."
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:95
 msgid "Only you can see your birthday."
 msgstr "Only you can see your birthday."
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:53
+msgid "Open this link and sign in with Google using {email} to accept."
+msgstr "Open this link and sign in with Google using {email} to accept."
 
 #: ../ui/src/constants/trait-messages.ts:117
 msgid "Otter"
@@ -967,9 +1151,13 @@ msgstr "Owl"
 msgid "Panda"
 msgstr "Panda"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:16
-msgid "Partners, guardians and friends will appear here."
-msgstr "Partners, guardians and friends will appear here."
+#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+msgid "Parent or guardian"
+msgstr "Parent or guardian"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+msgid "Partner"
+msgstr "Partner"
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:66
 msgid "Patterns in your cycle and your mood, from what you have logged."
@@ -979,16 +1167,32 @@ msgstr "Patterns in your cycle and your mood, from what you have logged."
 msgid "Patterns in your cycle and your mood."
 msgstr "Patterns in your cycle and your mood."
 
+#: ../../apps/web/src/features/people/components/share-card.tsx:72
+msgid "Pause"
+msgstr "Pause"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:39
+msgid "Paused"
+msgstr "Paused"
+
 #: ../../apps/web/src/components/bottom-nav.tsx:36
-#: ../../apps/web/src/features/people/components/people-screen.tsx:15
+#: ../../apps/web/src/features/people/components/people-screen.tsx:136
 msgid "People"
 msgstr "People"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:76
+#: ../../apps/web/src/features/people/components/people-screen.tsx:197
+msgid "People sharing with you"
+msgstr "People sharing with you"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:154
+msgid "People you share with"
+msgstr "People you share with"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:61
 msgid "Perimenopause"
 msgstr "Perimenopause"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:291
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:321
 msgid "Perimenopause makes cycles less predictable, so the ranges are wider."
 msgstr "Perimenopause makes cycles less predictable, so the ranges are wider."
 
@@ -996,17 +1200,29 @@ msgstr "Perimenopause makes cycles less predictable, so the ranges are wider."
 msgid "Period"
 msgstr "Period"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:103
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:155
+msgid "Period (expected)"
+msgstr "Period (expected)"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:136
 msgid "Period day"
 msgstr "Period day"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:155
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:30
+msgid "Period day {cycleDay}."
+msgstr "Period day {cycleDay}."
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:194
 msgid "Period due"
 msgstr "Period due"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:105
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:138
 msgid "Period due today"
 msgstr "Period due today"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:21
+msgid "Period due."
+msgstr "Period due."
 
 #: ../../apps/web/src/features/insights/components/period-length.tsx:16
 msgid "Period length"
@@ -1015,6 +1231,10 @@ msgstr "Period length"
 #: ../../apps/web/src/features/calendar/constants/day-state-names.ts:8
 msgid "Period, assumed, not logged"
 msgstr "Period, assumed, not logged"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:11
+msgid "Period, less likely"
+msgstr "Period, less likely"
 
 #: ../../apps/web/src/features/calendar/constants/day-state-names.ts:9
 msgid "Period, likely"
@@ -1033,7 +1253,7 @@ msgstr "Period, possible"
 msgid "Pick an animal"
 msgstr "Pick an animal"
 
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:48
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:50
 msgid "Pick how you feel on Today each day. After a few cycles you will see how your mood moves with your cycle."
 msgstr "Pick how you feel on Today each day. After a few cycles you will see how your mood moves with your cycle."
 
@@ -1041,15 +1261,19 @@ msgstr "Pick how you feel on Today each day. After a few cycles you will see how
 msgid "Ponytail"
 msgstr "Ponytail"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:91
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:122
 msgid "Predictions are paused"
 msgstr "Predictions are paused"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:261
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:291
 msgid "Predictions are paused while pregnancy mode is on."
 msgstr "Predictions are paused while pregnancy mode is on."
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:74
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:14
+msgid "Predictions are paused."
+msgstr "Predictions are paused."
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:59
 msgid "Pregnant"
 msgstr "Pregnant"
 
@@ -1058,7 +1282,7 @@ msgstr "Pregnant"
 msgid "Preview mood"
 msgstr "Preview mood"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:113
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:116
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -1066,19 +1290,45 @@ msgstr "Previous month"
 msgid "Purple"
 msgstr "Purple"
 
+#: ../../apps/web/src/features/today/components/today-screen.tsx:100
+msgid "Read the forecast aloud"
+msgstr "Read the forecast aloud"
+
 #: ../ui/src/constants/trait-messages.ts:36
 msgid "Red"
 msgstr "Red"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:127
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:154
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:154
+msgid "Reminder"
+msgstr "Reminder"
+
+#. placeholder {0}: friend.identity.displayName
+#: ../../apps/web/src/features/people/components/friends-card.tsx:69
+msgid "Remove {0}"
+msgstr "Remove {0}"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:63
+msgid "Remove a friend"
+msgstr "Remove a friend"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:130
 msgid "Remove this log"
 msgstr "Remove this log"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:146
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:46
+msgid "Request made. Nothing is emailed, so {sentTo} sees it when they next sign in. You can tell them to look."
+msgstr "Request made. Nothing is emailed, so {sentTo} sees it when they next sign in. You can tell them to look."
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:77
+msgid "Resume"
+msgstr "Resume"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:127
 msgid "Right now"
 msgstr "Right now"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:61
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:65
 msgid "Rough guess"
 msgstr "Rough guess"
 
@@ -1090,9 +1340,13 @@ msgstr "Round eyes"
 msgid "Same as hair"
 msgstr "Same as hair"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:184
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:88
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:84
+#: ../../apps/web/src/features/settings/components/region-section.tsx:32
+msgid "Saturday"
+msgstr "Saturday"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:186
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:73
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:83
 msgid "Save"
 msgstr "Save"
 
@@ -1100,7 +1354,7 @@ msgstr "Save"
 msgid "Save name"
 msgstr "Save name"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:90
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:75
 msgid "Saved. Your forecast has been updated."
 msgstr "Saved. Your forecast has been updated."
 
@@ -1113,14 +1367,40 @@ msgstr "Saving to your account…"
 msgid "Select"
 msgstr "Select"
 
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:107
+msgid "Select one"
+msgstr "Select one"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:82
+msgid "Send a request"
+msgstr "Send a request"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:38
+msgid "Sent. They will see it today when they open the app."
+msgstr "Sent. They will see it today when they open the app."
+
 #: ../../apps/web/src/components/bottom-nav.tsx:37
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:149
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
 msgid "Settings"
 msgstr "Settings"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:152
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:191
 msgid "Settings sections"
 msgstr "Settings sections"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:64
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:58
+msgid "Share it…"
+msgstr "Share it…"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:141
+#: ../../apps/web/src/features/people/components/share-card.tsx:38
+msgid "Sharing"
+msgstr "Sharing"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:143
+msgid "Sharing needs an account"
+msgstr "Sharing needs an account"
 
 #: ../ui/src/constants/trait-messages.ts:19
 msgid "Short"
@@ -1130,11 +1410,20 @@ msgstr "Short"
 msgid "Shortest"
 msgstr "Shortest"
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:56
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:70
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:62
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:72
 msgid "Show as a table"
 msgstr "Show as a table"
 
+#: ../../apps/web/src/features/people/components/people-screen.tsx:107
+msgid "Sign in again first, then try once more. This is asked for before sharing your fertile days."
+msgstr "Sign in again first, then try once more. This is asked for before sharing your fertile days."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:146
+msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
+msgstr "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:77
 #: ../../apps/web/src/features/settings/components/account-section.tsx:159
 msgid "Sign in with Google"
 msgstr "Sign in with Google"
@@ -1219,20 +1508,38 @@ msgstr "Sleepy eyes"
 msgid "Some changes could not be saved to your account. They are still on this device."
 msgstr "Some changes could not be saved to your account. They are still on this device."
 
-#: ../../apps/web/src/features/calendar/components/month-grid.tsx:136
+#: ../../apps/web/src/features/people/components/people-screen.tsx:108
+msgid "Some of what you ticked needs another switch first."
+msgstr "Some of what you ticked needs another switch first."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:201
+#: ../../apps/web/src/features/people/components/people-screen.tsx:219
+msgid "Someone"
+msgstr "Someone"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:61
+msgid "Someone would like to share part of their cycle with you."
+msgstr "Someone would like to share part of their cycle with you."
+
+#: ../../apps/web/src/features/calendar/components/month-grid.tsx:138
 msgid "something logged"
 msgstr "something logged"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:116
+#: ../../apps/web/src/components/log-day-sheet.tsx:122
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:14
 msgid "Spotting"
 msgstr "Spotting"
 
-#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:64
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:70
 msgid "Started"
 msgstr "Started"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:59
+#. placeholder {0}: day(l.start)
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:95
+msgid "Started {0}"
+msgstr "Started {0}"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:63
 msgid "Steady"
 msgstr "Steady"
 
@@ -1254,6 +1561,26 @@ msgstr "Step 2 of 2"
 msgid "Steps"
 msgstr "Steps"
 
+#: ../../apps/web/src/features/today/components/today-screen.tsx:100
+msgid "Stop reading"
+msgstr "Stop reading"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:45
+msgid "Stop seeing"
+msgstr "Stop seeing"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:42
+msgid "Stop seeing {name}'s cycle"
+msgstr "Stop seeing {name}'s cycle"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:81
+msgid "Stop sharing"
+msgstr "Stop sharing"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:40
+msgid "Stopped"
+msgstr "Stopped"
+
 #: ../ui/src/constants/trait-messages.ts:92
 msgid "Straight brows"
 msgstr "Straight brows"
@@ -1262,27 +1589,78 @@ msgstr "Straight brows"
 msgid "Stubble"
 msgstr "Stubble"
 
+#: ../../apps/web/src/features/settings/components/region-section.tsx:33
+msgid "Sunday"
+msgstr "Sunday"
+
 #: ../ui/src/components/avatar-builder.tsx:163
 msgid "Surprise me"
 msgstr "Surprise me"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:61
+#: ../../apps/web/src/features/settings/components/region-section.tsx:49
+msgid "System"
+msgstr "System"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:94
+msgid "Take back"
+msgstr "Take back"
+
+#. placeholder {0}: request.email
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:91
+msgid "Take back the request to {0}"
+msgstr "Take back the request to {0}"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:53
+msgid "Take it back"
+msgstr "Take it back"
 
 #: ../../apps/web/src/features/settings/components/install-section.tsx:34
 msgid "Tap the Share button in Safari."
 msgstr "Tap the Share button in Safari."
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:75
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:57
+msgid "Tell {count} people"
+msgstr "Tell {count} people"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:57
+msgid "Tell 1 person"
+msgstr "Tell 1 person"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:40
+msgid "Tell the people who have this on that you could use some support today. They are not told why."
+msgstr "Tell the people who have this on that you could use some support today. They are not told why."
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:74
 msgid "Tell us about your cycle in your own words. The app learns from what you log, so these only need to be a rough guide."
 msgstr "Tell us about your cycle in your own words. The app learns from what you log, so these only need to be a rough guide."
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:91
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:60
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:53
+#: ../../apps/web/src/components/log-day-sheet.tsx:92
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:59
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:52
 msgid "That date has not happened yet"
 msgstr "That date has not happened yet"
 
+#: ../../apps/web/src/features/people/components/join-screen.tsx:46
+#: ../../apps/web/src/features/people/components/people-screen.tsx:109
+#: ../../apps/web/src/features/people/components/people-screen.tsx:119
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
+msgid "That did not go through. Check your connection and try again."
+msgstr "That did not go through. Check your connection and try again."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:113
+msgid "That did not go through. Try again."
+msgstr "That did not go through. Try again."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:87
+#: ../../apps/web/src/features/people/components/people-screen.tsx:110
 #: ../../apps/web/src/features/settings/components/account-section.tsx:54
 msgid "That did not work. Try again."
 msgstr "That did not work. Try again."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:115
+msgid "That is your own address."
+msgstr "That is your own address."
 
 #: ../../apps/web/src/components/not-found.tsx:11
 msgid "That page is not here"
@@ -1296,7 +1674,7 @@ msgstr "The address may be old, or mistyped."
 msgid "The app is saved on this device and works without a connection."
 msgstr "The app is saved on this device and works without a connection."
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:78
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:81
 msgid "The calendar is for tracking a cycle"
 msgstr "The calendar is for tracking a cycle"
 
@@ -1304,30 +1682,88 @@ msgstr "The calendar is for tracking a cycle"
 msgid "The colours follow how you feel."
 msgstr "The colours follow how you feel."
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:171
+#: ../../apps/web/src/components/log-day-sheet.tsx:177
 msgid "The days in between are filled in with the same flow, and so are any gaps up to a week to the days you logged before."
 msgstr "The days in between are filled in with the same flow, and so are any gaps up to a week to the days you logged before."
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:67
+#: ../../apps/web/src/features/people/constants/scope-names.ts:12
+msgid "The days of your next periods, as dates. Never what you log."
+msgstr "The days of your next periods, as dates. Never what you log."
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:74
 msgid "The discreet look is on, so the app stays grey."
 msgstr "The discreet look is on, so the app stays grey."
 
 #. placeholder {0}: date(next.median)
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:216
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:246
 msgid "The expected start is {0}. The range is where it could fall."
 msgstr "The expected start is {0}. The range is where it could fall."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:298
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:328
 msgid "The fertile window is hidden because the estimate is not certain enough."
 msgstr "The fertile window is hidden because the estimate is not certain enough."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:300
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:330
 msgid "The fertile window is shown with low certainty."
 msgstr "The fertile window is shown with low certainty."
 
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:70
 msgid "The name people you share with will see."
 msgstr "The name people you share with will see."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:137
+msgid "The people you share with, and the friends you choose."
+msgstr "The people you share with, and the friends you choose."
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:56
+#: ../../apps/web/src/features/settings/components/region-section.tsx:57
+msgid "The week starts on"
+msgstr "The week starts on"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:87
+msgid "Their cycles vary too much to say when their fertile days are."
+msgstr "Their cycles vary too much to say when their fertile days are."
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:90
+msgid "Their fertile days are likely {days}."
+msgstr "Their fertile days are likely {days}."
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:74
+#: ../../apps/web/src/features/people/components/invite-form.tsx:65
+msgid "Their Google email address"
+msgstr "Their Google email address"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:102
+msgid "their name and avatar"
+msgstr "their name and avatar"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:75
+msgid "Their next period is likely {likely}."
+msgstr "Their next period is likely {likely}."
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:81
+msgid "Their period is a few days away."
+msgstr "Their period is a few days away."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:109
+msgid "They can pause or stop this at any time, and so can you."
+msgstr "They can pause or stop this at any time, and so can you."
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:95
+msgid "They could use some support today."
+msgstr "They could use some support today."
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:41
+msgid "They left"
+msgstr "They left"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:29
+msgid "They need a Google account. Ask them to open the link and sign in with Google using {email}."
+msgstr "They need a Google account. Ask them to open the link and sign in with Google using {email}."
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:75
+msgid "They will see your name, your avatar and your address, and can accept, decline or block."
+msgstr "They will see your name, your avatar and your address, and can accept, decline or block."
 
 #: ../ui/src/constants/trait-messages.ts:94
 msgid "Thick brows"
@@ -1337,15 +1773,35 @@ msgstr "Thick brows"
 msgid "Thin brows"
 msgstr "Thin brows"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:117
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:120
 msgid "This day has not happened yet, so it cannot be logged."
 msgstr "This day has not happened yet, so it cannot be logged."
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:128
+#: ../../apps/web/src/features/people/components/join-screen.tsx:42
+msgid "This invite could not be found. Ask for a new one."
+msgstr "This invite could not be found. Ask for a new one."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:44
+msgid "This invite has already been used."
+msgstr "This invite has already been used."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:45
+msgid "This invite has run out. Ask for a new one."
+msgstr "This invite has run out. Ask for a new one."
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:43
+msgid "This invite is for a different Google account, or it no longer exists. Sign in with the address it was made for."
+msgstr "This invite is for a different Google account, or it no longer exists. Sign in with the address it was made for."
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:116
 msgid "This is your choice. You can change it later in Settings."
 msgstr "This is your choice. You can change it later in Settings."
 
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:148
+#: ../../apps/web/src/features/people/components/join-screen.tsx:66
+msgid "This link is not an invite. Ask for a new one."
+msgstr "This link is not an invite. Ask for a new one."
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:140
 msgid "This only describes what you logged. It is never shown to the people you share with."
 msgstr "This only describes what you logged. It is never shown to the people you share with."
 
@@ -1353,24 +1809,35 @@ msgstr "This only describes what you logged. It is never shown to the people you
 msgid "This removes what is on this device and uses your account's data."
 msgstr "This removes what is on this device and uses your account's data."
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:58
+#: ../../apps/web/src/features/settings/components/data-section.tsx:70
 msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 msgstr "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:180
-msgid "This was the first day of a period"
-msgstr "This was the first day of a period"
-
-#: ../../apps/web/src/features/calendar/components/month-grid.tsx:137
+#: ../../apps/web/src/features/calendar/components/month-grid.tsx:139
 msgid "today"
 msgstr "today"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:33
-#: ../../apps/web/src/features/today/components/today-screen.tsx:58
+#: ../../apps/web/src/features/today/components/today-screen.tsx:63
 msgid "Today"
 msgstr "Today"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:73
+#: ../../apps/web/src/features/people/utils/view-lines.ts:82
+msgid "Today they are between periods."
+msgstr "Today they are between periods."
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:80
+msgid "Today they are on their period."
+msgstr "Today they are on their period."
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:32
+#: ../../apps/web/src/features/people/components/invite-form.tsx:52
+#: ../../apps/web/src/features/people/components/people-screen.tsx:105
+#: ../../apps/web/src/features/people/components/people-screen.tsx:114
+msgid "Type the full address of their Google account."
+msgstr "Type the full address of their Google account."
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:58
 msgid "Typical"
 msgstr "Typical"
 
@@ -1382,6 +1849,10 @@ msgstr "Update now"
 msgid "Upturned eyes"
 msgstr "Upturned eyes"
 
+#: ../../apps/web/src/features/people/components/join-screen.tsx:91
+msgid "Use another Google account"
+msgstr "Use another Google account"
+
 #: ../../apps/web/src/features/today/components/mood-colour-note.tsx:27
 msgid "Use mood colours"
 msgstr "Use mood colours"
@@ -1390,11 +1861,15 @@ msgstr "Use mood colours"
 msgid "Use my account's data"
 msgstr "Use my account's data"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:80
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:65
 msgid "Use only my numbers"
 msgstr "Use only my numbers"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:191
+#: ../../apps/web/src/features/people/components/invite-form.tsx:66
+msgid "Use the exact address of the account they sign in with. The invite only opens for that account."
+msgstr "Use the exact address of the account they sign in with. The invite only opens for that account."
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:160
 msgid "Use the typical number"
 msgstr "Use the typical number"
 
@@ -1403,21 +1878,30 @@ msgid "Usual"
 msgstr "Usual"
 
 #. placeholder {0}: forecast.period.expectedDays
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:239
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:269
 msgid "Usually {0} days of bleeding."
 msgstr "Usually {0} days of bleeding."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:60
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:64
 msgid "Varies"
 msgstr "Varies"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:69
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:54
 msgid "Very irregular"
 msgstr "Very irregular"
+
+#. placeholder {0}: request.email
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:86
+msgid "Waiting for {0}"
+msgstr "Waiting for {0}"
 
 #: ../../apps/web/src/features/settings/components/account-section.tsx:119
 msgid "Waiting for a connection to start saving to your account. Nothing is lost."
 msgstr "Waiting for a connection to start saving to your account. Nothing is lost."
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:37
+msgid "Waiting for them to accept"
+msgstr "Waiting for them to accept"
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:52
 msgid "We ask once, to make sure the app is right for you."
@@ -1427,37 +1911,61 @@ msgstr "We ask once, to make sure the app is right for you."
 msgid "We cannot offer this app to you yet"
 msgstr "We cannot offer this app to you yet"
 
-#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:56
+#: ../../apps/web/src/features/people/components/share-card.tsx:52
+msgid "What {name} can see"
+msgstr "What {name} can see"
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:58
 msgid "What each colour means"
 msgstr "What each colour means"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:54
+msgid "What friends see"
+msgstr "What friends see"
 
 #: ../../apps/web/src/features/calendar/components/legend.tsx:15
 msgid "What the days mean"
 msgstr "What the days mean"
 
-#: ../../apps/web/src/components/log-day-sheet.tsx:158
+#: ../../apps/web/src/features/people/components/invite-form.tsx:88
+msgid "What they can see"
+msgstr "What they can see"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:73
+msgid "What you call them"
+msgstr "What you call them"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:164
 msgid "When did this period start?"
 msgstr "When did this period start?"
 
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:150
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:154
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:137
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:141
 msgid "When did your last period start?"
 msgstr "When did your last period start?"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:11
+msgid "When my period is likely"
+msgstr "When my period is likely"
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:49
 msgid "When were you born?"
 msgstr "When were you born?"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:149
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:151
+#: ../../apps/web/src/features/people/constants/scope-names.ts:15
+msgid "Where I am in my cycle"
+msgstr "Where I am in my cycle"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:131
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:132
 msgid "Which of these fits you now?"
 msgstr "Which of these fits you now?"
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:126
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:137
 msgid "Why this colour?"
 msgstr "Why this colour?"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:209
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:235
 msgid "Why this?"
 msgstr "Why this?"
 
@@ -1467,20 +1975,19 @@ msgstr "Why this?"
 msgid "Year"
 msgstr "Year"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:72
+#: ../../apps/web/src/features/settings/components/data-section.tsx:84
 msgid "Yes, delete everything"
 msgstr "Yes, delete everything"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:117
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:118
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:111
 msgid "Yes, I track a cycle"
 msgstr "Yes, I track a cycle"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:178
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:217
 msgid "Yes, it started"
 msgstr "Yes, it started"
 
-#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:100
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:103
 msgid "Yes, it started that day"
 msgstr "Yes, it started that day"
 
@@ -1489,9 +1996,17 @@ msgid "Yes, replace this device's data"
 msgstr "Yes, replace this device's data"
 
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:51
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:68
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:77
 msgid "You"
 msgstr "You"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:118
+msgid "You already asked this person. They have not answered yet."
+msgstr "You already asked this person. They have not answered yet."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:171
+msgid "You are not sharing with anyone yet."
+msgstr "You are not sharing with anyone yet."
 
 #: ../../apps/web/src/features/settings/components/account-section.tsx:127
 msgid "You are offline. Changes stay on this device and are sent when you are back."
@@ -1506,26 +2021,42 @@ msgstr "You are offline. Connect to the internet to sign in."
 msgid "You are signed in."
 msgstr "You are signed in."
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:81
+#: ../../apps/web/src/features/people/components/people-screen.tsx:116
+msgid "You can have up to 20 friends. Remove one to add another."
+msgstr "You can have up to 20 friends. Remove one to add another."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:106
+msgid "You can share with up to five people at a time. Stop one to invite another."
+msgstr "You can share with up to five people at a time. Stop one to invite another."
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:84
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:56
 msgid "You can turn cycle tracking on in Settings whenever you like."
 msgstr "You can turn cycle tracking on in Settings whenever you like."
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:68
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:75
 msgid "You chose Not today, so the app wears your own palette until tomorrow."
 msgstr "You chose Not today, so the app wears your own palette until tomorrow."
 
+#: ../../apps/web/src/features/people/components/people-screen.tsx:117
+msgid "You have 10 requests waiting. Take one back to send another."
+msgstr "You have 10 requests waiting. Take one back to send another."
+
 #. placeholder {0}: loggedToday ? i18n._(MOOD_NAMES[loggedToday]) : ""
 #. placeholder {1}: paletteName(decision.themeId)
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:70
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:77
 msgid "You logged {0} today, so the app is in {1}."
 msgstr "You logged {0} today, so the app is in {1}."
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:120
+#: ../../apps/web/src/features/people/components/join-screen.tsx:71
+msgid "You need a Google account to accept. Sign in with the address this invite was sent to. Nothing is shared with you until you accept."
+msgstr "You need a Google account to accept. Sign in with the address this invite was sent to. Nothing is shared with you until you accept."
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:101
 msgid "You said you do not know, so the app starts from typical figures and learns from what you log. Go back to enter your own."
 msgstr "You said you do not know, so the app starts from typical figures and learns from what you log. Go back to enter your own."
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:65
+#: ../../apps/web/src/features/settings/components/data-section.tsx:77
 msgid "You will be signed out, and your account keeps its copy. Sign in again to get it back."
 msgstr "You will be signed out, and your account keeps its copy. Sign in again to get it back."
 
@@ -1533,7 +2064,7 @@ msgstr "You will be signed out, and your account keeps its copy. Sign in again t
 msgid "Your account already has data, and so does this device. How do you want to bring them together?"
 msgstr "Your account already has data, and so does this device. How do you want to bring them together?"
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:92
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:91
 msgid "Your birthday"
 msgstr "Your birthday"
 
@@ -1541,28 +2072,32 @@ msgstr "Your birthday"
 msgid "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
 msgstr "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:87
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:72
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:108
+msgid "Your colour"
+msgstr "Your colour"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:72
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:71
 msgid "Your cycle"
 msgstr "Your cycle"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:285
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:315
 msgid "Your cycle length varies, so the ranges are wider."
 msgstr "Your cycle length varies, so the ranges are wider."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:75
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:106
 msgid "Your cycle today"
 msgstr "Your cycle today"
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:287
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:317
 msgid "Your cycles are very irregular, so only ranges are shown."
 msgstr "Your cycles are very irregular, so only ranges are shown."
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:24
+#: ../../apps/web/src/features/settings/components/data-section.tsx:26
 msgid "Your data"
 msgstr "Your data"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:28
+#: ../../apps/web/src/features/settings/components/data-section.tsx:30
 msgid "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
 msgstr "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
 
@@ -1570,17 +2105,21 @@ msgstr "Your data is on this device and in your account. You can take a copy, or
 msgid "Your data is saved to your account and kept in step across your devices."
 msgstr "Your data is saved to your account and kept in step across your devices."
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:74
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:106
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:26
+msgid "Your invite is ready. It only opens for {email}, and it is good for 7 days."
+msgstr "Your invite is ready. It only opens for {email}, and it is good for 7 days."
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:77
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
 msgid "Your logged and expected days, month by month."
 msgstr "Your logged and expected days, month by month."
 
-#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:80
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:79
 msgid "Your name"
 msgstr "Your name"
 
-#: ../../apps/web/src/features/settings/components/cycle-section.tsx:116
-#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:120
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:97
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:107
 msgid "Your numbers"
 msgstr "Your numbers"
 
@@ -1588,18 +2127,26 @@ msgstr "Your numbers"
 msgid "Your own colours are on until tomorrow."
 msgstr "Your own colours are on until tomorrow."
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:74
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:81
 msgid "Your own logs from {evidenceCycles} earlier cycles point to this colour for this part of your cycle."
 msgstr "Your own logs from {evidenceCycles} earlier cycles point to this colour for this part of your cycle."
 
-#: ../../apps/web/src/features/settings/components/appearance-section.tsx:73
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:80
 msgid "Your own logs point to this colour for this part of your cycle."
 msgstr "Your own logs point to this colour for this part of your cycle."
 
-#: ../../apps/web/src/features/today/components/forecast-overview.tsx:275
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:31
+msgid "Your period is due today."
+msgstr "Your period is due today."
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:38
+msgid "Your period is expected {expected}."
+msgstr "Your period is expected {expected}."
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:305
 msgid "Your period is later than expected, so the fertile window is hidden."
 msgstr "Your period is later than expected, so the fertile window is hidden."
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:150
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:189
 msgid "Your profile, your cycle, how the app looks and your data."
 msgstr "Your profile, your cycle, how the app looks and your data."

@@ -1,0 +1,2152 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-09 14:22+0530\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: bn\n"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:7
+msgid "\"I could use support\" signal"
+msgstr "\"আমার সাহায্য দরকার\" সংকেত"
+
+#. placeholder {0}: summary.average
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:42
+msgid "{0, plural, one {Every cycle you've logged was # day long.} other {Every cycle you've logged was # days long.}}"
+msgstr "{0, plural, one {আপনার লগ করা প্রতিটি চক্র # দিনের ছিল।} other {আপনার লগ করা প্রতিটি চক্র # দিনের ছিল।}}"
+
+#. placeholder {0}: summary.average
+#: ../../apps/web/src/features/insights/components/period-length.tsx:21
+msgid "{0, plural, one {Every period you've logged lasted # day.} other {Every period you've logged lasted # days.}}"
+msgstr "{0, plural, one {আপনার লগ করা প্রতিটি পিরিয়ড # দিন স্থায়ী হয়েছে।} other {আপনার লগ করা প্রতিটি পিরিয়ড # দিন স্থায়ী হয়েছে।}}"
+
+#. placeholder {0}: forecast.late.days
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:192
+msgid "{0, plural, one {Period # day late} other {Period # days late}}"
+msgstr "{0, plural, one {পিরিয়ড # দিন দেরিতে} other {পিরিয়ড # দিন দেরিতে}}"
+
+#. placeholder {0}: summary.average
+#. placeholder {1}: summary.shortest
+#. placeholder {2}: summary.longest
+#. placeholder {3}: summary.shortest
+#. placeholder {4}: summary.longest
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:46
+msgid "{0, plural, one {Your cycles usually run about # day. The shortest was {1} days and the longest was {2} days.} other {Your cycles usually run about # days. The shortest was {3} days and the longest was {4} days.}}"
+msgstr "{0, plural, one {আপনার চক্র সাধারণত প্রায় # দিনের হয়। সবচেয়ে ছোটটি ছিল {1} দিনের আর সবচেয়ে বড়টি {2} দিনের।} other {আপনার চক্র সাধারণত প্রায় # দিনের হয়। সবচেয়ে ছোটটি ছিল {3} দিনের আর সবচেয়ে বড়টি {4} দিনের।}}"
+
+#. placeholder {0}: summary.average
+#. placeholder {1}: summary.shortest
+#. placeholder {2}: summary.longest
+#. placeholder {3}: summary.shortest
+#. placeholder {4}: summary.longest
+#: ../../apps/web/src/features/insights/components/period-length.tsx:26
+msgid "{0, plural, one {Your periods usually last about # day. The shortest was {1} days and the longest was {2} days.} other {Your periods usually last about # days. The shortest was {3} days and the longest was {4} days.}}"
+msgstr "{0, plural, one {আপনার পিরিয়ড সাধারণত প্রায় # দিন স্থায়ী হয়। সবচেয়ে ছোটটি ছিল {1} দিনের আর সবচেয়ে বড়টি {2} দিনের।} other {আপনার পিরিয়ড সাধারণত প্রায় # দিন স্থায়ী হয়। সবচেয়ে ছোটটি ছিল {3} দিনের আর সবচেয়ে বড়টি {4} দিনের।}}"
+
+#: ../../apps/web/src/features/onboarding/components/age-blocked.tsx:17
+msgid "{APP_NAME} is for people aged {MIN_AGE} and over. Thank you for being honest with us. If you have questions about your body, a parent, a school nurse or a doctor is a good place to start."
+msgstr "{APP_NAME} {MIN_AGE} বছর ও তার বেশি বয়সীদের জন্য। আমাদের সঙ্গে সৎ থাকার জন্য ধন্যবাদ। নিজের শরীর নিয়ে প্রশ্ন থাকলে বাবা-মা, স্কুলের নার্স বা ডাক্তারের সঙ্গে কথা বলা ভালো শুরু।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:300
+msgid "{count, plural, one {# odd gap between periods was left out, because a period may have gone unlogged.} other {# odd gaps between periods were left out, because periods may have gone unlogged.}}"
+msgstr "{count, plural, one {পিরিয়ডের মাঝের # টি অস্বাভাবিক ব্যবধান বাদ দেওয়া হয়েছে, কারণ হয়তো একটি পিরিয়ড লগ করা হয়নি।} other {পিরিয়ডের মাঝের # টি অস্বাভাবিক ব্যবধান বাদ দেওয়া হয়েছে, কারণ হয়তো কিছু পিরিয়ড লগ করা হয়নি।}}"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:307
+msgid "{count, plural, one {A period was due and not logged, so the forecast assumes it started on its expected day.} other {Periods were due and not logged, so the forecast assumes they started on their expected days.}}"
+msgstr "{count, plural, one {একটি পিরিয়ডের সময় হয়েছিল, কিন্তু লগ করা হয়নি। তাই পূর্বাভাসে ধরে নেওয়া হয়েছে সেটি প্রত্যাশিত দিনেই শুরু হয়েছিল।} other {কিছু পিরিয়ডের সময় হয়েছিল, কিন্তু লগ করা হয়নি। তাই পূর্বাভাসে ধরে নেওয়া হয়েছে সেগুলো প্রত্যাশিত দিনেই শুরু হয়েছিল।}}"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:293
+msgid "{count, plural, one {Based on only # logged cycle so far, so the ranges are wide.} other {Based on only # logged cycles so far, so the ranges are wide.}}"
+msgstr "{count, plural, one {এখন পর্যন্ত মাত্র # টি লগ করা চক্রের ভিত্তিতে, তাই সীমা বেশ বড়।} other {এখন পর্যন্ত মাত্র # টি লগ করা চক্রের ভিত্তিতে, তাই সীমা বেশ বড়।}}"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:323
+msgid "{days, plural, one {Ovulation is estimated # day before the next period, a typical figure.} other {Ovulation is estimated # days before the next period, a typical figure.}}"
+msgstr "{days, plural, one {পরবর্তী পিরিয়ডের # দিন আগে ওভুলেশন হবে বলে অনুমান করা হয়েছে, যা একটি সাধারণ হিসাব।} other {পরবর্তী পিরিয়ডের # দিন আগে ওভুলেশন হবে বলে অনুমান করা হয়েছে, যা একটি সাধারণ হিসাব।}}"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:20
+msgid "{days, plural, one {Period # day late.} other {Period # days late.}}"
+msgstr "{days, plural, one {পিরিয়ড # দিন দেরিতে।} other {পিরিয়ড # দিন দেরিতে।}}"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:34
+msgid "{daysToNext, plural, one {# day to your period.} other {# days to your period.}}"
+msgstr "{daysToNext, plural, one {পিরিয়ডের আর # দিন বাকি।} other {পিরিয়ডের আর # দিন বাকি।}}"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:140
+msgid "{daysToNext, plural, one {day to your period} other {days to your period}}"
+msgstr "{daysToNext, plural, one {দিন বাকি পিরিয়ডের} other {দিন বাকি পিরিয়ডের}}"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:171
+msgid "{i, plural, one {# day before} other {# days before}}"
+msgstr "{i, plural, one {# দিন আগে} other {# দিন আগে}}"
+
+#: ../ui/src/components/friend-strip.tsx:39
+msgid "{name}, offline"
+msgstr "{name}, অফলাইন"
+
+#: ../ui/src/components/friend-strip.tsx:42
+msgid "{name}, online"
+msgstr "{name}, অনলাইন"
+
+#: ../ui/src/components/friend-strip.tsx:41
+msgid "{name}, online, {moodName}"
+msgstr "{name}, অনলাইন, {moodName}"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:113
+msgid "A gap that looks like a missed log or like spotting is left out, so it does not skew the average."
+msgstr "মিস হওয়া লগ বা স্পটিংয়ের মতো মনে হলে সেই ব্যবধান বাদ দেওয়া হয়, যাতে গড় এলোমেলো না হয়।"
+
+#: ../ui/src/components/avatar-builder.tsx:280
+msgid "A look only sets a starting hairstyle. Every choice stays yours to change."
+msgstr "লুক শুধু একটি শুরুর চুলের স্টাইল ঠিক করে। সব পছন্দ বদলানোর অধিকার আপনারই থাকে।"
+
+#: ../../apps/web/src/components/update-toast.tsx:26
+msgid "A new version is ready. Update when you are ready to reload."
+msgstr "নতুন সংস্করণ তৈরি। আপনার সুবিধামতো আপডেট করে রিলোড করুন।"
+
+#: ../../apps/web/src/features/onboarding/components/onboarding-flow.tsx:44
+msgid "About you"
+msgstr "আপনার সম্পর্কে"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:62
+#: ../../apps/web/src/features/people/components/join-screen.tsx:117
+msgid "Accept"
+msgstr "গ্রহণ করুন"
+
+#. placeholder {0}: request.name
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:59
+msgid "Accept {0}"
+msgstr "{0}-কে গ্রহণ করুন"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:60
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+#: ../ui/src/components/friend-strip.tsx:63
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:258
+#: ../ui/src/components/friend-strip.tsx:61
+msgid "Add a friend"
+msgstr "বন্ধু যোগ করুন"
+
+#: ../../apps/web/src/features/settings/components/install-section.tsx:25
+msgid "Add the app to your home screen. It opens on its own and works offline."
+msgstr "অ্যাপটি আপনার হোম স্ক্রিনে যোগ করুন। এটি নিজে থেকেই খোলে এবং অফলাইনেও চলে।"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:50
+msgid "Add to my calendar"
+msgstr "আমার ক্যালেন্ডারে যোগ করুন"
+
+#: ../ui/src/constants/trait-messages.ts:23
+msgid "Afro puff"
+msgstr "আফ্রো পাফ"
+
+#: ../../apps/web/src/features/insights/constants/phase-names.ts:9
+msgid "After your period"
+msgstr "পিরিয়ডের পরে"
+
+#: ../ui/src/constants/trait-messages.ts:72
+msgid "Almond eyes"
+msgstr "বাদাম-আকৃতির চোখ"
+
+#: ../ui/src/constants/trait-messages.ts:84
+msgid "Amber eyes"
+msgstr "অ্যাম্বার চোখ"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:20
+msgid "An estimate of your fertile days. Asks you to sign in again first."
+msgstr "আপনার উর্বর দিনের একটি আন্দাজ। এর আগে আবার সাইন ইন করতে হয়।"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
+#: ../../apps/web/src/features/people/components/join-screen.tsx:60
+msgid "An invite"
+msgstr "একটি আমন্ত্রণ"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:96
+msgid "Animal"
+msgstr "প্রাণী"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:141
+msgid "App"
+msgstr "অ্যাপ"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:59
+msgid "Appear offline"
+msgstr "অফলাইন দেখান"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:88
+msgid "Appearance"
+msgstr "চেহারা"
+
+#: ../ui/src/constants/trait-messages.ts:93
+msgid "Arched brows"
+msgstr "বাঁকানো ভুরু"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:34
+msgid "Ask for support"
+msgstr "সহায়তা চান"
+
+#: ../ui/src/constants/trait-messages.ts:35
+msgid "Auburn"
+msgstr "তামাটে লালচে"
+
+#: ../ui/src/components/avatar-builder.tsx:177
+msgid "Avatar choices"
+msgstr "অবতারের পছন্দ"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:114
+#: ../ui/src/components/stepper.tsx:93
+msgid "Back"
+msgstr "পেছনে"
+
+#: ../../apps/web/src/components/not-found.tsx:17
+msgid "Back to Today"
+msgstr "আজকে ফিরে যান"
+
+#: ../ui/src/constants/trait-messages.ts:17
+msgid "Bald"
+msgstr "টাক"
+
+#: ../ui/src/constants/trait-messages.ts:32
+msgid "Black"
+msgstr "কালো"
+
+#: ../ui/src/constants/trait-messages.ts:81
+msgid "Black eyes"
+msgstr "কালো চোখ"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:78
+msgid "Block"
+msgstr "ব্লক করুন"
+
+#. placeholder {0}: request.name
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:75
+msgid "Block {0}"
+msgstr "{0}-কে ব্লক করুন"
+
+#: ../ui/src/constants/trait-messages.ts:37
+msgid "Blonde"
+msgstr "স্বর্ণকেশী"
+
+#: ../ui/src/constants/trait-messages.ts:39
+msgid "Blue"
+msgstr "নীল"
+
+#: ../ui/src/constants/trait-messages.ts:87
+msgid "Blue eyes"
+msgstr "নীল চোখ"
+
+#: ../ui/src/constants/trait-messages.ts:20
+msgid "Bob"
+msgstr "বব"
+
+#: ../ui/src/constants/trait-messages.ts:26
+msgid "Braids"
+msgstr "বেণি"
+
+#: ../ui/src/constants/trait-messages.ts:34
+msgid "Brown"
+msgstr "বাদামি"
+
+#: ../ui/src/constants/trait-messages.ts:83
+msgid "Brown eyes"
+msgstr "বাদামি চোখ"
+
+#: ../ui/src/components/avatar-builder.tsx:264
+msgid "Brows"
+msgstr "ভুরু"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:61
+#: ../../apps/web/src/components/avatar-picker.tsx:70
+msgid "Build a face"
+msgstr "মুখ বানান"
+
+#: ../ui/src/constants/trait-messages.ts:24
+msgid "Buns"
+msgstr "খোঁপা"
+
+#: ../ui/src/constants/trait-messages.ts:18
+msgid "Buzz cut"
+msgstr "ছোট করে ছাঁটা চুল"
+
+#: ../../apps/web/src/components/bottom-nav.tsx:34
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:76
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:108
+msgid "Calendar"
+msgstr "ক্যালেন্ডার"
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:79
+msgid "Calendar is off"
+msgstr "ক্যালেন্ডার বন্ধ আছে"
+
+#: ../ui/src/constants/trait-messages.ts:10
+msgid "Calm"
+msgstr "শান্ত"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:107
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:81
+msgid "Cancel the invite"
+msgstr "আমন্ত্রণ বাতিল করুন"
+
+#: ../ui/src/constants/trait-messages.ts:115
+msgid "Cat"
+msgstr "বিড়াল"
+
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:63
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:92
+msgid "Change avatar"
+msgstr "অবতার বদলান"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:126
+msgid "Change this day"
+msgstr "এই দিনটি বদলান"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:165
+msgid "Choose"
+msgstr "বেছে নিন"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:94
+msgid "Choose a date in the past year"
+msgstr "গত এক বছরের মধ্যে একটি তারিখ বেছে নিন"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:54
+msgid "Choose a date in the past year, or clear it"
+msgstr "গত এক বছরের মধ্যে একটি তারিখ বেছে নিন, অথবা মুছে দিন"
+
+#: ../../apps/web/src/features/settings/components/install-section.tsx:37
+msgid "Choose Add to Home Screen."
+msgstr "Add to Home Screen বেছে নিন।"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:61
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:94
+msgid "Choose one"
+msgstr "একটি বেছে নিন"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:90
+msgid "Choose the full date"
+msgstr "পুরো তারিখ বেছে নিন"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:50
+msgid "Choose the full date, or clear it if you do not remember"
+msgstr "পুরো তারিখ বেছে নিন, মনে না থাকলে মুছে দিন"
+
+#: ../../apps/web/src/features/onboarding/components/onboarding-flow.tsx:44
+msgid "Choose your avatar"
+msgstr "আপনার অবতার বেছে নিন"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:57
+msgid "Choose your full birthday"
+msgstr "আপনার পুরো জন্মদিন বেছে নিন"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:155
+msgid "Clear"
+msgstr "মুছুন"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:214
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
+#: ../../apps/web/src/features/people/components/people-screen.tsx:259
+#: ../../apps/web/src/features/people/components/people-screen.tsx:274
+#: ../../apps/web/src/features/settings/components/data-section.tsx:66
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:93
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:102
+msgid "Colour palette"
+msgstr "রঙের প্যালেট"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:76
+msgid "Colours do not follow your mood, so the app wears your own palette."
+msgstr "রং আপনার মেজাজ অনুসরণ করছে না, তাই অ্যাপে আপনার নিজের প্যালেট দেখানো হচ্ছে।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:84
+msgid "Combine them"
+msgstr "একসঙ্গে মেলান"
+
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
+msgid "Continue"
+msgstr "চালিয়ে যান"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:56
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:44
+msgid "Copied"
+msgstr "কপি হয়েছে"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:56
+msgid "Copy the app address"
+msgstr "অ্যাপের ঠিকানা কপি করুন"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:44
+msgid "Copy the link"
+msgstr "লিংক কপি করুন"
+
+#: ../ui/src/constants/trait-messages.ts:22
+msgid "Curly"
+msgstr "কোঁকড়া"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:73
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:101
+msgid "Cycle"
+msgstr "চক্র"
+
+#. placeholder {0}: strip.today
+#. placeholder {1}: strip.total
+#. placeholder {2}: strip.period.to
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:182
+msgid "Cycle day {0} of about {1}. Period on days 1 to {2}."
+msgstr "চক্রের {0}-তম দিন, মোট প্রায় {1} দিনের। পিরিয়ড 1 থেকে {2}-তম দিন পর্যন্ত।"
+
+#. placeholder {0}: strip.today
+#. placeholder {1}: strip.total
+#. placeholder {2}: strip.period.to
+#. placeholder {3}: strip.fertile.from
+#. placeholder {4}: strip.fertile.to
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:181
+msgid "Cycle day {0} of about {1}. Period on days 1 to {2}. Fertile days {3} to {4}."
+msgstr "চক্রের {0}-তম দিন, মোট প্রায় {1} দিনের। পিরিয়ড 1 থেকে {2}-তম দিন পর্যন্ত। উর্বর দিন {3} থেকে {4}-তম দিন।"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:36
+msgid "Cycle length"
+msgstr "চক্রের দৈর্ঘ্য"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:82
+msgid "Cycle setup"
+msgstr "চক্র সেটআপ"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:253
+msgid "Cycles vary and this is common. You can log it when it starts."
+msgstr "চক্র একেকজনের একেক রকম, এটা খুব সাধারণ। শুরু হলে আপনি লগ করতে পারবেন।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:63
+msgid "Dark"
+msgstr "ডার্ক"
+
+#: ../ui/src/constants/trait-messages.ts:33
+msgid "Dark brown"
+msgstr "গাঢ় বাদামি"
+
+#: ../ui/src/constants/trait-messages.ts:82
+msgid "Dark brown eyes"
+msgstr "গাঢ় বাদামি চোখ"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:132
+msgid "Date"
+msgstr "তারিখ"
+
+#: ../../apps/web/src/components/date-selects.tsx:28
+#: ../../apps/web/src/components/date-selects.tsx:29
+msgid "Day"
+msgstr "দিন"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:104
+msgid "days"
+msgstr "দিন"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:73
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:164
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:178
+msgid "Days"
+msgstr "দিন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:109
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:119
+msgid "Days between the starts of periods"
+msgstr "এক পিরিয়ডের শুরু থেকে পরের পিরিয়ডের শুরু পর্যন্ত দিন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:154
+msgid "Days from ovulation to the next period"
+msgstr "ওভুলেশন থেকে পরবর্তী পিরিয়ড পর্যন্ত দিন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:116
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:126
+msgid "Days of bleeding"
+msgstr "রক্তপাতের দিন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:175
+msgid "Days without bleeding that still count as the same period"
+msgstr "রক্তপাত না হলেও যেসব দিন একই পিরিয়ডের মধ্যে ধরা হয়"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:70
+msgid "Decline"
+msgstr "প্রত্যাখ্যান করুন"
+
+#. placeholder {0}: request.name
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:67
+msgid "Decline {0}"
+msgstr "{0}-কে প্রত্যাখ্যান করুন"
+
+#: ../ui/src/constants/trait-messages.ts:118
+msgid "Deer"
+msgstr "হরিণ"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:65
+msgid "Delete everything?"
+msgstr "সব মুছে ফেলবেন?"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:59
+msgid "Delete my data"
+msgstr "আমার ডেটা মুছুন"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:202
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:15
+msgid "Did you miss logging a period?"
+msgstr "আপনি কি কোনো পিরিয়ড লগ করতে ভুলে গিয়েছিলেন?"
+
+#. placeholder {0}: date(assumed.at)
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:213
+msgid "Did your period start around {0}?"
+msgstr "আপনার পিরিয়ড কি {0} নাগাদ শুরু হয়েছিল?"
+
+#. placeholder {0}: day(assumedStart)
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:95
+msgid "Did your period start on {0}?"
+msgstr "আপনার পিরিয়ড কি {0} তারিখে শুরু হয়েছিল?"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:132
+msgid "Discreet look: keep the app grey"
+msgstr "গোপন লুক: অ্যাপ ধূসর রাখুন"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:106
+msgid "Do you track a menstrual cycle?"
+msgstr "আপনি কি মাসিক চক্র ট্র্যাক করেন?"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:118
+msgid "Done"
+msgstr "হয়ে গেছে"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:41
+msgid "Download my data"
+msgstr "আমার ডেটা ডাউনলোড করুন"
+
+#: ../ui/src/constants/trait-messages.ts:75
+msgid "Downturned eyes"
+msgstr "নিচু-কোণের চোখ"
+
+#: ../../apps/web/src/features/insights/constants/phase-names.ts:11
+msgid "Early before your next period"
+msgstr "পরবর্তী পিরিয়ডের আগে, শুরুর দিকে"
+
+#: ../ui/src/constants/trait-messages.ts:11
+msgid "Energetic"
+msgstr "উদ্যমী"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:55
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:33
+msgid "Enter the name you want people to see"
+msgstr "অন্যদের যে নাম দেখাতে চান তা লিখুন"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:35
+msgid "Everything is kept on this device only. You can take a copy or remove it all."
+msgstr "সবকিছু শুধু এই ডিভাইসেই থাকে। আপনি একটি কপি নিতে পারেন, অথবা সব মুছে ফেলতে পারেন।"
+
+#: ../ui/src/components/avatar-builder.tsx:258
+msgid "Eye colour"
+msgstr "চোখের রং"
+
+#: ../ui/src/components/avatar-builder.tsx:251
+msgid "Eye shape"
+msgstr "চোখের আকৃতি"
+
+#: ../ui/src/components/avatar-builder.tsx:152
+msgid "Eyes"
+msgstr "চোখ"
+
+#: ../ui/src/components/avatar-builder.tsx:151
+msgid "Face"
+msgstr "মুখ"
+
+#: ../ui/src/components/avatar-builder.tsx:229
+msgid "Facial hair"
+msgstr "মুখের লোম"
+
+#: ../ui/src/components/avatar-builder.tsx:241
+msgid "Facial hair colour"
+msgstr "মুখের লোমের রং"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:52
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:98
+msgid "Fairly regular"
+msgstr "মোটামুটি নিয়মিত"
+
+#: ../ui/src/constants/trait-messages.ts:58
+msgid "Feminine"
+msgstr "মেয়েলি"
+
+#: ../../apps/web/src/features/insights/constants/phase-names.ts:10
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:167
+msgid "Fertile days"
+msgstr "উর্বর দিন"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:155
+msgid "Fertile days (estimate)"
+msgstr "উর্বর দিন (অনুমান)"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:265
+msgid "Fertile days are an estimate. They are not a way to prevent pregnancy."
+msgstr "উর্বর দিন একটি অনুমান মাত্র। এটি গর্ভনিরোধের উপায় নয়।"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:50
+msgid "Fertile days are likely {fertile}."
+msgstr "উর্বর দিন সম্ভবত {fertile}।"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:12
+msgid "Fertile, likely"
+msgstr "উর্বর, সম্ভাব্য"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:13
+msgid "Fertile, possible"
+msgstr "উর্বর, হতে পারে"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:149
+msgid "Fine tuning"
+msgstr "সূক্ষ্ম সমন্বয়"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:88
+msgid "first day of a period"
+msgstr "পিরিয়ডের প্রথম দিন"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:144
+#: ../../apps/web/src/components/log-day-sheet.tsx:147
+msgid "Flow"
+msgstr "ফ্লো"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:82
+msgid "Forecast: {confidenceWord}"
+msgstr "পূর্বাভাস: {confidenceWord}"
+
+#: ../ui/src/constants/trait-messages.ts:113
+msgid "Fox"
+msgstr "শেয়াল"
+
+#: ../ui/src/components/avatar-builder.tsx:222
+msgid "Freckles"
+msgstr "তিল-ছিটে"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:45
+msgid "Friend requests"
+msgstr "বন্ধুত্বের অনুরোধ"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:42
+#: ../ui/src/components/friend-strip.tsx:33
+msgid "Friends"
+msgstr "বন্ধুরা"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:80
+msgid "Friends and the people you share with see this. Up to {DISPLAY_NAME_MAX} characters."
+msgstr "বন্ধু এবং যাদের সঙ্গে আপনি শেয়ার করেন তারা এটি দেখতে পায়। সর্বোচ্চ {DISPLAY_NAME_MAX} অক্ষর।"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:56
+msgid "Friends can see my mood"
+msgstr "বন্ধুরা আমার মেজাজ দেখতে পারে"
+
+#: ../ui/src/constants/trait-messages.ts:109
+msgid "Full beard"
+msgstr "পুরো দাড়ি"
+
+#: ../ui/src/constants/trait-messages.ts:108
+msgid "Goatee"
+msgstr "ছাগলদাড়ি"
+
+#: ../ui/src/constants/trait-messages.ts:41
+msgid "Green"
+msgstr "সবুজ"
+
+#: ../ui/src/constants/trait-messages.ts:86
+msgid "Green eyes"
+msgstr "সবুজ চোখ"
+
+#: ../ui/src/constants/trait-messages.ts:38
+msgid "Grey"
+msgstr "ধূসর"
+
+#: ../ui/src/constants/trait-messages.ts:88
+msgid "Grey eyes"
+msgstr "ধূসর চোখ"
+
+#: ../ui/src/components/avatar-builder.tsx:150
+msgid "Hair"
+msgstr "চুল"
+
+#: ../ui/src/components/avatar-builder.tsx:207
+msgid "Hair colour"
+msgstr "চুলের রং"
+
+#: ../ui/src/components/avatar-builder.tsx:200
+msgid "Hair style"
+msgstr "চুলের স্টাইল"
+
+#: ../ui/src/constants/trait-messages.ts:9
+msgid "Happy"
+msgstr "খুশি"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:62
+msgid "Happy House"
+msgstr "Happy House"
+
+#: ../ui/src/constants/trait-messages.ts:85
+msgid "Hazel eyes"
+msgstr "হ্যাজেল চোখ"
+
+#: ../ui/src/constants/trait-messages.ts:28
+msgid "Headscarf"
+msgstr "স্কার্ফ"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:125
+msgid "Heavy"
+msgstr "বেশি"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:17
+msgid "Heavy flow"
+msgstr "বেশি ফ্লো"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:58
+msgid "High: your history is steady."
+msgstr "উচ্চ: আপনার ইতিহাস স্থির।"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:60
+msgid "Hormonal contraception"
+msgstr "হরমোনজনিত গর্ভনিরোধ"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:319
+msgid "Hormonal contraception can change your cycle, so estimates are less certain."
+msgstr "হরমোনজনিত গর্ভনিরোধ চক্র বদলে দিতে পারে, তাই অনুমান কম নিশ্চিত হয়।"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:80
+#: ../../apps/web/src/features/people/components/invite-form.tsx:81
+msgid "How are they related to you"
+msgstr "তিনি আপনার কী হন"
+
+#: ../../apps/web/src/features/today/components/today-screen.tsx:67
+msgid "How do you feel"
+msgstr "আপনার কেমন লাগছে"
+
+#: ../../apps/web/src/features/today/components/today-screen.tsx:72
+msgid "How do you feel today"
+msgstr "আজ আপনার কেমন লাগছে"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:84
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:87
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:88
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:89
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:93
+msgid "How regular is your cycle?"
+msgstr "আপনার চক্র কতটা নিয়মিত?"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:138
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:139
+msgid "How should the app learn?"
+msgstr "অ্যাপ কীভাবে শিখবে?"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:55
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:100
+msgid "I don't know"
+msgstr "আমি জানি না"
+
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:86
+msgid "I track a menstrual cycle"
+msgstr "আমি মাসিক চক্র ট্র্যাক করি"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:98
+msgid "If you accept, you will be able to see:"
+msgstr "গ্রহণ করলে আপনি যা দেখতে পাবেন:"
+
+#: ../../apps/web/src/components/bottom-nav.tsx:35
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:48
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:65
+msgid "Insights"
+msgstr "ইনসাইটস"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:53
+msgid "Insights are for tracking a cycle"
+msgstr "ইনসাইটস চক্র ট্র্যাক করার জন্য"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:51
+msgid "Insights are off"
+msgstr "ইনসাইটস বন্ধ আছে"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:69
+msgid "Insights sections"
+msgstr "ইনসাইটসের বিভাগ"
+
+#: ../../apps/web/src/features/settings/components/install-section.tsx:28
+msgid "Install"
+msgstr "ইনস্টল করুন"
+
+#: ../../apps/web/src/features/settings/components/install-section.tsx:20
+msgid "Install the app"
+msgstr "অ্যাপ ইনস্টল করুন"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:63
+msgid "Invite"
+msgstr "আমন্ত্রণ"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:183
+#: ../../apps/web/src/features/people/components/people-screen.tsx:273
+msgid "Invite someone"
+msgstr "কাউকে আমন্ত্রণ জানান"
+
+#: ../ui/src/constants/trait-messages.ts:13
+msgid "Irritable"
+msgstr "খিটখিটে"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:313
+msgid "It has been a long time since a logged period, so one may have gone unlogged."
+msgstr "শেষ লগ করা পিরিয়ডের পর অনেক সময় কেটে গেছে, তাই হয়তো একটি পিরিয়ড লগ করা হয়নি।"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:106
+msgid "It started another day"
+msgstr "অন্য দিনে শুরু হয়েছিল"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:53
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:99
+msgid "It varies a lot"
+msgstr "অনেক বদলায়"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:258
+msgid "It was due about then and nothing was logged, so the forecast assumes it did."
+msgstr "তখনই হওয়ার কথা ছিল এবং কিছু লগ করা হয়নি, তাই পূর্বাভাসে ধরে নেওয়া হয়েছে যে হয়েছিল।"
+
+#: ../../apps/web/src/features/insights/constants/phase-names.ts:12
+msgid "Just before your next period"
+msgstr "পরবর্তী পিরিয়ডের ঠিক আগে"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:87
+msgid "Keep my data"
+msgstr "আমার ডেটা রাখুন"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:87
+msgid "Keeps this device's version when both have the same day. Nothing is lost."
+msgstr "দুই জায়গায় একই দিনের ডেটা থাকলে এই ডিভাইসেরটি রাখা হয়। কিছুই হারাবে না।"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:54
+msgid "Kind of avatar"
+msgstr "অবতারের ধরন"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:44
+#: ../../apps/web/src/features/settings/components/region-section.tsx:45
+msgid "Language"
+msgstr "ভাষা"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:40
+msgid "Language and calendar"
+msgstr "ভাষা ও ক্যালেন্ডার"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:30
+msgid "Language default"
+msgstr "ভাষার ডিফল্ট"
+
+#: ../ui/src/constants/trait-messages.ts:71
+msgid "Large eyes"
+msgstr "বড় চোখ"
+
+#: ../../apps/web/src/components/update-toast.tsx:38
+msgid "Later"
+msgstr "পরে"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:64
+msgid "Learn from what I log"
+msgstr "আমার লগ থেকে শিখুন"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:146
+msgid "Leave it empty if you do not remember."
+msgstr "মনে না থাকলে ফাঁকা রাখুন।"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:66
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:89
+msgid "Length of each cycle"
+msgstr "প্রতিটি চক্রের দৈর্ঘ্য"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:124
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:125
+msgid "Let colours follow how I feel"
+msgstr "আমার অনুভূতি অনুযায়ী রং বদলাক"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:123
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:62
+msgid "Light"
+msgstr "লাইট"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:15
+msgid "Light flow"
+msgstr "হালকা ফ্লো"
+
+#: ../ui/src/constants/trait-messages.ts:65
+msgid "Light freckles"
+msgstr "হালকা তিল-ছিটে"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:91
+msgid "Light or dark"
+msgstr "লাইট বা ডার্ক"
+
+#: ../ui/src/constants/trait-messages.ts:27
+msgid "Locs"
+msgstr "ডেডলক"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:213
+#: ../../apps/web/src/features/today/components/today-screen.tsx:95
+msgid "Log a day"
+msgstr "একটি দিন লগ করুন"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:115
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:205
+msgid "Log a period"
+msgstr "পিরিয়ড লগ করুন"
+
+#: ../../apps/web/src/features/insights/components/period-length.tsx:32
+msgid "Log the days you bleed and the length of your periods will show here."
+msgstr "যেসব দিন রক্তপাত হয় তা লগ করুন, তাহলে আপনার পিরিয়ডের দৈর্ঘ্য এখানে দেখা যাবে।"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:53
+msgid "Log the start of a few periods and the length of your cycles will be charted here."
+msgstr "কয়েকটি পিরিয়ডের শুরু লগ করুন, তাহলে আপনার চক্রের দৈর্ঘ্য এখানে চার্টে দেখা যাবে।"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:126
+msgid "Log this day"
+msgstr "এই দিনটি লগ করুন"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:68
+msgid "Logged, and my pattern"
+msgstr "লগ করা, এবং আমার প্যাটার্ন"
+
+#: ../ui/src/constants/trait-messages.ts:21
+msgid "Long"
+msgstr "লম্বা"
+
+#: ../ui/src/components/range-stepper.tsx:24
+msgid "Longest"
+msgstr "সবচেয়ে লম্বা"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:108
+#: ../ui/src/components/avatar-builder.tsx:153
+#: ../ui/src/components/avatar-builder.tsx:274
+msgid "Look"
+msgstr "লুক"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:82
+msgid "Looking at your invite…"
+msgstr "আপনার আমন্ত্রণ দেখা হচ্ছে…"
+
+#: ../ui/src/constants/trait-messages.ts:12
+msgid "Low"
+msgstr "মন খারাপ"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:60
+msgid "Low: not much history yet, or it varies a lot."
+msgstr "কম: এখনও খুব বেশি ইতিহাস নেই, অথবা অনেক বদলায়।"
+
+#: ../../apps/web/src/components/bottom-nav.tsx:41
+msgid "Main"
+msgstr "প্রধান"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:120
+msgid "Make a palette from my own colour"
+msgstr "আমার নিজের রং থেকে প্যালেট বানান"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:110
+msgid "Make an invite link"
+msgstr "আমন্ত্রণ লিংক বানান"
+
+#: ../ui/src/constants/trait-messages.ts:66
+msgid "Many freckles"
+msgstr "অনেক তিল-ছিটে"
+
+#: ../ui/src/constants/trait-messages.ts:59
+msgid "Masculine"
+msgstr "পুরুষালি"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:124
+msgid "Medium"
+msgstr "মাঝারি"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:16
+msgid "Medium flow"
+msgstr "মাঝারি ফ্লো"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:59
+msgid "Medium: some history, and some variation."
+msgstr "মাঝারি: কিছুটা ইতিহাস আছে, আর কিছুটা তারতম্য।"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:31
+msgid "Monday"
+msgstr "সোমবার"
+
+#: ../ui/src/constants/trait-messages.ts:77
+msgid "Monolid eyes"
+msgstr "এক-পাতার চোখ"
+
+#: ../../apps/web/src/components/date-selects.tsx:38
+#: ../../apps/web/src/components/date-selects.tsx:39
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:57
+msgid "Month"
+msgstr "মাস"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:88
+#: ../ui/src/components/mood-picker.tsx:39
+msgid "Mood"
+msgstr "মেজাজ"
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:45
+msgid "Mood through your cycle"
+msgstr "চক্র জুড়ে মেজাজ"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:298
+msgid "Mostly based on the numbers you gave, until there is more history."
+msgstr "আরও ইতিহাস না হওয়া পর্যন্ত মূলত আপনার দেওয়া সংখ্যার ওপর ভিত্তি করে।"
+
+#: ../ui/src/constants/trait-messages.ts:107
+msgid "Moustache"
+msgstr "গোঁফ"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:19
+msgid "My fertile days"
+msgstr "আমার উর্বর দিন"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:67
+msgid "My logged mood"
+msgstr "আমার লগ করা মেজাজ"
+
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:69
+msgid "Name"
+msgstr "নাম"
+
+#: ../ui/src/constants/trait-messages.ts:73
+msgid "Narrow eyes"
+msgstr "সরু চোখ"
+
+#: ../ui/src/constants/trait-messages.ts:60
+msgid "Neutral"
+msgstr "নিরপেক্ষ"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:66
+msgid "Never"
+msgstr "কখনও না"
+
+#: ../ui/src/components/stepper.tsx:114
+msgid "Next"
+msgstr "পরবর্তী"
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:125
+msgid "Next month"
+msgstr "পরের মাস"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:156
+msgid "Next period"
+msgstr "পরবর্তী পিরিয়ড"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:121
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:87
+msgid "No bleeding"
+msgstr "রক্তপাত নেই"
+
+#: ../ui/src/constants/trait-messages.ts:105
+msgid "No facial hair"
+msgstr "মুখে লোম নেই"
+
+#: ../ui/src/constants/trait-messages.ts:64
+msgid "No freckles"
+msgstr "তিল-ছিটে নেই"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:47
+msgid "No friends yet. A friend sees your name, your avatar, whether you are online and the mood you logged today. Nothing about your cycle."
+msgstr "এখনও কোনো বন্ধু নেই। বন্ধু আপনার নাম, আপনার অবতার, আপনি অনলাইনে আছেন কি না এবং আজ লগ করা আপনার মেজাজ দেখে। আপনার চক্র সম্পর্কে কিছুই নয়।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:289
+msgid "No period has been logged yet."
+msgstr "এখনও কোনো পিরিয়ড লগ করা হয়নি।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:112
+msgid "No period logged yet"
+msgstr "এখনও কোনো পিরিয়ড লগ করা হয়নি"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:13
+msgid "No period logged yet."
+msgstr "এখনও কোনো পিরিয়ড লগ করা হয়নি।"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:111
+msgid "No problem. We will start from typical figures and learn from what you log. You can enter your own numbers later in Settings."
+msgstr "কোনো সমস্যা নেই। আমরা সাধারণ হিসাব দিয়ে শুরু করব এবং আপনার লগ থেকে শিখব। পরে সেটিংসে নিজের সংখ্যা দিতে পারবেন।"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:112
+msgid "No, I only want to track mood"
+msgstr "না, আমি শুধু মেজাজ ট্র্যাক করতে চাই"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:155
+msgid "None"
+msgstr "কিছু না"
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:100
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:129
+msgid "Not enough logs yet"
+msgstr "এখনও যথেষ্ট লগ নেই"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:120
+msgid "Not now"
+msgstr "এখন নয়"
+
+#: ../../apps/web/src/features/today/components/mood-colour-note.tsx:27
+msgid "Not today"
+msgstr "আজ নয়"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:113
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:220
+msgid "Not yet"
+msgstr "এখনও নয়"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:79
+msgid "Nothing is expected or logged for this day."
+msgstr "এই দিনের জন্য কিছু প্রত্যাশিত বা লগ করা নেই।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:82
+msgid "Nothing is logged for today yet, so the app wears your own palette."
+msgstr "আজকের জন্য এখনও কিছু লগ করা নেই, তাই অ্যাপে আপনার নিজের প্যালেট দেখানো হচ্ছে।"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:36
+msgid "Nothing to show right now."
+msgstr "এখন দেখানোর মতো কিছু নেই।"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:98
+msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
+msgstr "কিছু লগ করা হয়নি, তাই অ্যাপ ধরে নিয়েছে যে হয়েছিল। আসলে কী হয়েছিল তা অ্যাপকে জানান।"
+
+#: ../../apps/web/src/components/update-toast.tsx:38
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:170
+msgid "On this day"
+msgstr "এই দিনে"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:8
+msgid "One tap tells them you could use support today. No reason is given."
+msgstr "একটি ট্যাপে তাঁরা জানতে পারেন আজ আপনার সাহায্য দরকার। কোনো কারণ বলা হয় না।"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:16
+msgid "One word for today: period, before my period, or neither."
+msgstr "আজকের জন্য একটি শব্দ: পিরিয়ড, পিরিয়ডের আগে, বা কিছুই না।"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:95
+msgid "Only you can see your birthday."
+msgstr "আপনার জন্মদিন শুধু আপনিই দেখতে পান।"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:53
+msgid "Open this link and sign in with Google using {email} to accept."
+msgstr "গ্রহণ করতে এই লিঙ্কটি খুলুন এবং {email} দিয়ে Google-এ সাইন ইন করুন।"
+
+#: ../ui/src/constants/trait-messages.ts:117
+msgid "Otter"
+msgstr "ভোঁদড়"
+
+#: ../ui/src/constants/trait-messages.ts:114
+msgid "Owl"
+msgstr "পেঁচা"
+
+#: ../ui/src/constants/trait-messages.ts:116
+msgid "Panda"
+msgstr "পান্ডা"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+msgid "Parent or guardian"
+msgstr "বাবা-মা বা অভিভাবক"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+msgid "Partner"
+msgstr "পার্টনার"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:66
+msgid "Patterns in your cycle and your mood, from what you have logged."
+msgstr "আপনার লগ করা তথ্য থেকে চক্র ও মেজাজের প্যাটার্ন।"
+
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:49
+msgid "Patterns in your cycle and your mood."
+msgstr "আপনার চক্র ও মেজাজের প্যাটার্ন।"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:72
+msgid "Pause"
+msgstr "থামান"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:39
+msgid "Paused"
+msgstr "থামানো আছে"
+
+#: ../../apps/web/src/components/bottom-nav.tsx:36
+#: ../../apps/web/src/features/people/components/people-screen.tsx:136
+msgid "People"
+msgstr "মানুষ"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:197
+msgid "People sharing with you"
+msgstr "যাঁরা আপনার সঙ্গে শেয়ার করছেন"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:154
+msgid "People you share with"
+msgstr "যাঁদের সঙ্গে আপনি শেয়ার করেন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:61
+msgid "Perimenopause"
+msgstr "পেরিমেনোপজ"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:321
+msgid "Perimenopause makes cycles less predictable, so the ranges are wider."
+msgstr "পেরিমেনোপজে চক্র কম অনুমানযোগ্য হয়, তাই সীমা বড় হয়।"
+
+#: ../../apps/web/src/features/insights/constants/phase-names.ts:8
+msgid "Period"
+msgstr "পিরিয়ড"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:155
+msgid "Period (expected)"
+msgstr "পিরিয়ড (প্রত্যাশিত)"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:136
+msgid "Period day"
+msgstr "পিরিয়ডের দিন"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:30
+msgid "Period day {cycleDay}."
+msgstr "পিরিয়ডের {cycleDay}-তম দিন।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:194
+msgid "Period due"
+msgstr "পিরিয়ডের সময় হয়েছে"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:138
+msgid "Period due today"
+msgstr "আজ পিরিয়ডের সময়"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:21
+msgid "Period due."
+msgstr "পিরিয়ডের সময় হয়েছে।"
+
+#: ../../apps/web/src/features/insights/components/period-length.tsx:16
+msgid "Period length"
+msgstr "পিরিয়ডের দৈর্ঘ্য"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:8
+msgid "Period, assumed, not logged"
+msgstr "পিরিয়ড, ধরে নেওয়া, লগ করা নেই"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:11
+msgid "Period, less likely"
+msgstr "পিরিয়ড, কম সম্ভাবনা"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:9
+msgid "Period, likely"
+msgstr "পিরিয়ড, সম্ভাব্য"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:7
+msgid "Period, logged"
+msgstr "পিরিয়ড, লগ করা"
+
+#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:10
+msgid "Period, possible"
+msgstr "পিরিয়ড, হতে পারে"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:76
+#: ../../apps/web/src/components/avatar-picker.tsx:80
+msgid "Pick an animal"
+msgstr "একটি প্রাণী বেছে নিন"
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:50
+msgid "Pick how you feel on Today each day. After a few cycles you will see how your mood moves with your cycle."
+msgstr "প্রতিদিন আজ পাতায় আপনার কেমন লাগছে তা বেছে নিন। কয়েকটি চক্রের পর দেখতে পাবেন আপনার মেজাজ চক্রের সঙ্গে কীভাবে বদলায়।"
+
+#: ../ui/src/constants/trait-messages.ts:25
+msgid "Ponytail"
+msgstr "পনিটেল"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:122
+msgid "Predictions are paused"
+msgstr "পূর্বাভাস থামানো আছে"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:291
+msgid "Predictions are paused while pregnancy mode is on."
+msgstr "গর্ভাবস্থা মোড চালু থাকলে পূর্বাভাস থামানো থাকে।"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:14
+msgid "Predictions are paused."
+msgstr "পূর্বাভাস থামানো আছে।"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:59
+msgid "Pregnant"
+msgstr "গর্ভবতী"
+
+#: ../../apps/web/src/components/avatar-picker.tsx:94
+#: ../ui/src/components/avatar-builder.tsx:172
+msgid "Preview mood"
+msgstr "মেজাজ প্রিভিউ"
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:116
+msgid "Previous month"
+msgstr "আগের মাস"
+
+#: ../ui/src/constants/trait-messages.ts:40
+msgid "Purple"
+msgstr "বেগুনি"
+
+#: ../../apps/web/src/features/today/components/today-screen.tsx:100
+msgid "Read the forecast aloud"
+msgstr "পূর্বাভাস জোরে পড়ে শোনান"
+
+#: ../ui/src/constants/trait-messages.ts:36
+msgid "Red"
+msgstr "লাল"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:154
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:154
+msgid "Reminder"
+msgstr "রিমাইন্ডার"
+
+#. placeholder {0}: friend.identity.displayName
+#: ../../apps/web/src/features/people/components/friends-card.tsx:69
+msgid "Remove {0}"
+msgstr "{0}-কে সরান"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:63
+msgid "Remove a friend"
+msgstr "বন্ধু সরান"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:130
+msgid "Remove this log"
+msgstr "এই লগ সরিয়ে দিন"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:46
+msgid "Request made. Nothing is emailed, so {sentTo} sees it when they next sign in. You can tell them to look."
+msgstr "অনুরোধ করা হয়েছে। কোনো ইমেল যায় না, তাই {sentTo} পরের বার সাইন ইন করলে এটি দেখবেন। আপনি তাঁদের দেখতে বলতে পারেন।"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:77
+msgid "Resume"
+msgstr "আবার চালু করুন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:127
+msgid "Right now"
+msgstr "এখন"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:65
+msgid "Rough guess"
+msgstr "মোটামুটি অনুমান"
+
+#: ../ui/src/constants/trait-messages.ts:70
+msgid "Round eyes"
+msgstr "গোল চোখ"
+
+#: ../ui/src/constants/trait-messages.ts:100
+msgid "Same as hair"
+msgstr "চুলের মতোই"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:32
+msgid "Saturday"
+msgstr "শনিবার"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:186
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:73
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:83
+msgid "Save"
+msgstr "সেভ করুন"
+
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:78
+msgid "Save name"
+msgstr "নাম সেভ করুন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:75
+msgid "Saved. Your forecast has been updated."
+msgstr "সেভ হয়েছে। আপনার পূর্বাভাস আপডেট করা হয়েছে।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:131
+msgid "Saving to your account…"
+msgstr "আপনার অ্যাকাউন্টে সেভ হচ্ছে…"
+
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:58
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:66
+msgid "Select"
+msgstr "নির্বাচন করুন"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:107
+msgid "Select one"
+msgstr "একটি বেছে নিন"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:82
+msgid "Send a request"
+msgstr "অনুরোধ পাঠান"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:38
+msgid "Sent. They will see it today when they open the app."
+msgstr "পাঠানো হয়েছে। তাঁরা আজ অ্যাপ খুললে এটি দেখবেন।"
+
+#: ../../apps/web/src/components/bottom-nav.tsx:37
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
+msgid "Settings"
+msgstr "সেটিংস"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:191
+msgid "Settings sections"
+msgstr "সেটিংসের বিভাগ"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:64
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:58
+msgid "Share it…"
+msgstr "শেয়ার করুন…"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:141
+#: ../../apps/web/src/features/people/components/share-card.tsx:38
+msgid "Sharing"
+msgstr "শেয়ার করা"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:143
+msgid "Sharing needs an account"
+msgstr "শেয়ার করতে অ্যাকাউন্ট লাগে"
+
+#: ../ui/src/constants/trait-messages.ts:19
+msgid "Short"
+msgstr "ছোট"
+
+#: ../ui/src/components/range-stepper.tsx:24
+msgid "Shortest"
+msgstr "সবচেয়ে ছোট"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:62
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:72
+msgid "Show as a table"
+msgstr "টেবিল হিসেবে দেখান"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:107
+msgid "Sign in again first, then try once more. This is asked for before sharing your fertile days."
+msgstr "আগে আবার সাইন ইন করুন, তারপর আরেকবার চেষ্টা করুন। উর্বর দিন শেয়ার করার আগে এটি চাওয়া হয়।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:146
+msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
+msgstr "সঙ্গী বা অভিভাবকের সঙ্গে শেয়ার করতে, বা বন্ধু যোগ করতে সেটিংস থেকে সাইন ইন করুন। প্রত্যেকে কী দেখবে তা আপনি ঠিক করেন, এবং যেকোনো সময় থামাতে পারেন।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:77
+#: ../../apps/web/src/features/settings/components/account-section.tsx:159
+msgid "Sign in with Google"
+msgstr "গুগল দিয়ে সাইন ইন করুন"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:140
+msgid "Sign out"
+msgstr "সাইন আউট করুন"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:53
+msgid "Sign-in is not available right now. Nothing is wrong with your data."
+msgstr "এখন সাইন ইন করা যাচ্ছে না। আপনার ডেটার কোনো সমস্যা হয়নি।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:65
+msgid "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
+msgstr "অ্যাপের এই কপিতে সাইন ইন এখনও সেট আপ করা হয়নি। সাইন ইন ছাড়াই সব চলে, আর আপনার ডেটা এই ডিভাইসেই থাকে।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:73
+msgid "Signed in as {email}."
+msgstr "{email} হিসেবে সাইন ইন করা আছে।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:146
+msgid "Signing in is optional. It saves your data to your account, so another device can show the same. Without it, everything stays on this device."
+msgstr "সাইন ইন করা ঐচ্ছিক। এতে আপনার ডেটা অ্যাকাউন্টে সেভ হয়, তাই অন্য ডিভাইসেও একই দেখা যায়। সাইন ইন না করলে সবকিছু এই ডিভাইসেই থাকে।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:157
+msgid "Signing in…"
+msgstr "সাইন ইন হচ্ছে…"
+
+#: ../ui/src/components/avatar-builder.tsx:216
+msgid "Skin tone"
+msgstr "ত্বকের রং"
+
+#: ../ui/src/constants/trait-messages.ts:45
+msgid "Skin tone 1, lightest"
+msgstr "ত্বকের রং 1, সবচেয়ে হালকা"
+
+#: ../ui/src/constants/trait-messages.ts:54
+msgid "Skin tone 10, deepest"
+msgstr "ত্বকের রং 10, সবচেয়ে গাঢ়"
+
+#: ../ui/src/constants/trait-messages.ts:46
+msgid "Skin tone 2"
+msgstr "ত্বকের রং 2"
+
+#: ../ui/src/constants/trait-messages.ts:47
+msgid "Skin tone 3"
+msgstr "ত্বকের রং 3"
+
+#: ../ui/src/constants/trait-messages.ts:48
+msgid "Skin tone 4"
+msgstr "ত্বকের রং 4"
+
+#: ../ui/src/constants/trait-messages.ts:49
+msgid "Skin tone 5"
+msgstr "ত্বকের রং 5"
+
+#: ../ui/src/constants/trait-messages.ts:50
+msgid "Skin tone 6"
+msgstr "ত্বকের রং 6"
+
+#: ../ui/src/constants/trait-messages.ts:51
+msgid "Skin tone 7"
+msgstr "ত্বকের রং 7"
+
+#: ../ui/src/constants/trait-messages.ts:52
+msgid "Skin tone 8"
+msgstr "ত্বকের রং 8"
+
+#: ../ui/src/constants/trait-messages.ts:53
+msgid "Skin tone 9"
+msgstr "ত্বকের রং 9"
+
+#: ../../apps/web/src/components/app-shell.tsx:24
+msgid "Skip to the content"
+msgstr "মূল বিষয়বস্তুতে যান"
+
+#: ../ui/src/constants/trait-messages.ts:76
+msgid "Sleepy eyes"
+msgstr "ঘুমন্ত চোখ"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:123
+msgid "Some changes could not be saved to your account. They are still on this device."
+msgstr "কিছু পরিবর্তন আপনার অ্যাকাউন্টে সেভ করা যায়নি। সেগুলো এখনও এই ডিভাইসে আছে।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:108
+msgid "Some of what you ticked needs another switch first."
+msgstr "আপনি যা বেছেছেন তার কিছুর জন্য আগে আরেকটি সুইচ দরকার।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:201
+#: ../../apps/web/src/features/people/components/people-screen.tsx:219
+msgid "Someone"
+msgstr "কেউ একজন"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:61
+msgid "Someone would like to share part of their cycle with you."
+msgstr "কেউ নিজের চক্রের কিছু অংশ আপনার সঙ্গে শেয়ার করতে চান।"
+
+#: ../../apps/web/src/features/calendar/components/month-grid.tsx:138
+msgid "something logged"
+msgstr "কিছু লগ করা হয়েছে"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:122
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:14
+msgid "Spotting"
+msgstr "স্পটিং"
+
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:70
+msgid "Started"
+msgstr "শুরু হয়েছে"
+
+#. placeholder {0}: day(l.start)
+#: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:95
+msgid "Started {0}"
+msgstr "{0} তারিখে শুরু হয়েছে"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:63
+msgid "Steady"
+msgstr "স্থির"
+
+#. placeholder {0}: index + 1
+#. placeholder {1}: steps.length
+#: ../ui/src/components/stepper.tsx:75
+msgid "Step {0} of {1}"
+msgstr "ধাপ {0}, মোট {1}"
+
+#: ../../apps/web/src/features/onboarding/components/onboarding-flow.tsx:41
+msgid "Step 1 of 2"
+msgstr "ধাপ 1 / 2"
+
+#: ../../apps/web/src/features/onboarding/components/onboarding-flow.tsx:41
+msgid "Step 2 of 2"
+msgstr "ধাপ 2 / 2"
+
+#: ../ui/src/components/stepper.tsx:60
+msgid "Steps"
+msgstr "ধাপ"
+
+#: ../../apps/web/src/features/today/components/today-screen.tsx:100
+msgid "Stop reading"
+msgstr "পড়া বন্ধ করুন"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:45
+msgid "Stop seeing"
+msgstr "দেখা বন্ধ করুন"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:42
+msgid "Stop seeing {name}'s cycle"
+msgstr "{name}-এর চক্র দেখা বন্ধ করুন"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:81
+msgid "Stop sharing"
+msgstr "শেয়ার করা বন্ধ করুন"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:40
+msgid "Stopped"
+msgstr "বন্ধ করা হয়েছে"
+
+#: ../ui/src/constants/trait-messages.ts:92
+msgid "Straight brows"
+msgstr "সোজা ভুরু"
+
+#: ../ui/src/constants/trait-messages.ts:106
+msgid "Stubble"
+msgstr "খোঁচা খোঁচা দাড়ি"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:33
+msgid "Sunday"
+msgstr "রবিবার"
+
+#: ../ui/src/components/avatar-builder.tsx:163
+msgid "Surprise me"
+msgstr "আমাকে চমকে দিন"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:61
+#: ../../apps/web/src/features/settings/components/region-section.tsx:49
+msgid "System"
+msgstr "সিস্টেম"
+
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:94
+msgid "Take back"
+msgstr "ফিরিয়ে নিন"
+
+#. placeholder {0}: request.email
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:91
+msgid "Take back the request to {0}"
+msgstr "{0}-কে পাঠানো অনুরোধ ফিরিয়ে নিন"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:53
+msgid "Take it back"
+msgstr "এটি ফিরিয়ে নিন"
+
+#: ../../apps/web/src/features/settings/components/install-section.tsx:34
+msgid "Tap the Share button in Safari."
+msgstr "সাফারিতে শেয়ার বোতামে ট্যাপ করুন।"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:57
+msgid "Tell {count} people"
+msgstr "{count} জনকে জানান"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:57
+msgid "Tell 1 person"
+msgstr "১ জনকে জানান"
+
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:40
+msgid "Tell the people who have this on that you could use some support today. They are not told why."
+msgstr "যাঁরা এটি চালু রেখেছেন তাঁদের জানান যে আজ আপনার কিছু সহায়তা দরকার। কারণ বলা হয় না।"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:74
+msgid "Tell us about your cycle in your own words. The app learns from what you log, so these only need to be a rough guide."
+msgstr "নিজের মতো করে আপনার চক্র সম্পর্কে বলুন। অ্যাপ আপনার লগ থেকে শেখে, তাই এগুলো শুধু মোটামুটি ধারণা হলেই চলে।"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:92
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:59
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:52
+msgid "That date has not happened yet"
+msgstr "সেই তারিখ এখনও আসেনি"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:46
+#: ../../apps/web/src/features/people/components/people-screen.tsx:109
+#: ../../apps/web/src/features/people/components/people-screen.tsx:119
+#: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
+msgid "That did not go through. Check your connection and try again."
+msgstr "এটি হয়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:113
+msgid "That did not go through. Try again."
+msgstr "এটি হয়নি। আবার চেষ্টা করুন।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:87
+#: ../../apps/web/src/features/people/components/people-screen.tsx:110
+#: ../../apps/web/src/features/settings/components/account-section.tsx:54
+msgid "That did not work. Try again."
+msgstr "কাজ হয়নি। আবার চেষ্টা করুন।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:115
+msgid "That is your own address."
+msgstr "এটি আপনার নিজের ঠিকানা।"
+
+#: ../../apps/web/src/components/not-found.tsx:11
+msgid "That page is not here"
+msgstr "এই পাতাটি এখানে নেই"
+
+#: ../../apps/web/src/components/not-found.tsx:14
+msgid "The address may be old, or mistyped."
+msgstr "ঠিকানাটি পুরোনো হতে পারে, অথবা ভুল লেখা হয়েছে।"
+
+#: ../../apps/web/src/components/update-toast.tsx:28
+msgid "The app is saved on this device and works without a connection."
+msgstr "অ্যাপটি এই ডিভাইসে সেভ করা আছে এবং ইন্টারনেট ছাড়াই চলে।"
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:81
+msgid "The calendar is for tracking a cycle"
+msgstr "ক্যালেন্ডার চক্র ট্র্যাক করার জন্য"
+
+#: ../../apps/web/src/features/today/components/mood-colour-note.tsx:23
+msgid "The colours follow how you feel."
+msgstr "রং আপনার অনুভূতি অনুসরণ করে।"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:177
+msgid "The days in between are filled in with the same flow, and so are any gaps up to a week to the days you logged before."
+msgstr "মাঝের দিনগুলো একই ফ্লো দিয়ে ভরা হয়, আর আগে লগ করা দিনগুলোর সঙ্গে এক সপ্তাহ পর্যন্ত ফাঁকও তাই।"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:12
+msgid "The days of your next periods, as dates. Never what you log."
+msgstr "আপনার পরের পিরিয়ডগুলোর দিন, তারিখ হিসেবে। আপনি যা লগ করেন তা কখনোই নয়।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:74
+msgid "The discreet look is on, so the app stays grey."
+msgstr "গোপন লুক চালু আছে, তাই অ্যাপ ধূসর থাকে।"
+
+#. placeholder {0}: date(next.median)
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:246
+msgid "The expected start is {0}. The range is where it could fall."
+msgstr "প্রত্যাশিত শুরু {0}। সীমাটি দেখায় কোন সময়ের মধ্যে হতে পারে।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:328
+msgid "The fertile window is hidden because the estimate is not certain enough."
+msgstr "উর্বর সময় লুকানো আছে, কারণ অনুমানটি যথেষ্ট নিশ্চিত নয়।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:330
+msgid "The fertile window is shown with low certainty."
+msgstr "উর্বর সময় কম নিশ্চয়তার সঙ্গে দেখানো হচ্ছে।"
+
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:70
+msgid "The name people you share with will see."
+msgstr "যাদের সঙ্গে আপনি শেয়ার করেন তারা যে নাম দেখবে।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:137
+msgid "The people you share with, and the friends you choose."
+msgstr "যাঁদের সঙ্গে আপনি শেয়ার করেন, আর আপনার বেছে নেওয়া বন্ধুরা।"
+
+#: ../../apps/web/src/features/settings/components/region-section.tsx:56
+#: ../../apps/web/src/features/settings/components/region-section.tsx:57
+msgid "The week starts on"
+msgstr "সপ্তাহ শুরু হয়"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:87
+msgid "Their cycles vary too much to say when their fertile days are."
+msgstr "তাঁর চক্র এত বদলায় যে উর্বর দিন বলা সম্ভব নয়।"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:90
+msgid "Their fertile days are likely {days}."
+msgstr "তাঁর উর্বর দিন সম্ভবত {days}।"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:74
+#: ../../apps/web/src/features/people/components/invite-form.tsx:65
+msgid "Their Google email address"
+msgstr "তাঁদের Google ইমেল ঠিকানা"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:102
+msgid "their name and avatar"
+msgstr "তাঁর নাম ও অবতার"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:75
+msgid "Their next period is likely {likely}."
+msgstr "তাঁর পরের পিরিয়ড সম্ভবত {likely}।"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:81
+msgid "Their period is a few days away."
+msgstr "তাঁর পিরিয়ড কয়েক দিনের মধ্যে আসছে।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:109
+msgid "They can pause or stop this at any time, and so can you."
+msgstr "তাঁরা যেকোনো সময় এটি থামাতে বা বন্ধ করতে পারেন, আপনিও পারেন।"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:95
+msgid "They could use some support today."
+msgstr "আজ তাঁর একটু সাহায্য দরকার হতে পারে।"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:41
+msgid "They left"
+msgstr "তাঁরা ছেড়ে গেছেন"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:29
+msgid "They need a Google account. Ask them to open the link and sign in with Google using {email}."
+msgstr "তাঁদের একটি Google অ্যাকাউন্ট লাগবে। তাঁদের লিঙ্কটি খুলে {email} দিয়ে Google-এ সাইন ইন করতে বলুন।"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:75
+msgid "They will see your name, your avatar and your address, and can accept, decline or block."
+msgstr "তাঁরা আপনার নাম, আপনার অবতার ও আপনার ঠিকানা দেখবেন, এবং গ্রহণ, প্রত্যাখ্যান বা ব্লক করতে পারবেন।"
+
+#: ../ui/src/constants/trait-messages.ts:94
+msgid "Thick brows"
+msgstr "মোটা ভুরু"
+
+#: ../ui/src/constants/trait-messages.ts:95
+msgid "Thin brows"
+msgstr "পাতলা ভুরু"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:120
+msgid "This day has not happened yet, so it cannot be logged."
+msgstr "এই দিনটি এখনও আসেনি, তাই লগ করা যাবে না।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:42
+msgid "This invite could not be found. Ask for a new one."
+msgstr "এই আমন্ত্রণ খুঁজে পাওয়া যায়নি। নতুন আমন্ত্রণ চান।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:44
+msgid "This invite has already been used."
+msgstr "এই আমন্ত্রণ আগেই ব্যবহার হয়ে গেছে।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:45
+msgid "This invite has run out. Ask for a new one."
+msgstr "এই আমন্ত্রণের মেয়াদ শেষ। নতুন আমন্ত্রণ চান।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:43
+msgid "This invite is for a different Google account, or it no longer exists. Sign in with the address it was made for."
+msgstr "এই আমন্ত্রণ অন্য একটি Google অ্যাকাউন্টের জন্য, অথবা এটি আর নেই। যে ঠিকানার জন্য এটি বানানো হয়েছিল সেটি দিয়ে সাইন ইন করুন।"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:116
+msgid "This is your choice. You can change it later in Settings."
+msgstr "এটি আপনার পছন্দ। পরে সেটিংসে বদলাতে পারবেন।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:66
+msgid "This link is not an invite. Ask for a new one."
+msgstr "এই লিংকটি আমন্ত্রণ নয়। নতুন আমন্ত্রণ চান।"
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:140
+msgid "This only describes what you logged. It is never shown to the people you share with."
+msgstr "এটি শুধু আপনার লগ করা তথ্য বর্ণনা করে। যাদের সঙ্গে আপনি শেয়ার করেন তাদের কাছে এটি কখনও দেখানো হয় না।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:94
+msgid "This removes what is on this device and uses your account's data."
+msgstr "এতে এই ডিভাইসের ডেটা সরে যায় এবং আপনার অ্যাকাউন্টের ডেটা ব্যবহার হয়।"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:70
+msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
+msgstr "এতে আপনার প্রোফাইল, চক্র, লগ করা প্রতিটি দিন এবং সেটিংস এই ডিভাইস থেকে মুছে যাবে। এটি ফেরানো যাবে না, তাই কপি চাইলে আগে ডাউনলোড করে নিন।"
+
+#: ../../apps/web/src/features/calendar/components/month-grid.tsx:139
+msgid "today"
+msgstr "আজ"
+
+#: ../../apps/web/src/components/bottom-nav.tsx:33
+#: ../../apps/web/src/features/today/components/today-screen.tsx:63
+msgid "Today"
+msgstr "আজ"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:82
+msgid "Today they are between periods."
+msgstr "আজ তিনি দুই পিরিয়ডের মাঝখানে।"
+
+#: ../../apps/web/src/features/people/utils/view-lines.ts:80
+msgid "Today they are on their period."
+msgstr "আজ তাঁর পিরিয়ড চলছে।"
+
+#: ../../apps/web/src/features/people/components/add-friend-form.tsx:32
+#: ../../apps/web/src/features/people/components/invite-form.tsx:52
+#: ../../apps/web/src/features/people/components/people-screen.tsx:105
+#: ../../apps/web/src/features/people/components/people-screen.tsx:114
+msgid "Type the full address of their Google account."
+msgstr "তাঁদের Google অ্যাকাউন্টের পুরো ঠিকানা লিখুন।"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:58
+msgid "Typical"
+msgstr "সাধারণ"
+
+#: ../../apps/web/src/components/update-toast.tsx:34
+msgid "Update now"
+msgstr "এখনই আপডেট করুন"
+
+#: ../ui/src/constants/trait-messages.ts:74
+msgid "Upturned eyes"
+msgstr "উপরমুখী চোখ"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:91
+msgid "Use another Google account"
+msgstr "অন্য Google অ্যাকাউন্ট ব্যবহার করুন"
+
+#: ../../apps/web/src/features/today/components/mood-colour-note.tsx:27
+msgid "Use mood colours"
+msgstr "মেজাজের রং ব্যবহার করুন"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:112
+msgid "Use my account's data"
+msgstr "আমার অ্যাকাউন্টের ডেটা ব্যবহার করুন"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:65
+msgid "Use only my numbers"
+msgstr "শুধু আমার সংখ্যা ব্যবহার করুন"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:66
+msgid "Use the exact address of the account they sign in with. The invite only opens for that account."
+msgstr "তাঁরা যে অ্যাকাউন্ট দিয়ে সাইন ইন করেন তার ঠিক সেই ঠিকানা ব্যবহার করুন। আমন্ত্রণ শুধু সেই অ্যাকাউন্টের জন্যই খোলে।"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:160
+msgid "Use the typical number"
+msgstr "সাধারণ সংখ্যা ব্যবহার করুন"
+
+#: ../ui/src/components/range-stepper.tsx:24
+msgid "Usual"
+msgstr "স্বাভাবিক"
+
+#. placeholder {0}: forecast.period.expectedDays
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:269
+msgid "Usually {0} days of bleeding."
+msgstr "সাধারণত {0} দিন রক্তপাত হয়।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:64
+msgid "Varies"
+msgstr "বদলায়"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:54
+msgid "Very irregular"
+msgstr "খুবই অনিয়মিত"
+
+#. placeholder {0}: request.email
+#: ../../apps/web/src/features/people/components/friend-requests-card.tsx:86
+msgid "Waiting for {0}"
+msgstr "{0}-এর উত্তরের অপেক্ষায়"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:119
+msgid "Waiting for a connection to start saving to your account. Nothing is lost."
+msgstr "আপনার অ্যাকাউন্টে সেভ শুরু করতে ইন্টারনেট সংযোগের অপেক্ষা চলছে। কিছুই হারাবে না।"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:37
+msgid "Waiting for them to accept"
+msgstr "তাঁদের গ্রহণ করার অপেক্ষায়"
+
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:52
+msgid "We ask once, to make sure the app is right for you."
+msgstr "অ্যাপটি আপনার জন্য ঠিক কিনা নিশ্চিত করতে আমরা একবারই জিজ্ঞাসা করি।"
+
+#: ../../apps/web/src/features/onboarding/components/age-blocked.tsx:14
+msgid "We cannot offer this app to you yet"
+msgstr "এই অ্যাপ এখনও আপনাকে দিতে পারছি না"
+
+#: ../../apps/web/src/features/people/components/share-card.tsx:52
+msgid "What {name} can see"
+msgstr "{name} কী দেখতে পারেন"
+
+#: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:58
+msgid "What each colour means"
+msgstr "প্রতিটি রঙের মানে কী"
+
+#: ../../apps/web/src/features/people/components/friends-card.tsx:54
+msgid "What friends see"
+msgstr "বন্ধুরা কী দেখে"
+
+#: ../../apps/web/src/features/calendar/components/legend.tsx:15
+msgid "What the days mean"
+msgstr "দিনগুলোর মানে কী"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:88
+msgid "What they can see"
+msgstr "তাঁরা কী দেখতে পারেন"
+
+#: ../../apps/web/src/features/people/components/invite-form.tsx:73
+msgid "What you call them"
+msgstr "আপনি তাঁদের কী বলে ডাকেন"
+
+#: ../../apps/web/src/components/log-day-sheet.tsx:164
+msgid "When did this period start?"
+msgstr "এই পিরিয়ড কবে শুরু হয়েছিল?"
+
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:137
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:141
+msgid "When did your last period start?"
+msgstr "আপনার শেষ পিরিয়ড কবে শুরু হয়েছিল?"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:11
+msgid "When my period is likely"
+msgstr "আমার পিরিয়ড কখন হতে পারে"
+
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:49
+msgid "When were you born?"
+msgstr "আপনার জন্ম কবে?"
+
+#: ../../apps/web/src/features/people/constants/scope-names.ts:15
+msgid "Where I am in my cycle"
+msgstr "আমি আমার চক্রের কোথায় আছি"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:131
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:132
+msgid "Which of these fits you now?"
+msgstr "এখন এর মধ্যে কোনটি আপনার জন্য প্রযোজ্য?"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:137
+msgid "Why this colour?"
+msgstr "এই রং কেন?"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:235
+msgid "Why this?"
+msgstr "এটি কেন?"
+
+#: ../../apps/web/src/components/date-selects.tsx:46
+#: ../../apps/web/src/components/date-selects.tsx:47
+#: ../../apps/web/src/features/onboarding/components/age-gate.tsx:65
+msgid "Year"
+msgstr "বছর"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:84
+msgid "Yes, delete everything"
+msgstr "হ্যাঁ, সব মুছে ফেলুন"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:111
+msgid "Yes, I track a cycle"
+msgstr "হ্যাঁ, আমি চক্র ট্র্যাক করি"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:217
+msgid "Yes, it started"
+msgstr "হ্যাঁ, শুরু হয়েছে"
+
+#: ../../apps/web/src/features/calendar/components/day-sheet.tsx:103
+msgid "Yes, it started that day"
+msgstr "হ্যাঁ, সেই দিনই শুরু হয়েছিল"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:104
+msgid "Yes, replace this device's data"
+msgstr "হ্যাঁ, এই ডিভাইসের ডেটা বদলে দিন"
+
+#: ../../apps/web/src/features/settings/components/profile-section.tsx:51
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:77
+msgid "You"
+msgstr "আপনি"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:118
+msgid "You already asked this person. They have not answered yet."
+msgstr "আপনি এই ব্যক্তিকে আগেই জিজ্ঞাসা করেছেন। তিনি এখনও উত্তর দেননি।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:171
+msgid "You are not sharing with anyone yet."
+msgstr "আপনি এখনও কারও সঙ্গে শেয়ার করছেন না।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:127
+msgid "You are offline. Changes stay on this device and are sent when you are back."
+msgstr "আপনি অফলাইন আছেন। পরিবর্তনগুলো এই ডিভাইসে থাকবে এবং ফিরে এলে পাঠানো হবে।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:52
+#: ../../apps/web/src/features/settings/components/account-section.tsx:164
+msgid "You are offline. Connect to the internet to sign in."
+msgstr "আপনি অফলাইন আছেন। সাইন ইন করতে ইন্টারনেটে সংযুক্ত হন।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:73
+msgid "You are signed in."
+msgstr "আপনি সাইন ইন করা আছেন।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:116
+msgid "You can have up to 20 friends. Remove one to add another."
+msgstr "আপনার সর্বোচ্চ ২০ জন বন্ধু থাকতে পারে। নতুন যোগ করতে একজনকে সরান।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:106
+msgid "You can share with up to five people at a time. Stop one to invite another."
+msgstr "একসঙ্গে সর্বোচ্চ পাঁচজনের সঙ্গে শেয়ার করা যায়। নতুন আমন্ত্রণ জানাতে একজনকে থামান।"
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:84
+#: ../../apps/web/src/features/insights/components/insights-screen.tsx:56
+msgid "You can turn cycle tracking on in Settings whenever you like."
+msgstr "যখন খুশি সেটিংসে চক্র ট্র্যাকিং চালু করতে পারবেন।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:75
+msgid "You chose Not today, so the app wears your own palette until tomorrow."
+msgstr "আপনি আজ নয় বেছে নিয়েছেন, তাই কাল পর্যন্ত অ্যাপে আপনার নিজের প্যালেট থাকবে।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:117
+msgid "You have 10 requests waiting. Take one back to send another."
+msgstr "আপনার ১০টি অনুরোধ অপেক্ষায় আছে। নতুন পাঠাতে একটি ফিরিয়ে নিন।"
+
+#. placeholder {0}: loggedToday ? i18n._(MOOD_NAMES[loggedToday]) : ""
+#. placeholder {1}: paletteName(decision.themeId)
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:77
+msgid "You logged {0} today, so the app is in {1}."
+msgstr "আপনি আজ {0} লগ করেছেন, তাই অ্যাপ এখন {1}-এ আছে।"
+
+#: ../../apps/web/src/features/people/components/join-screen.tsx:71
+msgid "You need a Google account to accept. Sign in with the address this invite was sent to. Nothing is shared with you until you accept."
+msgstr "গ্রহণ করতে আপনার একটি Google অ্যাকাউন্ট লাগবে। যে ঠিকানায় এই আমন্ত্রণ পাঠানো হয়েছে সেটি দিয়ে সাইন ইন করুন। আপনি গ্রহণ না করা পর্যন্ত আপনার সঙ্গে কিছুই শেয়ার করা হয় না।"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:101
+msgid "You said you do not know, so the app starts from typical figures and learns from what you log. Go back to enter your own."
+msgstr "আপনি বলেছেন জানেন না, তাই অ্যাপ সাধারণ হিসাব দিয়ে শুরু করে আপনার লগ থেকে শেখে। নিজের সংখ্যা দিতে চাইলে পেছনে যান।"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:77
+msgid "You will be signed out, and your account keeps its copy. Sign in again to get it back."
+msgstr "আপনি সাইন আউট হয়ে যাবেন, আর আপনার অ্যাকাউন্টে কপিটি থেকে যাবে। ফিরে পেতে আবার সাইন ইন করুন।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:78
+msgid "Your account already has data, and so does this device. How do you want to bring them together?"
+msgstr "আপনার অ্যাকাউন্টে ইতিমধ্যে ডেটা আছে, এই ডিভাইসেও আছে। এগুলো কীভাবে একসঙ্গে করতে চান?"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:91
+msgid "Your birthday"
+msgstr "আপনার জন্মদিন"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:51
+msgid "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
+msgstr "আপনার ব্রাউজার সাইন-ইন উইন্ডো আটকে দিয়েছে। এই সাইটের জন্য পপ-আপ অনুমতি দিয়ে আবার চেষ্টা করুন।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:108
+msgid "Your colour"
+msgstr "আপনার রং"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:72
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:71
+msgid "Your cycle"
+msgstr "আপনার চক্র"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:315
+msgid "Your cycle length varies, so the ranges are wider."
+msgstr "আপনার চক্রের দৈর্ঘ্য বদলায়, তাই সীমা বড় হয়।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:106
+msgid "Your cycle today"
+msgstr "আজ আপনার চক্র"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:317
+msgid "Your cycles are very irregular, so only ranges are shown."
+msgstr "আপনার চক্র খুবই অনিয়মিত, তাই শুধু সীমা দেখানো হচ্ছে।"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:26
+msgid "Your data"
+msgstr "আপনার ডেটা"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:30
+msgid "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
+msgstr "আপনার ডেটা এই ডিভাইসে এবং আপনার অ্যাকাউন্টে আছে। আপনি একটি কপি নিতে পারেন, অথবা এই ডিভাইসের ডেটা সরিয়ে দিতে পারেন। আপনার অ্যাকাউন্টে নিজস্ব কপি থেকে যায়।"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:133
+msgid "Your data is saved to your account and kept in step across your devices."
+msgstr "আপনার ডেটা অ্যাকাউন্টে সেভ হয় এবং সব ডিভাইসে একই রাখা হয়।"
+
+#: ../../apps/web/src/features/people/components/invite-link-card.tsx:26
+msgid "Your invite is ready. It only opens for {email}, and it is good for 7 days."
+msgstr "আপনার আমন্ত্রণ তৈরি। এটি শুধু {email}-এর জন্য খোলে, আর ৭ দিন পর্যন্ত চলবে।"
+
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:77
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
+msgid "Your logged and expected days, month by month."
+msgstr "মাসের পর মাস আপনার লগ করা ও প্রত্যাশিত দিন।"
+
+#: ../../apps/web/src/features/onboarding/components/profile-step.tsx:79
+msgid "Your name"
+msgstr "আপনার নাম"
+
+#: ../../apps/web/src/features/settings/components/cycle-section.tsx:97
+#: ../../apps/web/src/features/setup/components/cycle-setup.tsx:107
+msgid "Your numbers"
+msgstr "আপনার সংখ্যা"
+
+#: ../../apps/web/src/features/today/components/mood-colour-note.tsx:21
+msgid "Your own colours are on until tomorrow."
+msgstr "কাল পর্যন্ত আপনার নিজের রং চালু আছে।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:81
+msgid "Your own logs from {evidenceCycles} earlier cycles point to this colour for this part of your cycle."
+msgstr "আগের {evidenceCycles} টি চক্রে আপনার নিজের লগ চক্রের এই অংশের জন্য এই রংটি নির্দেশ করে।"
+
+#: ../../apps/web/src/features/settings/components/appearance-section.tsx:80
+msgid "Your own logs point to this colour for this part of your cycle."
+msgstr "আপনার নিজের লগ চক্রের এই অংশের জন্য এই রংটি নির্দেশ করে।"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:31
+msgid "Your period is due today."
+msgstr "আজ আপনার পিরিয়ডের সময়।"
+
+#: ../../apps/web/src/features/today/utils/forecast-sentences.ts:38
+msgid "Your period is expected {expected}."
+msgstr "আপনার পিরিয়ড {expected} নাগাদ প্রত্যাশিত।"
+
+#: ../../apps/web/src/features/today/components/forecast-overview.tsx:305
+msgid "Your period is later than expected, so the fertile window is hidden."
+msgstr "আপনার পিরিয়ড প্রত্যাশার চেয়ে দেরি হচ্ছে, তাই উর্বর সময় লুকানো আছে।"
+
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:189
+msgid "Your profile, your cycle, how the app looks and your data."
+msgstr "আপনার প্রোফাইল, চক্র, অ্যাপের চেহারা এবং আপনার ডেটা।"

@@ -4,7 +4,7 @@ import { defineConfig } from "@lingui/cli";
 // "released" (see src/locales.ts); the catalogue can exist earlier as work in progress.
 export default defineConfig({
   sourceLocale: "en",
-  locales: ["en", "pseudo-LOCALE"],
+  locales: ["en", "hi", "bn", "es", "pseudo-LOCALE"],
   pseudoLocale: "pseudo-LOCALE",
   fallbackLocales: { default: "en" },
   catalogs: [
