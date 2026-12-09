@@ -17,6 +17,8 @@ export interface MoodLog {
   emotions?: readonly EmotionTag[];
   /** 1 (low) to 5 (high). */
   energy?: number;
+  /** When she last changed this log, in milliseconds on her device's clock. The later change wins between devices. */
+  updatedAt?: number;
 }
 
 /** What `buildMoodProfile` learned for one phase bucket. */
