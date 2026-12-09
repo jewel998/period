@@ -175,6 +175,30 @@ describe("the owner sync", () => {
     expect(store.serverDoc(monthDoc(UID, "2026-12").path)?.rev).toBe(1);
   });
 
+  it("says so when the account holds her profile and the device cannot use it, and does not treat the account as empty", async () => {
+    const local = fakeLocal();
+    const { store, sync, states } = setup(local);
+    store.writeFromElsewhere([
+      { path: profileDoc(UID).path, data: { v: 1, rev: increment(1), displayName: 3 } },
+      { path: manifestPath(UID), data: { v: 1, rev: { profile: increment(1) } } },
+    ]);
+    await sync.start();
+    await settle();
+
+    expect(states).toEqual(["restoring", "syncing", "unreadable"]);
+  });
+
+  it("looks at the account again when the device had settled with it but now holds nothing", async () => {
+    const local = fakeLocal();
+    const { store, sync, states } = setup(local, true);
+    store.writeFromElsewhere(otherDevice("2026-12", { "08": { flow: "heavy" } }));
+    await sync.start();
+    await settle();
+
+    expect(states[0]).toBe("restoring");
+    expect(local.get().days.map((d) => d.date)).toEqual(["2026-12-08"]);
+  });
+
   it("meets the account first when the device may hold changes it never sent, so both sides keep everything", async () => {
     // Two devices were offline with different days. This one starts again with its day not sent.
     const local = fakeLocal({ days: [{ date: "2026-12-01", flow: "light" }] });

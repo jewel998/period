@@ -212,13 +212,14 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
   }
 
   /** Reads every wanted document the account has, and applies it. */
-  async function pullAll(mode: ApplyMode) {
+  async function pullAll(mode: ApplyMode): Promise<Record<string, unknown>> {
     const manifest = await store.read(manifestPath(uid), "server");
     const counters = isRecord(manifest?.rev) ? manifest.rev : {};
     for (const doc of wantedDocs()) {
       if (!(doc.key in counters)) continue;
       take(doc, await store.read(doc.path, "server"), mode);
     }
+    return counters;
   }
 
   /** Ends the watching and writing of an earlier start, so a second start never doubles them. */
@@ -235,8 +236,9 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
 
   /** Takes the account's data for a device that has nothing logged, then goes on as normal. */
   async function adoptAccount(): Promise<boolean> {
+    let counters: Record<string, unknown>;
     try {
-      await pullAll("replace");
+      counters = await pullAll("replace");
     } catch (error) {
       ports.onError(error);
       onState("offline");
@@ -244,6 +246,9 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
     }
     begin();
     ports.markSettled();
+    // The account says it holds her profile, and nothing usable came out of it. She is told, instead of being sent
+    // through the setup as if the account were empty.
+    if ("profile" in counters && local.snapshot().profile === null) onState("unreadable");
     return true;
   }
 
@@ -259,7 +264,9 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
   return {
     async start() {
       teardown();
-      if (ports.wasSettled()) {
+      // A device that has settled before, but holds nothing now, is a new device as far as her data goes: its storage
+      // was cleared or lost. It looks at the account again before it does anything else.
+      if (ports.wasSettled() && hasLocalData(local.snapshot())) {
         if (!ports.isDirty()) {
           begin();
           return;
