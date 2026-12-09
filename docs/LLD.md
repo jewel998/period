@@ -995,12 +995,16 @@ Rules in priority order, first match wins:
 | 5   | `adaptive` is `logged+predicted` and the prediction has medium or high confidence | `moodMap[predicted]` | `predicted` |
 | 6   | Otherwise                                                                         | base palette         | `base`      |
 
-Stability: a predicted decision is made once a day (cached by date and history version), so the colour
-never flickers. It changes during the day only when she logs a mood, which then wins. The decision runs
-in the app shell, `ThemeApplier` applies it (attributes on the root, `theme-color` meta, a mirror in
-local storage for the next boot). Switching theme is CSS variables only, so React does not re-render.
+Stability: a predicted decision is made once a day (kept in the saved mirror by date), so the colour
+never flickers. It changes during the day only when she logs a mood, which then wins. Built: the decision
+runs in the app shell (`useThemeDecision`, applied by `useApplyPrefs` as the `data-theme` attribute on the
+root), and the day's decision is mirrored to `period:theme-applied` so `theme-boot.js` paints it before the
+app loads, on that day only. The default palette is `lavender` (the base styles, no attribute). Each mood has
+its own palette (`DEFAULT_MOOD_THEMES`: happy sunset, calm ocean, energetic forest, low lavender, irritable
+rose). Switching theme is CSS variables only, so React does not re-render. Not built: the `theme-color` meta,
+and choosing her own palette for each mood.
 
-Transparency: Settings has **Why this colour?**, which shows the reason and, for a prediction, the
+Transparency (built): Settings, Look tab, has **Why this colour?**, which shows the reason and, for a prediction, the
 evidence ("based on 5 earlier cycles"). The app never shows words such as "you will feel low". Only the
 colour changes. A predicted mood theme can feel like a verdict, so `logged` only is one tap away and the
 override is always at hand.
@@ -1249,6 +1253,7 @@ to the user as messages and reproduced from tests.
 | Insights (`web`)                                   | ✅    | 6 tests and 4 stories: two tabs (Cycle, Mood): cycle length bars with a table view, period length, and mood by cycle phase in soft pastel colours from `buildMoodProfile`, each phase saying "not enough logs yet" until it has the evidence the predictor needs                                                                                                                                                                                  |
 | Mood logs (`web`)                                  | ✅    | 8 tests: the face she picks on Today is saved per day on this device (`period:moods`), read back as the same category, damaged entries dropped                                                                                                                                                                                                                                                                                                    |
 | Settings (`web`)                                   | ✅    | 5 tests and 6 stories: four tabs (You, Cycle, Look, App): name, avatar and "I track a cycle"; the cycle profile in four steps (regularity, numbers, right now, fine tuning) validated before saving; light or dark and palette; install; a JSON download of everything and delete-everything with a confirmation                                                                                                                                  |
+| Adaptive colours (`web`)                           | ✅    | 8 tests and 3 stories: the decision table wired to the app (discreet, Not today, off, logged, predicted from her own logs for this part of her cycle), a daily mirror so the boot script paints the same colour, Settings controls and Why this colour, and Not today on Today; checked in a browser for each row                                                                                                                                 |
 | Progressive web app (`web`)                        | ✅    | prompt-based updates, 44 precached files, manifest and icons, offline reload and deep link checked once by script; see section 13                                                                                                                                                                                                                                                                                                                 |
 | Not started                                        | 🟡    | Firebase package, sign-in, rules, the snapshot bridge and People (sharing and friends all need the account and the rules first), language and units settings, adaptive theme settings                                                                                                                                                                                                                                                             |
 

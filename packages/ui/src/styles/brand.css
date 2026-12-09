@@ -73,6 +73,14 @@
   }
 }
 
+/*
+ * The solid brand colour carries white text. The base theme lightens it on hover in dark mode, which drops white
+ * text to about 3 to 1, below the 4.5 to 1 that is asked for. Hover is one step darker in both modes instead.
+ */
+.dark-mode {
+  --color-bg-brand-solid_hover: var(--color-brand-700);
+}
+
 /* Small tracked uppercase labels. Only Latin script gets the tracking and case change. */
 @utility label-caps {
   font-family: var(--font-label);

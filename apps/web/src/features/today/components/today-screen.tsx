@@ -2,7 +2,6 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@period/components/base/buttons/button";
 import { categorizeMood } from "@period/core/utils/mood/categorize-mood";
 import { defaultHumanTraits } from "@period/core/utils/profile/human-traits";
-import { restingMood } from "@period/core/utils/profile/profile-rules";
 import { MoodPicker } from "@period/ui/components/mood-picker";
 import { Surface } from "@period/ui/components/surface";
 import { getRouteApi } from "@tanstack/react-router";
@@ -11,12 +10,15 @@ import { LogDaySheet } from "../../../components/log-day-sheet.tsx";
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
 import { useForecast } from "../../../hooks/use-forecast.ts";
 import { useProfile } from "../../../hooks/use-profile.ts";
+import { useThemeView } from "../../../hooks/use-theme-view.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { useMoodStore } from "../../../stores/mood-store.ts";
 import { predictor } from "../../../stores/predictor.ts";
+import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { formatCivilDate } from "../../../utils/format-date.ts";
 import { ForecastOverview } from "./forecast-overview.tsx";
+import { MoodColourNote } from "./mood-colour-note.tsx";
 
 const FALLBACK_AVATAR = { class: "human", traits: defaultHumanTraits("non-binary") } as const;
 const route = getRouteApi("/");
@@ -37,10 +39,14 @@ export function TodayScreen() {
   const navigate = route.useNavigate();
   const moodToday = useMoodStore((s) => s.logs.find((l) => l.date === today));
   const logMood = useMoodStore((s) => s.logMood);
+  const adaptive = usePrefsStore((s) => s.adaptive);
+  const discreet = usePrefsStore((s) => s.discreet);
+  const setPrefs = usePrefsStore((s) => s.set);
+  const { decision } = useThemeView();
 
   const avatar = profile?.avatar ?? FALLBACK_AVATAR;
-  // With no mood chosen the face rests: calm for someone who tracks a cycle, happy for someone who does not.
-  const shown = moodToday ? categorizeMood(moodToday) : profile ? restingMood(profile) : null;
+  // Nothing is selected until she picks a mood, so tapping any face, even the calm one, saves it for today.
+  const shown = moodToday ? categorizeMood(moodToday) : null;
   const tracks = profile?.tracksCycle === true;
   const setSheet = (next: "log" | undefined) =>
     void navigate({ search: (prev) => ({ ...prev, sheet: next }) });
@@ -73,6 +79,13 @@ export function TodayScreen() {
           onChange={(mood) => logMood(today, mood)}
           label={t`How do you feel today`}
         />
+        {adaptive !== "off" && !discreet && (
+          <MoodColourNote
+            resting={decision.reason === "override"}
+            onNotToday={() => setPrefs({ notToday: today })}
+            onUseMood={() => setPrefs({ notToday: null })}
+          />
+        )}
       </Surface>
 
       {tracks && (

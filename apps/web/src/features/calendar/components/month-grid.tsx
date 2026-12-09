@@ -151,14 +151,14 @@ export function MonthGrid({
                       "relative grid h-11 w-full cursor-pointer place-items-center rounded-xl border border-transparent bg-secondary text-sm text-primary outline-brand transition duration-100 ease-linear focus-visible:z-10 focus-visible:outline-4 focus-visible:outline-offset-2",
                       state !== "none" && DAY_STATE_CLASSES[state],
                       isToday &&
-                        "z-[1] font-semibold outline-2 outline-offset-1 outline-[var(--color-text-primary)]",
+                        "z-[1] font-semibold outline-2 outline-offset-1 outline-[var(--color-brand-600)]",
                     )}
                   >
                     {Number(day.date.slice(8))}
                     {hasEntry(day.date) && state !== "logged-period" && (
                       <span
                         aria-hidden="true"
-                        className="absolute top-1 right-1.5 size-1.5 rounded-full bg-[var(--color-text-primary)]"
+                        className="absolute top-1 right-1.5 size-1.5 rounded-full bg-[var(--color-brand-600)]"
                       />
                     )}
                   </button>

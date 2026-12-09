@@ -55,7 +55,10 @@ export function ForecastOverview({
   }[forecast.confidence];
 
   return (
-    <Surface aria-label={label ?? t`Your cycle today`} className="flex flex-col gap-3">
+    <Surface
+      aria-label={label ?? t`Your cycle today`}
+      className="flex flex-col gap-3 border-[color-mix(in_srgb,var(--color-brand-500)_25%,var(--color-bg-primary))]! bg-[color-mix(in_srgb,var(--color-brand-500)_10%,var(--color-bg-primary))]!"
+    >
       {forecast.status === "no-data" && (
         <>
           <p className="font-display text-display-sm text-primary">
@@ -88,7 +91,7 @@ export function ForecastOverview({
         forecast.status === "maybe-missed") && (
         <>
           {forecast.cycleDay !== null && (
-            <p className="font-display text-display-lg text-primary">
+            <p className="font-display text-display-lg text-brand-secondary">
               <Trans>Day {forecast.cycleDay}</Trans>
             </p>
           )}
@@ -155,7 +158,7 @@ export function ForecastOverview({
       )}
 
       {assumed && (
-        <div className="flex flex-col gap-2 surface-inner bg-secondary p-3">
+        <div className="flex flex-col gap-2 surface-inner bg-primary p-3">
           <p className="text-md font-semibold text-primary">
             <Trans>Did your period start around {date(assumed.at)}?</Trans>
           </p>

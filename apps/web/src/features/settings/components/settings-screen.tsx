@@ -5,6 +5,7 @@ import { themes } from "virtual:period-themes";
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { usePwa } from "../../../hooks/use-pwa.ts";
+import { useThemeView } from "../../../hooks/use-theme-view.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { useMoodStore } from "../../../stores/mood-store.ts";
@@ -42,6 +43,7 @@ export function SettingsScreen() {
   const moods = useMoodStore((s) => s.logs);
   const prefs = usePrefsStore();
   const pwa = usePwa();
+  const view = useThemeView();
   const howToInstall = isStandalone()
     ? "none"
     : pwa.canInstall
@@ -73,8 +75,13 @@ export function SettingsScreen() {
           mode={prefs.mode}
           theme={prefs.theme}
           palettes={themes}
+          adaptive={prefs.adaptive}
+          discreet={prefs.discreet}
+          view={view}
           onMode={(mode) => prefs.set({ mode })}
           onTheme={(theme) => prefs.set({ theme })}
+          onAdaptive={(adaptive) => prefs.set({ adaptive })}
+          onDiscreet={(discreet) => prefs.set({ discreet })}
         />
       ),
     },

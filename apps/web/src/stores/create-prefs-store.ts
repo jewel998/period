@@ -1,3 +1,4 @@
+import type { LocalDate } from "@period/core/types/local-date";
 import type { AdaptiveMode } from "@period/core/types/theme";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -16,6 +17,10 @@ export type Prefs = {
   lang: string | null;
   units: Units;
   textWeight: TextWeight;
+  /** Discreet look: the app is grey, whatever else is chosen. */
+  discreet: boolean;
+  /** The day she chose "Not today", so mood colours rest until the next day. */
+  notToday: LocalDate | null;
 };
 
 export type PrefsState = Prefs & { set: (patch: Partial<Prefs>) => void };
@@ -27,6 +32,8 @@ export const DEFAULT_PREFS: Prefs = {
   lang: null,
   units: "metric",
   textWeight: "regular",
+  discreet: false,
+  notToday: null,
 };
 
 /** The key `public/theme-boot.js` reads before first paint, so a saved look never flashes. */
@@ -57,10 +64,20 @@ export function createPrefsStore(storage: KeyValueStorage) {
         },
         setItem: (name, value) => {
           try {
-            const { mode, theme, adaptive, lang, units, textWeight } = value.state;
+            const { mode, theme, adaptive, lang, units, textWeight, discreet, notToday } =
+              value.state;
             storage.setItem(
               name,
-              JSON.stringify({ mode, theme, adaptive, lang, units, textWeight }),
+              JSON.stringify({
+                mode,
+                theme,
+                adaptive,
+                lang,
+                units,
+                textWeight,
+                discreet,
+                notToday,
+              }),
             );
           } catch {
             // Storage can be full or blocked. The preferences still work for this visit.
