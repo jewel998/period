@@ -10,6 +10,7 @@ import { useProfile } from "../../../hooks/use-profile.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { useSessionStore } from "../../../stores/session-store.ts";
+import { readAppFirebaseConfig } from "../../../utils/app-firebase-config.ts";
 import { useFriends } from "../hooks/use-friends.ts";
 import { useShares } from "../hooks/use-shares.ts";
 import { useSupportSignal } from "../hooks/use-support-signal.ts";
@@ -20,6 +21,7 @@ import { FriendRequestsCard } from "./friend-requests-card.tsx";
 import { FriendsCard } from "./friends-card.tsx";
 import { InviteForm, type InviteInput } from "./invite-form.tsx";
 import { InviteLinkCard } from "./invite-link-card.tsx";
+import { PeopleSkeleton } from "./people-skeletons.tsx";
 import { ShareCard } from "./share-card.tsx";
 import { SharedWithMeCard } from "./shared-with-me-card.tsx";
 import { SupportSignalCard } from "./support-signal-card.tsx";
@@ -142,7 +144,24 @@ export function PeopleScreen() {
     return null;
   }
 
+  /** Answers a request to her. Each answer is a call that may take a moment, so the card can show it running. */
+  const answer = (id: string, how: "accepted" | "declined" | "blocked") => {
+    const request = friends.incoming.data?.find((r) => r.id === id);
+    return request ? friends.answer(request, how) : undefined;
+  };
+  const cancelRequest = (id: string) => {
+    const request = friends.outgoing.data?.find((r) => r.id === id);
+    return request ? friends.cancel(request) : undefined;
+  };
+
+  // The requests and the friends arrive together, so the card does not grow above the friends once it is drawn.
+  const friendsLoading =
+    friends.friends.isPending || friends.incoming.isPending || friends.outgoing.isPending;
+
   const signedIn = status === "signed-in";
+  // Signed in with an account set up, but the sharing code is still being loaded: show the shape of the screen, not the
+  // text for someone who is signed out.
+  const starting = signedIn && readAppFirebaseConfig() !== null && !shares.available;
 
   return (
     <>
@@ -150,7 +169,9 @@ export function PeopleScreen() {
         <Trans>The people you share with, and the friends you choose.</Trans>
       </ScreenIntro>
 
-      {!signedIn || !shares.available ? (
+      {starting ? (
+        <PeopleSkeleton part="shares" />
+      ) : !signedIn || !shares.available ? (
         <Surface aria-label={t`Sharing`} className="flex flex-col gap-2">
           <p className="font-display text-display-sm text-primary">
             <Trans>Sharing needs an account</Trans>
@@ -171,7 +192,8 @@ export function PeopleScreen() {
         </Surface>
       ) : (
         <>
-          {(tracks || mine.length > 0) && (
+          {shares.mine.isPending && tracks && <PeopleSkeleton part="shares" />}
+          {!shares.mine.isPending && (tracks || mine.length > 0) && (
             <section aria-label={t`People you share with`} className="flex flex-col gap-3">
               {mine.map(({ share, scopes }) => (
                 <ShareCard
@@ -179,11 +201,11 @@ export function PeopleScreen() {
                   name={share.label || share.inviteeEmail}
                   status={share.status}
                   scopes={scopes}
-                  onScopes={(next) => void shares.setScopes(share, next)}
-                  onPause={() => void shares.setStatus(share, "pause")}
-                  onResume={() => void shares.setStatus(share, "resume")}
+                  onScopes={(next) => shares.setScopes(share, next)}
+                  onPause={() => shares.setStatus(share, "pause")}
+                  onResume={() => shares.setStatus(share, "resume")}
                   onStop={() =>
-                    void shares.setStatus(share, share.status === "pending" ? "cancel" : "stop")
+                    shares.setStatus(share, share.status === "pending" ? "cancel" : "stop")
                   }
                 />
               ))}
@@ -226,6 +248,7 @@ export function PeopleScreen() {
             />
           )}
 
+          {shares.withMe.isPending && <PeopleSkeleton part="shared-with-me" />}
           {(shares.withMe.data ?? []).length > 0 && (
             <section aria-label={t`People sharing with you`} className="flex flex-col gap-3">
               {(shares.withMe.data ?? []).map(({ share, views }) => (
@@ -234,7 +257,7 @@ export function PeopleScreen() {
                   name={nameFromIdentity(views.identity) ?? t`Someone`}
                   avatar={avatarFromIdentity(views.identity)}
                   lines={viewLines(views, i18n.locale, today)}
-                  onLeave={() => void shares.leave(share)}
+                  onLeave={() => shares.leave(share)}
                 />
               ))}
             </section>
@@ -242,7 +265,8 @@ export function PeopleScreen() {
         </>
       )}
 
-      {signedIn && friends.available && (
+      {signedIn && friends.available && friendsLoading && <PeopleSkeleton part="friends" />}
+      {signedIn && friends.available && !friendsLoading && (
         <>
           {((friends.incoming.data ?? []).length > 0 ||
             (friends.outgoing.data ?? []).length > 0) && (
@@ -254,22 +278,10 @@ export function PeopleScreen() {
                 email: r.fromEmail,
               }))}
               outgoing={(friends.outgoing.data ?? []).map((r) => ({ id: r.id, email: r.toEmail }))}
-              onAccept={(id) => {
-                const request = friends.incoming.data?.find((r) => r.id === id);
-                if (request) void friends.answer(request, "accepted");
-              }}
-              onDecline={(id) => {
-                const request = friends.incoming.data?.find((r) => r.id === id);
-                if (request) void friends.answer(request, "declined");
-              }}
-              onBlock={(id) => {
-                const request = friends.incoming.data?.find((r) => r.id === id);
-                if (request) void friends.answer(request, "blocked");
-              }}
-              onCancel={(id) => {
-                const request = friends.outgoing.data?.find((r) => r.id === id);
-                if (request) void friends.cancel(request);
-              }}
+              onAccept={(id) => answer(id, "accepted")}
+              onDecline={(id) => answer(id, "declined")}
+              onBlock={(id) => answer(id, "blocked")}
+              onCancel={(id) => cancelRequest(id)}
             />
           )}
           <FriendsCard
@@ -277,7 +289,7 @@ export function PeopleScreen() {
             waiting={friends.friends.data?.waiting ?? 0}
             nowMs={nowMs}
             onAdd={() => setAddingFriend(true)}
-            onRemove={(id) => void friends.remove(id)}
+            onRemove={(id) => friends.remove(id)}
             seeMood={seeMood}
             onSeeMood={(on) => setPrefs({ friendsSeeMood: on })}
             appearOffline={appearOffline}

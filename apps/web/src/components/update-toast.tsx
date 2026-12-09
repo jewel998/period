@@ -1,4 +1,5 @@
 import { Trans } from "@lingui/react/macro";
+import { AsyncButton } from "@period/components/base/buttons/async-button";
 import { Button } from "@period/components/base/buttons/button";
 
 type UpdateToastProps = {
@@ -6,7 +7,8 @@ type UpdateToastProps = {
   needRefresh: boolean;
   /** The app is saved on this device and works offline. */
   offlineReady: boolean;
-  onUpdate: () => void;
+  /** Reloading with the new version may take a moment, and the button shows a spinner until it does. */
+  onUpdate: () => unknown;
   /** Hides the notice. For an update, the new version waits for the next time she opens the app. */
   onDismiss: () => void;
 };
@@ -30,9 +32,9 @@ export function UpdateToast({ needRefresh, offlineReady, onUpdate, onDismiss }: 
         </output>
         <div className="flex gap-2">
           {needRefresh && (
-            <Button size="md" onPress={onUpdate}>
+            <AsyncButton size="md" onPress={onUpdate}>
               <Trans>Update now</Trans>
-            </Button>
+            </AsyncButton>
           )}
           <Button size="md" color="secondary" onPress={onDismiss}>
             {needRefresh ? <Trans>Later</Trans> : <Trans>OK</Trans>}

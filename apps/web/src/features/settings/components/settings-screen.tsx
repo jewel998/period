@@ -87,9 +87,9 @@ export function SettingsScreen() {
             sync={syncState}
             pending={pending}
             syncFailed={syncFailed}
-            onSignIn={() => void auth.signIn()}
-            onSignOut={() => void auth.signOut()}
-            onChoose={(choice) => void chooseSync(choice)}
+            onSignIn={() => auth.signIn()}
+            onSignOut={() => auth.signOut()}
+            onChoose={(choice) => chooseSync(choice)}
           />
         </>
       ),

@@ -5,6 +5,8 @@ import { Avatar } from "@period/ui/components/avatar";
 import { Surface } from "@period/ui/components/surface";
 import { useId } from "react";
 
+import { useBusy } from "../../../hooks/use-busy.ts";
+
 export type IncomingRequest = {
   id: string;
   name: string;
@@ -18,10 +20,11 @@ export type OutgoingRequest = { id: string; email: string };
 type FriendRequestsCardProps = {
   incoming: readonly IncomingRequest[];
   outgoing: readonly OutgoingRequest[];
-  onAccept: (id: string) => void;
-  onDecline: (id: string) => void;
-  onBlock: (id: string) => void;
-  onCancel: (id: string) => void;
+  /** Each answer may take a moment. While it runs, its button shows a spinner and the others wait. */
+  onAccept: (id: string) => unknown;
+  onDecline: (id: string) => unknown;
+  onBlock: (id: string) => unknown;
+  onCancel: (id: string) => unknown;
 };
 
 /**
@@ -39,6 +42,11 @@ export function FriendRequestsCard({
 }: FriendRequestsCardProps) {
   const { t } = useLingui();
   const headingId = useId();
+  const { busy, run } = useBusy();
+  const state = (key: string) => ({
+    isLoading: busy === key,
+    isDisabled: busy !== null && busy !== key,
+  });
   return (
     <Surface aria-labelledby={headingId} className="flex flex-col gap-3">
       <h3 id={headingId} className="font-display text-display-xs text-primary">
@@ -57,7 +65,8 @@ export function FriendRequestsCard({
             <Button
               size="md"
               aria-label={t`Accept ${request.name}`}
-              onPress={() => onAccept(request.id)}
+              onPress={() => void run(`accept:${request.id}`, () => onAccept(request.id))}
+              {...state(`accept:${request.id}`)}
             >
               <Trans>Accept</Trans>
             </Button>
@@ -65,7 +74,8 @@ export function FriendRequestsCard({
               size="md"
               color="secondary"
               aria-label={t`Decline ${request.name}`}
-              onPress={() => onDecline(request.id)}
+              onPress={() => void run(`decline:${request.id}`, () => onDecline(request.id))}
+              {...state(`decline:${request.id}`)}
             >
               <Trans>Decline</Trans>
             </Button>
@@ -73,7 +83,8 @@ export function FriendRequestsCard({
               size="md"
               color="secondary-destructive"
               aria-label={t`Block ${request.name}`}
-              onPress={() => onBlock(request.id)}
+              onPress={() => void run(`block:${request.id}`, () => onBlock(request.id))}
+              {...state(`block:${request.id}`)}
             >
               <Trans>Block</Trans>
             </Button>
@@ -89,7 +100,8 @@ export function FriendRequestsCard({
             size="md"
             color="secondary"
             aria-label={t`Take back the request to ${request.email}`}
-            onPress={() => onCancel(request.id)}
+            onPress={() => void run(`cancel:${request.id}`, () => onCancel(request.id))}
+            {...state(`cancel:${request.id}`)}
           >
             <Trans>Take back</Trans>
           </Button>

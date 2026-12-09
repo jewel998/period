@@ -38,6 +38,11 @@ export function chooseSync(choice: OwnerSyncChoice): Promise<void> {
   return active?.choose(choice) ?? Promise.resolve();
 }
 
+/** Looks at her account again, for example after a failed first look. */
+export function retryOwnerSync(): Promise<void> {
+  return active?.start() ?? Promise.resolve();
+}
+
 /**
  * Keeps her data and her account in step while she is signed in, from the app's top. The Firestore SDK and the sync are
  * loaded only then, so the first screen never waits for them, and a signed-out person never downloads them.

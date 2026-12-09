@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { Button } from "@period/components/base/buttons/button";
+import { AsyncButton } from "@period/components/base/buttons/async-button";
 import { Surface } from "@period/ui/components/surface";
 
 type InstallSectionProps = {
@@ -8,7 +8,8 @@ type InstallSectionProps = {
    * told the steps. `none`: already installed, or the browser cannot, so nothing is shown.
    */
   how: "prompt" | "ios" | "none";
-  onInstall: () => void;
+  /** The browser's install prompt may take a moment, and the button shows a spinner until it is answered. */
+  onInstall: () => unknown;
 };
 
 /** Put the app on the home screen, so it opens like any other app and keeps its storage. */
@@ -24,9 +25,9 @@ export function InstallSection({ how, onInstall }: InstallSectionProps) {
           <p className="text-md text-tertiary">
             <Trans>Add the app to your home screen. It opens on its own and works offline.</Trans>
           </p>
-          <Button size="lg" onPress={onInstall}>
+          <AsyncButton size="lg" onPress={onInstall}>
             <Trans>Install</Trans>
-          </Button>
+          </AsyncButton>
         </>
       ) : (
         <ol className="list-decimal pl-5 text-md text-tertiary">

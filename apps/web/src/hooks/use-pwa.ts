@@ -7,10 +7,10 @@ export function usePwa() {
     needRefresh,
     offlineReady,
     canInstall: installOffer !== null,
-    update: () => void applyUpdate(),
+    update: () => applyUpdate(),
     dismiss: () => set({ needRefresh: false, offlineReady: false }),
     install: () => {
-      void installOffer?.prompt().then(() => set({ installOffer: null }));
+      return installOffer?.prompt().then(() => set({ installOffer: null }));
     },
   };
 }

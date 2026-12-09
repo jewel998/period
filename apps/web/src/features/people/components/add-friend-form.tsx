@@ -28,6 +28,8 @@ export function AddFriendForm({ onSend, appLink }: AddFriendFormProps) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Pressing Enter in the field submits too, so a second send while one is running is ignored here.
+    if (busy) return;
     if (!isPlausibleEmail(email)) {
       setError(t`Type the full address of their Google account.`);
       return;
@@ -72,13 +74,14 @@ export function AddFriendForm({ onSend, appLink }: AddFriendFormProps) {
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <TextField
         label={t`Their Google email address`}
+        type="email"
         hint={t`They will see your name, your avatar and your address, and can accept, decline or block.`}
         value={email}
         onChange={setEmail}
         autoComplete="off"
         error={error}
       />
-      <Button type="submit" size="lg" isDisabled={busy}>
+      <Button type="submit" size="lg" isLoading={busy}>
         <Trans>Send a request</Trans>
       </Button>
     </form>

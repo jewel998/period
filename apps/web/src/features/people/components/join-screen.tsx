@@ -1,5 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AsyncButton } from "@period/components/base/buttons/async-button";
 import { Button } from "@period/components/base/buttons/button";
+import { Skeleton } from "@period/ui/components/skeleton";
 import { Surface } from "@period/ui/components/surface";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -73,23 +75,31 @@ export function JoinScreen() {
                 to. Nothing is shared with you until you accept.
               </Trans>
             </p>
-            <Button size="lg" onPress={() => void auth.signIn()}>
+            <AsyncButton size="lg" onPress={() => auth.signIn()}>
               <Trans>Sign in with Google</Trans>
-            </Button>
+            </AsyncButton>
           </>
         ) : !looked ? (
-          <p className="text-md text-tertiary">
-            <Trans>Looking at your invite…</Trans>
-          </p>
+          <div aria-busy="true" className="flex flex-col gap-3">
+            <p className="sr-only">
+              <Trans>Looking at your invite…</Trans>
+            </p>
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-5 w-2/3" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-11 w-full" />
+          </div>
         ) : !looked.ok ? (
           <>
             <p role="alert" className="text-md text-error-primary">
               {problems[looked.reason] ?? t`That did not work. Try again.`}
             </p>
             {looked.reason === "invite-not-for-you" && (
-              <Button size="lg" color="secondary" onPress={() => void auth.signOut()}>
+              <AsyncButton size="lg" color="secondary" onPress={() => auth.signOut()}>
                 <Trans>Use another Google account</Trans>
-              </Button>
+              </AsyncButton>
             )}
           </>
         ) : (
@@ -113,10 +123,15 @@ export function JoinScreen() {
                 <Trans>That did not go through. Try again.</Trans>
               </p>
             )}
-            <Button size="lg" isDisabled={answer === "working"} onPress={() => void accept()}>
+            <Button size="lg" isLoading={answer === "working"} onPress={() => void accept()}>
               <Trans>Accept</Trans>
             </Button>
-            <Button size="lg" color="secondary" onPress={() => void navigate({ to: "/people" })}>
+            <Button
+              size="lg"
+              color="secondary"
+              isDisabled={answer === "working"}
+              onPress={() => void navigate({ to: "/people" })}
+            >
               <Trans>Not now</Trans>
             </Button>
           </>

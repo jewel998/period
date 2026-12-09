@@ -12,7 +12,7 @@ import { usePresenceHeartbeat } from "../features/people/hooks/use-presence-hear
 import { usePublishViews } from "../features/people/hooks/use-publish-views.ts";
 import { CycleSetup } from "../features/setup/components/cycle-setup.tsx";
 import { useAuth, useRegisterAuth } from "../hooks/use-auth.ts";
-import { useRegisterOwnerSync } from "../hooks/use-owner-sync.ts";
+import { retryOwnerSync, useRegisterOwnerSync } from "../hooks/use-owner-sync.ts";
 import { useProfile } from "../hooks/use-profile.ts";
 import { useRegisterPwa } from "../hooks/use-register-pwa.ts";
 import { useClockStore } from "../stores/clock-store.ts";
@@ -84,6 +84,21 @@ export function App() {
   // Just signed in on a new device: the account is checked for her details before she is asked anything.
   const checking =
     auth.status === "signed-in" && !profile && (syncState === "idle" || syncState === "restoring");
+  // The account could not be used: it could not be reached, or its details could not be read. She is told, and not
+  // sent through the setup as if the account were empty.
+  const problem =
+    auth.status === "signed-in" &&
+    !profile &&
+    (syncState === "offline" || syncState === "unreadable")
+      ? syncState
+      : null;
+  if (problem && !skipRestore) {
+    return (
+      <Centered>
+        <Restoring problem={problem} onRetry={retryOwnerSync} onSkip={() => setSkipRestore(true)} />
+      </Centered>
+    );
+  }
   if (checking && !skipRestore) {
     return (
       <Centered>

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button } from "@period/components/base/buttons/button";
+import { AsyncButton } from "@period/components/base/buttons/async-button";
 import { Icon } from "@period/ui/components/icon";
 import { Surface } from "@period/ui/components/surface";
 import { useId, useState } from "react";
@@ -49,13 +49,13 @@ export function SupportSignalCard({ count, sent, onSend, onWithdraw }: SupportSi
         </p>
       )}
       {sent ? (
-        <Button size="md" color="secondary" onPress={() => void run(onWithdraw)}>
+        <AsyncButton size="md" color="secondary" onPress={() => run(onWithdraw)}>
           <Trans>Take it back</Trans>
-        </Button>
+        </AsyncButton>
       ) : (
-        <Button size="lg" iconLeading={<Icon name="heart" />} onPress={() => void run(onSend)}>
+        <AsyncButton size="lg" iconLeading={<Icon name="heart" />} onPress={() => run(onSend)}>
           {count === 1 ? <Trans>Tell 1 person</Trans> : <Trans>Tell {count} people</Trans>}
-        </Button>
+        </AsyncButton>
       )}
     </Surface>
   );

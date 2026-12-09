@@ -48,6 +48,8 @@ export function InviteForm({ onCreate }: InviteFormProps) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Pressing Enter in the field submits too, so a second send while one is running is ignored here.
+    if (busy) return;
     if (!isPlausibleEmail(email)) {
       setError(t`Type the full address of their Google account.`);
       return;
@@ -63,6 +65,7 @@ export function InviteForm({ onCreate }: InviteFormProps) {
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <TextField
         label={t`Their Google email address`}
+        type="email"
         hint={t`Use the exact address of the account they sign in with. The invite only opens for that account.`}
         value={email}
         onChange={setEmail}
@@ -106,7 +109,7 @@ export function InviteForm({ onCreate }: InviteFormProps) {
           </div>
         ))}
       </fieldset>
-      <Button type="submit" size="lg" isDisabled={busy}>
+      <Button type="submit" size="lg" isLoading={busy}>
         <Trans>Make an invite link</Trans>
       </Button>
     </form>

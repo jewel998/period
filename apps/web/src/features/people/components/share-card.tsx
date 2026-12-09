@@ -4,8 +4,9 @@ import { Checkbox } from "@period/components/base/checkbox/checkbox";
 import type { Scope, ShareStatus } from "@period/core/types/access";
 import { requiredScopes, scopesAfterTurningOff } from "@period/core/utils/access/access-policy";
 import { Surface } from "@period/ui/components/surface";
-import { useId } from "react";
+import { useId, useState } from "react";
 
+import { useBusy } from "../../../hooks/use-busy.ts";
 import { SCOPE_NAMES, VIEW_SCOPES } from "../constants/scope-names.ts";
 
 type ShareCardProps = {
@@ -13,12 +14,12 @@ type ShareCardProps = {
   name: string;
   status: ShareStatus;
   scopes: readonly Scope[];
-  /** The scopes on now become exactly this. */
-  onScopes: (scopes: Scope[]) => void;
-  onPause: () => void;
-  onResume: () => void;
+  /** The scopes on now become exactly this. It may take a moment, and the switches wait meanwhile. */
+  onScopes: (scopes: Scope[]) => unknown;
+  onPause: () => unknown;
+  onResume: () => unknown;
   /** Stops the share for good, or cancels an invite nobody has used. */
-  onStop: () => void;
+  onStop: () => unknown;
 };
 
 /** One person she shares with: what they can see, as switches she can turn off at any time, and pause or stop. */
@@ -33,6 +34,10 @@ export function ShareCard({
 }: ShareCardProps) {
   const { t, i18n } = useLingui();
   const headingId = useId();
+  const { busy, run } = useBusy();
+  // The switch she turned shows its new state at once. It goes back if the account refuses it.
+  const [wanted, setWanted] = useState<readonly Scope[] | null>(null);
+  const shown = wanted ?? scopes;
   const words: Record<ShareStatus, string> = {
     pending: t`Waiting for them to accept`,
     active: t`Sharing`,
@@ -53,14 +58,15 @@ export function ShareCard({
         {VIEW_SCOPES.map((scope) => (
           <Checkbox
             key={scope}
-            isSelected={scopes.includes(scope)}
-            onChange={(on) =>
-              onScopes(
-                on
-                  ? [...new Set([...scopes, ...requiredScopes(scope), scope])]
-                  : scopesAfterTurningOff(scopes, scope),
-              )
-            }
+            isSelected={shown.includes(scope)}
+            isDisabled={busy !== null}
+            onChange={(on) => {
+              const next = on
+                ? [...new Set([...scopes, ...requiredScopes(scope), scope])]
+                : scopesAfterTurningOff(scopes, scope);
+              setWanted(next);
+              void run("scopes", () => onScopes(next)).finally(() => setWanted(null));
+            }}
           >
             {i18n._(SCOPE_NAMES[scope].name)}
           </Checkbox>
@@ -68,16 +74,34 @@ export function ShareCard({
       </fieldset>
       <div className="flex flex-wrap gap-2">
         {status === "active" && (
-          <Button size="md" color="secondary" onPress={onPause}>
+          <Button
+            size="md"
+            color="secondary"
+            isLoading={busy === "pause"}
+            isDisabled={busy !== null && busy !== "pause"}
+            onPress={() => void run("pause", onPause)}
+          >
             <Trans>Pause</Trans>
           </Button>
         )}
         {status === "paused" && (
-          <Button size="md" color="secondary" onPress={onResume}>
+          <Button
+            size="md"
+            color="secondary"
+            isLoading={busy === "resume"}
+            isDisabled={busy !== null && busy !== "resume"}
+            onPress={() => void run("resume", onResume)}
+          >
             <Trans>Resume</Trans>
           </Button>
         )}
-        <Button size="md" color="secondary-destructive" onPress={onStop}>
+        <Button
+          size="md"
+          color="secondary-destructive"
+          isLoading={busy === "stop"}
+          isDisabled={busy !== null && busy !== "stop"}
+          onPress={() => void run("stop", onStop)}
+        >
           {status === "pending" ? <Trans>Cancel the invite</Trans> : <Trans>Stop sharing</Trans>}
         </Button>
       </div>

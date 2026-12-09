@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Button } from "@period/components/base/buttons/button";
+import { AsyncButton } from "@period/components/base/buttons/async-button";
 import type { Avatar as AvatarData } from "@period/core/types/profile";
 import { Avatar } from "@period/ui/components/avatar";
 import { Surface } from "@period/ui/components/surface";
@@ -10,7 +10,8 @@ type SharedWithMeCardProps = {
   avatar: AvatarData | null;
   /** Each line says one thing she was allowed to see, in words. */
   lines: readonly string[];
-  onLeave: () => void;
+  /** Stopping may take a moment, and the button shows a spinner meanwhile. */
+  onLeave: () => unknown;
 };
 
 /** Someone else's name and avatar, what they chose to show, and a way to stop being shown it. */
@@ -36,14 +37,14 @@ export function SharedWithMeCard({ name, avatar, lines, onLeave }: SharedWithMeC
           <Trans>Nothing to show right now.</Trans>
         </p>
       )}
-      <Button
+      <AsyncButton
         size="md"
         color="secondary"
         aria-label={t`Stop seeing ${name}'s cycle`}
         onPress={onLeave}
       >
         <Trans>Stop seeing</Trans>
-      </Button>
+      </AsyncButton>
     </Surface>
   );
 }

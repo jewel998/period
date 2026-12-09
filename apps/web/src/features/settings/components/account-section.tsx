@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AsyncButton } from "@period/components/base/buttons/async-button";
 import { Button } from "@period/components/base/buttons/button";
 import type { OwnerSyncChoice, OwnerSyncState } from "@period/data/types/owner-sync";
 import type { SignInFailure } from "@period/firebase/types/auth";
@@ -19,9 +20,10 @@ type AccountSectionProps = {
   pending: number;
   /** Whether the account has refused or missed a change. The change itself is still on this device. */
   syncFailed: boolean;
-  onSignIn: () => void;
-  onSignOut: () => void;
-  onChoose: (choice: OwnerSyncChoice) => void;
+  /** Each of these may take a moment. The button that started it shows a spinner meanwhile. */
+  onSignIn: () => unknown;
+  onSignOut: () => unknown;
+  onChoose: (choice: OwnerSyncChoice) => unknown;
 };
 
 /**
@@ -80,9 +82,9 @@ export function AccountSection({
                   them together?
                 </Trans>
               </p>
-              <Button size="lg" onPress={() => onChoose("combine")}>
+              <AsyncButton size="lg" onPress={() => onChoose("combine")}>
                 <Trans>Combine them</Trans>
-              </Button>
+              </AsyncButton>
               <p className="text-sm text-tertiary">
                 <Trans>
                   Keeps this device's version when both have the same day. Nothing is lost.
@@ -93,16 +95,16 @@ export function AccountSection({
                   <p className="text-md text-primary">
                     <Trans>This removes what is on this device and uses your account's data.</Trans>
                   </p>
-                  <Button
+                  <AsyncButton
                     color="secondary-destructive"
                     size="lg"
-                    onPress={() => {
+                    onPress={async () => {
                       setConfirmingReplace(false);
-                      onChoose("account");
+                      await onChoose("account");
                     }}
                   >
                     <Trans>Yes, replace this device's data</Trans>
-                  </Button>
+                  </AsyncButton>
                   <Button color="secondary" size="lg" onPress={() => setConfirmingReplace(false)}>
                     <Trans>Cancel</Trans>
                   </Button>
@@ -115,7 +117,9 @@ export function AccountSection({
             </div>
           ) : (
             <p className="text-sm text-tertiary">
-              {sync === "offline" ? (
+              {sync === "restoring" ? (
+                <Trans>Checking your account…</Trans>
+              ) : sync === "offline" ? (
                 <Trans>
                   Waiting for a connection to start saving to your account. Nothing is lost.
                 </Trans>
@@ -136,9 +140,9 @@ export function AccountSection({
               )}
             </p>
           )}
-          <Button color="secondary" size="lg" onPress={onSignOut}>
+          <AsyncButton color="secondary" size="lg" onPress={onSignOut}>
             <Trans>Sign out</Trans>
-          </Button>
+          </AsyncButton>
         </>
       ) : (
         <>
@@ -150,7 +154,9 @@ export function AccountSection({
           </p>
           <Button
             size="lg"
-            isDisabled={availability !== "ready" || status === "signing-in" || !online}
+            isDisabled={availability !== "ready" || !online}
+            isLoading={status === "signing-in"}
+            showTextWhileLoading
             onPress={onSignIn}
           >
             {status === "signing-in" ? (

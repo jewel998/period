@@ -82,7 +82,7 @@ export function AgeGate({ today, onPassed, onBlocked, onSignIn, signingIn = fals
         <Trans>Continue</Trans>
       </Button>
       {onSignIn && (
-        <Button type="button" size="lg" color="tertiary" isDisabled={signingIn} onPress={onSignIn}>
+        <Button type="button" size="lg" color="tertiary" isLoading={signingIn} onPress={onSignIn}>
           <Trans>I already have an account</Trans>
         </Button>
       )}

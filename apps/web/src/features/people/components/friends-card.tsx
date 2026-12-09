@@ -5,12 +5,15 @@ import { IconButton } from "@period/ui/components/icon-button";
 import { Surface } from "@period/ui/components/surface";
 import { useId } from "react";
 
+import { useBusy } from "../../../hooks/use-busy.ts";
+
 type FriendsCardProps = {
   friends: readonly StripFriend[];
   /** The current time in milliseconds, which decides who is online. */
   nowMs: number;
   onAdd: () => void;
-  onRemove: (id: string) => void;
+  /** Removing a friend may take a moment. Its button shows a spinner meanwhile. */
+  onRemove: (id: string) => unknown;
   /** Friends can see the mood she logged today, while she is online. */
   seeMood: boolean;
   onSeeMood: (on: boolean) => void;
@@ -39,6 +42,7 @@ export function FriendsCard({
 }: FriendsCardProps) {
   const { t } = useLingui();
   const headingId = useId();
+  const { busy, run } = useBusy();
   return (
     <Surface aria-labelledby={headingId} className="flex flex-col gap-3">
       <h3 id={headingId} className="font-display text-display-xs text-primary">
@@ -79,7 +83,9 @@ export function FriendsCard({
               <IconButton
                 icon="trash"
                 label={t`Remove ${friend.identity.displayName}`}
-                onPress={() => onRemove(friend.id)}
+                onPress={() => void run(friend.id, () => onRemove(friend.id))}
+                isLoading={busy === friend.id}
+                isDisabled={busy !== null && busy !== friend.id}
               />
             </li>
           ))}
