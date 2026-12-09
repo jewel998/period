@@ -18,7 +18,7 @@ const viewer = (patch: Partial<ReadRequest>): ReadRequest => ({
   signedIn: true,
   viewerIsMe: true,
   status: "active",
-  target: "plans",
+  target: "support-signal",
   grants: [],
   nowMs: NOW,
   ...patch,
@@ -26,7 +26,7 @@ const viewer = (patch: Partial<ReadRequest>): ReadRequest => ({
 
 const owner = (patch: Partial<GrantRequest>): GrantRequest => ({
   isOwner: true,
-  scope: "plans",
+  scope: "support-signal",
   shareStatus: "active",
   granted: [],
   signedInAtMs: null,
@@ -37,48 +37,48 @@ const owner = (patch: Partial<GrantRequest>): GrantRequest => ({
 export const READ_CASES: readonly { name: string; request: ReadRequest; allowed: boolean }[] = [
   {
     name: "an active viewer reads a scope that is on",
-    request: viewer({ grants: [on("plans")] }),
+    request: viewer({ grants: [on("support-signal")] }),
     allowed: true,
   },
   { name: "no grant means no read", request: viewer({ grants: [] }), allowed: false },
   {
     name: "not signed in is denied",
-    request: viewer({ signedIn: false, grants: [on("plans")] }),
+    request: viewer({ signedIn: false, grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "a signed-in stranger, not the named viewer, is denied",
-    request: viewer({ viewerIsMe: false, grants: [on("plans")] }),
+    request: viewer({ viewerIsMe: false, grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "a pending share reads nothing",
-    request: viewer({ status: "pending", grants: [on("plans")] }),
+    request: viewer({ status: "pending", grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "a paused share reads nothing, grants are kept",
-    request: viewer({ status: "paused", grants: [on("plans")] }),
+    request: viewer({ status: "paused", grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "a revoked share reads nothing",
-    request: viewer({ status: "revoked", grants: [on("plans")] }),
+    request: viewer({ status: "revoked", grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "a viewer who left reads nothing",
-    request: viewer({ status: "left", grants: [on("plans")] }),
+    request: viewer({ status: "left", grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "a grant past its end date stops reads with no write",
-    request: viewer({ grants: [on("plans", NOW - 1)] }),
+    request: viewer({ grants: [on("support-signal", NOW - 1)] }),
     allowed: false,
   },
   {
     name: "a grant that ends later still reads",
-    request: viewer({ grants: [on("plans", NOW + HOUR)] }),
+    request: viewer({ grants: [on("support-signal", NOW + HOUR)] }),
     allowed: true,
   },
   {
@@ -121,12 +121,12 @@ export const READ_CASES: readonly { name: string; request: ReadRequest; allowed:
   },
   {
     name: "a name that is not a scope is denied, even if named",
-    request: viewer({ target: "mood", grants: [on("plans")] }),
+    request: viewer({ target: "mood", grants: [on("support-signal")] }),
     allowed: false,
   },
   {
     name: "the birthday is never readable",
-    request: viewer({ target: "birthday", grants: [on("plans")] }),
+    request: viewer({ target: "birthday", grants: [on("support-signal")] }),
     allowed: false,
   },
 ];
@@ -136,7 +136,11 @@ export const GRANT_CASES: readonly {
   request: GrantRequest;
   problem: GrantProblem | null;
 }[] = [
-  { name: "the owner turns on a low scope", request: owner({ scope: "plans" }), problem: null },
+  {
+    name: "the owner turns on a low scope",
+    request: owner({ scope: "support-signal" }),
+    problem: null,
+  },
   { name: "a viewer cannot grant", request: owner({ isOwner: false }), problem: "not-owner" },
   {
     name: "nothing can be granted on a revoked share",

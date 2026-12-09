@@ -1,20 +1,11 @@
 /** What a person can be allowed to see of someone else's cycle. Each is one switch the owner turns on. */
-export const SCOPES = [
-  "plans",
-  "supplies",
-  "support-signal",
-  "period-window",
-  "phase",
-  "fertility-window",
-] as const;
+export const SCOPES = ["support-signal", "period-window", "phase", "fertility-window"] as const;
 
 /** The relationship, which only sets the wording and which boxes start ticked. */
 export const ROLES = ["partner", "guardian"] as const;
 
 /** How carefully a scope is gated: 1 low, 2 medium, 3 high. */
 export const SCOPE_TIERS = {
-  plans: 1,
-  supplies: 1,
   "support-signal": 1,
   "period-window": 2,
   phase: 2,
@@ -23,8 +14,6 @@ export const SCOPE_TIERS = {
 
 /** Scopes that only make sense with another one already on. */
 export const SCOPE_REQUIRES = {
-  plans: [],
-  supplies: [],
   "support-signal": [],
   "period-window": [],
   phase: ["period-window"],
@@ -36,8 +25,8 @@ export const SCOPE_REQUIRES = {
  * fertility window is never ticked for anyone: it is the owner's explicit choice.
  */
 export const PRE_TICKED = {
-  partner: ["plans", "supplies", "support-signal", "period-window"],
-  guardian: ["plans", "supplies", "support-signal", "period-window"],
+  partner: ["support-signal", "period-window"],
+  guardian: ["support-signal", "period-window"],
 } as const;
 
 /** The states a share can be in. `revoked` and `left` are final. */

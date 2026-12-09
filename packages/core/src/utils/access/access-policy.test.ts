@@ -71,13 +71,13 @@ describe("the scope catalogue", () => {
 
 describe("turning a scope off", () => {
   it("takes its dependants with it, in the same step", () => {
-    const on = ["plans", "period-window", "phase", "fertility-window"] as const;
-    expect(scopesAfterTurningOff(on, "period-window")).toEqual(["plans"]);
+    const on = ["support-signal", "period-window", "phase", "fertility-window"] as const;
+    expect(scopesAfterTurningOff(on, "period-window")).toEqual(["support-signal"]);
   });
 
   it("leaves the others alone when nothing depends on it", () => {
-    expect(scopesAfterTurningOff(["plans", "phase", "period-window"], "phase")).toEqual([
-      "plans",
+    expect(scopesAfterTurningOff(["support-signal", "phase", "period-window"], "phase")).toEqual([
+      "support-signal",
       "period-window",
     ]);
   });
@@ -86,9 +86,9 @@ describe("turning a scope off", () => {
 describe("a grant's state", () => {
   it("is off with no grant, on without an end date, on before it and expired from it", () => {
     expect(grantState(null, 1000)).toBe("off");
-    expect(grantState({ scope: "plans", expiresAtMs: null }, 1000)).toBe("on");
-    expect(grantState({ scope: "plans", expiresAtMs: 1001 }, 1000)).toBe("on");
-    expect(grantState({ scope: "plans", expiresAtMs: 1000 }, 1000)).toBe("expired");
+    expect(grantState({ scope: "support-signal", expiresAtMs: null }, 1000)).toBe("on");
+    expect(grantState({ scope: "support-signal", expiresAtMs: 1001 }, 1000)).toBe("on");
+    expect(grantState({ scope: "support-signal", expiresAtMs: 1000 }, 1000)).toBe("expired");
   });
 });
 
