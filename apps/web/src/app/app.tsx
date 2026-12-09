@@ -3,6 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
+import { UpdateNotice } from "../components/update-notice.tsx";
 import { AgeBlocked } from "../features/onboarding/components/age-blocked.tsx";
 import { AgeGate } from "../features/onboarding/components/age-gate.tsx";
 import { OnboardingFlow } from "../features/onboarding/components/onboarding-flow.tsx";
@@ -53,10 +54,8 @@ function Routed() {
   );
 }
 
-export function App() {
-  useRegisterPwa();
-  useRegisterAuth();
-  useRegisterOwnerSync();
+/** Whichever screen she is on: the age question, restoring, setup, or the app itself. */
+function Screens() {
   const { status, pass, block, today } = useAgeGate();
   const { profile, save } = useProfile();
   const civilToday = useClockStore((s) => s.today);
@@ -116,6 +115,7 @@ export function App() {
           onBlocked={block}
           onSignIn={auth.availability === "ready" ? () => void auth.signIn() : undefined}
           signingIn={auth.status === "signing-in"}
+          signInFailure={auth.failure}
         />
       </Centered>
     );
@@ -145,4 +145,16 @@ export function App() {
   }
 
   return <Routed />;
+}
+
+export function App() {
+  useRegisterPwa();
+  useRegisterAuth();
+  useRegisterOwnerSync();
+  return (
+    <>
+      <Screens />
+      <UpdateNotice />
+    </>
+  );
 }

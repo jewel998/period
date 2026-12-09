@@ -5,7 +5,6 @@ import { useApplyPrefs } from "../hooks/use-apply-prefs.ts";
 import { useClockSync } from "../hooks/use-clock-sync.ts";
 import { useRouteFocus } from "../hooks/use-route-focus.ts";
 import { BottomNav } from "./bottom-nav.tsx";
-import { UpdateNotice } from "./update-notice.tsx";
 
 /**
  * The frame round every screen: a skip link, the screen itself, a polite announcement of where
@@ -32,7 +31,6 @@ export function AppShell() {
       <output aria-live="polite" className="sr-only">
         {announcement}
       </output>
-      <UpdateNotice />
       <BottomNav />
     </div>
   );

@@ -15,14 +15,15 @@ type UpdateToastProps = {
 
 /**
  * Tells her when a new version is ready, and asks before using it, so the screen never changes under her.
+ * It floats over the top of every screen, the setup screens and sign-in included, so it is never hidden.
  * The first time the app is saved for offline use it says so once. It is a polite announcement, so a screen
  * reader hears it without losing its place.
  */
 export function UpdateToast({ needRefresh, offlineReady, onUpdate, onDismiss }: UpdateToastProps) {
   if (!needRefresh && !offlineReady) return null;
   return (
-    <div className="mx-auto w-full max-w-md px-4 pb-2">
-      <div className="flex flex-col gap-3 surface p-3">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] mx-auto w-full max-w-md px-4 pt-[max(0.5rem,env(safe-area-inset-top))]">
+      <div className="pointer-events-auto flex flex-col gap-3 surface p-3">
         <output className="block text-md text-primary">
           {needRefresh ? (
             <Trans>A new version is ready. Update when you are ready to reload.</Trans>
