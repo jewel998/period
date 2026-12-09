@@ -29,6 +29,8 @@ export interface WriteBatcher {
   flush: () => Promise<void>;
   /** Whether a change to this document is held and not yet sent. */
   holds: (path: string) => boolean;
+  /** Whether any change is held and not yet sent. */
+  hasHeld: () => boolean;
   /** Stops the timer. Anything still held is dropped, so call `flush` first. */
   stop: () => void;
 }
@@ -86,6 +88,7 @@ export function createWriteBatcher(ports: WriteBatcherPorts): WriteBatcher {
     },
     flush,
     holds: (path) => held.has(path),
+    hasHeld: () => held.size > 0,
     stop() {
       cancelTimer?.();
       cancelTimer = null;

@@ -8,8 +8,11 @@ export interface OwnerBridgePorts {
   uid: string;
   /** The documents the screen on show needs. Asked again at each manifest change, so it can follow the person around the app. */
   wanted: () => readonly OwnerDoc[];
-  /** A document's current content, or `null` if it does not exist. Called only when there is something new to say. */
-  onDoc: (doc: OwnerDoc, data: DocData | null) => void;
+  /**
+   * A document's current content, or `null` if it does not exist. Called only when there is something new to say.
+   * Returning `false` means "not now": the document is offered again at the next manifest change or `refresh`.
+   */
+  onDoc: (doc: OwnerDoc, data: DocData | null) => boolean | void;
   /** Something could not be read. The copy on this device was handed over instead, if there was one. */
   onError: (error: unknown) => void;
 }
@@ -70,8 +73,8 @@ export function createOwnerBridge(ports: OwnerBridgePorts): OwnerBridge {
       const data = await load(doc, serverRev);
       // A newer manifest arrived while this one was being read, so this answer is out of date.
       if (round !== generation) return;
+      if (onDoc(doc, data) === false) continue;
       reported.set(doc.path, seen);
-      onDoc(doc, data);
     }
   }
 

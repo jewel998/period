@@ -11,7 +11,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function setup(wantedDocs = [monthDoc(UID, "2026-12"), profileDoc(UID)]) {
   const store = createMemoryDocStore();
-  const onDoc = vi.fn<(path: string, data: DocData | null) => void>();
+  const onDoc = vi.fn<(path: string, data: DocData | null) => boolean | void>();
   const onError = vi.fn<(error: unknown) => void>();
   const bridge = createOwnerBridge({
     store,
@@ -60,6 +60,26 @@ describe("the owner bridge", () => {
       rev: 1,
       days: { "08": { flow: "heavy" } },
     });
+  });
+
+  it('offers a document again later when the first answer was "not now"', async () => {
+    const { store, bridge, onDoc } = setup();
+    const month = monthDoc(UID, "2026-12");
+    bridge.start();
+    await settle();
+    onDoc.mockClear();
+    onDoc.mockReturnValueOnce(false);
+
+    store.writeFromElsewhere(
+      otherDeviceWrites(month.path, month.key, { days: { "08": { flow: "heavy" } } }),
+    );
+    await settle();
+    expect(onDoc).toHaveBeenCalledTimes(1);
+
+    bridge.refresh();
+    await settle();
+    expect(onDoc).toHaveBeenCalledTimes(2);
+    expect(onDoc).toHaveBeenLastCalledWith(month.path, expect.objectContaining({ rev: 1 }));
   });
 
   it("reads from the device, for free, when its own copy is already current", async () => {
@@ -126,7 +146,7 @@ describe("the owner bridge", () => {
   it("asks again for new documents after the wanted list changes", async () => {
     const wantedDocs = [monthDoc(UID, "2026-12")];
     const store = createMemoryDocStore();
-    const onDoc = vi.fn<(path: string, data: DocData | null) => void>();
+    const onDoc = vi.fn<(path: string, data: DocData | null) => boolean | void>();
     const bridge = createOwnerBridge({
       store,
       uid: UID,
