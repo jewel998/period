@@ -3,6 +3,8 @@ import { SectionTabs } from "@period/ui/components/section-tabs";
 import { themes } from "virtual:period-themes";
 
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { useAuth } from "../../../hooks/use-auth.ts";
+import { useOnline } from "../../../hooks/use-online.ts";
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { usePwa } from "../../../hooks/use-pwa.ts";
 import { useThemeView } from "../../../hooks/use-theme-view.ts";
@@ -13,6 +15,7 @@ import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { isStandalone } from "../../../utils/is-standalone.ts";
 import { buildExport, exportFileName } from "../utils/build-export.ts";
 import { deleteLocalData } from "../utils/delete-local-data.ts";
+import { AccountSection } from "./account-section.tsx";
 import { AppearanceSection } from "./appearance-section.tsx";
 import { CycleSection } from "./cycle-section.tsx";
 import { DataSection } from "./data-section.tsx";
@@ -43,6 +46,8 @@ export function SettingsScreen() {
   const moods = useMoodStore((s) => s.logs);
   const prefs = usePrefsStore();
   const pwa = usePwa();
+  const auth = useAuth();
+  const online = useOnline();
   const view = useThemeView();
   const howToInstall = isStandalone()
     ? "none"
@@ -56,7 +61,20 @@ export function SettingsScreen() {
     {
       id: "you",
       label: t`You`,
-      content: profile ? <ProfileSection profile={profile} onChange={save} /> : null,
+      content: (
+        <>
+          {profile && <ProfileSection profile={profile} onChange={save} />}
+          <AccountSection
+            availability={auth.availability}
+            status={auth.status}
+            email={auth.email}
+            failure={auth.failure}
+            online={online}
+            onSignIn={() => void auth.signIn()}
+            onSignOut={() => void auth.signOut()}
+          />
+        </>
+      ),
     },
     ...(profile?.tracksCycle && cycle
       ? [

@@ -31,6 +31,8 @@ direction: "allowed" when it should be denied leaks data, "denied" when it shoul
 
 ## Private data and the manifest
 
+Rows 1 to 10 match the rules written so far (`firestore.rules`: the owner's own data, and a default deny for everything else). Rows 11 and after are for shares, invites and friends, which are not written yet, so today they are denied by the default and cannot be run as "allow".
+
 | #   | Who | Request                                                     | Expected | Result |
 | --- | --- | ----------------------------------------------------------- | -------- | ------ |
 | 1   | A   | get, create, update `users/A/months/2026-12`                | allow    |        |

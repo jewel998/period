@@ -3,6 +3,9 @@ packages:
   - packages/*
 allowBuilds:
   esbuild: true
+  # Firebase's install scripts only print notices or write a default config. The app does not need them.
+  "@firebase/util": false
+  protobufjs: false
 minimumReleaseAgeExclude:
   - "@oxfmt/binding-android-arm-eabi@0.82.0"
   - "@oxfmt/binding-android-arm64@0.82.0"

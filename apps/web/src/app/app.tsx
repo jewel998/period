@@ -8,6 +8,7 @@ import { AgeGate } from "../features/onboarding/components/age-gate.tsx";
 import { OnboardingFlow } from "../features/onboarding/components/onboarding-flow.tsx";
 import { useAgeGate } from "../features/onboarding/hooks/use-age-gate.ts";
 import { CycleSetup } from "../features/setup/components/cycle-setup.tsx";
+import { useRegisterAuth } from "../hooks/use-auth.ts";
 import { useProfile } from "../hooks/use-profile.ts";
 import { useRegisterPwa } from "../hooks/use-register-pwa.ts";
 import { useClockStore } from "../stores/clock-store.ts";
@@ -35,6 +36,7 @@ function Routed() {
 
 export function App() {
   useRegisterPwa();
+  useRegisterAuth();
   const { status, pass, block, today } = useAgeGate();
   const { profile, save } = useProfile();
   const civilToday = useClockStore((s) => s.today);

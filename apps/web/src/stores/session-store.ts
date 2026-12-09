@@ -1,21 +1,39 @@
+import type { SessionUser, SignInFailure } from "@period/firebase/types/auth";
 import { create } from "zustand";
 
-export type SessionStatus = "signed-out" | "signing-in" | "signed-in";
+/** `not-set-up` means this copy of the app has no Firebase project in its config. Nothing about it is an error. */
+export type AuthAvailability = "checking" | "ready" | "not-set-up";
+export type SessionStatus = "unknown" | "signed-out" | "signing-in" | "signed-in";
 
 type SessionState = {
+  availability: AuthAvailability;
   status: SessionStatus;
-  /** The signed-in person's id. `null` unless `status` is "signed-in". */
-  uid: string | null;
-  startSignIn: () => void;
-  signedIn: (uid: string) => void;
-  signedOut: () => void;
+  /** Only the id and the address. Names, profiles and the like are query data. */
+  user: Pick<SessionUser, "uid" | "email"> | null;
+  /** Why the last sign-in did not happen, until the next one starts. */
+  failure: SignInFailure | null;
+  ready: () => void;
+  notSetUp: () => void;
+  signInStarted: () => void;
+  signInFailed: (reason: SignInFailure) => void;
+  /** The person signed in or out, as the SDK reports it. This also fires on start, for a returning person. */
+  userChanged: (user: SessionUser | null) => void;
 };
 
-/** Who is signed in. Only the id and the status: names, profiles and the like are query data. */
+/** Who is signed in, and whether signing in is possible here at all. Not saved: the SDK keeps the session itself. */
 export const useSessionStore = create<SessionState>()((set) => ({
-  status: "signed-out",
-  uid: null,
-  startSignIn: () => set({ status: "signing-in", uid: null }),
-  signedIn: (uid) => set({ status: "signed-in", uid }),
-  signedOut: () => set({ status: "signed-out", uid: null }),
+  availability: "checking",
+  status: "unknown",
+  user: null,
+  failure: null,
+  ready: () => set({ availability: "ready" }),
+  notSetUp: () => set({ availability: "not-set-up", status: "signed-out", user: null }),
+  signInStarted: () => set({ status: "signing-in", failure: null }),
+  signInFailed: (failure) => set({ status: "signed-out", failure }),
+  userChanged: (user) =>
+    set(
+      user
+        ? { status: "signed-in", user: { uid: user.uid, email: user.email }, failure: null }
+        : { status: "signed-out", user: null },
+    ),
 }));

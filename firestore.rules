@@ -1,0 +1,216 @@
+rules_version = '2';
+
+// Happy House security rules. They are the only thing that stops one person reading another's data, because there
+// is no backend. Hand-written, and checked by hand with docs/RULES-CHECKLIST.md: there is no automated test (the
+// Firestore emulator needs Java). Run the checklist again after any change here.
+//
+// What is written so far: the owner's own data (profile, settings, learned patterns, the manifest, and the day
+// months). Sharing, invites and friends are NOT written yet, so everything about them is denied by the last rule
+// until their slice adds them (docs/LLD.md section 5). `tools/check-rules.mjs` guards the shape of this file.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Who is asking ---------------------------------------------------------------------------------------
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // ---- Small checks used by the shapes below ---------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+    function textUpTo(value, max) {
+      return value is string && value.size() <= max;
+    }
+    function textBetween(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+    function intBetween(value, min, max) {
+      return value is int && value >= min && value <= max;
+    }
+    // A field that is missing passes. A field that is there must pass `ok`, which each caller writes out.
+    function versioned(d) {
+      return d.v is int && d.v >= 1 && d.v <= 100 && d.rev is int && d.rev >= 0;
+    }
+
+    // ---- Settings: users/{uid}/settings/{docId} ---------------------------------------------------------------
+    function validRange(r, min, max) {
+      return r is map
+        && r.keys().hasOnly(['shortest', 'usual', 'longest'])
+        && intBetween(r.shortest, min, max)
+        && intBetween(r.usual, min, max)
+        && intBetween(r.longest, min, max)
+        && r.shortest <= r.usual
+        && r.usual <= r.longest;
+    }
+    function validCycleSettings(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'cycle', 'period', 'regularity', 'lutealDays',
+                               'bleedGapTolerance', 'mode', 'learning'])
+        && versioned(d)
+        && (!('cycle' in d) || validRange(d.cycle, 15, 120))
+        && (!('period' in d) || validRange(d.period, 1, 14))
+        && (!('regularity' in d) || d.regularity in ['regular', 'varies', 'very-irregular', 'unknown'])
+        && (!('lutealDays' in d) || d.lutealDays == null || intBetween(d.lutealDays, 10, 18))
+        && (!('bleedGapTolerance' in d) || intBetween(d.bleedGapTolerance, 0, 4))
+        && (!('mode' in d) || d.mode in ['normal', 'pregnant', 'hormonal-contraception', 'perimenopause'])
+        && (!('learning' in d) || d.learning in ['auto', 'profile-only']);
+    }
+    function validAppearance(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'themeId', 'mode', 'adaptive', 'moodMap', 'customThemes'])
+        && versioned(d)
+        && (!('themeId' in d) || textBetween(d.themeId, 1, 40))
+        && (!('mode' in d) || d.mode in ['light', 'dark', 'system'])
+        && (!('adaptive' in d) || d.adaptive in ['off', 'logged', 'logged+predicted'])
+        && (!('moodMap' in d) || (d.moodMap is map && d.moodMap.size() <= 5))
+        && (!('customThemes' in d) || (d.customThemes is list && d.customThemes.size() <= 10));
+    }
+    function validRegional(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'locale', 'tzMode', 'homeTz', 'tempUnit', 'weekStart',
+                               'dateFormat'])
+        && versioned(d)
+        && (!('locale' in d) || textBetween(d.locale, 1, 35))
+        && (!('tzMode' in d) || d.tzMode in ['device', 'fixed'])
+        && (!('homeTz' in d) || textUpTo(d.homeTz, 64))
+        && (!('tempUnit' in d) || textUpTo(d.tempUnit, 16))
+        && (!('weekStart' in d) || intBetween(d.weekStart, 1, 7))
+        && (!('dateFormat' in d) || textUpTo(d.dateFormat, 32));
+    }
+    function validPrivacy(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'discreetMode'])
+        && versioned(d)
+        && (!('discreetMode' in d) || d.discreetMode is bool);
+    }
+    function validAccessibility(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'textWeight', 'motion'])
+        && versioned(d)
+        && (!('textWeight' in d) || d.textWeight in ['regular', 'light', 'heavy'])
+        && (!('motion' in d) || d.motion in ['system', 'reduce']);
+    }
+    function validSettings(docId, d) {
+      return (docId == 'cycle' && validCycleSettings(d))
+        || (docId == 'appearance' && validAppearance(d))
+        || (docId == 'regional' && validRegional(d))
+        || (docId == 'privacy' && validPrivacy(d))
+        || (docId == 'accessibility' && validAccessibility(d));
+    }
+
+    // ---- Profile: users/{uid}/profile/main ----------------------------------------------------------------------
+    // The birthday is kept in full and only the owner can read it. The age check (16 or older) is made by the app:
+    // a rule cannot do date arithmetic on a string.
+    function validProfile(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'displayName', 'avatar', 'birthday', 'tracksCycle'])
+        && d.keys().hasAll(['displayName', 'avatar', 'birthday', 'tracksCycle'])
+        && versioned(d)
+        && textBetween(d.displayName, 1, 40)
+        && d.avatar is map
+        && d.avatar.size() <= 16
+        && d.avatar.get('class', '') in ['human', 'animal']
+        && d.birthday is string
+        && d.birthday.matches('^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$')
+        && d.tracksCycle is bool;
+    }
+
+    // ---- Patterns: users/{uid}/patterns/cycle-history -----------------------------------------------------------
+    function validCycleHistory(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'starts', 'notes'])
+        && versioned(d)
+        && (!('starts' in d) || (d.starts is list && d.starts.size() <= 36))
+        && (!('notes' in d) || (d.notes is map && d.notes.size() <= 36));
+    }
+
+    // ---- Manifest: users/{uid}/meta/manifest ----------------------------------------------------------------
+    // One counter for each document the app keeps a copy of. The app reads this one document to learn what changed.
+    function validManifest(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt'])
+        && d.v is int
+        && d.rev is map
+        && d.rev.size() <= 40;
+    }
+
+    // ---- Months: users/{uid}/months/{YYYY-MM} -------------------------------------------------------------------
+    // A rule cannot loop, so each of the 31 possible day keys is checked by name. Only keys that are present cost
+    // anything. A key that is not a day of the month, such as "32", is refused by `hasOnly`.
+    function validMood(m) {
+      return m is map
+        && m.keys().hasOnly(['score', 'emotions', 'energy', 'stress'])
+        && (!('score' in m) || intBetween(m.score, 1, 5))
+        && (!('energy' in m) || intBetween(m.energy, 1, 5))
+        && (!('stress' in m) || intBetween(m.stress, 1, 5))
+        && (!('emotions' in m) || (m.emotions is map && m.emotions.size() <= 10));
+    }
+    function validBbt(b) {
+      return b is map
+        && b.keys().hasOnly(['value', 'time'])
+        && (!('value' in b) || (b.value is number && b.value >= 30 && b.value <= 45))
+        && (!('time' in b) || (b.time is string && b.time.matches('^([01]\\d|2[0-3]):[0-5]\\d$')));
+    }
+    function validDay(x) {
+      return x is map
+        && x.keys().hasOnly(['flow', 'startOverride', 'symptoms', 'mood', 'bbt', 'note', 'tz', 'updatedAt'])
+        && (!('flow' in x) || x.flow in ['spotting', 'light', 'medium', 'heavy'])
+        && (!('startOverride' in x) || x.startOverride in ['start', 'not-start'])
+        && (!('symptoms' in x) || (x.symptoms is map && x.symptoms.size() <= 40))
+        && (!('mood' in x) || validMood(x.mood))
+        && (!('bbt' in x) || validBbt(x.bbt))
+        && (!('note' in x) || textUpTo(x.note, 2000))
+        && (!('tz' in x) || (textBetween(x.tz, 1, 64)
+                              && x.tz.matches('^[A-Za-z0-9_+\\-]+(/[A-Za-z0-9_+\\-]+){0,2}$')));
+    }
+    function dayAt(days, key) {
+      return !(key in days) || validDay(days[key]);
+    }
+    function validDays(days) {
+      return days is map
+        && days.keys().hasOnly(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14',
+                                '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28',
+                                '29', '30', '31'])
+        && dayAt(days, '01') && dayAt(days, '02') && dayAt(days, '03') && dayAt(days, '04')
+        && dayAt(days, '05') && dayAt(days, '06') && dayAt(days, '07') && dayAt(days, '08')
+        && dayAt(days, '09') && dayAt(days, '10') && dayAt(days, '11') && dayAt(days, '12')
+        && dayAt(days, '13') && dayAt(days, '14') && dayAt(days, '15') && dayAt(days, '16')
+        && dayAt(days, '17') && dayAt(days, '18') && dayAt(days, '19') && dayAt(days, '20')
+        && dayAt(days, '21') && dayAt(days, '22') && dayAt(days, '23') && dayAt(days, '24')
+        && dayAt(days, '25') && dayAt(days, '26') && dayAt(days, '27') && dayAt(days, '28')
+        && dayAt(days, '29') && dayAt(days, '30') && dayAt(days, '31');
+    }
+    function validMonth(d) {
+      return d.keys().hasOnly(['v', 'rev', 'updatedAt', 'days'])
+        && versioned(d)
+        && (!('days' in d) || validDays(d.days));
+    }
+
+    // ---- The owner's own data -------------------------------------------------------------------------------
+    match /users/{uid}/settings/{docId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validSettings(docId, incoming());
+    }
+    match /users/{uid}/profile/{docId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && docId == 'main' && validProfile(incoming());
+    }
+    match /users/{uid}/patterns/{docId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && docId == 'cycle-history' && validCycleHistory(incoming());
+    }
+    match /users/{uid}/meta/{docId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && docId == 'manifest' && validManifest(incoming());
+    }
+    match /users/{uid}/months/{month} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && month.matches('^\\d{4}-(0[1-9]|1[0-2])$')
+        && validMonth(incoming());
+    }
+
+    // ---- Everything else is closed ---------------------------------------------------------------------------
+    // Shares, grants, views, plans, supplies, audit entries, invites, friend cards, presence and friend requests
+    // are not written yet. Until their rules exist, nobody can read or write them.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

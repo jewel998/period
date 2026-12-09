@@ -17,6 +17,7 @@
     "@period/components": "workspace:*",
     "@period/core": "workspace:*",
     "@period/data": "workspace:*",
+    "@period/firebase": "workspace:*",
     "@period/i18n": "workspace:*",
     "@period/ui": "workspace:*",
     "@tanstack/react-query": "^5.108.6",

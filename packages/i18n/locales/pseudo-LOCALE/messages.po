@@ -84,6 +84,10 @@ msgstr ""
 msgid "About you"
 msgstr ""
 
+#: ../../apps/web/src/features/settings/components/account-section.tsx:46
+msgid "Account"
+msgstr ""
+
 #: ../ui/src/components/friend-strip.tsx:63
 msgid "Add"
 msgstr ""
@@ -120,7 +124,7 @@ msgstr ""
 msgid "Animal"
 msgstr ""
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:90
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:108
 msgid "App"
 msgstr ""
 
@@ -298,7 +302,7 @@ msgid "Curly"
 msgstr ""
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:69
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:65
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:83
 msgid "Cycle"
 msgstr ""
 
@@ -769,7 +773,7 @@ msgstr ""
 msgid "Longest"
 msgstr ""
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:72
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:90
 #: ../ui/src/components/avatar-builder.tsx:153
 #: ../ui/src/components/avatar-builder.tsx:274
 msgid "Look"
@@ -928,6 +932,10 @@ msgstr ""
 msgid "Nothing is logged for today yet, so the app wears your own palette."
 msgstr ""
 
+#: ../../apps/web/src/features/settings/components/account-section.tsx:62
+msgid "Nothing is uploaded yet. Syncing between your devices comes next."
+msgstr ""
+
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:95
 msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
 msgstr ""
@@ -1079,11 +1087,11 @@ msgid "Select"
 msgstr ""
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:118
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:136
 msgid "Settings"
 msgstr ""
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:121
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:139
 msgid "Settings sections"
 msgstr ""
 
@@ -1098,6 +1106,34 @@ msgstr ""
 #: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:55
 #: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:69
 msgid "Show as a table"
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:84
+msgid "Sign in with Google"
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:65
+msgid "Sign out"
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:39
+msgid "Sign-in is not available right now. Nothing is wrong with your data."
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:51
+msgid "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:59
+msgid "Signed in as {email}."
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:71
+msgid "Signing in is optional. For now it only tells the app who you are. Nothing is uploaded yet, and syncing between your devices comes next."
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:82
+msgid "Signing in…"
 msgstr ""
 
 #: ../ui/src/components/avatar-builder.tsx:216
@@ -1207,6 +1243,10 @@ msgstr ""
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:60
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:53
 msgid "That date has not happened yet"
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:40
+msgid "That did not work. Try again."
 msgstr ""
 
 #: ../../apps/web/src/components/not-found.tsx:11
@@ -1381,8 +1421,17 @@ msgid "Yes, it started that day"
 msgstr ""
 
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:51
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:58
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:63
 msgid "You"
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:38
+#: ../../apps/web/src/features/settings/components/account-section.tsx:89
+msgid "You are offline. Connect to the internet to sign in."
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:59
+msgid "You are signed in."
 msgstr ""
 
 #: ../../apps/web/src/features/today/components/forecast-overview.tsx:84
@@ -1410,6 +1459,10 @@ msgstr ""
 
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:92
 msgid "Your birthday"
+msgstr ""
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:37
+msgid "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
 msgstr ""
 
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:87
@@ -1467,6 +1520,6 @@ msgstr ""
 msgid "Your period is later than expected, so the fertile window is hidden."
 msgstr ""
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:119
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:137
 msgid "Your profile, your cycle, how the app looks and your data."
 msgstr ""

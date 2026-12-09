@@ -84,6 +84,10 @@ msgstr "A new version is ready. Update when you are ready to reload."
 msgid "About you"
 msgstr "About you"
 
+#: ../../apps/web/src/features/settings/components/account-section.tsx:46
+msgid "Account"
+msgstr "Account"
+
 #: ../ui/src/components/friend-strip.tsx:63
 msgid "Add"
 msgstr "Add"
@@ -120,7 +124,7 @@ msgstr "An estimate only. It is not a way to prevent pregnancy."
 msgid "Animal"
 msgstr "Animal"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:90
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:108
 msgid "App"
 msgstr "App"
 
@@ -298,7 +302,7 @@ msgid "Curly"
 msgstr "Curly"
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:69
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:65
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:83
 msgid "Cycle"
 msgstr "Cycle"
 
@@ -769,7 +773,7 @@ msgstr "Long"
 msgid "Longest"
 msgstr "Longest"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:72
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:90
 #: ../ui/src/components/avatar-builder.tsx:153
 #: ../ui/src/components/avatar-builder.tsx:274
 msgid "Look"
@@ -928,6 +932,10 @@ msgstr "Nothing is expected or logged for this day."
 msgid "Nothing is logged for today yet, so the app wears your own palette."
 msgstr "Nothing is logged for today yet, so the app wears your own palette."
 
+#: ../../apps/web/src/features/settings/components/account-section.tsx:62
+msgid "Nothing is uploaded yet. Syncing between your devices comes next."
+msgstr "Nothing is uploaded yet. Syncing between your devices comes next."
+
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:95
 msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
 msgstr "Nothing was logged, so the app assumed it did. Tell it what really happened."
@@ -1079,11 +1087,11 @@ msgid "Select"
 msgstr "Select"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:118
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:136
 msgid "Settings"
 msgstr "Settings"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:121
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:139
 msgid "Settings sections"
 msgstr "Settings sections"
 
@@ -1099,6 +1107,34 @@ msgstr "Shortest"
 #: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:69
 msgid "Show as a table"
 msgstr "Show as a table"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:84
+msgid "Sign in with Google"
+msgstr "Sign in with Google"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:65
+msgid "Sign out"
+msgstr "Sign out"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:39
+msgid "Sign-in is not available right now. Nothing is wrong with your data."
+msgstr "Sign-in is not available right now. Nothing is wrong with your data."
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:51
+msgid "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
+msgstr "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:59
+msgid "Signed in as {email}."
+msgstr "Signed in as {email}."
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:71
+msgid "Signing in is optional. For now it only tells the app who you are. Nothing is uploaded yet, and syncing between your devices comes next."
+msgstr "Signing in is optional. For now it only tells the app who you are. Nothing is uploaded yet, and syncing between your devices comes next."
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:82
+msgid "Signing in…"
+msgstr "Signing in…"
 
 #: ../ui/src/components/avatar-builder.tsx:216
 msgid "Skin tone"
@@ -1208,6 +1244,10 @@ msgstr "Tell us about your cycle in your own words. The app learns from what you
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:53
 msgid "That date has not happened yet"
 msgstr "That date has not happened yet"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:40
+msgid "That did not work. Try again."
+msgstr "That did not work. Try again."
 
 #: ../../apps/web/src/components/not-found.tsx:11
 msgid "That page is not here"
@@ -1381,9 +1421,18 @@ msgid "Yes, it started that day"
 msgstr "Yes, it started that day"
 
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:51
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:58
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:63
 msgid "You"
 msgstr "You"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:38
+#: ../../apps/web/src/features/settings/components/account-section.tsx:89
+msgid "You are offline. Connect to the internet to sign in."
+msgstr "You are offline. Connect to the internet to sign in."
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:59
+msgid "You are signed in."
+msgstr "You are signed in."
 
 #: ../../apps/web/src/features/today/components/forecast-overview.tsx:84
 msgid "You can still log how you feel and what you notice."
@@ -1411,6 +1460,10 @@ msgstr "You said you do not know, so the app starts from typical figures and lea
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:92
 msgid "Your birthday"
 msgstr "Your birthday"
+
+#: ../../apps/web/src/features/settings/components/account-section.tsx:37
+msgid "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
+msgstr "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
 
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:87
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:72
@@ -1467,6 +1520,6 @@ msgstr "Your period is due"
 msgid "Your period is later than expected, so the fertile window is hidden."
 msgstr "Your period is later than expected, so the fertile window is hidden."
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:119
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:137
 msgid "Your profile, your cycle, how the app looks and your data."
 msgstr "Your profile, your cycle, how the app looks and your data."

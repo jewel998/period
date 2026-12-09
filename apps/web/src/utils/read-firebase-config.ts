@@ -1,3 +1,4 @@
+import type { FirebaseConfig } from "@period/firebase/types/firebase-config";
 import * as v from "valibot";
 
 /**
@@ -16,15 +17,6 @@ const schema = v.object({
   VITE_FIREBASE_STORAGE_BUCKET: v.optional(v.string()),
   VITE_FIREBASE_MESSAGING_SENDER_ID: v.optional(v.string()),
 });
-
-export interface FirebaseConfig {
-  apiKey: string;
-  authDomain: string;
-  projectId: string;
-  appId: string;
-  storageBucket?: string;
-  messagingSenderId?: string;
-}
 
 export interface AppConfig {
   appEnv: "development" | "production";
