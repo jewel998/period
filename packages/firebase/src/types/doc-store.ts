@@ -12,10 +12,18 @@ export interface DocData {
   readonly [field: string]: DocValue;
 }
 
-/** A change to one document. It is always a merge: fields not named here stay as they are. */
+/** A change to one document. It is a merge unless `delete` is set: fields not named here stay as they are. */
 export interface DocWrite {
   /** For example `users/abc/months/2026-12`. */
   path: string;
+  data: DocData;
+  /** Removes the whole document instead. `data` is then ignored. */
+  delete?: boolean;
+}
+
+/** One document found by a query: its id (the last part of its path) and its fields. */
+export interface FoundDoc {
+  id: string;
   data: DocData;
 }
 
@@ -33,6 +41,8 @@ export interface DocStore {
    * later, when the server has taken the batch or refused it, so a caller must not wait on it to carry on.
    */
   commit: (writes: readonly DocWrite[]) => Promise<void>;
+  /** The documents of a collection whose `field` equals `value`, from the server. One billed read for each. */
+  query: (collection: string, field: string, value: string) => Promise<FoundDoc[]>;
   /** Calls `onData` now, from the cache if it has the document, and again whenever it changes. Returns a stop function. */
   watch: (
     path: string,

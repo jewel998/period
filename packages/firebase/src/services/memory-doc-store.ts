@@ -1,4 +1,4 @@
-import type { DocData, DocStore, DocWrite, ReadSource } from "../types/doc-store.ts";
+import type { DocData, DocStore, DocWrite, FoundDoc, ReadSource } from "../types/doc-store.ts";
 import { mergeDoc } from "../utils/merge-doc.ts";
 
 /** A `DocStore` kept in memory, with a copy on "this device" and a copy on "the server", for tests. */
@@ -16,7 +16,10 @@ export interface MemoryDocStore extends DocStore {
 }
 
 function apply(target: Map<string, DocData>, writes: readonly DocWrite[]) {
-  for (const { path, data } of writes) target.set(path, mergeDoc(target.get(path) ?? null, data));
+  for (const { path, data, delete: remove } of writes) {
+    if (remove) target.delete(path);
+    else target.set(path, mergeDoc(target.get(path) ?? null, data));
+  }
 }
 
 /** Used by tests only. Nothing in the app imports it. */
@@ -65,6 +68,18 @@ export function createMemoryDocStore(): MemoryDocStore {
           waiting.push({ writes, done: resolve });
         }
       });
+    },
+    query(collection, field, value) {
+      if (!online) return Promise.reject(new Error("offline"));
+      reads += 1;
+      const found: FoundDoc[] = [];
+      for (const [path, data] of server) {
+        const id = path.slice(collection.length + 1);
+        if (path.startsWith(`${collection}/`) && !id.includes("/") && data[field] === value) {
+          found.push({ id, data });
+        }
+      }
+      return Promise.resolve(found);
     },
     watch(path, onData) {
       const set = watchers.get(path) ?? new Set();

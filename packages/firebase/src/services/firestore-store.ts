@@ -3,7 +3,11 @@ import {
   deleteField,
   doc,
   getDocFromCache,
+  collection,
   getDocFromServer,
+  getDocs,
+  query,
+  where,
   increment,
   initializeFirestore,
   onSnapshot,
@@ -37,12 +41,24 @@ function plain(data: DocumentData | undefined): DocData | null {
   return data ?? null;
 }
 
+/** The one store of this page, so the owner's sync, sharing and friends do not each start Firestore. */
+let shared: { key: string; store: DocStore } | null = null;
+
 /**
  * The owner's documents in Firestore, with the device cache kept in IndexedDB and shared by every tab, so a
  * returning person reads and edits offline. This is the only file that touches the Firestore SDK. It uses the same
  * named app as sign-in, so the signed-in person's identity goes with every request.
  */
 export function createFirestoreStore(config: FirebaseConfig): DocStore {
+  // Firestore can only be started once for an app.
+  const key = JSON.stringify(config);
+  if (shared?.key === key) return shared.store;
+  const store = buildStore(config);
+  shared = { key, store };
+  return store;
+}
+
+function buildStore(config: FirebaseConfig): DocStore {
   const db = initializeFirestore(initializeApp(config, APP_NAME), {
     localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
   });
@@ -60,10 +76,15 @@ export function createFirestoreStore(config: FirebaseConfig): DocStore {
     },
     commit: (writes) => {
       const batch = writeBatch(db);
-      for (const { path, data } of writes) {
-        batch.set(ref(path), toFirestoreMap(data), { merge: true });
+      for (const { path, data, delete: remove } of writes) {
+        if (remove) batch.delete(ref(path));
+        else batch.set(ref(path), toFirestoreMap(data), { merge: true });
       }
       return batch.commit();
+    },
+    query: async (path, field, value) => {
+      const found = await getDocs(query(collection(db, path), where(field, "==", value)));
+      return found.docs.map((d) => ({ id: d.id, data: d.data() }));
     },
     watch: (path, onData, onError) =>
       onSnapshot(
