@@ -8,7 +8,7 @@ import { parseStoredCycleProfile, parseStoredDays } from "../utils/parse-stored-
 export const CYCLE_PROFILE_KEY = "period:cycle-profile";
 export const DAYS_KEY = "period:days";
 
-type KeyValueStorage = Pick<Storage, "getItem" | "setItem">;
+type KeyValueStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 type CycleState = {
   /** `null` until the person has been through cycle setup. */
@@ -20,6 +20,10 @@ type CycleState = {
   logDay: (entry: DayEntry) => void;
   /** Removes whatever was logged for a date. */
   removeDay: (date: LocalDate) => void;
+  /** Takes the whole list of logged days at once, for example from the account. */
+  replaceDays: (days: readonly DayEntry[]) => void;
+  /** Forgets the cycle profile and every logged day. */
+  clearAll: () => void;
 };
 
 function readJson(storage: KeyValueStorage, key: string): unknown {
@@ -65,6 +69,20 @@ export function createCycleStore(storage: KeyValueStorage) {
       const days = get().days.filter((d) => d.date !== date);
       write(storage, DAYS_KEY, days);
       set({ days });
+    },
+    replaceDays: (list) => {
+      const days = list.toSorted((a, b) => a.date.localeCompare(b.date));
+      write(storage, DAYS_KEY, days);
+      set({ days });
+    },
+    clearAll: () => {
+      try {
+        storage.removeItem(CYCLE_PROFILE_KEY);
+        storage.removeItem(DAYS_KEY);
+      } catch {
+        // Nothing to remove.
+      }
+      set({ profile: null, days: [] });
     },
   }));
 }

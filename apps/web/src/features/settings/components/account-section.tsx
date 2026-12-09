@@ -1,8 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@period/components/base/buttons/button";
+import type { OwnerSyncChoice, OwnerSyncState } from "@period/data/types/owner-sync";
 import type { SignInFailure } from "@period/firebase/types/auth";
 import { Surface } from "@period/ui/components/surface";
-import { useId } from "react";
+import { useId, useState } from "react";
 
 import type { AuthAvailability, SessionStatus } from "../../../stores/session-store.ts";
 
@@ -12,15 +13,23 @@ type AccountSectionProps = {
   email: string | null;
   failure: SignInFailure | null;
   online: boolean;
+  /** Where the sync with her account is, once she is signed in. */
+  sync: OwnerSyncState;
+  /** Changes sent and not yet taken by the account. */
+  pending: number;
+  /** Whether the account has refused or missed a change. The change itself is still on this device. */
+  syncFailed: boolean;
   onSignIn: () => void;
   onSignOut: () => void;
+  onChoose: (choice: OwnerSyncChoice) => void;
 };
 
 /**
- * Her account. Signing in is optional: the app works fully without it, and everything stays on this device. For
- * now an account only tells the app who she is, because syncing between devices is not built yet, and the text
- * says so. A failed sign-in always gets a sentence that says what she can do, and closing the window is not
- * treated as an error.
+ * Her account. Signing in is optional: the app works fully without it, and everything stays on this device. Signed in,
+ * her data is also kept in her account, so another device shows the same. When the device and the account both
+ * already have data, nothing happens until she chooses how to bring them together, and the choice that replaces
+ * what is on the device asks once more. A failed sign-in always gets a sentence that says what she can do, and
+ * closing the window is not treated as an error.
  */
 export function AccountSection({
   availability,
@@ -28,10 +37,15 @@ export function AccountSection({
   email,
   failure,
   online,
+  sync,
+  pending,
+  syncFailed,
   onSignIn,
   onSignOut,
+  onChoose,
 }: AccountSectionProps) {
   const { t } = useLingui();
+  const [confirmingReplace, setConfirmingReplace] = useState(false);
   const headingId = useId();
   const failureText: Record<Exclude<SignInFailure, "popup-closed">, string> = {
     "popup-blocked": t`Your browser blocked the sign-in window. Allow pop-ups for this site and try again.`,
@@ -58,9 +72,70 @@ export function AccountSection({
           <p className="text-md text-secondary">
             {email ? <Trans>Signed in as {email}.</Trans> : <Trans>You are signed in.</Trans>}
           </p>
-          <p className="text-sm text-tertiary">
-            <Trans>Nothing is uploaded yet. Syncing between your devices comes next.</Trans>
-          </p>
+          {sync === "needs-choice" ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-md text-primary">
+                <Trans>
+                  Your account already has data, and so does this device. How do you want to bring
+                  them together?
+                </Trans>
+              </p>
+              <Button size="lg" onPress={() => onChoose("combine")}>
+                <Trans>Combine them</Trans>
+              </Button>
+              <p className="text-sm text-tertiary">
+                <Trans>
+                  Keeps this device's version when both have the same day. Nothing is lost.
+                </Trans>
+              </p>
+              {confirmingReplace ? (
+                <div className="flex flex-col gap-2">
+                  <p className="text-md text-primary">
+                    <Trans>This removes what is on this device and uses your account's data.</Trans>
+                  </p>
+                  <Button
+                    color="secondary-destructive"
+                    size="lg"
+                    onPress={() => {
+                      setConfirmingReplace(false);
+                      onChoose("account");
+                    }}
+                  >
+                    <Trans>Yes, replace this device's data</Trans>
+                  </Button>
+                  <Button color="secondary" size="lg" onPress={() => setConfirmingReplace(false)}>
+                    <Trans>Cancel</Trans>
+                  </Button>
+                </div>
+              ) : (
+                <Button color="secondary" size="lg" onPress={() => setConfirmingReplace(true)}>
+                  <Trans>Use my account's data</Trans>
+                </Button>
+              )}
+            </div>
+          ) : (
+            <p className="text-sm text-tertiary">
+              {sync === "offline" ? (
+                <Trans>
+                  Waiting for a connection to start saving to your account. Nothing is lost.
+                </Trans>
+              ) : syncFailed ? (
+                <Trans>
+                  Some changes could not be saved to your account. They are still on this device.
+                </Trans>
+              ) : !online ? (
+                <Trans>
+                  You are offline. Changes stay on this device and are sent when you are back.
+                </Trans>
+              ) : pending > 0 ? (
+                <Trans>Saving to your account…</Trans>
+              ) : (
+                <Trans>
+                  Your data is saved to your account and kept in step across your devices.
+                </Trans>
+              )}
+            </p>
+          )}
           <Button color="secondary" size="lg" onPress={onSignOut}>
             <Trans>Sign out</Trans>
           </Button>
@@ -69,8 +144,8 @@ export function AccountSection({
         <>
           <p className="text-md text-tertiary">
             <Trans>
-              Signing in is optional. For now it only tells the app who you are. Nothing is uploaded
-              yet, and syncing between your devices comes next.
+              Signing in is optional. It saves your data to your account, so another device can show
+              the same. Without it, everything stays on this device.
             </Trans>
           </p>
           <Button

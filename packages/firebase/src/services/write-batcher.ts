@@ -27,6 +27,8 @@ export interface WriteBatcher {
   queue: (doc: OwnerDoc, patch: DocData) => void;
   /** Sends everything held, now. Resolves when the batch is in this device's cache, not when the server has it. */
   flush: () => Promise<void>;
+  /** Whether a change to this document is held and not yet sent. */
+  holds: (path: string) => boolean;
   /** Stops the timer. Anything still held is dropped, so call `flush` first. */
   stop: () => void;
 }
@@ -83,6 +85,7 @@ export function createWriteBatcher(ports: WriteBatcherPorts): WriteBatcher {
       cancelTimer = later(() => void flush(), delayMs);
     },
     flush,
+    holds: (path) => held.has(path),
     stop() {
       cancelTimer?.();
       cancelTimer = null;

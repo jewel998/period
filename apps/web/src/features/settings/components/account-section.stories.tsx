@@ -14,8 +14,12 @@ const meta = {
     email: null,
     failure: null,
     online: true,
+    sync: "syncing",
+    pending: 0,
+    syncFailed: false,
     onSignIn: fn(),
     onSignOut: fn(),
+    onChoose: fn(),
   },
   decorators: [
     (Story) => (
@@ -49,10 +53,20 @@ const STATES: State[] = [
   { label: "Not set up", props: { availability: "not-set-up" } },
   { label: "Offline", props: { online: false } },
   { label: "Blocked", props: { failure: "popup-blocked" } },
+  { label: "Saving", props: { status: "signed-in", email: "asha@example.com", pending: 2 } },
+  {
+    label: "Not saved",
+    props: { status: "signed-in", email: "asha@example.com", syncFailed: true },
+  },
+  {
+    label: "Choose",
+    props: { status: "signed-in", email: "asha@example.com", sync: "needs-choice" },
+  },
 ];
 
 /**
- * The other states, one at a time: signed in, no project set up, offline, and a blocked sign-in window. They are
+ * The other states, one at a time: signed in, no project set up, offline, a blocked sign-in window, saving, a change that
+ * was not saved, and the choice between the device's data and the account's. They are
  * shown one at a time because each one is a landmark with the same name, and a page should not have two.
  */
 export const Variants: Story = {
@@ -84,5 +98,19 @@ export const Variants: Story = {
     await expect(canvas.getByRole("button", { name: "Sign in with Google" })).toBeDisabled();
     await userEvent.click(canvas.getByRole("button", { name: "Blocked" }));
     await expect(canvas.getByText(/Allow pop-ups/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Saving" }));
+    await expect(canvas.getByText(/Saving to your account/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Not saved" }));
+    await expect(canvas.getByText(/could not be saved/)).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Choose" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Combine them" }));
+    await expect(args.onChoose).toHaveBeenLastCalledWith("combine");
+    // Replacing the device's data asks once more, and "Cancel" backs out without choosing.
+    await userEvent.click(canvas.getByRole("button", { name: "Use my account's data" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }));
+    await expect(args.onChoose).toHaveBeenCalledTimes(1);
+    await userEvent.click(canvas.getByRole("button", { name: "Use my account's data" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Yes, replace this device's data" }));
+    await expect(args.onChoose).toHaveBeenLastCalledWith("account");
   },
 };

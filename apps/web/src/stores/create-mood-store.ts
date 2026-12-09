@@ -8,7 +8,7 @@ import { parseStoredMoods } from "../utils/parse-stored-moods.ts";
 
 export const MOODS_KEY = "period:moods";
 
-type KeyValueStorage = Pick<Storage, "getItem" | "setItem">;
+type KeyValueStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 type MoodState = {
   /** One log per day, oldest first. */
@@ -17,6 +17,10 @@ type MoodState = {
   logMood: (date: LocalDate, category: MoodCategory) => void;
   /** Takes back a day's mood. */
   clearMood: (date: LocalDate) => void;
+  /** Takes the whole list of logs at once, for example from the account. */
+  replaceLogs: (logs: readonly MoodLog[]) => void;
+  /** Forgets every mood log. */
+  clearAll: () => void;
 };
 
 function read(storage: KeyValueStorage): unknown {
@@ -55,6 +59,19 @@ export function createMoodStore(storage: KeyValueStorage) {
       const logs = get().logs.filter((l) => l.date !== date);
       write(storage, logs);
       set({ logs });
+    },
+    replaceLogs: (list) => {
+      const logs = list.toSorted((a, b) => a.date.localeCompare(b.date));
+      write(storage, logs);
+      set({ logs });
+    },
+    clearAll: () => {
+      try {
+        storage.removeItem(MOODS_KEY);
+      } catch {
+        // Nothing to remove.
+      }
+      set({ logs: [] });
     },
   }));
 }

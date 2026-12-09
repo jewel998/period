@@ -6,6 +6,7 @@
   "exports": {
     "./constants/*": "./src/constants/*.ts",
     "./types/*": "./src/types/*.ts",
+    "./utils/*": "./src/utils/*.ts",
     "./services/*": "./src/services/*.ts"
   },
   "scripts": {
@@ -13,7 +14,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@period/core": "workspace:*"
+    "@period/core": "workspace:*",
+    "@period/firebase": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^25.0.0",

@@ -6,7 +6,7 @@ import { DataSection } from "./data-section.tsx";
 const meta = {
   title: "Settings/DataSection",
   component: DataSection,
-  args: { onExport: fn(), onDelete: fn() },
+  args: { signedIn: false, onExport: fn(), onDelete: fn() },
   decorators: [
     (Story) => (
       <main className="mx-auto max-w-md p-4">

@@ -456,6 +456,9 @@ importers:
       '@period/core':
         specifier: workspace:*
         version: link:../core
+      '@period/firebase':
+        specifier: workspace:*
+        version: link:../firebase
     devDependencies:
       '@types/node':
         specifier: ^25.0.0

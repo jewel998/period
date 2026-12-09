@@ -5,6 +5,7 @@ import { themes } from "virtual:period-themes";
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
 import { useAuth } from "../../../hooks/use-auth.ts";
 import { useOnline } from "../../../hooks/use-online.ts";
+import { chooseSync } from "../../../hooks/use-owner-sync.ts";
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { usePwa } from "../../../hooks/use-pwa.ts";
 import { useThemeView } from "../../../hooks/use-theme-view.ts";
@@ -12,6 +13,7 @@ import { useClockStore } from "../../../stores/clock-store.ts";
 import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { useMoodStore } from "../../../stores/mood-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
+import { useSyncStore } from "../../../stores/sync-store.ts";
 import { isStandalone } from "../../../utils/is-standalone.ts";
 import { buildExport, exportFileName } from "../utils/build-export.ts";
 import { deleteLocalData } from "../utils/delete-local-data.ts";
@@ -48,6 +50,9 @@ export function SettingsScreen() {
   const pwa = usePwa();
   const auth = useAuth();
   const online = useOnline();
+  const syncState = useSyncStore((s) => s.state);
+  const pending = useSyncStore((s) => s.pending);
+  const syncFailed = useSyncStore((s) => s.errors.length > 0);
   const view = useThemeView();
   const howToInstall = isStandalone()
     ? "none"
@@ -70,8 +75,12 @@ export function SettingsScreen() {
             email={auth.email}
             failure={auth.failure}
             online={online}
+            sync={syncState}
+            pending={pending}
+            syncFailed={syncFailed}
             onSignIn={() => void auth.signIn()}
             onSignOut={() => void auth.signOut()}
+            onChoose={(choice) => void chooseSync(choice)}
           />
         </>
       ),
@@ -110,6 +119,7 @@ export function SettingsScreen() {
         <>
           <InstallSection how={howToInstall} onInstall={pwa.install} />
           <DataSection
+            signedIn={auth.status === "signed-in"}
             onExport={() =>
               download(
                 exportFileName(today),
@@ -121,9 +131,12 @@ export function SettingsScreen() {
               )
             }
             onDelete={() => {
-              deleteLocalData(localStorage);
-              // Every store reads storage once at start, so a fresh load is what makes them all empty.
-              window.location.reload();
+              // Signed out first, so the account is left as it is and does not fill this device up again.
+              void (auth.status === "signed-in" ? auth.signOut() : Promise.resolve()).then(() => {
+                deleteLocalData(localStorage);
+                // Every store reads storage once at start, so a fresh load is what makes them all empty.
+                window.location.reload();
+              });
             }}
           />
         </>

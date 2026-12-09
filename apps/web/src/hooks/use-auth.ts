@@ -1,24 +1,14 @@
 import type { AuthService } from "@period/firebase/types/auth";
-import type { FirebaseConfig } from "@period/firebase/types/firebase-config";
 import { useEffect } from "react";
 
 import { useSessionStore } from "../stores/session-store.ts";
-import { readFirebaseConfig } from "../utils/read-firebase-config.ts";
-
-/** The config of this build, or `null` when it has none (the env file is empty), which is not an error. */
-function readConfig(): FirebaseConfig | null {
-  try {
-    return readFirebaseConfig(import.meta.env).firebase;
-  } catch {
-    return null;
-  }
-}
+import { readAppFirebaseConfig } from "../utils/app-firebase-config.ts";
 
 /** The Firebase SDK is loaded the first time anything needs it, so the first screen never waits for it. */
 let loading: Promise<AuthService | null> | null = null;
 function loadAuth(): Promise<AuthService | null> {
   loading ??= (async () => {
-    const config = readConfig();
+    const config = readAppFirebaseConfig();
     if (!config) return null;
     const { createFirebaseAuth } = await import("@period/firebase/services/firebase-auth");
     return createFirebaseAuth(config);
@@ -34,7 +24,7 @@ function loadAuth(): Promise<AuthService | null> {
 export function useRegisterAuth(): void {
   useEffect(() => {
     const session = useSessionStore.getState();
-    if (!readConfig()) {
+    if (!readAppFirebaseConfig()) {
       session.notSetUp();
       return undefined;
     }

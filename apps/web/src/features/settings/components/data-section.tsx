@@ -6,6 +6,8 @@ import { Surface } from "@period/ui/components/surface";
 import { useState } from "react";
 
 type DataSectionProps = {
+  /** Signed in: her account keeps its own copy, and the text says so. */
+  signedIn: boolean;
   /** Gives her a file with everything the app keeps. */
   onExport: () => void;
   /** Removes everything from this device. Only called after she confirms. */
@@ -13,7 +15,7 @@ type DataSectionProps = {
 };
 
 /** Your data: a download of everything, and deleting everything from this device after a confirmation. */
-export function DataSection({ onExport, onDelete }: DataSectionProps) {
+export function DataSection({ signedIn, onExport, onDelete }: DataSectionProps) {
   const { t } = useLingui();
   const [confirming, setConfirming] = useState(false);
   return (
@@ -22,7 +24,16 @@ export function DataSection({ onExport, onDelete }: DataSectionProps) {
         <Trans>Your data</Trans>
       </h2>
       <p className="text-md text-tertiary">
-        <Trans>Everything is kept on this device only. You can take a copy or remove it all.</Trans>
+        {signedIn ? (
+          <Trans>
+            Your data is on this device and in your account. You can take a copy, or remove what is
+            on this device. Your account keeps its own copy.
+          </Trans>
+        ) : (
+          <Trans>
+            Everything is kept on this device only. You can take a copy or remove it all.
+          </Trans>
+        )}
       </p>
       <Button color="secondary" size="lg" iconLeading={<Icon name="download" />} onPress={onExport}>
         <Trans>Download my data</Trans>
@@ -49,6 +60,14 @@ export function DataSection({ onExport, onDelete }: DataSectionProps) {
               device. It cannot be undone, so download a copy first if you want one.
             </Trans>
           </p>
+          {signedIn && (
+            <p className="text-md text-secondary">
+              <Trans>
+                You will be signed out, and your account keeps its copy. Sign in again to get it
+                back.
+              </Trans>
+            </p>
+          )}
           <Button color="primary-destructive" size="lg" onPress={onDelete}>
             <Trans>Yes, delete everything</Trans>
           </Button>
