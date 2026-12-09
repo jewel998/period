@@ -43,6 +43,7 @@ export type FriendProblem =
   | "too-many-pending"
   | "already-asked"
   | "needs-email"
+  | "refused"
   | "offline";
 
 export type FriendResult<T> = ({ ok: true } & T) | { ok: false; reason: FriendProblem };
@@ -108,13 +109,14 @@ function toPresence(data: DocData | null): Presence | null {
   return { lastSeenMs: data.lastSeen, mood };
 }
 
+/** A call the server refused is not the same as no network, and each is told to her in its own words. */
 async function attempt<R extends { ok: boolean }>(
   run: () => Promise<R>,
-): Promise<R | { ok: false; reason: "offline" }> {
+): Promise<R | { ok: false; reason: "offline" | "refused" }> {
   try {
     return await run();
-  } catch {
-    return { ok: false, reason: "offline" };
+  } catch (error) {
+    return { ok: false, reason: isDenied(error) ? "refused" : "offline" };
   }
 }
 
@@ -122,23 +124,39 @@ async function attempt<R extends { ok: boolean }>(
  * Friends: a name and avatar on a public card, a heartbeat that says she is here, and requests between two people.
  * Each side only ever writes its own documents. Adding someone only lets that person see her card and her presence,
  * so her list is hers to change freely. A friend who removed her shows up as a card that can no longer be read, and
- * is then taken off the list.
+ * is then taken off the list, once she has read their card at least once (before that they have only not added her yet).
  */
 export function createFriendService(ports: FriendServicePorts) {
   const { store, uid } = ports;
 
-  const myFriendUids = async (source: "cache" | "server"): Promise<string[]> => {
+  /** Her friends, and which of them are confirmed: she has read their card, so they have added her too. */
+  const myList = async (
+    source: "cache" | "server",
+  ): Promise<{ friends: string[]; confirmed: string[] }> => {
     const list = await store.read(friendListPath(uid), source).catch(() => null);
-    return textList(list?.friendUids);
+    const friends = textList(list?.friendUids);
+    return { friends, confirmed: textList(list?.confirmedUids).filter((f) => friends.includes(f)) };
   };
+  const myFriendUids = async (source: "cache" | "server"): Promise<string[]> =>
+    (await myList(source)).friends;
 
   /**
    * Writes her list of friends. It is a document only she can read. Her card and her presence, which her friends read,
    * hold no list, so one friend cannot see who the others are. The rules look this list up to decide who may read them.
    */
-  async function writeList(friendUids: readonly string[]): Promise<void> {
+  async function writeList(
+    friendUids: readonly string[],
+    confirmedUids: readonly string[],
+  ): Promise<void> {
     await store.commit([
-      { path: friendListPath(uid), data: { v: 1, friendUids: [...friendUids] } },
+      {
+        path: friendListPath(uid),
+        data: {
+          v: 1,
+          friendUids: [...friendUids],
+          confirmedUids: confirmedUids.filter((c) => friendUids.includes(c)),
+        },
+      },
     ]);
   }
 
@@ -162,37 +180,51 @@ export function createFriendService(ports: FriendServicePorts) {
         .catch(() => false),
 
     /**
-     * Her friends, each with their card and presence. A friend whose card she can no longer read has removed her, so
-     * they are taken off her list. Presence she may not read just means offline.
+     * Her friends, each with their card and presence, and how many are still waiting to add her back.
+     *
+     * Adding a friend is two steps, one by each person, so for a while one side can read the other and not the reverse.
+     * A card she cannot read is only "removed her" once she has read it before. Until then the friend is waiting, and
+     * stays on her list. A friend who has removed her is taken off the list. Presence she may not read means offline.
      */
-    friends: async (): Promise<FriendRecord[]> => {
-      const list = await myFriendUids("server");
+    friends: async (): Promise<{ friends: FriendRecord[]; waiting: number }> => {
+      const { friends: list, confirmed } = await myList("server");
       type Read =
         | { kind: "friend"; friendUid: string; card: DocData; presence: Presence | null }
-        | { kind: "gone"; friendUid: string }
+        | { kind: "refused"; friendUid: string }
         | { kind: "unknown"; friendUid: string };
       const read: Read[] = await Promise.all(
         list.map(async (friendUid): Promise<Read> => {
           try {
             const card = await store.read(friendCardPath(friendUid), "server");
-            if (!card) return { kind: "gone", friendUid };
+            if (!card) return { kind: "refused", friendUid };
             const presence = await store
               .read(friendPresencePath(friendUid), "server")
               .catch(() => null);
             return { kind: "friend", friendUid, card, presence: toPresence(presence) };
           } catch (error) {
-            // A card she may not read means she is no longer a friend. Any other failure is left for the next try.
-            return { kind: isDenied(error) ? "gone" : "unknown", friendUid };
+            // Any other failure is left for the next try.
+            return { kind: isDenied(error) ? "refused" : "unknown", friendUid };
           }
         }),
       );
-      const gone = read.filter((r) => r.kind === "gone").map((r) => r.friendUid);
-      if (gone.length > 0) {
-        await writeList(list.filter((f) => !gone.includes(f))).catch(() => undefined);
-      }
-      return read.flatMap((r) =>
-        r.kind === "friend" ? [{ uid: r.friendUid, card: r.card, presence: r.presence }] : [],
+      const readable = read.filter((r) => r.kind === "friend").map((r) => r.friendUid);
+      const removedHer = read
+        .filter((r) => r.kind === "refused" && confirmed.includes(r.friendUid))
+        .map((r) => r.friendUid);
+      const nextFriends = list.filter((f) => !removedHer.includes(f));
+      const nextConfirmed = [...new Set([...confirmed, ...readable])].filter(
+        (f) => !removedHer.includes(f),
       );
+      if (removedHer.length > 0 || nextConfirmed.length !== confirmed.length) {
+        await writeList(nextFriends, nextConfirmed).catch(() => undefined);
+      }
+      return {
+        friends: read.flatMap((r) =>
+          r.kind === "friend" ? [{ uid: r.friendUid, card: r.card, presence: r.presence }] : [],
+        ),
+        waiting: read.filter((r) => r.kind === "refused" && !confirmed.includes(r.friendUid))
+          .length,
+      };
     },
 
     /** Requests addressed to her, still waiting and not run out. */
@@ -253,10 +285,10 @@ export function createFriendService(ports: FriendServicePorts) {
       attempt(async () => {
         const writes: DocWrite[] = [];
         if (answer === "accepted") {
-          const friends = await myFriendUids("server");
+          const { friends, confirmed } = await myList("server");
           if (friends.length >= MAX_FRIENDS) return { ok: false, reason: "too-many-friends" };
           if (!friends.includes(request.fromUid)) {
-            await writeList([...friends, request.fromUid]);
+            await writeList([...friends, request.fromUid], confirmed);
           }
         }
         writes.push({
@@ -278,14 +310,14 @@ export function createFriendService(ports: FriendServicePorts) {
       const sent = await requestsWhere("fromUid", uid);
       const accepted = sent.filter((r) => r.status === "accepted" && r.acceptedByUid);
       if (accepted.length === 0) return false;
-      const friends = await myFriendUids("server");
+      const { friends, confirmed } = await myList("server");
       const next = [...friends];
       for (const r of accepted) {
         if (r.acceptedByUid && !next.includes(r.acceptedByUid) && next.length < MAX_FRIENDS) {
           next.push(r.acceptedByUid);
         }
       }
-      if (next.length !== friends.length) await writeList(next);
+      if (next.length !== friends.length) await writeList(next, confirmed);
       await store.commit(
         accepted.map((r): DocWrite => ({ path: friendRequestPath(r.id), data: {}, delete: true })),
       );
@@ -302,8 +334,13 @@ export function createFriendService(ports: FriendServicePorts) {
 
     /** Removes a friend. They can no longer read her card or presence from this moment. */
     remove: (friendUid: string): Promise<boolean> =>
-      myFriendUids("server")
-        .then((list) => writeList(list.filter((f) => f !== friendUid)))
+      myList("server")
+        .then(({ friends, confirmed }) =>
+          writeList(
+            friends.filter((f) => f !== friendUid),
+            confirmed.filter((f) => f !== friendUid),
+          ),
+        )
         .then(() => true)
         .catch(() => false),
 

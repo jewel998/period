@@ -24,6 +24,29 @@ function withDenied(store: DocStore, denied: readonly string[]): DocStore {
   };
 }
 
+const ownerOf = (path: string) => /^friend-(?:cards|presence)\/(.+)$/.exec(path)?.[1];
+
+/**
+ * A store that reads the way the security rules do: a card or presence belongs to its owner, and a friend may read it
+ * only once its owner's list holds her.
+ */
+function withFriendRules(store: DocStore, readerUid: string): DocStore {
+  return {
+    ...store,
+    read: async (path, source) => {
+      const who = ownerOf(path);
+      if (who && who !== readerUid) {
+        const list = await store.read(friendListPath(who), "server");
+        const friends = Array.isArray(list?.friendUids) ? list.friendUids : [];
+        if (!friends.includes(readerUid)) {
+          throw Object.assign(new Error("denied"), { code: "permission-denied" });
+        }
+      }
+      return store.read(path, source);
+    },
+  };
+}
+
 function setup() {
   const store = createMemoryDocStore();
   const make = (uid: string, email: string, over?: DocStore) =>
@@ -97,7 +120,7 @@ describe("friends", () => {
     await a.settleSent();
 
     await b.beat({ lastSeenMs: NOW, mood: "happy" });
-    const [friend] = await a.friends();
+    const [friend] = (await a.friends()).friends;
     expect(friend).toMatchObject({
       uid: "ben",
       card: { displayName: "Ben" },
@@ -122,16 +145,49 @@ describe("friends", () => {
     expect(store.serverDoc(friendListPath("asha"))).toMatchObject({ friendUids: ["ben"] });
   });
 
-  it("takes off her list a friend whose card she can no longer read", async () => {
+  it("shows a friend once both have added each other, and not before, and never drops them while they are only waiting", async () => {
+    const world = setup();
+    const a = world.make("asha", "asha@example.com", withFriendRules(world.store, "asha"));
+    const b = world.make("ben", "ben@example.com", withFriendRules(world.store, "ben"));
+    await a.saveCard(asha);
+    await b.saveCard(ben);
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+
+    // Ben says yes. Asha has not added him yet, so he cannot read her card. He must stay on his list.
+    await b.answer(request, "accepted");
+    expect(await b.friends()).toEqual({ friends: [], waiting: 1 });
+    expect(await b.friendUids("server")).toEqual(["asha"]);
+    expect(await b.friends()).toEqual({ friends: [], waiting: 1 });
+
+    // Asha opens the app, finds the answer, and adds him. Now each can read the other.
+    expect(await a.settleSent()).toBe(true);
+    expect((await a.friends()).friends.map((f) => f.uid)).toEqual(["ben"]);
+    expect((await b.friends()).friends.map((f) => f.uid)).toEqual(["asha"]);
+    expect((await b.friends()).waiting).toBe(0);
+
+    // Later Asha removes him. Ben had read her card before, so he now knows he was removed.
+    await a.remove("ben");
+    expect(await b.friends()).toEqual({ friends: [], waiting: 0 });
+    expect(await b.friendUids("server")).toEqual([]);
+  });
+
+  it("takes off her list a friend who has removed her, but only one she had read before", async () => {
     const world = setup();
     const { store } = world;
     await world.asha.saveCard(asha);
-    await store.commit([{ path: friendListPath("asha"), data: { friendUids: ["ben", "cai"] } }]);
+    await store.commit([
+      {
+        path: friendListPath("asha"),
+        data: { friendUids: ["ben", "cai"], confirmedUids: ["ben", "cai"] },
+      },
+    ]);
     await store.commit([
       { path: friendCardPath("cai"), data: { v: 1, displayName: "Cai", avatar: ben.avatar } },
     ]);
     const a = world.make("asha", "asha@example.com", withDenied(store, [friendCardPath("ben")]));
-    expect((await a.friends()).map((f) => f.uid)).toEqual(["cai"]);
+    expect((await a.friends()).friends.map((f) => f.uid)).toEqual(["cai"]);
     expect(await a.friendUids("server")).toEqual(["cai"]);
   });
 
@@ -147,7 +203,7 @@ describe("friends", () => {
       "asha@example.com",
       withDenied(world.store, [friendPresencePath("ben")]),
     );
-    const [friend] = await a.friends();
+    const [friend] = (await a.friends()).friends;
     expect(friend).toMatchObject({ uid: "ben", presence: null });
     expect(await a.friendUids("server")).toEqual(["ben"]);
   });

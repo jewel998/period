@@ -38,6 +38,7 @@ export type ShareProblem =
   | "invite-not-for-you"
   | "invite-used"
   | "invite-expired"
+  | "refused"
   | "offline";
 
 export type ShareResult<T> = ({ ok: true } & T) | { ok: false; reason: ShareProblem };
@@ -100,14 +101,17 @@ async function readInvite(store: DocStore, token: string): Promise<DocData | nul
   }
 }
 
-/** Turns a failed network call into a problem the screen can say in words. */
+/**
+ * Turns a failed call into a problem the screen can say in words. A call the server refused is not the same as no
+ * network, and saying "check your connection" for it sends her looking in the wrong place.
+ */
 async function attempt<R extends { ok: boolean }>(
   run: () => Promise<R>,
-): Promise<R | { ok: false; reason: "offline" }> {
+): Promise<R | { ok: false; reason: "offline" | "refused" }> {
   try {
     return await run();
-  } catch {
-    return { ok: false, reason: "offline" };
+  } catch (error) {
+    return { ok: false, reason: isDenied(error) ? "refused" : "offline" };
   }
 }
 
@@ -216,6 +220,8 @@ export function createShareService(ports: ShareServicePorts) {
 
         const shareId = ports.randomId(16);
         const token = ports.randomId(16);
+        // Three batches, each after the last has been taken. The rules read the share while checking its grants, and
+        // the invite while checking the share, so each must already exist when the next is written.
         await store.commit([
           {
             path: sharePath(shareId),
@@ -230,6 +236,8 @@ export function createShareService(ports: ShareServicePorts) {
               label: input.label.trim().slice(0, 40),
             },
           },
+        ]);
+        await store.commit([
           ...SCOPES.filter((s) => input.scopes.includes(s)).map((s) => grantWrite(shareId, s)),
           audit(shareId, "owner", "share-created"),
         ]);
