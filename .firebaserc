@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "happy-house-dev",
+    "development": "happy-house-dev",
+    "production": "happy-house"
+  }
+}

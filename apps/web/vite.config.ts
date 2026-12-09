@@ -1,0 +1,79 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+import { lingui } from "@lingui/vite-plugin";
+import { periodThemes } from "@period/tokens/node/vite-plugin";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
+
+const linguiConfig = fileURLToPath(
+  new URL("../../packages/i18n/lingui.config.ts", import.meta.url),
+);
+
+const brand = JSON.parse(readFileSync(new URL("./brand.json", import.meta.url), "utf8")) as {
+  name: string;
+  description: string;
+};
+
+/** Fills %APP_NAME% and %APP_DESCRIPTION% in index.html from brand.json. */
+function brandInHtml() {
+  return {
+    name: "brand-in-html",
+    transformIndexHtml: (html: string) =>
+      html.replaceAll("%APP_NAME%", brand.name).replaceAll("%APP_DESCRIPTION%", brand.description),
+  };
+}
+
+/**
+ * The app works offline. Everything the app is made of is cached when it is first loaded, and a new version
+ * waits until she accepts it (`registerType: "prompt"`), so the page never changes under her. The worker
+ * only answers for the app, not for the Storybook that is served beside it, and it keeps no data: her logs
+ * live in the page's own storage.
+ */
+const pwa = VitePWA({
+  registerType: "prompt",
+  injectRegister: false,
+  includeAssets: ["icons/apple-touch-icon.png", "icons/mark.svg"],
+  manifest: {
+    name: brand.name,
+    short_name: brand.name,
+    description: brand.description,
+    start_url: "/period/",
+    scope: "/period/",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#faf8f5",
+    theme_color: "#7f56d9",
+    icons: [
+      { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      {
+        src: "icons/icon-maskable-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+    ],
+  },
+  workbox: {
+    globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest}"],
+    navigateFallback: "/period/index.html",
+    navigateFallbackDenylist: [/^\/period\/storybook\//],
+    cleanupOutdatedCaches: true,
+  },
+});
+
+// The site is served from https://jewel998.github.io/period/, so everything lives under /period/.
+export default defineConfig({
+  base: "/period/",
+  plugins: [
+    react(),
+    tailwindcss(),
+    lingui({ macroTransform: true, configPath: linguiConfig }),
+    periodThemes(),
+    brandInHtml(),
+    pwa,
+  ],
+});

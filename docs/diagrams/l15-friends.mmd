@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  participant A as Asha's app
+  participant FS as Firestore rules
+  participant B as Dev's app
+  A->>FS: create friendRequests (her email, name, avatar, Dev's email)
+  FS-->>A: allowed if fromEmail is her verified email
+  A->>A: open the share sheet with the app link, no email is sent
+  Note over B: Dev signs in with Google later
+  B->>FS: query friendRequests where toEmail is his verified email
+  FS-->>B: Asha's request
+  B->>B: show name, avatar, email, then Accept, Decline or Block
+  B->>FS: add Asha to his own friend-cards and friend-presence lists
+  B->>FS: set the request to accepted
+  A->>FS: sees accepted, adds Dev to her own lists
+  Note over A,B: each side edits only its own documents
+  loop every 2 minutes while Asha's app is visible
+    A->>FS: write friend-presence (server time, today's logged mood)
+  end
+  loop every 2 minutes while Dev's friends strip is visible
+    B->>FS: get friend-presence of Asha
+    FS-->>B: allowed if Dev is listed and the time is under 5 minutes old
+    B->>B: online shows her mood, otherwise calm avatar with no mood
+  end

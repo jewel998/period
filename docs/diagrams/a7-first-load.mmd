@@ -1,0 +1,21 @@
+flowchart LR
+  h["HTML<br/>0.8 kB"] --> boot["theme-boot.js<br/>short blocking script:<br/>theme, mode, language"]
+  boot --> css["CSS<br/>12.5 kB gz"]
+  boot --> js["Entry JS<br/>98 kB gz today"]
+  boot --> fonts["Preload 2 fonts, size-adjusted<br/>fallback keeps layout steady"]
+  css --> paint["First paint:<br/>shell with skeleton"]
+  js --> paint
+  fonts --> paint
+  paint --> auth["Read signed-in user<br/>from IndexedDB, no network"]
+  auth --> par{"In parallel"}
+  par --> fs["Firestore chunk"]
+  par --> today["Today route chunk"]
+  fs --> data["First data from the<br/>local cache, no network"]
+  today --> data
+  data --> lcp["Today rendered<br/>with real data"]
+  lcp --> idle["Idle: prefetch Calendar<br/>and Log sheet chunks"]
+
+  repeat["Repeat visits: the service worker serves every file from Cache Storage,<br/>so the network is not on the critical path"]
+  lcp ~~~ repeat
+  classDef n fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class repeat n

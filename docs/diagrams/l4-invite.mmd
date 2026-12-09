@@ -1,0 +1,33 @@
+sequenceDiagram
+  autonumber
+  actor O as Owner
+  participant OA as Owner's app
+  participant FS as Firestore + rules
+  actor V as Viewer
+  participant VA as Viewer's app
+
+  O->>OA: "Share with…", picks role, then which scopes to grant
+  opt a high-sensitivity scope such as fertility window
+    OA->>O: explains it, asks to confirm, asks to sign in again
+    O->>OA: confirms, re-authenticates
+  end
+  OA->>FS: batch 1: share (pending), a grant per scope, audit entry
+  OA->>FS: batch 2: invite (random token, 7 days, lists the scopes on offer)
+  Note over FS: rules: owner only, scope is in the catalogue, dependencies exist,<br/>sign-in is recent for high-sensitivity scopes
+  FS-->>OA: committed
+  OA-->>O: link ending in /#35;/join/TOKEN, the token sits after the hash so no server sees it
+  O-->>V: sends the link herself, by message or chat
+  V->>VA: opens the link, signs in with Google
+  VA->>FS: get invite/TOKEN (a list is denied, only an exact get works)
+  FS-->>VA: role, owner's label, expiry, and the scopes on offer
+  V->>VA: reviews what they would see, taps Accept
+  VA->>FS: one batch: share.viewerUid = me and status active, invite.used = true, audit entry
+  Note over FS: rules, using getAfter(): invite exists, unused, not expired, matches this share,<br/>viewerUid was empty, everything in the same batch
+  FS-->>VA: committed
+  loop whenever her data changes, per scope
+    OA->>FS: write views/SCOPE only if its content hash changed and the grant is active
+  end
+  VA->>FS: read views/SCOPE for each enabled scope, plus plans and supplies
+  O->>OA: turn a scope off, pause, or stop sharing
+  OA->>FS: delete grants/SCOPE and views/SCOPE, or share.status = paused or revoked, audit entry
+  Note over FS: viewer reads stop at once, every read checks share status and the grant

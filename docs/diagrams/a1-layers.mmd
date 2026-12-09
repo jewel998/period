@@ -1,0 +1,56 @@
+flowchart TB
+  subgraph P["1. PRESENTATION: renders and handles input, owns no data"]
+    direction LR
+    shell["app/ shell<br/>providers, TanStack Router,<br/>focus + live regions"]
+    feat["features/<br/>screens and flows"]
+    ui["@period/ui<br/>our components"]
+    comp["@period/components<br/>Untitled UI primitives"]
+    shell --> feat --> ui --> comp
+  end
+
+  subgraph A["2. APPLICATION: state and orchestration, no markup, no Firebase calls"]
+    direction LR
+    hooks["data hooks<br/>useMonth, useDay,<br/>useCycleModel, useLogDay"]
+    stores["Zustand stores<br/>session, clock, prefs,<br/>sync, ui"]
+    batch["WriteBatcher<br/>merges and flushes writes"]
+    pred["PredictorService<br/>learned history, forecast,<br/>her answers"]
+    svc["app services<br/>theme applier (asks the theme decider),<br/>locale, read-aloud, calendar file"]
+  end
+
+  subgraph DA["3. DATA ACCESS: domain objects to and from Firestore documents"]
+    direction LR
+    repo["repositories<br/>month, settings, share"]
+    bridge["SnapshotBridge<br/>listener to query cache"]
+    client["Firebase client<br/>main app (60-day cache)<br/>memory app (older months)"]
+    repo --> client
+    bridge --> client
+  end
+
+  subgraph PL["4. PLATFORM: browser and Firebase, not our code"]
+    direction LR
+    sdk["Firebase SDK<br/>Auth, Firestore"]
+    idb[("IndexedDB<br/>cache + queued writes")]
+    ls[("localStorage")]
+    web["Intl, matchMedia,<br/>speechSynthesis, visibility"]
+    sw["Service worker<br/>+ Cache Storage"]
+    sdk <--> idb
+  end
+
+  subgraph D["DOMAIN: pure functions, no I/O, no React. Any layer above Platform may use it"]
+    direction LR
+    core["@period/core: computation<br/>local dates, cache window,<br/>prediction engine, phase,<br/>profile rules, shared-view builder"]
+    dec["@period/core: decision<br/>mood predictor, theme decider,<br/>access policy"]
+    tok["@period/tokens<br/>theme resolve, contrast"]
+    i18n["@period/i18n<br/>locale negotiation"]
+    sch["schemas, types,<br/>constants"]
+    core --> dec
+  end
+
+  P -- "reads hooks and stores" --> A
+  A -- "reads, writes, listens" --> DA
+  pred -- "patterns document" --> repo
+  DA -- "calls the SDK" --> PL
+  A -- "storage, Intl, speech" --> PL
+  P -. "pure helpers" .-> D
+  A -. "uses" .-> D
+  DA -. "parses with schemas" .-> D

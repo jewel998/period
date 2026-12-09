@@ -1,0 +1,9 @@
+flowchart LR
+  write["Edit on any device<br/>one batch"] --> both["document: rev + 1<br/>manifest counter: + 1"]
+  both --> man[("Manifest<br/>one live listener")]
+  man --> cmp{"Cached document rev<br/>equals the manifest counter?"}
+  cmp -- "equal" --> cache["Read from the device cache<br/>no billed read"]
+  cmp -- "different or missing" --> srv["Fetch from the server once<br/>one billed read"]
+  srv --> cache
+  off["Offline edit<br/>both counters rise together"] --> cmp
+  note["Share view: the share document<br/>carries counters for each scope,<br/>plans and supplies"] -.-> man

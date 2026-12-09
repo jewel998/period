@@ -1,0 +1,28 @@
+flowchart LR
+  trig(["Decide once a day, again after a mood log or a settings change"])
+  trig --> d1{"Discreet mode?"}
+  d1 -- yes --> mono["mono"]
+  d1 -- no --> d2{"'Not today'<br/>override?"}
+  d2 -- yes --> base["Your base palette"]
+  d2 -- no --> d3{"Adaptive setting"}
+  d3 -- off --> base
+  d3 -- "logged, or logged + predicted" --> d4{"Mood logged<br/>today?"}
+  d4 -- yes --> logged["moodMap of the<br/>category you logged"]
+  d4 -- no --> d5{"Setting is<br/>logged + predicted?"}
+  d5 -- no --> base
+  d5 -- yes --> pred["MoodPredictor:<br/>your history for today's phase"]
+  pred --> d6{"Enough evidence?<br/>3 or more cycles, 8 or more entries,<br/>confidence medium or high"}
+  d6 -- no --> base
+  d6 -- yes --> predicted["moodMap of the<br/>predicted category"]
+
+  mono --> out
+  base --> out
+  logged --> out
+  predicted --> out
+  out["ThemeDecision<br/>themeId, reason, confidence"] --> apply["ThemeApplier: data-theme and dark-mode class on html,<br/>meta theme-color, mirror to localStorage"]
+  apply --> why["Settings: 'Why this colour?' shows the reason"]
+
+  never["Stays on the device. Never shared with a partner or guardian, never in a shared view."]
+  why ~~~ never
+  classDef n fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class never n

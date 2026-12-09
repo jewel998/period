@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph first["First run"]
+    age["Age screen<br/>built"] --> signin["Sign in"] --> setup["Setup"]
+  end
+
+  subgraph tabs["Bottom tab bar (owner)"]
+    today["Today<br/>cycle day, phase, next window,<br/>quick log, mood check-in"]
+    cal["Calendar<br/>month grid, plans overlay"]
+    ins["Insights<br/>history, averages,<br/>mood by phase, table view"]
+    share["Share<br/>people, invite, preview as,<br/>pause, stop, support signal"]
+    set["Settings<br/>theme, language, units, time zone,<br/>read aloud, export, delete, install"]
+  end
+
+  subgraph sheets["Sheets and dialogs"]
+    log["Log day sheet<br/>flow, symptoms, mood,<br/>BBT, note"]
+    inv["Invite sheet"]
+    del["Delete account"]
+  end
+
+  subgraph viewer["Viewer app (partner or guardian)"]
+    vcal["Shared calendar<br/>windows, plans, overlap check"]
+    vsup["Support guide, supplies,<br/>support signal"]
+    join["Accept invite<br/>what you will see"]
+  end
+
+  setup --> today
+  today --> log
+  cal --> log
+  share --> inv
+  set --> del
+  today --- cal --- ins --- share --- set
+  join --> vcal --- vsup

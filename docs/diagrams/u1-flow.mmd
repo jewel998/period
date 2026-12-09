@@ -1,0 +1,32 @@
+flowchart LR
+  open(["Open app"]) --> age["Birthday<br/>day, month, year"]
+  age -- "under 16" --> blocked["Blocked<br/>nothing stored"]
+  age -- "16 or older" --> signin["Sign in<br/>with Google"]
+  signin --> prof["Profile<br/>name, avatar"]
+  prof --> build["Face builder<br/>13 choices"]
+  build --> track{"Do you track<br/>a cycle?"}
+  track -- "yes" --> setup["Cycle setup<br/>ranges, or<br/>I don't know"]
+  track -- "no" --> mood["Mood-only app<br/>Today, People, Settings"]
+  setup --> today
+
+  subgraph TABS["Five bottom tabs"]
+    direction TB
+    today["Today"]
+    cal["Calendar"]
+    ins["Insights"]
+    share["People"]
+    set["Settings"]
+  end
+
+  today -- "Log today" --> log["Log sheet<br/>flow, mood, symptoms,<br/>temperature, note"]
+  cal -- "tap a day" --> log
+  today -- "question card" --> ask["Assumed period:<br/>it started, another day,<br/>or not yet"]
+  today -- "Why this?" --> why["Reasons sheet"]
+  ins --> table["Chart as table"]
+  share --> people["People<br/>partners, guardians, friends"]
+  people --> addf["Add a friend<br/>by email"]
+  today -- "friends strip" --> fr["Friend: avatar,<br/>mood only while online"]
+  set --> me["Profile and avatar"]
+  set --> cyc["Cycle profile"]
+  set --> look["Appearance and<br/>mood colour"]
+  set --> more["Language, time zone,<br/>export, delete"]

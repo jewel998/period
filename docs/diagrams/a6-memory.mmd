@@ -1,0 +1,32 @@
+flowchart TB
+  subgraph session["WHOLE SESSION  small and fixed"]
+    s1["Session, prefs, clock, sync and UI stores"]
+    s2["Settings document"]
+    s3["Compiled catalogue, one language"]
+    s4["Theme variables on the html element"]
+  end
+
+  subgraph visible["WHILE A SCREEN IS OPEN  bounded"]
+    v1["3 month documents: the visible month and its neighbours<br/>(live listeners)"]
+    v2["Cycle model: starts, lengths, prediction,<br/>built from at most 8 months"]
+    v3["Share list and one shared view per share (at most 5)"]
+  end
+
+  subgraph brief["BRIEFLY  query cache, dropped 30 minutes after last use"]
+    b1["Older months, read once for insights"]
+    b2["Insight summaries: one small record per month"]
+  end
+
+  subgraph never["NEVER HELD IN MEMORY"]
+    n1["The whole history as raw day entries"]
+    n2["Firestore snapshot objects, after conversion"]
+    n3["Code for screens not visited, other languages"]
+  end
+
+  rules["Release rules<br/>unsubscribe when the screen unmounts, query cache gcTime 30 min,<br/>leaving a route drops its chart data, sign-out clears the query cache,<br/>insights read month by month and keep only the summary"]
+
+  visible --> rules
+  brief --> rules
+  never ~~~ rules
+  classDef n fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class never n

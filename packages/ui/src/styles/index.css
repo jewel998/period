@@ -1,0 +1,8 @@
+@import "@period/components/styles/globals.css";
+@import "./fonts.css";
+@import "./brand.css";
+@import "./motion.css";
+
+/* Tailwind does not scan workspace packages that live in node_modules, so name them. */
+@source "../../../components/src";
+@source "..";

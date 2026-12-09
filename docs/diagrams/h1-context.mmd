@@ -1,0 +1,32 @@
+flowchart LR
+  owner(["Owner<br/>tracks her cycle"])
+  partner(["Partner<br/>sees what she shares"])
+  guardian(["Guardian<br/>sees a limited view"])
+
+  subgraph device["User's browser (installed PWA)"]
+    pwa["Happy House PWA<br/>React, offline first"]
+  end
+
+  subgraph gh["GitHub Pages (static hosting)"]
+    site["jewel998.github.io/period<br/>app + Storybook"]
+  end
+
+  subgraph fb["Firebase project (new, dedicated)"]
+    auth["Firebase Auth<br/>Google sign-in"]
+    fs[("Firestore<br/>data + security rules")]
+  end
+
+  google["Google identity"]
+
+  owner --> pwa
+  partner --> pwa
+  guardian --> pwa
+  site -- "static files, once, then cached" --> pwa
+  pwa -- "sign in" --> auth
+  auth --- google
+  pwa <-- "read, write, sync" --> fs
+
+  none["Not in the system:<br/>no backend code, no push server,<br/>no analytics, no ads, no third-party SDKs"]
+  fs ~~~ none
+  classDef off fill:#fff,stroke:#999,stroke-dasharray: 4 3,color:#555
+  class none off

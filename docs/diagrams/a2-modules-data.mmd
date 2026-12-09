@@ -1,0 +1,140 @@
+classDiagram
+  direction LR
+
+  class LocalDateKit {
+    <<module core>>
+    +today(timeZone) LocalDate
+    +addDays(date, n) LocalDate
+    +daysBetween(a, b) number
+    +monthKey(date) string
+  }
+  class CycleEngine {
+    <<module core>>
+    +detectPeriodStarts(days, profile, today) List~StartRecord~
+    +classifyIntervals(starts, notes, profile) List~Interval~
+    +estimateCycle(intervals, profile) CycleEstimate
+    +predictNext(input) Forecast
+    +mergeStarts(stored, derived, windowStart) List~StartRecord~
+    +phaseOn(date, starts, forecast) Phase
+  }
+  class PredictorService {
+    <<module data>>
+    +load() Promise
+    +observe(days, profile) Promise
+    +rebuild(days, profile) Promise
+    +answer(at, note) Promise
+    +forecast(profile) Forecast
+    +subscribe(listener) Unsubscribe
+  }
+  class AccessPolicy {
+    <<module core>>
+    +scopes() List~Scope~
+    +defaultsFor(role) List~Scope~
+    +dependencies(scope) List~Scope~
+    +sensitivity(scope) Tier
+    +canGrant(role, scope, existing) Result
+  }
+  class PatternsRepository {
+    <<module firebase>>
+    +load() CyclePattern
+    +save(pattern) Promise
+  }
+  class SharedViewBuilder {
+    <<module core>>
+    +build(scope, forecast, ownerTz) ViewPayload
+    +contentHash(payload) string
+  }
+  class Schemas {
+    <<module firebase>>
+    +parseMonth(raw) MonthDoc
+    +parseSettings(raw) SettingsDoc
+    +parseShare(raw) ShareDoc
+    +migrate(doc) doc
+  }
+  class FirestoreClient {
+    <<module firebase>>
+    +db
+    +auth
+    +init(config) void
+  }
+  class MonthRepository {
+    <<module firebase>>
+    +subscribe(uid, monthKey, onData) Unsubscribe
+    +get(uid, monthKey) MonthDoc
+    +stage(batch, uid, monthKey, patches) void
+  }
+  class SettingsRepository {
+    <<module firebase>>
+    +subscribe(uid, onData) Unsubscribe
+    +stage(batch, uid, patch) void
+  }
+  class ShareRepository {
+    <<module firebase>>
+    +listOwned(uid, onData) Unsubscribe
+    +listViewing(uid, onData) Unsubscribe
+    +create(share, grants, invite) Promise
+    +accept(token) Promise
+    +setStatus(id, status) void
+    +setGrant(id, scope, grant) Promise
+    +stageView(batch, id, scope, payload) void
+    +appendAudit(id, event) Promise
+  }
+  class WriteBatcher {
+    <<class>>
+    -pending Map by month
+    -timer
+    +queue(day, patch) void
+    +flush() Promise
+    +dispose() void
+  }
+  class SnapshotBridge {
+    <<class>>
+    -live subscriptions, counted
+    +bind(key, subscribeFn) Unsubscribe
+  }
+  class AuthService {
+    <<module firebase>>
+    +signInWithGoogle() Promise
+    +signOut() Promise
+    +onChange(cb) Unsubscribe
+    +deleteAccount() Promise
+  }
+  class SyncMonitor {
+    <<class>>
+    +start() void
+    +stop() void
+  }
+  class DataHooks {
+    <<module data>>
+    +useSettings()
+    +useMonth(monthKey)
+    +useDay(date)
+    +useCycleModel()
+    +useLogDay()
+    +useShares()
+    +useSharedView(shareId)
+  }
+
+  WriteBatcher --> MonthRepository : stages month writes
+  WriteBatcher --> ShareRepository : stages shared views
+  WriteBatcher --> SharedViewBuilder : builds views
+  SharedViewBuilder --> PredictorService : takes its forecast
+  PredictorService --> CycleEngine : predictNext
+  PredictorService --> PatternsRepository : load and save
+  PatternsRepository --> FirestoreClient
+  SharedViewBuilder --> AccessPolicy : only granted scopes
+  ShareRepository --> AccessPolicy : validates grants
+  CycleEngine --> LocalDateKit
+  MonthRepository --> Schemas : parse on read
+  SettingsRepository --> Schemas
+  ShareRepository --> Schemas
+  MonthRepository --> FirestoreClient
+  SettingsRepository --> FirestoreClient
+  ShareRepository --> FirestoreClient
+  AuthService --> FirestoreClient
+  SyncMonitor --> FirestoreClient : snapshot metadata
+  DataHooks --> SnapshotBridge : live reads
+  DataHooks --> MonthRepository : one-off reads
+  DataHooks --> PredictorService : useForecast
+  DataHooks --> WriteBatcher : useLogDay
+  SnapshotBridge --> MonthRepository : subscribes

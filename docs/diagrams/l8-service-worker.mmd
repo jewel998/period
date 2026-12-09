@@ -1,0 +1,16 @@
+flowchart TD
+  req["Request from the page"] --> kind{"What is it?"}
+  kind -- "navigation" --> deny{"Path starts with<br/>/period/storybook/ ?"}
+  deny -- yes --> net["Network, not intercepted"]
+  deny -- no --> shell["Precached index.html"]
+  kind -- "app JS, CSS, fonts, icons" --> pre["Precache (revisioned,<br/>only changed files re-download)"]
+  kind -- "language catalogue chunk" --> loc{"English or the active language?"}
+  loc -- yes --> pre
+  loc -- no --> run["Cache first at runtime,<br/>fetched when the user picks it"]
+  kind -- "Firebase, Google APIs" --> none["No route: the Firestore SDK<br/>handles its own offline cache"]
+  kind -- "anything else, e.g. avatars" --> skip["Not cached"]
+
+  upd["Update flow: a new worker waits.<br/>The app shows 'Update available' in a polite live region.<br/>User taps Reload, then skipWaiting. Old chunk errors also prompt a reload."]
+  shell ~~~ upd
+  classDef n fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class upd n

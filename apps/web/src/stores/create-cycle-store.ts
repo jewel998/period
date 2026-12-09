@@ -1,0 +1,70 @@
+import type { CycleProfile } from "@period/core/types/cycle-profile";
+import type { DayEntry } from "@period/core/types/day-entry";
+import type { LocalDate } from "@period/core/types/local-date";
+import { create } from "zustand";
+
+import { parseStoredCycleProfile, parseStoredDays } from "../utils/parse-stored-cycle.ts";
+
+export const CYCLE_PROFILE_KEY = "period:cycle-profile";
+export const DAYS_KEY = "period:days";
+
+type KeyValueStorage = Pick<Storage, "getItem" | "setItem">;
+
+type CycleState = {
+  /** `null` until the person has been through cycle setup. */
+  profile: CycleProfile | null;
+  /** Logged days, newest last. One entry per date. */
+  days: readonly DayEntry[];
+  setProfile: (profile: CycleProfile) => void;
+  /** Adds a logged day, or replaces the one for that date. */
+  logDay: (entry: DayEntry) => void;
+  /** Removes whatever was logged for a date. */
+  removeDay: (date: LocalDate) => void;
+};
+
+function readJson(storage: KeyValueStorage, key: string): unknown {
+  try {
+    const raw = storage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function write(storage: KeyValueStorage, key: string, value: unknown) {
+  try {
+    storage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage can be full or blocked. The data still works for this visit.
+  }
+}
+
+/**
+ * The cycle profile and the logged days, kept on this device. It is the one place they are read and
+ * written, so saving them to Firestore later means changing this store and no screen. Damaged data is
+ * dropped. Storage is passed in so tests can use a plain object.
+ */
+export function createCycleStore(storage: KeyValueStorage) {
+  return create<CycleState>()((set, get) => ({
+    profile: parseStoredCycleProfile(readJson(storage, CYCLE_PROFILE_KEY)),
+    days: parseStoredDays(readJson(storage, DAYS_KEY)).toSorted((a, b) =>
+      a.date.localeCompare(b.date),
+    ),
+    setProfile: (profile) => {
+      write(storage, CYCLE_PROFILE_KEY, profile);
+      set({ profile });
+    },
+    logDay: (entry) => {
+      const days = [...get().days.filter((d) => d.date !== entry.date), entry].toSorted((a, b) =>
+        a.date.localeCompare(b.date),
+      );
+      write(storage, DAYS_KEY, days);
+      set({ days });
+    },
+    removeDay: (date) => {
+      const days = get().days.filter((d) => d.date !== date);
+      write(storage, DAYS_KEY, days);
+      set({ days });
+    },
+  }));
+}

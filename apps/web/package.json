@@ -1,0 +1,46 @@
+{
+  "name": "@period/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "build:dev": "tsc -p tsconfig.json && vite build --mode development",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lingui/core": "^6.12.0",
+    "@lingui/react": "^6.12.0",
+    "@period/components": "workspace:*",
+    "@period/core": "workspace:*",
+    "@period/data": "workspace:*",
+    "@period/i18n": "workspace:*",
+    "@period/ui": "workspace:*",
+    "@tanstack/react-query": "^5.108.6",
+    "@tanstack/react-router": "^1.171.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "valibot": "^1.6.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@lingui/vite-plugin": "^6.12.0",
+    "@period/tokens": "workspace:*",
+    "@storybook/react-vite": "^11.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^25.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "storybook": "^11.0.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  }
+}

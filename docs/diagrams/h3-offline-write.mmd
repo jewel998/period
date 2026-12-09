@@ -1,0 +1,30 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant UI as Log sheet
+  participant B as Write batcher
+  participant R as Repository
+  participant S as Firestore SDK
+  participant C as IndexedDB cache
+  participant F as Firebase backend
+  participant Q as Query cache + sync store
+
+  U->>UI: taps flow "medium", then "cramps"
+  UI->>B: queue(day, patch) twice
+  Note over B: waits about 400 ms, or until the sheet closes
+  B->>R: one merged patch per month
+  R->>S: writeBatch(month doc + projection docs)
+  S->>C: apply locally, queue for upload
+  S-->>Q: snapshot with hasPendingWrites = true
+  Q-->>UI: calendar updates at once, "Saved on this device"
+  Note over S,F: offline: nothing is sent, nothing blocks
+  S->>F: upload queue when the network returns
+  alt accepted
+    F-->>S: acknowledged
+    S-->>Q: pendingWrites = false
+    Q-->>UI: "All changes synced"
+  else rejected by security rules
+    F-->>S: permission denied, local change reverts
+    S-->>Q: reverted snapshot + error
+    Q-->>UI: "Could not sync this change"
+  end

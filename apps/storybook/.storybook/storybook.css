@@ -1,0 +1,4 @@
+@import "@period/ui/styles/index.css";
+
+/* Storybook's root is this app, so Tailwind must be told to scan the app whose stories we show. */
+@source "../../web/src";

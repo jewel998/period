@@ -1,0 +1,16 @@
+flowchart LR
+  tap["User taps<br/>flow 'medium'"] --> q["WriteBatcher.queue<br/>O(1), merged in memory"]
+  q --> wait["about 400 ms quiet,<br/>or the sheet closes"]
+  wait --> flush["flush: one writeBatch<br/>O(months touched + shares)"]
+
+  flush --> local["Firestore applies it<br/>to the local cache,<br/>fires a snapshot<br/>with a pending flag"]
+  flush --> view["SharedViewBuilder:<br/>compare content hash,<br/>write a shared view<br/>only if it changed"]
+
+  local --> bridge["SnapshotBridge<br/>setQueryData(month)"]
+  bridge --> share["Structural sharing:<br/>unchanged days keep<br/>the same references"]
+  share --> cell["useDay(that day) changed<br/>so that DayCell re-renders"]
+  share --> skip["The other cells<br/>did not change<br/>so no render"]
+  share --> model["Cycle model inputs changed<br/>so useMemo recomputes<br/>O(days in window),<br/>then Today re-renders"]
+
+  local --> sync["SyncStore pending<br/>count changes"]
+  sync --> ind["Only SyncIndicator<br/>re-renders"]

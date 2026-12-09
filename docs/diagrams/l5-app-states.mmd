@@ -1,0 +1,26 @@
+stateDiagram-v2
+  [*] --> AgeScreen: first visit
+  AgeScreen --> Blocked: under 16 (kept on this device)
+  AgeScreen --> SignIn: 16 or older
+  Blocked --> Blocked: stays blocked
+
+  SignIn --> NeedsNetwork: offline and never signed in
+  NeedsNetwork --> SignIn: back online
+  SignIn --> Setup: new account
+  SignIn --> Home: returning account
+
+  Setup --> Home: last period, typical lengths saved
+
+  state Home {
+    [*] --> Today
+    Today --> Calendar
+    Calendar --> Insights
+    Insights --> Share
+    Share --> Settings
+    Settings --> Today
+  }
+
+  Home --> SignedOut: sign out (clears local data if asked)
+  SignedOut --> SignIn
+  Home --> Deleting: delete account
+  Deleting --> SignIn: data removed, then account removed

@@ -1,0 +1,12 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Pending: owner creates share, grants and invite
+  Pending --> Active: viewer accepts (invite unused, not expired)
+  Pending --> Revoked: owner cancels, or the invite expires
+  Active --> Paused: owner pauses (grants kept, reads blocked)
+  Paused --> Active: owner resumes
+  Active --> Revoked: owner stops sharing
+  Paused --> Revoked: owner stops sharing
+  Active --> Left: viewer leaves
+  Left --> [*]
+  Revoked --> [*]

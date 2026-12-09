@@ -1,0 +1,26 @@
+flowchart LR
+  profile["YOUR CYCLE PROFILE<br/>shortest, usual, longest cycle and period<br/>luteal days (default 12), regularity, gap tolerance"]
+  logs["Logged days, and the<br/>stored history older than 60 days"]
+
+  logs --> starts["1. Period starts<br/>bleeding runs, gaps within tolerance stay together<br/>spotting never starts a period unless marked"]
+  profile --> starts
+  starts --> ints["2. Intervals between starts<br/>a ratio of 1.6 or more to your reference<br/>is a probable missed log: left out, you are asked<br/>never divided into guessed cycles"]
+  starts --> plen["Period lengths"]
+
+  ints --> blend["3. Blend profile and history<br/>weighted median and MAD of last 6<br/>profile counts 0.5 to 4 cycles and fades as data arrives"]
+  profile --> blend
+  plen --> pblend["Same blend for period length"]
+  blend --> wide["4. Widen for doubt about the estimate<br/>sqrt(1 + 3 / (cycles + prior))"]
+  wide --> dist["5. Skewed distribution over cycle length<br/>upper side 15 percent wider, 5 percent wide tail"]
+  dist --> cond["6. Remove lengths already passed today<br/>forecast moves later as the cycle runs long<br/>under 5 percent left means late"]
+
+  cond --> due{"6b. Under 5 percent left<br/>and nothing logged?"}
+  due -- "yes" --> assume["Assume the period started<br/>on its median date, at most 2<br/>statistics stay on logged starts"]
+  assume --> starts2
+  due -- "no" --> starts2["7. Likely (middle 50 percent) and possible<br/>(middle 90 percent) start dates, 3 cycles"]
+  wide --> ovu["8. Ovulation = next start minus luteal<br/>spread mostly in the follicular phase"]
+  ovu --> fert["9. Fertile window per day<br/>5 days before ovulation and the day itself<br/>likely 50 percent or more, possible 15 percent or more"]
+  fert --> hide{"Hide when: irregular,<br/>not enough data, late,<br/>best day under 30 percent, mode"}
+  hide --> out
+  starts2 --> out["Forecast: ranges, probabilities,<br/>phase, confidence, questions, reasons"]
+  pblend --> out

@@ -1,0 +1,53 @@
+flowchart LR
+  subgraph entry["ENTRY CHUNK  everyone, at start"]
+    direction TB
+    e1["HTML + theme-boot.js"]
+    e2["React, router core, app shell"]
+    e3["Lingui runtime + English catalogue"]
+    e4["Tailwind CSS + theme CSS"]
+    e5["Age screen, Button, Surface"]
+    e6["Session + age-gate stores"]
+    e7["Firebase app + Auth"]
+  end
+
+  subgraph after["AFTER THE USER IS KNOWN  parallel dynamic imports"]
+    direction TB
+    f1["Firestore + persistent cache"]
+    f2["Data layer: query client,<br/>repositories, batcher"]
+    f3["@period/core: cycle engine,<br/>local dates"]
+  end
+
+  subgraph routes["ROUTE CHUNKS  one per screen"]
+    direction TB
+    r1["Setup flow"]
+    r2["Today"]
+    r3["Calendar + Log sheet"]
+    r4["Insights + chart code"]
+    r5["Share + viewer screens"]
+    r6["Settings"]
+  end
+
+  subgraph demand["ON DEMAND  only when used"]
+    direction TB
+    o1["Theme creator"]
+    o2["Chosen language catalogue"]
+    o3["Calendar file builder"]
+    o4["Read-aloud service"]
+    o5["Export and delete flows"]
+    o6["Font subsets, by unicode range"]
+  end
+
+  e7 --> f1
+  e7 --> f2
+  e7 --> f3
+  f1 --> r2
+  f2 --> r2
+  f3 --> r2
+  r2 -. "idle prefetch" .-> r3
+  r3 -. "idle prefetch" .-> r4
+  r2 --> o3
+  r6 --> o1
+  r6 --> o2
+  r6 --> o5
+  r2 --> o4
+  e4 --> o6

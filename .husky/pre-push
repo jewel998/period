@@ -1,0 +1,1 @@
+pnpm check:arch && pnpm test:tools && pnpm run typecheck && pnpm run test

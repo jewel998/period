@@ -1,0 +1,29 @@
+{
+  "name": "@period/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./constants/*": "./src/constants/*.ts",
+    "./types/*": "./src/types/*.ts",
+    "./schemas/*": "./src/schemas/*.ts",
+    "./utils/*": "./src/utils/*.ts",
+    "./node/*": "./src/node/*.ts",
+    "./themes/*": "./themes/*.json"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "node scripts/check.ts"
+  },
+  "dependencies": {
+    "culori": "^4.0.2",
+    "valibot": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/node": "^25.0.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,9 @@
+flowchart LR
+  share["Share tab"] --> people["People list"]
+  people -- "Invite" --> inv["Invite by email<br/>role, name, scopes"]
+  inv --> fert{"Fertility<br/>scope on?"}
+  fert -- "yes" --> step["Explain, end date,<br/>recent sign-in"]
+  fert -- "no" --> confirm["Review the list"]
+  step --> confirm
+  confirm --> sent["Device share sheet<br/>with the link"]
+  people --> person["One person<br/>permissions, Preview as,<br/>activity, pause, stop"]

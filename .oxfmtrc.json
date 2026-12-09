@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "sortImports": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./packages/ui/src/styles/index.css",
+    "functions": ["cx", "sortCx"]
+  },
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "packages/components/src/**",
+    "**/locales/**/*.po",
+    "docs/screenshots/**"
+  ]
+}

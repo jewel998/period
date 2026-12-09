@@ -1,0 +1,33 @@
+flowchart TB
+  web["apps/web<br/>the PWA"]
+  sb["apps/storybook"]
+  data["packages/data<br/>planned"]
+  fire["packages/firebase<br/>planned"]
+  ui["packages/ui<br/>built"]
+  comp["packages/components<br/>Untitled UI source, built"]
+  tok["packages/tokens<br/>built"]
+  i18n["packages/i18n<br/>built"]
+  core["packages/core<br/>planned"]
+
+  web --> data
+  web --> fire
+  web --> ui
+  web --> comp
+  web --> tok
+  web --> i18n
+  web --> core
+  data --> fire
+  data --> core
+  fire --> core
+  ui --> comp
+  ui --> i18n
+  ui --> tok
+  ui --> core
+  sb --> ui
+  sb --> comp
+  sb --> tok
+  sb --> i18n
+  sb --> core
+
+  classDef planned fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class data,fire,core planned

@@ -1,0 +1,130 @@
+classDiagram
+  direction TB
+
+  class AppShell {
+    <<module app>>
+    +Providers
+    +RouterOutlet
+    +FocusOnRouteChange
+    +LiveRegion
+    +UpdateToast
+    +useAppliedTheme()
+  }
+  class Features {
+    <<module features>>
+    +Onboarding
+    +Today
+    +Calendar and LogSheet
+    +Insights
+    +Share and viewer screens
+    +Settings
+  }
+  class UiKit {
+    <<module ui>>
+    +BottomNav
+    +BottomSheet
+    +MonthGrid
+    +DayCell
+    +MoodScale
+    +SyncIndicator
+    +Chart with table view
+  }
+  class Primitives {
+    <<module components>>
+    +Button
+    +Select, Input, Tooltip, Dialog
+  }
+  class DataHooks {
+    <<module data>>
+    +useMonth, useDay
+    +useCycleModel
+    +useLogDay
+    +useShares
+  }
+  class SessionStore {
+    <<zustand>>
+    +status
+    +uid
+  }
+  class ClockStore {
+    <<zustand>>
+    +today
+    +timeZone
+  }
+  class PrefsStore {
+    <<zustand persisted>>
+    +mode, themeId, adaptive
+    +locale, units
+  }
+  class SyncStore {
+    <<zustand>>
+    +pending
+    +lastSyncedAt
+    +errors
+  }
+  class UiStore {
+    <<zustand>>
+    +openSheet
+    +selectedDate
+  }
+  class AgeGateStore {
+    <<zustand persisted, built>>
+    +status
+  }
+  class ThemeApplier {
+    <<service>>
+    +decide() ThemeDecision
+    +apply(decision, mode) void
+  }
+  class ThemeDecider {
+    <<module core>>
+    +decideTheme(input) ThemeDecision
+  }
+  class MoodPredictor {
+    <<module core>>
+    +buildMoodProfile(days, starts) MoodProfile
+    +predictMood(profile, phase) PredictedMood
+  }
+  class AccessPolicy {
+    <<module core>>
+    +defaultsFor(role) List~Scope~
+    +sensitivity(scope) Tier
+  }
+  class ClockService {
+    <<service>>
+    +start() void
+  }
+  class LocaleService {
+    <<service, built>>
+    +activate(locale) Promise
+  }
+  class SpeechService {
+    <<service, on demand>>
+    +speak(text, lang) void
+    +stop() void
+  }
+  class CalendarFileBuilder {
+    <<service, on demand>>
+    +build(prediction, options) Blob
+  }
+
+  AppShell --> Features : route chunks
+  AppShell --> ThemeApplier
+  AppShell --> ClockService
+  Features --> UiKit
+  UiKit --> Primitives
+  Features --> DataHooks
+  Features --> SessionStore
+  Features --> UiStore
+  Features --> AgeGateStore
+  Features --> SpeechService
+  Features --> CalendarFileBuilder
+  ThemeApplier --> PrefsStore
+  ThemeApplier --> DataHooks : today's mood and history
+  ThemeApplier --> MoodPredictor : predicted mood
+  ThemeApplier --> ThemeDecider : one decision a day
+  Features --> AccessPolicy : permission screens
+  ClockService --> ClockStore
+  UiKit --> SyncStore : SyncIndicator only
+  DataHooks --> ClockStore
+  LocaleService --> PrefsStore

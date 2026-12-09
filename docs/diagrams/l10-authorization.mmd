@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph read["A viewer reads shares/ID/views/SCOPE"]
+    direction LR
+    r0["Request"] --> r1{"Signed in?"}
+    r1 -- no --> deny1["Denied"]
+    r1 -- yes --> r2{"Share exists, viewerUid is me,<br/>status is active?"}
+    r2 -- no --> deny2["Denied"]
+    r2 -- yes --> r3{"grants/SCOPE exists<br/>and has not expired?"}
+    r3 -- no --> deny3["Denied"]
+    r3 -- yes --> r4{"Scope needs another scope?<br/>(phase and fertility need period-window)<br/>Is that grant active too?"}
+    r4 -- no --> deny4["Denied"]
+    r4 -- yes --> ok1["Allowed: the document is returned"]
+  end
+
+  subgraph grant["The owner turns on a scope"]
+    direction LR
+    g0["Create grants/SCOPE"] --> g1{"Owner of this share?<br/>Scope in the catalogue?"}
+    g1 -- no --> deny5["Denied"]
+    g1 -- yes --> g2{"High-sensitivity scope?<br/>(fertility window)"}
+    g2 -- no --> g4
+    g2 -- yes --> g3{"Signed in within the last 5 minutes?"}
+    g3 -- no --> deny6["Denied: sign in again"]
+    g3 -- yes --> g4{"Dependencies already granted?"}
+    g4 -- no --> deny7["Denied"]
+    g4 -- yes --> ok2["Allowed, audit entry written"]
+  end

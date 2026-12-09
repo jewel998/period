@@ -1,0 +1,116 @@
+/*
+ * Design decisions that sit on top of Untitled UI's theme.
+ * 1. No shadows. Clearing the namespaces removes every shadow-*, inset-shadow-* and drop-shadow-*
+ *    utility. Ring utilities (our borders) are separate and keep working.
+ * 2. Four font families: serif, body sans, label sans, mono.
+ */
+@theme {
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --font-display: "Instrument Serif", "Iowan Old Style", "Noto Serif", Georgia, serif;
+  --font-serif: var(--font-display);
+  --font-body:
+    "Josefin Sans Adjusted", -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial,
+    sans-serif;
+  --font-label: "Tenor Sans", var(--font-body);
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /*
+   * Weights, each 100 lighter than Tailwind's defaults, because Josefin Sans at size-adjust 108%
+   * reads heavy. Body text is 400 ("normal"). medium is 400, semibold 500, bold 600. Josefin Sans is
+   * a variable font (100 to 700), so every one of these is a real weight, never synthesised.
+   */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+}
+
+/* Per-script system stacks. No web fonts are shipped for these scripts. */
+:root:lang(ja) {
+  --font-body: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+:root:lang(zh-Hans) {
+  --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: "Songti SC", "Noto Serif SC", SimSun, serif;
+}
+:root:lang(zh-Hant) {
+  --font-body: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --font-display: "Songti TC", "Noto Serif TC", PMingLiU, serif;
+}
+
+/*
+ * Squircle corners, everywhere. Every rounded corner in the app, from our own components and from
+ * Untitled UI, is a squircle (a superellipse of order 2, the shape of an app icon) instead of a plain
+ * circular arc. border-radius still says how big the corner is, corner-shape says what curve it follows,
+ * so no component needs to change. The property is not inherited, so it is set on every box.
+ * Browsers that do not know it yet ignore it and keep the ordinary round corner.
+ */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    corner-shape: squircle;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    /*
+     * Instrument Serif, Tenor Sans and DM Mono ship one weight each. Without this the browser draws a
+     * fake bold for anything heavier, which is thick and uneven. Use the real face as it is.
+     */
+    font-synthesis-weight: none;
+  }
+  body {
+    font-weight: 400;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+  }
+}
+
+/* Small tracked uppercase labels. Only Latin script gets the tracking and case change. */
+@utility label-caps {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* Tracking adds space after the last letter, which pushes centred text left. */
+@utility tracked-center {
+  margin-inline-end: -0.14em;
+}
+
+/* Centre text by its capitals instead of the font's line box. */
+@utility optical-text {
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Concentric corners. The parent sets --r, --p and --b; an inner element that sits on the padding
+ * edge uses surface-inner and gets a radius that stays concentric with the parent's outer edge.
+ */
+@utility surface {
+  border: max(1px, round(down, var(--b, 1px), 1px)) solid var(--color-border-secondary);
+  padding: round(nearest, var(--p, 24px), 1px);
+  border-radius: var(--r, 14px);
+  background-color: var(--color-bg-primary);
+}
+@utility surface-inner {
+  border-radius: max(var(--r-min, 4px), calc(var(--r, 14px) - var(--p, 24px) - var(--b, 1px)));
+}
+
+/* Tracking and case change break shaping in other scripts. */
+html:not([data-script="latin"]) .label-caps {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:not([data-script="latin"]) .tracked-center {
+  margin-inline-end: 0;
+}

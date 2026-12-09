@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph IN["What changes the answer"]
+    direction TB
+    edit["She logs or corrects a day"]
+    answer["She answers: did you miss a period?"]
+    prof["Profile or mode changes"]
+    time["Midnight or a zone change"]
+    online["Settings: rebuild (online)"]
+  end
+
+  subgraph SVC["PredictorService (packages/data)"]
+    direction TB
+    q["write queue<br/>one change at a time"]
+    obs["observe(days)<br/>detect starts in the 60-day window<br/>merge with stored older starts"]
+    ans["answer(at, note)"]
+    reb["rebuild(days)<br/>replace stored starts"]
+    mem["history in memory + revision"]
+    fc["forecast(profile)<br/>memo key: day, revision, profile"]
+    q --> obs --> mem
+    q --> ans --> mem
+    q --> reb --> mem
+    mem --> fc
+  end
+
+  core["@period/core<br/>predictNext (pure)"]
+  port[("PatternsPort<br/>users/uid/patterns/cycle-history<br/>cached on the device")]
+  hook["useForecast hook<br/>subscribe"]
+  users["Shared-view builder<br/>mood predictor, theme decider<br/>calendar file"]
+
+  edit --> q
+  answer --> q
+  online --> q
+  prof --> fc
+  time --> fc
+  mem -- "save after memory update<br/>skipped if unchanged" --> port
+  port -- "load at sign-in" --> mem
+  fc --> core
+  core --> fc
+  fc --> hook --> users

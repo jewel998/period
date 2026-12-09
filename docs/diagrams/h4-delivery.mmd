@@ -1,0 +1,21 @@
+flowchart LR
+  dev["Developer"] -- "commit (hooks: lint-staged,<br/>commitlint, structure)" --> pr["Pull request"]
+  pr --> ci
+
+  subgraph ci["CI checks (every PR)"]
+    direction TB
+    a["oxlint + oxfmt"]
+    b["architecture: cycles, layers,<br/>structure, package graph"]
+    c["typecheck + unit tests"]
+    d["Storybook: every story is an axe test"]
+    e["theme contrast + translations current"]
+    f["no shadows, no transition-all,<br/>will-change in one file"]
+    g["build"]
+  end
+
+  ci -- "green, merge" --> main["main"]
+  main --> rules["Deploy Firestore rules + indexes<br/>(planned, keyless auth)"]
+  rules --> pages["Build app + Storybook,<br/>publish to GitHub Pages"]
+  pages --> users(["Users: /period/ and /period/storybook/"])
+  classDef planned fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class rules planned

@@ -1,0 +1,20 @@
+/*
+ * The only place will-change is allowed. It promotes an element to its own GPU layer, so it is
+ * applied only while an overlay is entering or leaving (React Aria sets these data attributes),
+ * and never on page containers or on ancestors of fixed or anchored elements.
+ */
+[data-entering],
+[data-exiting] {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

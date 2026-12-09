@@ -1,0 +1,8 @@
+flowchart LR
+  link(["Opens the link<br/>from the owner"]) --> signin["Signs in<br/>with Google"]
+  signin --> match{"Same email<br/>as the invite?"}
+  match -- "no" --> deny["Nothing is shown"]
+  match -- "yes" --> review["Review what<br/>they will see"]
+  review --> accept["Accept"]
+  accept --> viewer["Shared screen<br/>owner's zone labelled"]
+  viewer --> states["Stale, paused,<br/>revoked, expired:<br/>each explained"]

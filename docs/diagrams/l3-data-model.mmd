@@ -1,0 +1,122 @@
+erDiagram
+  USER ||--o{ SETTINGS_DOC : "5 documents"
+  USER ||--o{ MONTH : "owns"
+  USER ||--|| MANIFEST : "revision counters"
+  USER ||--|| PROFILE : "name, avatar, birthday"
+  USER ||--|| FRIEND_CARD : "name, avatar, who may see"
+  USER ||--|| FRIEND_PRESENCE : "last seen, logged mood"
+  USER ||--o{ FRIEND_REQUEST : "sends"
+  USER ||--o{ SHARE : "owns (ownerUid)"
+  USER ||--o{ SHARE : "views (viewerUid)"
+  SHARE ||--o{ GRANT : "one per scope"
+  SHARE ||--o{ VIEW : "one per scope"
+  SHARE ||--o{ AUDIT : "who changed what"
+  SHARE ||--o{ PLAN : "shared plans"
+  SHARE ||--o{ SUPPLY : "shared checklist"
+  SHARE }o--|| INVITE : "created by"
+  GRANT ||--o| VIEW : "authorises reading"
+  MONTH ||--o{ DAYENTRY : "days map"
+
+  SETTINGS_DOC {
+    string docId "appearance, regional, cycle, privacy, accessibility"
+    int v
+    map fields "see the settings table"
+    map updatedAt "per field"
+  }
+  MONTH {
+    string id "YYYY-MM, document id"
+    int v
+    timestamp updatedAt
+    map days "key 01 to 31"
+  }
+  DAYENTRY {
+    string flow "spotting, light, medium, heavy"
+    string startOverride "start or not-start"
+    map symptoms "name to true"
+    map mood "score, emotions, energy, stress"
+    map bbt "value, time"
+    string note "max 2000 chars"
+    int rev "counter, matches the manifest"
+    string tz "IANA id where logged"
+    timestamp updatedAt
+  }
+  SHARE {
+    string id
+    string ownerUid
+    string viewerUid "null until accepted"
+    string role "partner or guardian"
+    string status "pending, active, paused, revoked, left"
+    string inviteId
+    string label "owner's nickname for this person"
+    timestamp lastViewedAt
+  }
+  GRANT {
+    string scope "document id, exists only while granted"
+    timestamp grantedAt
+    string grantedBy "owner uid"
+    timestamp expiresAt "null means until turned off"
+    timestamp stepUpAt "sign-in time for high-sensitivity scopes"
+  }
+  VIEW {
+    string scope "document id"
+    timestamp updatedAt
+    string ownerTz
+    map payload "shape depends on the scope"
+  }
+  AUDIT {
+    string id
+    timestamp at
+    string actor "owner or viewer"
+    string uid
+    string type "created, accepted, granted, revoked-scope, paused, resumed, revoked, left"
+    string scope
+  }
+  PLAN {
+    string id
+    string title
+    string kind "all-day or timed"
+    string start "civil date, or local time plus tz"
+    string end
+    string createdBy
+  }
+  SUPPLY {
+    string id
+    string item
+    bool done
+  }
+  INVITE {
+    string token "random 128 bit, document id"
+    string ownerUid
+    string shareId
+    string role
+    list scopes "scope ids on offer, for review before accepting"
+    timestamp expiresAt
+    bool used
+  }
+  MANIFEST {
+    map rev "key to counter: each month, settings, profile, patterns, shares"
+  }
+  PROFILE {
+    string displayName
+    string avatarClass "animal, human"
+    string avatarCharacter
+    string birthday "civil date, owner only"
+  }
+  FRIEND_CARD {
+    string displayName
+    string avatarClass
+    string avatarCharacter
+    list friendUids "who may read this, max 20"
+  }
+  FRIEND_PRESENCE {
+    timestamp lastSeen "server time, 5 minute window"
+    string mood "logged today or null"
+    list friendUids "copy of the card list"
+  }
+  FRIEND_REQUEST {
+    string id "fromUid and hash of the recipient email"
+    string fromUid
+    string fromEmail
+    string toEmail
+    string status "pending, accepted, declined, blocked"
+  }

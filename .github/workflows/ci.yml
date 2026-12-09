@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Commit messages
+        if: github.event_name == 'pull_request'
+        run: pnpm exec commitlint --from "origin/${{ github.base_ref }}" --to HEAD
+
+      - run: pnpm lint
+      - run: pnpm fmt:check
+
+      - name: Architecture (import cycles, layers, folder structure, package graph)
+        run: pnpm check:arch
+      - run: pnpm test:tools
+      - run: pnpm typecheck
+
+      - name: Browser for Storybook tests
+        run: pnpm --filter @period/storybook exec playwright install --with-deps chromium
+      - name: Unit and Storybook tests (every story is an accessibility test)
+        run: pnpm test
+      - run: pnpm --filter @period/tokens check
+
+      - name: Translations are up to date
+        run: |
+          pnpm --filter @period/i18n extract
+          git diff --exit-code -- packages/i18n/locales
+
+      - name: No shadow or transition-all utilities in app code
+        run: |
+          if grep -rnE "transition-all|transition: all" packages/ui/src apps/web/src; then exit 1; fi
+
+      - name: will-change lives in one file only
+        run: |
+          files=$(grep -rlE "will-change" packages apps --include='*.css' --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=dist || true)
+          test "$files" = "packages/ui/src/styles/motion.css"
+
+      - name: Build
+        run: pnpm build
+
+      - name: Built CSS has no shadow utilities
+        run: |
+          if grep -nE "\.(shadow|drop-shadow|inset-shadow)-" apps/web/dist/assets/*.css; then exit 1; fi

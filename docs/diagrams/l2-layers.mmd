@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph pure["Pure: no framework, no I/O"]
+    direction TB
+    constants["constants/<br/>fixed values"]
+    types["types/<br/>types only"]
+    schemas["schemas/<br/>Valibot + inferred types"]
+    utils["utils/<br/>pure functions"]
+    constants --> types --> schemas --> utils
+  end
+
+  subgraph runtime["Runtime: touches the outside world"]
+    direction TB
+    services["services/<br/>browser, network, Firebase"]
+    stores["stores/<br/>Zustand, client state"]
+    hooks["hooks/<br/>use-*.ts"]
+    components["components/<br/>React, .tsx"]
+    services --> stores --> hooks --> components
+  end
+
+  subgraph compose["Composition"]
+    direction TB
+    features["features/name/<br/>the same layers inside;<br/>never imports another feature"]
+    app["app/<br/>shell, providers, router"]
+    features --> app
+  end
+
+  node["node/<br/>build-time Node code,<br/>imported only by config and tests"]
+
+  pure --> runtime --> compose
+  utils -.-> node
+
+  note["Arrows point the way imports may go: a layer may import from the ones before it.<br/>Importing the other way, or sideways between features, fails the architecture check."]
+  compose ~~~ note
+  classDef n fill:#fff,stroke:#999,stroke-dasharray: 4 3
+  class note n

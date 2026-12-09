@@ -1,0 +1,44 @@
+import { Trans } from "@lingui/react/macro";
+import { Button } from "@period/components/base/buttons/button";
+
+type UpdateToastProps = {
+  /** A new version is downloaded and waiting. */
+  needRefresh: boolean;
+  /** The app is saved on this device and works offline. */
+  offlineReady: boolean;
+  onUpdate: () => void;
+  /** Hides the notice. For an update, the new version waits for the next time she opens the app. */
+  onDismiss: () => void;
+};
+
+/**
+ * Tells her when a new version is ready, and asks before using it, so the screen never changes under her.
+ * The first time the app is saved for offline use it says so once. It is a polite announcement, so a screen
+ * reader hears it without losing its place.
+ */
+export function UpdateToast({ needRefresh, offlineReady, onUpdate, onDismiss }: UpdateToastProps) {
+  if (!needRefresh && !offlineReady) return null;
+  return (
+    <div className="mx-auto w-full max-w-md px-4 pb-2">
+      <div className="flex flex-col gap-3 surface p-3">
+        <output className="block text-md text-primary">
+          {needRefresh ? (
+            <Trans>A new version is ready. Update when you are ready to reload.</Trans>
+          ) : (
+            <Trans>The app is saved on this device and works without a connection.</Trans>
+          )}
+        </output>
+        <div className="flex gap-2">
+          {needRefresh && (
+            <Button size="md" onPress={onUpdate}>
+              <Trans>Update now</Trans>
+            </Button>
+          )}
+          <Button size="md" color="secondary" onPress={onDismiss}>
+            {needRefresh ? <Trans>Later</Trans> : <Trans>OK</Trans>}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

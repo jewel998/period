@@ -1,0 +1,12 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Off: no grant document exists
+  Off --> Confirming: owner picks a scope
+  Confirming --> On: low or medium sensitivity, owner confirms
+  Confirming --> StepUp: high sensitivity (fertility window)
+  StepUp --> On: owner confirms and signs in again
+  StepUp --> Off: cancelled
+  On --> Off: owner turns it off (grant and view deleted)
+  On --> Expired: expiresAt passes (viewer reads stop, owner is told)
+  Expired --> Off: owner renews or leaves it off
+  Off --> [*]

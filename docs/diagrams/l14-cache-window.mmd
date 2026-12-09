@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph TL["Timeline: months"]
+    direction LR
+    old["Older than 60 days<br/>not on the device<br/>read online only"]
+    win["Today minus 60 to today plus 60<br/>at most 5 month documents<br/>persistent cache, readable and editable offline"]
+    fut["Later than +60 days<br/>online only"]
+    old --- win --- fut
+  end
+
+  subgraph APPS["Two Firebase apps, one signed-in user"]
+    direction TB
+    main["main app<br/>persistent multi-tab cache"]
+    memo["memory app<br/>memoryLocalCache, gone on close"]
+  end
+
+  subgraph ALWAYS["Always cached, small"]
+    direction TB
+    pat["patterns: learned period history<br/>prediction works offline"]
+    small["settings, profile, shares,<br/>grants, views, plans, supplies"]
+  end
+
+  win --> main
+  old --> memo
+  fut --> memo
+  pat --> main
+  small --> main
+
+  prune["Prune when a month falls out of the window<br/>only when online, no pending writes, one tab<br/>terminate, clear persistence, reopen with 5 months"]
+  main -.-> prune

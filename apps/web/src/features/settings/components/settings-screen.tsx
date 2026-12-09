@@ -1,0 +1,117 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { SectionTabs } from "@period/ui/components/section-tabs";
+import { themes } from "virtual:period-themes";
+
+import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { useProfile } from "../../../hooks/use-profile.ts";
+import { usePwa } from "../../../hooks/use-pwa.ts";
+import { useClockStore } from "../../../stores/clock-store.ts";
+import { useCycleStore } from "../../../stores/cycle-store.ts";
+import { useMoodStore } from "../../../stores/mood-store.ts";
+import { usePrefsStore } from "../../../stores/prefs-store.ts";
+import { isStandalone } from "../../../utils/is-standalone.ts";
+import { buildExport, exportFileName } from "../utils/build-export.ts";
+import { deleteLocalData } from "../utils/delete-local-data.ts";
+import { AppearanceSection } from "./appearance-section.tsx";
+import { CycleSection } from "./cycle-section.tsx";
+import { DataSection } from "./data-section.tsx";
+import { InstallSection } from "./install-section.tsx";
+import { ProfileSection } from "./profile-section.tsx";
+
+/** Hands the browser a file to save, without sending anything anywhere. */
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * Settings: who she is, her cycle, how the app looks, and her data. Everything saves to this device at
+ * once or on its Save button, and the forecast follows the cycle settings the moment they change.
+ */
+export function SettingsScreen() {
+  const { t } = useLingui();
+  const today = useClockStore((s) => s.today);
+  const { profile, save } = useProfile();
+  const cycle = useCycleStore((s) => s.profile);
+  const setCycle = useCycleStore((s) => s.setProfile);
+  const days = useCycleStore((s) => s.days);
+  const moods = useMoodStore((s) => s.logs);
+  const prefs = usePrefsStore();
+  const pwa = usePwa();
+  const howToInstall = isStandalone()
+    ? "none"
+    : pwa.canInstall
+      ? "prompt"
+      : /iPad|iPhone|iPod/.test(navigator.userAgent)
+        ? "ios"
+        : "none";
+
+  const tabs = [
+    {
+      id: "you",
+      label: t`You`,
+      content: profile ? <ProfileSection profile={profile} onChange={save} /> : null,
+    },
+    ...(profile?.tracksCycle && cycle
+      ? [
+          {
+            id: "cycle",
+            label: t`Cycle`,
+            content: <CycleSection profile={cycle} onSave={setCycle} />,
+          },
+        ]
+      : []),
+    {
+      id: "look",
+      label: t`Look`,
+      content: (
+        <AppearanceSection
+          mode={prefs.mode}
+          theme={prefs.theme}
+          palettes={themes}
+          onMode={(mode) => prefs.set({ mode })}
+          onTheme={(theme) => prefs.set({ theme })}
+        />
+      ),
+    },
+    {
+      id: "app",
+      label: t`App`,
+      content: (
+        <>
+          <InstallSection how={howToInstall} onInstall={pwa.install} />
+          <DataSection
+            onExport={() =>
+              download(
+                exportFileName(today),
+                JSON.stringify(
+                  buildExport({ profile, cycleProfile: cycle, days, moods, now: new Date() }),
+                  null,
+                  2,
+                ),
+              )
+            }
+            onDelete={() => {
+              deleteLocalData(localStorage);
+              // Every store reads storage once at start, so a fresh load is what makes them all empty.
+              window.location.reload();
+            }}
+          />
+        </>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <ScreenIntro title={<Trans>Settings</Trans>}>
+        <Trans>Your profile, your cycle, how the app looks and your data.</Trans>
+      </ScreenIntro>
+      <SectionTabs label={t`Settings sections`} tabs={tabs} />
+    </>
+  );
+}
