@@ -53,7 +53,11 @@ intervals, and today's date. Output: one `Forecast` object. The function is pure
    period was due and missed, which is step 11.
 7. **Start dates.** Likely range = middle 50% of the probability, possible range = middle 90%. The
    cycle after next adds another independent cycle length, so ranges widen with distance. Three cycles
-   are forecast.
+   are forecast. The calendar draws three bands for the next period: the usual length from the median start
+   (likely), the days the start could shift to in the middle 50% (possible), and the middle 90% drawn very
+   lightly (less likely). The middle 50% alone holds the true start only about half the time (section 7), so the
+   calendar draws the 90% range as well. A day is called a likely fertile day only when its own chance is 50% or
+   more. No day is promoted to likely to make the window look more certain.
 8. **Ovulation.** Ovulation is the next start minus the luteal phase. Counted from the last start it is
    the follicular length `F`. `F` is centred on `(cycle centre − luteal days)`, never earlier than
    2 days after the expected end of her period. Its spread is
