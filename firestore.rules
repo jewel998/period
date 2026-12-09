@@ -5,8 +5,7 @@ rules_version = '2';
 // Firestore emulator needs Java). Run the checklist again after any change here.
 //
 // What is written so far: the owner's own data (profile, settings, learned patterns, the manifest, and the day
-// months). Sharing, invites and friends are NOT written yet, so everything about them is denied by the last rule
-// until their slice adds them (docs/LLD.md section 5). `tools/check-rules.mjs` guards the shape of this file.
+// months), sharing, and friends (docs/LLD.md section 5). `tools/check-rules.mjs` guards the shape of this file.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -207,9 +206,299 @@ service cloud.firestore {
         && validMonth(incoming());
     }
 
+    // ---- Sharing: shares, grants, views, invites and audit entries --------------------------------------------------
+    // Times are numbers (milliseconds), because a rule compares them with request.time.toMillis().
+    function shareDoc(id) {
+      return /databases/$(database)/documents/shares/$(id);
+    }
+    function shareNow(id) {
+      return get(shareDoc(id)).data;
+    }
+    function shareAfter(id) {
+      return getAfter(shareDoc(id)).data;
+    }
+    function shareOwner(id) {
+      return signedIn() && shareNow(id).ownerUid == request.auth.uid;
+    }
+    function activeViewer(id) {
+      return signedIn() && shareNow(id).viewerUid == request.auth.uid && shareNow(id).status == 'active';
+    }
+    function grantDoc(id, scope) {
+      return /databases/$(database)/documents/shares/$(id)/grants/$(scope);
+    }
+    // A grant counts while it exists and has not run out. Turning a scope off deletes its grant.
+    function grantLive(id, scope) {
+      return exists(grantDoc(id, scope))
+        && (get(grantDoc(id, scope)).data.expiresAt == null
+            || get(grantDoc(id, scope)).data.expiresAt > request.time.toMillis());
+    }
+    // Phase and the fertility window only make sense with the period window on.
+    function dependenciesLive(id, scope) {
+      return !(scope in ['phase', 'fertility-window']) || grantLive(id, 'period-window');
+    }
+    function dependenciesExist(id, scope) {
+      return !(scope in ['phase', 'fertility-window']) || exists(grantDoc(id, 'period-window'));
+    }
+    // The signed-in Google account must be the address the owner typed. A leaked link alone opens nothing.
+    function emailMatches(address) {
+      return request.auth.token.email_verified == true && request.auth.token.email.lower() == address;
+    }
+    function inviteDoc(token) {
+      return /databases/$(database)/documents/invites/$(token);
+    }
+
+    function validNewShare(d) {
+      return d.keys().hasOnly(['v', 'ownerUid', 'viewerUid', 'role', 'status', 'inviteId', 'inviteeEmail', 'label',
+                               'lastViewedAt'])
+        && d.keys().hasAll(['v', 'ownerUid', 'viewerUid', 'role', 'status', 'inviteId', 'inviteeEmail'])
+        && d.v is int
+        && d.ownerUid == request.auth.uid
+        && d.viewerUid == null
+        && d.status == 'pending'
+        && d.role in ['partner', 'guardian']
+        && textBetween(d.inviteId, 16, 64)
+        && textBetween(d.inviteeEmail, 3, 254)
+        && d.inviteeEmail == d.inviteeEmail.lower()
+        && (!('label' in d) || textUpTo(d.label, 40));
+    }
+    // What the owner may change on a share: its label and counters, and pausing, resuming or ending it. Who it is for
+    // and what role it has never change, and only the invited person can make it active.
+    function ownerChangesShare() {
+      return signedIn() && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).unchangedKeys()
+             .hasAll(['ownerUid', 'viewerUid', 'role', 'inviteId', 'inviteeEmail'])
+        && request.resource.data.keys().hasOnly(['v', 'ownerUid', 'viewerUid', 'role', 'status', 'inviteId',
+                                                 'inviteeEmail', 'label', 'lastViewedAt'])
+        && (!('label' in request.resource.data) || textUpTo(request.resource.data.label, 40))
+        && ((request.resource.data.status == resource.data.status)
+            || (resource.data.status == 'active' && request.resource.data.status == 'paused')
+            || (resource.data.status == 'paused' && request.resource.data.status == 'active' && resource.data.viewerUid != null)
+            || (resource.data.status in ['pending', 'active', 'paused'] && request.resource.data.status == 'revoked'));
+    }
+    // Accepting is one batch: the share gets its viewer and turns active, and the invite is marked used.
+    function viewerAccepts() {
+      return signedIn() && resource.data.viewerUid == null && resource.data.status == 'pending'
+        && request.resource.data.viewerUid == request.auth.uid
+        && request.resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewerUid', 'status'])
+        && emailMatches(resource.data.inviteeEmail)
+        && getAfter(inviteDoc(resource.data.inviteId)).data.used == true;
+    }
+    function viewerLeaves() {
+      return signedIn() && resource.data.viewerUid == request.auth.uid
+        && resource.data.status == 'active'
+        && request.resource.data.status == 'left'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }
+    // A viewer only marks when she last looked.
+    function viewerTouchesShare() {
+      return signedIn() && resource.data.viewerUid == request.auth.uid && resource.data.status == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastViewedAt']);
+    }
+
+    match /shares/{id} {
+      allow get, list: if signedIn()
+        && (resource.data.ownerUid == request.auth.uid || resource.data.viewerUid == request.auth.uid);
+      allow create: if signedIn() && validNewShare(incoming());
+      allow update: if signedIn()
+        && (ownerChangesShare() || viewerAccepts() || viewerLeaves() || viewerTouchesShare());
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /grants/{scope} {
+        allow read: if shareOwner(id) || activeViewer(id);
+        allow create, update: if shareOwner(id)
+          && scope in ['support-signal', 'period-window', 'phase', 'fertility-window']
+          && incoming().keys().hasOnly(['scope', 'grantedAt', 'grantedBy', 'expiresAt', 'stepUpAt'])
+          && incoming().scope == scope
+          && incoming().grantedBy == request.auth.uid
+          && (incoming().expiresAt == null || incoming().expiresAt is number)
+          && shareNow(id).status in ['active', 'paused', 'pending']
+          && dependenciesExist(id, scope);
+        allow delete: if shareOwner(id);
+      }
+
+      // What a viewer sees is a view the owner's app wrote, one document for each scope, so a rule can hide a whole
+      // document and a view can never hold a field that was not listed here. There is no mood, flow, symptom, note,
+      // temperature or birthday field anywhere in them.
+      match /views/{scope} {
+        allow read: if shareOwner(id)
+          || (activeViewer(id)
+              && (scope == 'identity' || (grantLive(id, scope) && dependenciesLive(id, scope))));
+        allow create, update: if shareOwner(id)
+          && (scope == 'identity' || grantLive(id, scope))
+          && validView(scope, incoming());
+        allow delete: if shareOwner(id);
+      }
+
+      match /audit/{entry} {
+        allow read: if shareOwner(id) || activeViewer(id);
+        allow create: if signedIn()
+          && incoming().keys().hasOnly(['at', 'actor', 'uid', 'type', 'scope'])
+          && incoming().uid == request.auth.uid
+          && incoming().actor in ['owner', 'viewer']
+          && textUpTo(incoming().type, 40)
+          && (shareAfter(id).ownerUid == request.auth.uid || shareAfter(id).viewerUid == request.auth.uid);
+        allow update: if false;
+        allow delete: if shareOwner(id);
+      }
+    }
+
+    function validDate(value) {
+      return value is string && value.matches('^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$');
+    }
+    function validWindow(w) {
+      return w is map && w.keys().hasOnly(['start', 'end']) && validDate(w.start) && validDate(w.end);
+    }
+    function validCycleWindow(c) {
+      return c is map && c.keys().hasOnly(['likely', 'possible']) && validWindow(c.likely) && validWindow(c.possible);
+    }
+    function validFertileWindow(c) {
+      return c is map && c.keys().hasOnly(['ovulation', 'fertile'])
+        && validWindow(c.ovulation) && validWindow(c.fertile);
+    }
+    function validView(scope, d) {
+      return d.v is int
+        && ((scope == 'identity'
+              && d.keys().hasOnly(['v', 'displayName', 'avatar'])
+              && textBetween(d.displayName, 1, 40)
+              && d.avatar is map && d.avatar.size() <= 16)
+         || (scope == 'period-window'
+              && d.keys().hasOnly(['v', 'cycles', 'irregular', 'ownerTz', 'updatedAt'])
+              && d.cycles is list && d.cycles.size() <= 3
+              && (d.cycles.size() < 1 || validCycleWindow(d.cycles[0]))
+              && (d.cycles.size() < 2 || validCycleWindow(d.cycles[1]))
+              && (d.cycles.size() < 3 || validCycleWindow(d.cycles[2]))
+              && d.irregular is bool && textUpTo(d.ownerTz, 64))
+         || (scope == 'phase'
+              && d.keys().hasOnly(['v', 'date', 'phase', 'ownerTz', 'updatedAt'])
+              && validDate(d.date) && d.phase in ['menstrual', 'premenstrual', 'between']
+              && textUpTo(d.ownerTz, 64))
+         || (scope == 'fertility-window'
+              && d.keys().hasOnly(['v', 'windows', 'suppressed', 'ownerTz', 'updatedAt'])
+              && d.windows is list && d.windows.size() <= 3
+              && (d.windows.size() < 1 || validFertileWindow(d.windows[0]))
+              && (d.windows.size() < 2 || validFertileWindow(d.windows[1]))
+              && (d.windows.size() < 3 || validFertileWindow(d.windows[2]))
+              && d.suppressed is bool && textUpTo(d.ownerTz, 64))
+         || (scope == 'support-signal'
+              && d.keys().hasOnly(['v', 'date', 'expiresAt'])
+              && validDate(d.date) && d.expiresAt is number));
+    }
+
+    match /invites/{token} {
+      // One exact lookup by token, never a list. Only the invited Google account (or the owner) can read it.
+      allow get: if signedIn() && (resource.data.ownerUid == request.auth.uid || emailMatches(resource.data.inviteeEmail));
+      allow list: if false;
+      allow create: if signedIn()
+        && incoming().keys().hasOnly(['v', 'ownerUid', 'shareId', 'role', 'inviteeEmail', 'scopes', 'expiresAt', 'used'])
+        && incoming().ownerUid == request.auth.uid
+        && incoming().used == false
+        && incoming().role in ['partner', 'guardian']
+        && textBetween(incoming().inviteeEmail, 3, 254)
+        && incoming().inviteeEmail == incoming().inviteeEmail.lower()
+        && incoming().scopes is list && incoming().scopes.size() <= 4
+        && incoming().expiresAt is number && incoming().expiresAt > request.time.toMillis()
+        && get(shareDoc(incoming().shareId)).data.ownerUid == request.auth.uid;
+      // Marking it used, once, by the invited account, in the same batch that makes her the share's viewer.
+      allow update: if signedIn()
+        && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used'])
+        && resource.data.expiresAt > request.time.toMillis()
+        && emailMatches(resource.data.inviteeEmail)
+        && getAfter(shareDoc(resource.data.shareId)).data.viewerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // ---- Friends: friend-cards, friend-presence and friendRequests ---------------------------------------------
+    // A friend sees a name, an avatar, whether she is online and the mood she logged today, and nothing else. Each
+    // person writes only her own documents, and adding someone only lets that person read her, so her list is hers to
+    // change. The limit of 20 friends is the app's, because a rule cannot count other documents. Times are numbers
+    // (milliseconds).
+    function validCard(d) {
+      return d.keys().hasOnly(['v', 'displayName', 'avatar'])
+        && d.keys().hasAll(['v', 'displayName', 'avatar'])
+        && d.v is int
+        && textBetween(d.displayName, 1, 40)
+        && d.avatar is map && d.avatar.size() <= 16;
+    }
+    // Who her friends are. Only she reads it. The card and the presence hold no list, so a friend cannot see who the
+    // other friends are. The two rules below look this document up, which is one extra billed read for each read.
+    function validFriendList(d) {
+      return d.keys().hasOnly(['v', 'friendUids'])
+        && d.keys().hasAll(['v', 'friendUids'])
+        && d.v is int
+        && d.friendUids is list && d.friendUids.size() <= 20;
+    }
+    function isFriendOf(uid) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/friend-lists/$(uid)).data.friendUids;
+    }
+    // `lastSeen` is 0 for "appearing offline", or a time near the server's, so a client cannot claim to be online for ever.
+    function validPresence(d) {
+      return d.keys().hasOnly(['v', 'lastSeen', 'mood'])
+        && d.keys().hasAll(['v', 'lastSeen', 'mood'])
+        && d.v is int
+        && d.lastSeen is int
+        && (d.lastSeen == 0
+            || (d.lastSeen > request.time.toMillis() - 600000 && d.lastSeen < request.time.toMillis() + 600000))
+        && (d.mood == null || d.mood in ['happy', 'calm', 'energetic', 'low', 'irritable']);
+    }
+    function validNewFriendRequest(d) {
+      return d.keys().hasOnly(['v', 'fromUid', 'fromEmail', 'fromName', 'fromAvatar', 'toEmail', 'status',
+                               'acceptedByUid', 'createdAt'])
+        && d.keys().hasAll(['v', 'fromUid', 'fromEmail', 'fromName', 'fromAvatar', 'toEmail', 'status',
+                            'acceptedByUid', 'createdAt'])
+        && d.v is int
+        && d.fromUid == request.auth.uid
+        && request.auth.token.email_verified == true
+        && d.fromEmail == request.auth.token.email.lower()
+        && textBetween(d.fromName, 1, 40)
+        && d.fromAvatar is map && d.fromAvatar.size() <= 16
+        && textBetween(d.toEmail, 3, 254)
+        && d.toEmail == d.toEmail.lower()
+        && d.status == 'pending'
+        && d.acceptedByUid == null
+        && d.createdAt is number;
+    }
+
+    match /friend-cards/{uid} {
+      allow get: if isOwner(uid) || isFriendOf(uid);
+      allow list: if false;
+      allow create, update: if isOwner(uid) && validCard(incoming());
+      allow delete: if isOwner(uid);
+    }
+    // The time check is a backstop: a read after five minutes is refused. A copy already in someone's cache is not
+    // checked again, so the app also hides the mood once the window has passed.
+    match /friend-lists/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validFriendList(incoming());
+    }
+    match /friend-presence/{uid} {
+      allow get: if isOwner(uid)
+        || (isFriendOf(uid) && request.time.toMillis() < resource.data.lastSeen + 300000);
+      allow list: if false;
+      allow create, update: if isOwner(uid) && validPresence(incoming());
+      allow delete: if isOwner(uid);
+    }
+    match /friendRequests/{id} {
+      allow create: if signedIn() && validNewFriendRequest(incoming());
+      // The sender reads by her own uid and the recipient by the verified address, and a query must say the same.
+      allow get, list: if signedIn()
+        && (resource.data.fromUid == request.auth.uid || emailMatches(resource.data.toEmail));
+      // Only the person it was sent to answers, once, and only the answer changes. A block stays: the sender cannot
+      // delete it to send again.
+      allow update: if signedIn() && emailMatches(resource.data.toEmail)
+        && resource.data.status == 'pending'
+        && request.resource.data.status in ['accepted', 'declined', 'blocked']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'acceptedByUid'])
+        && (request.resource.data.status != 'accepted' || request.resource.data.acceptedByUid == request.auth.uid);
+      allow delete: if signedIn()
+        && ((resource.data.fromUid == request.auth.uid && resource.data.status in ['pending', 'accepted', 'declined'])
+            || emailMatches(resource.data.toEmail));
+    }
+
     // ---- Everything else is closed ---------------------------------------------------------------------------
-    // Shares, grants, views, plans, supplies, audit entries, invites, friend cards, presence and friend requests
-    // are not written yet. Until their rules exist, nobody can read or write them.
     match /{document=**} {
       allow read, write: if false;
     }

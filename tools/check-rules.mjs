@@ -44,7 +44,10 @@ export function checkRules(text) {
   for (const [whole, condition] of allows) {
     const cond = condition.trim();
     if (cond === "true") problems.push(`${RULES}: "${whole.trim()}" allows everyone`);
-    if (cond !== "false" && !/isOwner\(|isUser\(|signedIn\(\)/.test(cond)) {
+    if (
+      cond !== "false" &&
+      !/isOwner\(|isUser\(|signedIn\(\)|shareOwner\(|activeViewer\(|request\.auth/.test(cond)
+    ) {
       problems.push(`${RULES}: "${whole.trim().slice(0, 70)}" never checks who is asking`);
     }
   }

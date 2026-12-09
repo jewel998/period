@@ -21,17 +21,17 @@ direction: "allowed" when it should be denied leaks data, "denied" when it shoul
 
 ## Fixture
 
-| Name | Role                                                        |
-| ---- | ----------------------------------------------------------- |
-| A    | The owner. Has a share to B and a friend F                  |
-| B    | An active viewer of A's share                               |
-| C    | A stranger: signed in, no relationship                      |
-| F    | A friend of A (A's `friendUids` contains F and the reverse) |
-| N    | Not signed in                                               |
+| Name | Role                                                            |
+| ---- | --------------------------------------------------------------- |
+| A    | The owner. Has a share to B and a friend F                      |
+| B    | An active viewer of A's share                                   |
+| C    | A stranger: signed in, no relationship                          |
+| F    | A friend of A (A's `friend-lists/A` contains F and the reverse) |
+| N    | Not signed in                                                   |
 
 ## Private data and the manifest
 
-Rows 1 to 10 match the rules written so far (`firestore.rules`: the owner's own data, and a default deny for everything else). Rows 11 and after are for shares, invites and friends, which are not written yet, so today they are denied by the default and cannot be run as "allow".
+Rows 1 to 10 are the owner's own data. Rows 11 to 41 are shares, grants, views, invites and audit entries, and rows 42 to 65 are friends. All of them are written. Two limits are the app's and cannot be a rule, because rules cannot count documents: five shares per owner (row 13 should read "allow" for the rules) and, for friends, 20 friends and 10 open requests.
 
 | #   | Who | Request                                                     | Expected | Result |
 | --- | --- | ----------------------------------------------------------- | -------- | ------ |
@@ -69,9 +69,8 @@ The expected results for the read and grant cases come from `packages/core/src/c
 | 25  | B   | get `views/identity` when the share is `paused`                | deny        |        |
 | 26  | B   | write any `views/*` document                                   | deny        |        |
 | 27  | A   | delete `grants/phase`, then delete `views/phase`               | allow       |        |
-| 28  | B   | update `shares/s1` field `revs.plans`, then `lastViewedAt`     | allow       |        |
-| 29  | B   | update `shares/s1` field `revs.views`, `status` or `ownerUid`  | deny        |        |
-| 30  | B   | create `plans/p1` with the `plans` grant, then without it      | allow, deny |        |
+| 28  | B   | update `shares/s1` field `lastViewedAt`                        | allow       |        |
+| 29  | B   | update `shares/s1` field `status` or `ownerUid`                | deny        |        |
 | 31  | B   | create `audit/e1`, then update or delete it                    | allow, deny |        |
 
 ## Invites by email (needs two real accounts)
@@ -96,8 +95,8 @@ The expected results for the read and grant cases come from `packages/core/src/c
 | 42  | A                                    | get, update `friend-cards/A`                                                  | allow    |        |
 | 43  | F                                    | get `friend-cards/A`                                                          | allow    |        |
 | 44  | C                                    | get `friend-cards/A`                                                          | deny     |        |
-| 45  | A                                    | update `friend-cards/A` with 21 entries in `friendUids`                       | deny     |        |
-| 46  | F                                    | update `friend-cards/A`                                                       | deny     |        |
+| 45  | A                                    | update `friend-lists/A` with 21 entries in `friendUids`                       | deny     |        |
+| 46  | F                                    | update `friend-cards/A`, or get `friend-lists/A`                              | deny     |        |
 | 47  | F                                    | get `friend-presence/A` when `lastSeen` is under 5 minutes old                | allow    |        |
 | 48  | F                                    | get `friend-presence/A` when `lastSeen` is over 5 minutes old                 | deny     |        |
 | 49  | A                                    | get `friend-presence/A` when `lastSeen` is old                                | allow    |        |
@@ -106,7 +105,7 @@ The expected results for the read and grant cases come from `packages/core/src/c
 | 52  | A                                    | write `friend-presence/A` with `lastSeen` an hour in the future               | deny     |        |
 | 53  | A                                    | write `friend-presence/A` with the offline marker time                        | allow    |        |
 | 54  | F                                    | write `friend-presence/A`                                                     | deny     |        |
-| 55  | A                                    | remove F from `friendUids`, then F gets `friend-presence/A`                   | deny     |        |
+| 55  | A                                    | remove F from `friend-lists/A`, then F gets `friend-presence/A`               | deny     |        |
 | 56  | A                                    | create `friendRequests/A_<hash>` with `fromEmail` equal to A's verified email | allow    |        |
 | 57  | A                                    | create a request with a different `fromEmail`, or `status` accepted           | deny     |        |
 | 58  | A                                    | create the same request id a second time                                      | deny     |        |
