@@ -4,6 +4,7 @@ import { Button } from "react-aria-components";
 
 import type { IconName } from "../constants/icon-paths.ts";
 import { Icon } from "./icon.tsx";
+import { Tooltip } from "./tooltip.tsx";
 
 type IconButtonProps = Omit<ButtonProps, "children" | "aria-label"> & {
   icon: IconName;
@@ -28,12 +29,18 @@ export function IconButton({
   ...props
 }: IconButtonProps) {
   return (
-    <Button
-      aria-label={label}
-      className={cx(base, variants[variant], typeof className === "string" ? className : undefined)}
-      {...props}
-    >
-      <Icon name={icon} />
-    </Button>
+    <Tooltip text={label} className="inline-flex shrink-0">
+      <Button
+        aria-label={label}
+        className={cx(
+          base,
+          variants[variant],
+          typeof className === "string" ? className : undefined,
+        )}
+        {...props}
+      >
+        <Icon name={icon} />
+      </Button>
+    </Tooltip>
   );
 }

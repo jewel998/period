@@ -220,7 +220,11 @@ export const Button: {
             )}
 
             {children && (
-                <span data-text className={cx("transition-inherit-all", !noTextPadding && "px-0.5")}>
+                <span
+                    data-text
+                    // Josefin Sans leaves more room under its letters than over them, so the text is moved down to sit in the middle.
+                    className={cx("translate-y-[0.14em] transition-inherit-all", !noTextPadding && "px-0.5")}
+                >
                     {children}
                 </span>
             )}

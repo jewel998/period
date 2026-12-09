@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
 
 import { Icon } from "./icon.tsx";
+import { Tooltip } from "./tooltip.tsx";
 
 export type Option<T extends string> = {
   value: T;
@@ -65,12 +66,12 @@ export function OptionGrid<T extends string>({
         >
           {({ isSelected }) => (
             <>
-              <span
-                title={option.label}
+              <Tooltip
+                text={option.label}
                 className="grid size-full place-items-center [&>*]:max-w-full"
               >
                 {option.preview}
-              </span>
+              </Tooltip>
               {isSelected && (
                 <span
                   aria-hidden="true"

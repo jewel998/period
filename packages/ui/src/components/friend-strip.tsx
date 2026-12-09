@@ -30,7 +30,7 @@ export function FriendStrip({ friends, nowMs, onAdd }: FriendStripProps) {
   const { t, i18n } = useLingui();
   const _ = (descriptor: MessageDescriptor) => i18n._(descriptor);
   return (
-    <ul aria-label={t`Friends`} className="flex items-start justify-between gap-1.5">
+    <ul aria-label={t`Friends`} className="flex flex-wrap items-start justify-start gap-3">
       {friends.map((friend) => {
         const view = viewFriend(friend.identity, friend.presence, nowMs);
         const name = view.identity.displayName;

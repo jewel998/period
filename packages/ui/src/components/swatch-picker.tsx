@@ -2,6 +2,7 @@ import { cx } from "@period/components/utils/cx";
 import { Radio, RadioGroup } from "react-aria-components";
 
 import { Icon } from "./icon.tsx";
+import { Tooltip } from "./tooltip.tsx";
 
 export type Swatch<T extends string> = { value: T; label: string; color: string };
 
@@ -43,8 +44,8 @@ export function SwatchPicker<T extends string>({
           className="relative grid size-11 cursor-pointer place-items-center rounded-full"
         >
           {({ isSelected, isFocusVisible }) => (
-            <span
-              title={swatch.label}
+            <Tooltip
+              text={swatch.label}
               className={cx(
                 "grid size-8 place-items-center rounded-full",
                 // The ring sits on the colour itself, a few pixels out, and not on the 44 pixel touch area.
@@ -62,7 +63,7 @@ export function SwatchPicker<T extends string>({
                   strokeWidth={3}
                 />
               )}
-            </span>
+            </Tooltip>
           )}
         </Radio>
       ))}

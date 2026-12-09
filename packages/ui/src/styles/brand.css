@@ -28,6 +28,14 @@
 }
 
 /* Per-script system stacks. No web fonts are shipped for these scripts. */
+:root:lang(hi) {
+  --font-body: "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Mukta", sans-serif;
+  --font-display: "Kohinoor Devanagari", "Noto Serif Devanagari", "Nirmala UI", serif;
+}
+:root:lang(bn) {
+  --font-body: "Kohinoor Bangla", "Bangla Sangam MN", "Noto Sans Bengali", "Nirmala UI", sans-serif;
+  --font-display: "Bangla Sangam MN", "Noto Serif Bengali", "Nirmala UI", serif;
+}
 :root:lang(ja) {
   --font-body: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
   --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
@@ -79,6 +87,21 @@
  */
 .dark-mode {
   --color-bg-brand-solid_hover: var(--color-brand-700);
+}
+
+/*
+ * The colour of fertile days. The period is the brand colour, so the fertile days take the opposite hue of whichever
+ * palette is on: green fertile days on lavender, pink on the green palette, and so on. A fixed green would sit
+ * next to a green brand and the two would look alike. Lightness and chroma are fixed so the colour reads the same
+ * on every palette, and a grey palette (no hue of its own) gets teal. Older browsers keep the plain green.
+ */
+:root {
+  --color-fertile: var(--color-bg-success-solid);
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --color-fertile: oklch(from var(--color-brand-500) 0.62 0.15 calc(h + 180));
+  }
 }
 
 /* Small tracked uppercase labels. Only Latin script gets the tracking and case change. */
