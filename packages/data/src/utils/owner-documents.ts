@@ -16,7 +16,7 @@ export function monthOf(date: string): string {
   return split(date).month;
 }
 
-function avatarToDoc(avatar: Avatar): DocData {
+export function avatarToDoc(avatar: Avatar): DocData {
   return avatar.class === "human"
     ? { class: "human", traits: { ...avatar.traits } }
     : { class: avatar.class, character: avatar.character };

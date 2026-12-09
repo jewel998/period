@@ -1,0 +1,165 @@
+import { createMemoryDocStore } from "@period/firebase/services/memory-doc-store";
+import type { DocStore } from "@period/firebase/types/doc-store";
+import {
+  friendCardPath,
+  friendListPath,
+  friendPresencePath,
+} from "@period/firebase/utils/friend-docs";
+import { describe, expect, it } from "vitest";
+
+import { createFriendService } from "./friend-service.ts";
+
+const NOW = Date.UTC(2026, 11, 9, 10, 0, 0);
+const asha = { displayName: "Asha", avatar: { class: "animal", character: "fox" } };
+const ben = { displayName: "Ben", avatar: { class: "animal", character: "owl" } };
+
+/** A store that refuses to read some paths the way the rules would, as the server does. */
+function withDenied(store: DocStore, denied: readonly string[]): DocStore {
+  return {
+    ...store,
+    read: (path, source) =>
+      denied.includes(path)
+        ? Promise.reject(Object.assign(new Error("denied"), { code: "permission-denied" }))
+        : store.read(path, source),
+  };
+}
+
+function setup() {
+  const store = createMemoryDocStore();
+  const make = (uid: string, email: string, over?: DocStore) =>
+    createFriendService({
+      store: over ?? store,
+      uid,
+      email,
+      hash: (text) => Promise.resolve(`h${text.length}`),
+      now: () => NOW,
+    });
+  return {
+    store,
+    make,
+    asha: make("asha", "asha@example.com"),
+    ben: make("ben", "ben@example.com"),
+  };
+}
+
+describe("asking and answering", () => {
+  it("writes a request that the other person finds by address, and refuses a second one", async () => {
+    const { asha: a, ben: b } = setup();
+    const sent = await a.send(" Ben@Example.com ", asha);
+    expect(sent.ok).toBe(true);
+    expect((await b.incoming()).map((r) => r.fromUid)).toEqual(["asha"]);
+    expect(await a.send("ben@example.com", asha)).toEqual({ ok: false, reason: "already-asked" });
+    expect(await a.send("asha@example.com", asha)).toEqual({ ok: false, reason: "own-email" });
+  });
+
+  it("puts each person on the other's list once both sides have done their part", async () => {
+    const { asha: a, ben: b } = setup();
+    await a.saveCard(asha);
+    await b.saveCard(ben);
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+
+    expect(await b.answer(request, "accepted")).toEqual({ ok: true });
+    expect(await b.friendUids("server")).toEqual(["asha"]);
+    expect(await a.friendUids("server")).toEqual([]);
+
+    expect(await a.settleSent()).toBe(true);
+    expect(await a.friendUids("server")).toEqual(["ben"]);
+    // The accepted request is gone, so removing the friend later does not bring them back.
+    expect(await a.outgoing()).toEqual([]);
+    await a.remove("ben");
+    expect(await a.settleSent()).toBe(false);
+    expect(await a.friendUids("server")).toEqual([]);
+  });
+
+  it("does not list a declined request as waiting for an answer, and keeps the sender in the dark", async () => {
+    const { asha: a, ben: b } = setup();
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+    await b.answer(request, "blocked");
+    expect(await b.incoming()).toEqual([]);
+    expect(await b.friendUids("server")).toEqual([]);
+    expect((await a.outgoing()).map((r) => r.status)).toEqual(["blocked"]);
+  });
+});
+
+describe("friends", () => {
+  it("reads each friend's card and what they said about being online", async () => {
+    const { asha: a, ben: b } = setup();
+    await a.saveCard(asha);
+    await b.saveCard(ben);
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+    await b.answer(request, "accepted");
+    await a.settleSent();
+
+    await b.beat({ lastSeenMs: NOW, mood: "happy" });
+    const [friend] = await a.friends();
+    expect(friend).toMatchObject({
+      uid: "ben",
+      card: { displayName: "Ben" },
+      presence: { lastSeenMs: NOW, mood: "happy" },
+    });
+  });
+
+  it("keeps who her friends are out of everything a friend can read", async () => {
+    const { asha: a, ben: b, store } = setup();
+    await a.saveCard(asha);
+    await b.saveCard(ben);
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+    await b.answer(request, "accepted");
+    await a.settleSent();
+    await a.beat({ lastSeenMs: NOW, mood: "happy" });
+    for (const path of [friendCardPath("asha"), friendPresencePath("asha")]) {
+      expect(JSON.stringify(store.serverDoc(path))).not.toContain("friendUids");
+      expect(JSON.stringify(store.serverDoc(path))).not.toContain("ben");
+    }
+    expect(store.serverDoc(friendListPath("asha"))).toMatchObject({ friendUids: ["ben"] });
+  });
+
+  it("takes off her list a friend whose card she can no longer read", async () => {
+    const world = setup();
+    const { store } = world;
+    await world.asha.saveCard(asha);
+    await store.commit([{ path: friendListPath("asha"), data: { friendUids: ["ben", "cai"] } }]);
+    await store.commit([
+      { path: friendCardPath("cai"), data: { v: 1, displayName: "Cai", avatar: ben.avatar } },
+    ]);
+    const a = world.make("asha", "asha@example.com", withDenied(store, [friendCardPath("ben")]));
+    expect((await a.friends()).map((f) => f.uid)).toEqual(["cai"]);
+    expect(await a.friendUids("server")).toEqual(["cai"]);
+  });
+
+  it("keeps a friend on the list when the network fails, and treats unreadable presence as offline", async () => {
+    const world = setup();
+    await world.asha.saveCard(asha);
+    await world.store.commit([
+      { path: friendListPath("asha"), data: { friendUids: ["ben"] } },
+      { path: friendCardPath("ben"), data: { v: 1, displayName: "Ben", avatar: ben.avatar } },
+    ]);
+    const a = world.make(
+      "asha",
+      "asha@example.com",
+      withDenied(world.store, [friendPresencePath("ben")]),
+    );
+    const [friend] = await a.friends();
+    expect(friend).toMatchObject({ uid: "ben", presence: null });
+    expect(await a.friendUids("server")).toEqual(["ben"]);
+  });
+
+  it("writes nothing for a heartbeat when she has no friends, and an offline one when she hides", async () => {
+    const { asha: a, store } = setup();
+    await a.saveCard(asha);
+    await a.beat({ lastSeenMs: NOW, mood: null });
+    expect(store.serverDoc(friendPresencePath("asha"))).toBeNull();
+
+    await store.commit([{ path: friendListPath("asha"), data: { friendUids: ["ben"] } }]);
+    await a.beat({ lastSeenMs: 0, mood: null });
+    expect(store.serverDoc(friendPresencePath("asha"))).toMatchObject({ lastSeen: 0, mood: null });
+  });
+});
