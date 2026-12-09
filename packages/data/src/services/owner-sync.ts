@@ -18,7 +18,12 @@ import type {
   OwnerSyncState,
   RemoteChange,
 } from "../types/owner-sync.ts";
-import { EMPTY_SNAPSHOT, hasLocalData, localChanges } from "../utils/local-changes.ts";
+import {
+  EMPTY_SNAPSHOT,
+  hasLocalData,
+  hasLocalLogs,
+  localChanges,
+} from "../utils/local-changes.ts";
 import {
   daysFromMonth,
   moodsFromMonth,
@@ -35,6 +40,18 @@ export interface OwnerSyncPorts {
   /** Whether this device has already settled which data wins for this account. Kept on the device. */
   wasSettled: () => boolean;
   markSettled: () => void;
+  /**
+   * The account this device last settled with, or `null` if it never has. Data on the device from another account is
+   * not hers, and is never sent to her account.
+   */
+  deviceOwner: () => string | null;
+  /**
+   * Whether the device may hold a change the account has not confirmed: it was made while the sync was not running, or
+   * the page closed before the account took it. Kept on the device. When it is set, the next start meets the account
+   * before anything else, so no change made offline or signed out is left behind.
+   */
+  isDirty: () => boolean;
+  setDirty: (dirty: boolean) => void;
   later: (run: () => void, ms: number) => () => void;
   onState: (state: OwnerSyncState) => void;
   onPending: (count: number) => void;
@@ -79,9 +96,13 @@ function toChange(doc: OwnerDoc, data: DocData): RemoteChange {
  * Keeps the app's data and her account in step, in both directions, while she is signed in.
  *
  * Starting: if this device has never settled with this account, it first looks at the account. An empty account
- * gets the device's data. An empty device takes the account's. If both have data, nothing happens until she
- * chooses: combine them (the device's version wins where both have the same thing and nothing is lost), or use the
- * account's data (the device's own is replaced). Nothing is ever deleted from the account by this.
+ * gets the device's data. A device with nothing logged, only the answers from setting up, takes the account's. If
+ * both have logged data, nothing happens until she chooses: combine them (the device's version wins where both have
+ * the same thing and nothing is lost), or use the account's data (the device's own is replaced). Nothing is ever
+ * deleted from the account by this.
+ *
+ * A device that has settled before starts at once, unless it may hold changes the account never confirmed (see
+ * `isDirty`). Then it first combines, exactly as above, so changes made offline on two devices all end up on both.
  *
  * After that, each change on the device is written to the account, and each change another device makes arrives
  * through the manifest. A change arriving from the account is never written back.
@@ -95,6 +116,8 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
   /** The device's data as last written to the account or taken from it. Changes are the difference to this. */
   let known: LocalSnapshot = EMPTY_SNAPSHOT;
   let applying = false;
+  /** Batches sent and not yet taken by the account. */
+  let inFlight = 0;
 
   const wantedDocs = (): OwnerDoc[] => [
     profileDoc(uid),
@@ -129,8 +152,17 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
       store,
       uid,
       later: ports.later,
-      onPending: ports.onPending,
-      onSynced: ports.onSynced,
+      onPending: (count) => {
+        inFlight = count;
+        ports.onPending(count);
+      },
+      onSynced: () => {
+        // Everything she changed is now on the account, so the device holds nothing the account lacks.
+        if (!b.hasHeld()) ports.setDirty(false);
+        ports.onSynced();
+        // Anything from the account that was put off while her own changes were on the way is read now.
+        refreshBridge?.();
+      },
       onRejected: ports.onRejected,
     });
     batcher = b;
@@ -138,6 +170,7 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
 
     stopLocal = local.subscribe(() => {
       if (applying) return;
+      ports.setDirty(true);
       const next = local.snapshot();
       for (const change of localChanges(uid, known, next)) b.queue(change.doc, change.patch);
       known = next;
@@ -147,10 +180,12 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
       store,
       uid,
       wanted: wantedDocs,
-      // A document with a change still waiting to be sent is skipped: the account's copy is older than the device's.
-      // The change arrives, with the account's, once it has been sent and the manifest counter has moved.
+      // While her own changes are held or on the way, the account's copy is older than the device's, and taking it
+      // would put the old version over the new. The document is put off, and read again once they are taken.
       onDoc: (doc, data) => {
-        if (!b.holds(doc.path)) take(doc, data, "replace");
+        if (b.holds(doc.path) || inFlight > 0) return false;
+        take(doc, data, "replace");
+        return true;
       },
       onError: ports.onError,
     });
@@ -170,12 +205,66 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
     }
   }
 
+  /** Ends the watching and writing of an earlier start, so a second start never doubles them. */
+  function teardown() {
+    stopWatching?.();
+    stopLocal?.();
+    batcher?.stop();
+    stopWatching = null;
+    stopLocal = null;
+    batcher = null;
+    refreshBridge = null;
+    inFlight = 0;
+  }
+
+  /** Takes the account's data for a device that has nothing logged, then goes on as normal. */
+  async function adoptAccount(): Promise<boolean> {
+    try {
+      await pullAll("replace");
+    } catch (error) {
+      ports.onError(error);
+      onState("offline");
+      return false;
+    }
+    begin();
+    ports.markSettled();
+    return true;
+  }
+
+  /** Meets the account: its data fills what the device lacks, then everything on the device is sent. */
+  async function combine() {
+    await pullAll("fill");
+    const b = begin();
+    writeAllLocal(b);
+    await b.flush();
+    ports.markSettled();
+  }
+
   return {
     async start() {
+      teardown();
       if (ports.wasSettled()) {
-        begin();
+        if (!ports.isDirty()) {
+          begin();
+          return;
+        }
+        try {
+          await combine();
+        } catch (error) {
+          // The account cannot be reached, so the device carries on alone. What is waiting is sent when it is back.
+          ports.onError(error);
+          if (!batcher) begin();
+          onState("offline");
+        }
         return;
       }
+      onState("restoring");
+      // Someone else's account was settled on this device. What is on it is theirs, so it is not read as hers and never
+      // sent to her account. If it is all safely in their account, it is removed. If it may hold changes their account
+      // never took, she is asked rather than losing them.
+      const owner = ports.deviceOwner();
+      const foreign = owner !== null && owner !== uid && hasLocalData(local.snapshot());
+      if (foreign && !ports.isDirty()) local.clear();
       let manifest: DocData | null;
       try {
         manifest = await store.read(manifestPath(uid), "server");
@@ -185,17 +274,20 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
         return;
       }
       const accountHasData = isRecord(manifest?.rev) && Object.keys(manifest.rev).length > 0;
-      const deviceHasData = hasLocalData(local.snapshot());
+      const snapshot = local.snapshot();
 
-      if (accountHasData && deviceHasData) {
+      if ((accountHasData && hasLocalLogs(snapshot)) || (foreign && ports.isDirty())) {
         onState("needs-choice");
         return;
       }
-      const b = begin();
-      if (!accountHasData) {
-        writeAllLocal(b);
-        await b.flush();
+      if (accountHasData) {
+        // Only the answers from setting up are on the device, so there is nothing to choose between.
+        await adoptAccount();
+        return;
       }
+      const b = begin();
+      writeAllLocal(b);
+      await b.flush();
       ports.markSettled();
     },
 
@@ -223,14 +315,6 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
 
     refresh: () => refreshBridge?.(),
     flush: () => batcher?.flush() ?? Promise.resolve(),
-    stop() {
-      stopWatching?.();
-      stopLocal?.();
-      batcher?.stop();
-      stopWatching = null;
-      stopLocal = null;
-      batcher = null;
-      refreshBridge = null;
-    },
+    stop: teardown,
   };
 }

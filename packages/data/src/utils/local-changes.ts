@@ -46,6 +46,18 @@ export function hasLocalData(snapshot: LocalSnapshot): boolean {
 }
 
 /**
+ * Whether the device holds anything she logged, as opposed to only the answers she gave when setting up. A device that
+ * has only those has nothing to lose by taking her account's data, so it is never asked to choose.
+ */
+export function hasLocalLogs(snapshot: LocalSnapshot): boolean {
+  return (
+    snapshot.days.length > 0 ||
+    snapshot.moods.length > 0 ||
+    (snapshot.pattern?.starts.length ?? 0) > 0
+  );
+}
+
+/**
  * The changes to write so the account matches `next`, given that it matched `prev`. Only what differs is written.
  * Something she took away becomes a removal. Her profile and cycle settings are never removed from the account
  * by their going missing here: deleting them is a separate act.

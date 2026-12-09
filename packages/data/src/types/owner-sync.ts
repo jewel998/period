@@ -43,9 +43,10 @@ export interface OwnerLocalPort {
 
 /**
  * Where the sync is.
- * `idle`: not started. `offline`: the first sync needs the network, and will go on when it is back.
+ * `idle`: not started. `restoring`: the first look at the account, to see whether it already holds her data.
+ * `offline`: the first sync needs the network, and will go on when it is back.
  * `needs-choice`: the device and the account both have data, so she picks. `syncing`: working as normal.
  */
-export type OwnerSyncState = "idle" | "offline" | "needs-choice" | "syncing";
+export type OwnerSyncState = "idle" | "restoring" | "offline" | "needs-choice" | "syncing";
 
 export type OwnerSyncChoice = "combine" | "account";

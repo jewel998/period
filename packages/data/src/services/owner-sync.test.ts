@@ -60,10 +60,16 @@ const asha = {
   tracksCycle: true,
 } as const;
 
-function setup(local: ReturnType<typeof fakeLocal>, settled = false) {
+function setup(
+  local: ReturnType<typeof fakeLocal>,
+  settled = false,
+  dirty = false,
+  owner: string | null = null,
+) {
   const store = createMemoryDocStore();
   const states: OwnerSyncState[] = [];
   let isSettled = settled;
+  let isDirty = dirty;
   const timers: (() => void)[] = [];
   const sync = createOwnerSync({
     store,
@@ -73,6 +79,11 @@ function setup(local: ReturnType<typeof fakeLocal>, settled = false) {
     wasSettled: () => isSettled,
     markSettled: () => {
       isSettled = true;
+    },
+    deviceOwner: () => owner,
+    isDirty: () => isDirty,
+    setDirty: (value) => {
+      isDirty = value;
     },
     later: (run) => {
       timers.push(run);
@@ -89,6 +100,7 @@ function setup(local: ReturnType<typeof fakeLocal>, settled = false) {
     sync,
     states,
     settled: () => isSettled,
+    dirty: () => isDirty,
     fireTimers: () => timers.splice(0).forEach((t) => t()),
   };
 }
@@ -112,7 +124,7 @@ describe("the owner sync", () => {
     await sync.start();
     await settle();
 
-    expect(states).toEqual(["syncing"]);
+    expect(states).toEqual(["restoring", "syncing"]);
     expect(settled()).toBe(true);
     expect(store.serverDoc(profileDoc(UID).path)).toMatchObject({ displayName: "Asha", rev: 1 });
     expect(store.serverDoc(monthDoc(UID, "2026-12").path)).toMatchObject({
@@ -142,11 +154,82 @@ describe("the owner sync", () => {
     await sync.start();
     await settle();
 
-    expect(states).toEqual(["syncing"]);
+    expect(states).toEqual(["restoring", "syncing"]);
     expect(local.get().days).toEqual([
       { date: "2026-12-08", flow: "heavy", startOverride: undefined },
     ]);
     expect(store.serverDoc(monthDoc(UID, "2026-12").path)?.rev).toBe(1);
+  });
+
+  it("takes the account's data without asking when the device holds only her setup answers", async () => {
+    const local = fakeLocal({ profile: { ...asha, displayName: "Other" } });
+    const { store, sync, states, settled } = setup(local);
+    store.writeFromElsewhere(otherDevice("2026-12", { "08": { flow: "heavy" } }));
+    await sync.start();
+    await settle();
+
+    expect(states).toEqual(["restoring", "syncing"]);
+    expect(settled()).toBe(true);
+    expect(local.get().days.map((d) => d.date)).toEqual(["2026-12-08"]);
+    // The account is not written to: it already had her data.
+    expect(store.serverDoc(monthDoc(UID, "2026-12").path)?.rev).toBe(1);
+  });
+
+  it("meets the account first when the device may hold changes it never sent, so both sides keep everything", async () => {
+    // Two devices were offline with different days. This one starts again with its day not sent.
+    const local = fakeLocal({ days: [{ date: "2026-12-01", flow: "light" }] });
+    const { store, sync, settled, dirty } = setup(local, true, true);
+    store.writeFromElsewhere(otherDevice("2026-12", { "08": { flow: "heavy" } }));
+    await sync.start();
+    await settle();
+
+    expect(settled()).toBe(true);
+    expect(local.get().days.map((d) => [d.date, d.flow])).toEqual([
+      ["2026-12-01", "light"],
+      ["2026-12-08", "heavy"],
+    ]);
+    expect(store.serverDoc(monthDoc(UID, "2026-12").path)?.days).toEqual({
+      "01": { flow: "light" },
+      "08": { flow: "heavy" },
+    });
+    // The account has it all now, so the device is no longer in doubt.
+    expect(dirty()).toBe(false);
+  });
+
+  it("does not send another account's data to this one, and removes it when it is safely in theirs", async () => {
+    const local = fakeLocal({ profile: asha, days: [{ date: "2026-12-01", flow: "light" }] });
+    const { store, sync, settled } = setup(local, false, false, "someone-else");
+    await sync.start();
+    await settle();
+
+    expect(local.get().days).toEqual([]);
+    expect(store.serverDoc(monthDoc(UID, "2026-12").path)).toBeNull();
+    expect(settled()).toBe(true);
+  });
+
+  it("asks before touching another account's data that may not be in their account yet", async () => {
+    const local = fakeLocal({ days: [{ date: "2026-12-01", flow: "light" }] });
+    const { store, sync, states } = setup(local, false, true, "someone-else");
+    await sync.start();
+    await settle();
+
+    expect(states).toEqual(["restoring", "needs-choice"]);
+    expect(local.get().days).toHaveLength(1);
+    expect(store.serverDoc(monthDoc(UID, "2026-12").path)).toBeNull();
+  });
+
+  it("marks the device in doubt when she changes something, and clear once the account has it", async () => {
+    const local = fakeLocal({ profile: asha });
+    const { sync, dirty } = setup(local);
+    await sync.start();
+    await settle();
+    expect(dirty()).toBe(false);
+
+    local.set({ ...local.get(), days: [{ date: "2026-12-09", flow: "light" }] });
+    expect(dirty()).toBe(true);
+    await sync.flush();
+    await settle();
+    expect(dirty()).toBe(false);
   });
 
   it("waits for her choice when the device and the account both have data", async () => {
@@ -156,7 +239,7 @@ describe("the owner sync", () => {
     await sync.start();
     await settle();
 
-    expect(states).toEqual(["needs-choice"]);
+    expect(states).toEqual(["restoring", "needs-choice"]);
     expect(settled()).toBe(false);
     expect(local.applied).toHaveLength(0);
     expect(store.serverDoc(monthDoc(UID, "2026-12").path)?.rev).toBe(1);
@@ -259,12 +342,12 @@ describe("the owner sync", () => {
     const { store, sync, states } = setup(local);
     store.setOnline(false);
     await sync.start();
-    expect(states).toEqual(["offline"]);
+    expect(states).toEqual(["restoring", "offline"]);
 
     store.setOnline(true);
     await sync.start();
     await settle();
-    expect(states).toEqual(["offline", "syncing"]);
+    expect(states).toEqual(["restoring", "offline", "restoring", "syncing"]);
     expect(store.serverDoc(profileDoc(UID).path)).toMatchObject({ displayName: "Asha" });
   });
 
