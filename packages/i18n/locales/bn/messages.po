@@ -11,6 +11,16 @@ msgstr ""
 msgid "\"I could use support\" signal"
 msgstr "\"আমার সাহায্য দরকার\" সংকেত"
 
+#. placeholder {0}: step.days
+#: ../../apps/web/src/features/settings/components/import-card.tsx:55
+msgid "{0, plural, one {# day was added to your calendar.} other {# days were added to your calendar.}}"
+msgstr "{0, plural, one {আপনার ক্যালেন্ডারে # দিন যোগ হয়েছে।} other {আপনার ক্যালেন্ডারে # দিন যোগ হয়েছে।}}"
+
+#. placeholder {0}: step.moods
+#: ../../apps/web/src/features/settings/components/import-card.tsx:63
+msgid "{0, plural, one {# mood was added.} other {# moods were added.}}"
+msgstr "{0, plural, one {# মেজাজ যোগ হয়েছে।} other {# মেজাজ যোগ হয়েছে।}}"
+
 #. placeholder {0}: summary.average
 #: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:42
 msgid "{0, plural, one {Every cycle you've logged was # day long.} other {Every cycle you've logged was # days long.}}"
@@ -20,6 +30,11 @@ msgstr "{0, plural, one {আপনার লগ করা প্রতিটি 
 #: ../../apps/web/src/features/insights/components/period-length.tsx:21
 msgid "{0, plural, one {Every period you've logged lasted # day.} other {Every period you've logged lasted # days.}}"
 msgstr "{0, plural, one {আপনার লগ করা প্রতিটি পিরিয়ড # দিন স্থায়ী হয়েছে।} other {আপনার লগ করা প্রতিটি পিরিয়ড # দিন স্থায়ী হয়েছে।}}"
+
+#. placeholder {0}: moods.length
+#: ../../apps/web/src/features/settings/components/import-card.tsx:94
+msgid "{0, plural, one {Found # mood.} other {Found # moods.}}"
+msgstr "{0, plural, one {# মেজাজ পাওয়া গেছে।} other {# মেজাজ পাওয়া গেছে।}}"
 
 #. placeholder {0}: forecast.late.days
 #: ../../apps/web/src/features/today/components/forecast-overview.tsx:193
@@ -80,6 +95,10 @@ msgstr "{daysToNext, plural, one {দিন বাকি পিরিয়ড�
 msgid "{i, plural, one {# day before} other {# days before}}"
 msgstr "{i, plural, one {# দিন আগে} other {# দিন আগে}}"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:109
+msgid "{leftOut, plural, one {# entry was left out because its date is in the future or before 1990.} other {# entries were left out because their dates are in the future or before 1990.}}"
+msgstr "{leftOut, plural, one {# এন্ট্রি বাদ দেওয়া হয়েছে, কারণ তার তারিখ ভবিষ্যতের বা ১৯৯০-এর আগের।} other {# এন্ট্রি বাদ দেওয়া হয়েছে, কারণ সেগুলির তারিখ ভবিষ্যতের বা ১৯৯০-এর আগের।}}"
+
 #: ../ui/src/components/friend-strip.tsx:39
 msgid "{name}, offline"
 msgstr "{name}, অফলাইন"
@@ -117,7 +136,7 @@ msgid "About you"
 msgstr "আপনার সম্পর্কে"
 
 #: ../../apps/web/src/features/people/components/friend-requests-card.tsx:71
-#: ../../apps/web/src/features/people/components/join-screen.tsx:129
+#: ../../apps/web/src/features/people/components/join-screen.tsx:134
 msgid "Accept"
 msgstr "গ্রহণ করুন"
 
@@ -143,7 +162,8 @@ msgstr "বন্ধু যোগ করুন"
 msgid "Add the app to your home screen. It opens on its own and works offline."
 msgstr "অ্যাপটি আপনার হোম স্ক্রিনে যোগ করুন। এটি নিজে থেকেই খোলে এবং অফলাইনেও চলে।"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:50
+#: ../../apps/web/src/features/settings/components/data-section.tsx:95
+#: ../../apps/web/src/features/settings/components/import-card.tsx:127
 msgid "Add to my calendar"
 msgstr "আমার ক্যালেন্ডারে যোগ করুন"
 
@@ -154,6 +174,10 @@ msgstr "আফ্রো পাফ"
 #: ../../apps/web/src/features/insights/constants/phase-names.ts:9
 msgid "After your period"
 msgstr "পিরিয়ডের পরে"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:99
+msgid "All of it is already in your calendar, so nothing would change."
+msgstr "এসবই আগে থেকে আপনার ক্যালেন্ডারে আছে, তাই কিছু বদলাবে না।"
 
 #: ../ui/src/constants/trait-messages.ts:72
 msgid "Almond eyes"
@@ -168,7 +192,7 @@ msgid "An estimate of your fertile days. Asks you to sign in again first."
 msgstr "আপনার উর্বর দিনের একটি আন্দাজ। এর আগে আবার সাইন ইন করতে হয়।"
 
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
-#: ../../apps/web/src/features/people/components/join-screen.tsx:63
+#: ../../apps/web/src/features/people/components/join-screen.tsx:68
 msgid "An invite"
 msgstr "একটি আমন্ত্রণ"
 
@@ -176,7 +200,7 @@ msgstr "একটি আমন্ত্রণ"
 msgid "Animal"
 msgstr "প্রাণী"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:141
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:144
 msgid "App"
 msgstr "অ্যাপ"
 
@@ -254,6 +278,10 @@ msgstr "বব"
 msgid "Braids"
 msgstr "বেণি"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:148
+msgid "Bring your days in from another app or from a file. Nothing leaves this device, and days you already logged are never changed."
+msgstr "অন্য অ্যাপ বা ফাইল থেকে আপনার দিনগুলি আনুন। কিছুই এই ডিভাইসের বাইরে যায় না, আর আপনি আগে যে দিনগুলি লিখেছেন সেগুলি কখনও বদলায় না।"
+
 #: ../ui/src/constants/trait-messages.ts:34
 msgid "Brown"
 msgstr "বাদামি"
@@ -314,6 +342,10 @@ msgstr "অবতার বদলান"
 msgid "Change this day"
 msgstr "এই দিনটি বদলান"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:117
+msgid "Check that the dates look right. You can remove any day afterwards."
+msgstr "তারিখগুলি ঠিক আছে কি না দেখে নিন। পরে যেকোনো দিন সরিয়ে দিতে পারবেন।"
+
 #: ../../apps/web/src/features/onboarding/components/restoring.tsx:52
 msgid "Check your connection and try again. Your details are kept in your account."
 msgstr "আপনার সংযোগ দেখুন এবং আবার চেষ্টা করুন। আপনার তথ্য আপনার অ্যাকাউন্টে রাখা আছে।"
@@ -338,9 +370,17 @@ msgstr "গত এক বছরের মধ্যে একটি তারি�
 msgid "Choose a date in the past year, or clear it"
 msgstr "গত এক বছরের মধ্যে একটি তারিখ বেছে নিন, অথবা মুছে দিন"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:181
+msgid "Choose a file"
+msgstr "একটি ফাইল বেছে নিন"
+
 #: ../../apps/web/src/features/settings/components/install-section.tsx:38
 msgid "Choose Add to Home Screen."
 msgstr "Add to Home Screen বেছে নিন।"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:134
+msgid "Choose another file"
+msgstr "অন্য ফাইল বেছে নিন"
 
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:61
 #: ../../apps/web/src/features/setup/components/cycle-setup.tsx:94
@@ -371,10 +411,16 @@ msgstr "মুছুন"
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
 #: ../../apps/web/src/features/people/components/people-screen.tsx:305
 #: ../../apps/web/src/features/people/components/people-screen.tsx:320
-#: ../../apps/web/src/features/settings/components/data-section.tsx:66
+#: ../../apps/web/src/features/settings/components/data-section.tsx:112
+#: ../../apps/web/src/features/settings/components/data-section.tsx:128
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:93
+#: ../../apps/web/src/features/today/components/today-screen.tsx:97
 msgid "Close"
 msgstr "বন্ধ করুন"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:155
+msgid "Clue: Settings, Download my data. Open the zip with the password Clue shows you, then choose the measurements file."
+msgstr "Clue: সেটিংস, \"Download my data\"। Clue যে পাসওয়ার্ড দেখায় তা দিয়ে জিপ খুলুন, তারপর measurements ফাইলটি বেছে নিন।"
 
 #: ../../apps/web/src/features/settings/components/appearance-section.tsx:102
 msgid "Colour palette"
@@ -411,7 +457,7 @@ msgid "Curly"
 msgstr "কোঁকড়া"
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:73
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:101
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:104
 msgid "Cycle"
 msgstr "চক্র"
 
@@ -488,6 +534,12 @@ msgstr "ওভুলেশন থেকে পরবর্তী পিরিয
 msgid "Days of bleeding"
 msgstr "রক্তপাতের দিন"
 
+#. placeholder {0}: formatCivilDate(first, i18n.locale, { year: true })
+#. placeholder {1}: formatCivilDate(last, i18n.locale, { year: true })
+#: ../../apps/web/src/features/settings/components/import-card.tsx:89
+msgid "Days of bleeding found: {dayCount}, from {0} to {1}."
+msgstr "রক্তপাতের দিন পাওয়া গেছে: {dayCount}, {0} থেকে {1} পর্যন্ত।"
+
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:175
 msgid "Days without bleeding that still count as the same period"
 msgstr "রক্তপাত না হলেও যেসব দিন একই পিরিয়ডের মধ্যে ধরা হয়"
@@ -505,11 +557,11 @@ msgstr "{0}-কে প্রত্যাখ্যান করুন"
 msgid "Deer"
 msgstr "হরিণ"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:65
+#: ../../apps/web/src/features/settings/components/data-section.tsx:127
 msgid "Delete everything?"
 msgstr "সব মুছে ফেলবেন?"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:59
+#: ../../apps/web/src/features/settings/components/data-section.tsx:104
 msgid "Delete my data"
 msgstr "আমার ডেটা মুছুন"
 
@@ -537,10 +589,15 @@ msgid "Do you track a menstrual cycle?"
 msgstr "আপনি কি মাসিক চক্র ট্র্যাক করেন?"
 
 #: ../../apps/web/src/components/avatar-picker.tsx:118
+#: ../../apps/web/src/features/settings/components/import-card.tsx:67
 msgid "Done"
 msgstr "হয়ে গেছে"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:41
+#: ../../apps/web/src/features/settings/components/data-section.tsx:76
+msgid "Download as a spreadsheet"
+msgstr "স্প্রেডশিট হিসেবে ডাউনলোড করুন"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:68
 msgid "Download my data"
 msgstr "আমার ডেটা ডাউনলোড করুন"
 
@@ -561,7 +618,7 @@ msgstr "উদ্যমী"
 msgid "Enter the name you want people to see"
 msgstr "অন্যদের যে নাম দেখাতে চান তা লিখুন"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:35
+#: ../../apps/web/src/features/settings/components/data-section.tsx:62
 msgid "Everything is kept on this device only. You can take a copy or remove it all."
 msgstr "সবকিছু শুধু এই ডিভাইসেই থাকে। আপনি একটি কপি নিতে পারেন, অথবা সব মুছে ফেলতে পারেন।"
 
@@ -604,7 +661,7 @@ msgstr "মেয়েলি"
 msgid "Fertile days"
 msgstr "উর্বর দিন"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:155
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:158
 msgid "Fertile days (estimate)"
 msgstr "উর্বর দিন (অনুমান)"
 
@@ -632,6 +689,10 @@ msgstr "সূক্ষ্ম সমন্বয়"
 msgid "first day of a period"
 msgstr "পিরিয়ডের প্রথম দিন"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:161
+msgid "Flo: ask Flo for a copy of your data from your Profile. Choose the JSON file it sends."
+msgstr "Flo: আপনার প্রোফাইল থেকে Flo-র কাছে আপনার ডেটার একটি কপি চান। তারা যে JSON ফাইল পাঠায় সেটি বেছে নিন।"
+
 #: ../../apps/web/src/components/log-day-sheet.tsx:144
 #: ../../apps/web/src/components/log-day-sheet.tsx:147
 msgid "Flow"
@@ -653,6 +714,7 @@ msgstr "তিল-ছিটে"
 msgid "Friend requests"
 msgstr "বন্ধুত্বের অনুরোধ"
 
+#: ../../apps/web/src/app/home-friends.tsx:32
 #: ../../apps/web/src/features/people/components/friends-card.tsx:49
 #: ../ui/src/components/friend-strip.tsx:33
 msgid "Friends"
@@ -743,11 +805,13 @@ msgstr "হরমোনজনিত গর্ভনিরোধ চক্র ব
 msgid "How are they related to you"
 msgstr "তিনি আপনার কী হন"
 
-#: ../../apps/web/src/features/today/components/today-screen.tsx:67
+#: ../../apps/web/src/features/today/components/today-screen.tsx:75
+#: ../../apps/web/src/features/today/components/today-screen.tsx:96
 msgid "How do you feel"
 msgstr "আপনার কেমন লাগছে"
 
-#: ../../apps/web/src/features/today/components/today-screen.tsx:72
+#: ../../apps/web/src/features/today/components/today-screen.tsx:80
+#: ../../apps/web/src/features/today/components/today-screen.tsx:106
 msgid "How do you feel today"
 msgstr "আজ আপনার কেমন লাগছে"
 
@@ -777,9 +841,17 @@ msgstr "আমি জানি না"
 msgid "I track a menstrual cycle"
 msgstr "আমি মাসিক চক্র ট্র্যাক করি"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:110
+#: ../../apps/web/src/features/people/components/join-screen.tsx:115
 msgid "If you accept, you will be able to see:"
 msgstr "গ্রহণ করলে আপনি যা দেখতে পাবেন:"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:85
+msgid "Import from a file or another app"
+msgstr "ফাইল বা অন্য অ্যাপ থেকে আমদানি করুন"
+
+#: ../../apps/web/src/features/settings/components/data-section.tsx:111
+msgid "Import your days"
+msgstr "আপনার দিনগুলি আমদানি করুন"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:35
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:48
@@ -807,7 +879,7 @@ msgstr "ইনস্টল করুন"
 msgid "Install the app"
 msgstr "অ্যাপ ইনস্টল করুন"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:66
+#: ../../apps/web/src/features/people/components/join-screen.tsx:71
 msgid "Invite"
 msgstr "আমন্ত্রণ"
 
@@ -841,7 +913,7 @@ msgstr "তখনই হওয়ার কথা ছিল এবং কিছ�
 msgid "Just before your next period"
 msgstr "পরবর্তী পিরিয়ডের ঠিক আগে"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:87
+#: ../../apps/web/src/features/settings/components/data-section.tsx:149
 msgid "Keep my data"
 msgstr "আমার ডেটা রাখুন"
 
@@ -923,7 +995,7 @@ msgid "Locs"
 msgstr "ডেডলক"
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:213
-#: ../../apps/web/src/features/today/components/today-screen.tsx:95
+#: ../../apps/web/src/features/today/components/today-screen.tsx:122
 msgid "Log a day"
 msgstr "একটি দিন লগ করুন"
 
@@ -956,13 +1028,13 @@ msgstr "লম্বা"
 msgid "Longest"
 msgstr "সবচেয়ে লম্বা"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:108
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:111
 #: ../ui/src/components/avatar-builder.tsx:153
 #: ../ui/src/components/avatar-builder.tsx:274
 msgid "Look"
 msgstr "লুক"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:87
+#: ../../apps/web/src/features/people/components/join-screen.tsx:92
 msgid "Looking at your invite…"
 msgstr "আপনার আমন্ত্রণ দেখা হচ্ছে…"
 
@@ -1066,6 +1138,10 @@ msgstr "নিরপেক্ষ"
 msgid "Never"
 msgstr "কখনও না"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:101
+msgid "New days: {newDayCount}. New moods: {newMoodCount}. Days you already logged stay exactly as they are."
+msgstr "নতুন দিন: {newDayCount}। নতুন মেজাজ: {newMoodCount}। আপনি আগে যে দিনগুলি লিখেছেন সেগুলি যেমন আছে তেমনই থাকবে।"
+
 #: ../ui/src/components/stepper.tsx:114
 msgid "Next"
 msgstr "পরবর্তী"
@@ -1084,6 +1160,10 @@ msgstr "পরবর্তী পিরিয়ড"
 msgid "No bleeding"
 msgstr "রক্তপাত নেই"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:90
+msgid "No days of bleeding found."
+msgstr "রক্তপাতের কোনো দিন পাওয়া যায়নি।"
+
 #: ../ui/src/constants/trait-messages.ts:105
 msgid "No facial hair"
 msgstr "মুখে লোম নেই"
@@ -1095,6 +1175,10 @@ msgstr "তিল-ছিটে নেই"
 #: ../../apps/web/src/features/people/components/friends-card.tsx:54
 msgid "No friends yet. A friend sees your name, your avatar, whether you are online and the mood you logged today. Nothing about your cycle."
 msgstr "এখনও কোনো বন্ধু নেই। বন্ধু আপনার নাম, আপনার অবতার, আপনি অনলাইনে আছেন কি না এবং আজ লগ করা আপনার মেজাজ দেখে। আপনার চক্র সম্পর্কে কিছুই নয়।"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:143
+msgid "No period days were found in that file. Choose the data file from Clue or Flo, this app's own download, or a spreadsheet with a date column."
+msgstr "ওই ফাইলে পিরিয়ডের কোনো দিন পাওয়া যায়নি। Clue বা Flo-র ডেটা ফাইল, এই অ্যাপের নিজের ডাউনলোড, অথবা তারিখের কলামসহ একটি স্প্রেডশিট বেছে নিন।"
 
 #: ../../apps/web/src/features/today/components/forecast-overview.tsx:290
 msgid "No period has been logged yet."
@@ -1125,7 +1209,7 @@ msgstr "কিছু না"
 msgid "Not enough logs yet"
 msgstr "এখনও যথেষ্ট লগ নেই"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:137
+#: ../../apps/web/src/features/people/components/join-screen.tsx:142
 msgid "Not now"
 msgstr "এখন নয়"
 
@@ -1149,6 +1233,10 @@ msgstr "আজকের জন্য এখনও কিছু লগ করা 
 #: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:37
 msgid "Nothing to show right now."
 msgstr "এখন দেখানোর মতো কিছু নেই।"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:53
+msgid "Nothing was added. Everything in the file was already in your calendar."
+msgstr "কিছুই যোগ হয়নি। ফাইলের সবকিছু আগে থেকেই আপনার ক্যালেন্ডারে ছিল।"
 
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:98
 msgid "Nothing was logged, so the app assumed it did. Tell it what really happened."
@@ -1239,7 +1327,7 @@ msgstr "পেরিমেনোপজে চক্র কম অনুমান
 msgid "Period"
 msgstr "পিরিয়ড"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:155
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:158
 msgid "Period (expected)"
 msgstr "পিরিয়ড (প্রত্যাশিত)"
 
@@ -1329,7 +1417,7 @@ msgstr "আগের মাস"
 msgid "Purple"
 msgstr "বেগুনি"
 
-#: ../../apps/web/src/features/today/components/today-screen.tsx:100
+#: ../../apps/web/src/features/today/components/today-screen.tsx:127
 msgid "Read the forecast aloud"
 msgstr "পূর্বাভাস জোরে পড়ে শোনান"
 
@@ -1337,8 +1425,8 @@ msgstr "পূর্বাভাস জোরে পড়ে শোনান"
 msgid "Red"
 msgstr "লাল"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:154
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:154
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:157
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:157
 msgid "Reminder"
 msgstr "রিমাইন্ডার"
 
@@ -1424,11 +1512,11 @@ msgid "Set up without waiting"
 msgstr "অপেক্ষা না করে সেট আপ করুন"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:37
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:188
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:203
 msgid "Settings"
 msgstr "সেটিংস"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:191
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:206
 msgid "Settings sections"
 msgstr "সেটিংসের বিভাগ"
 
@@ -1475,7 +1563,7 @@ msgstr "বন্ধু যোগ করতে, বা কেউ আপনার
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "সঙ্গী বা অভিভাবকের সঙ্গে শেয়ার করতে, বা বন্ধু যোগ করতে সেটিংস থেকে সাইন ইন করুন। প্রত্যেকে কী দেখবে তা আপনি ঠিক করেন, এবং যেকোনো সময় থামাতে পারেন।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:80
+#: ../../apps/web/src/features/people/components/join-screen.tsx:85
 #: ../../apps/web/src/features/settings/components/account-section.tsx:165
 msgid "Sign in with Google"
 msgstr "গুগল দিয়ে সাইন ইন করুন"
@@ -1570,7 +1658,7 @@ msgstr "আপনি যা বেছেছেন তার কিছুর জ�
 msgid "Someone"
 msgstr "কেউ একজন"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:64
+#: ../../apps/web/src/features/people/components/join-screen.tsx:69
 msgid "Someone would like to share part of their cycle with you."
 msgstr "কেউ নিজের চক্রের কিছু অংশ আপনার সঙ্গে শেয়ার করতে চান।"
 
@@ -1614,7 +1702,7 @@ msgstr "ধাপ 2 / 2"
 msgid "Steps"
 msgstr "ধাপ"
 
-#: ../../apps/web/src/features/today/components/today-screen.tsx:100
+#: ../../apps/web/src/features/today/components/today-screen.tsx:127
 msgid "Stop reading"
 msgstr "পড়া বন্ধ করুন"
 
@@ -1694,23 +1782,31 @@ msgstr "নিজের মতো করে আপনার চক্র সম�
 msgid "That date has not happened yet"
 msgstr "সেই তারিখ এখনও আসেনি"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:49
+#: ../../apps/web/src/features/people/components/join-screen.tsx:51
 #: ../../apps/web/src/features/people/components/people-screen.tsx:123
 #: ../../apps/web/src/features/people/components/people-screen.tsx:134
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "এটি হয়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:125
+#: ../../apps/web/src/features/people/components/join-screen.tsx:130
 msgid "That did not go through. Try again."
 msgstr "এটি হয়নি। আবার চেষ্টা করুন।"
 
 #: ../../apps/web/src/components/sign-in-problem.tsx:20
-#: ../../apps/web/src/features/people/components/join-screen.tsx:99
+#: ../../apps/web/src/features/people/components/join-screen.tsx:104
 #: ../../apps/web/src/features/people/components/people-screen.tsx:124
 #: ../../apps/web/src/features/settings/components/account-section.tsx:56
 msgid "That did not work. Try again."
 msgstr "কাজ হয়নি। আবার চেষ্টা করুন।"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:141
+msgid "That file is empty."
+msgstr "ওই ফাইলটি খালি।"
+
+#: ../../apps/web/src/features/settings/components/import-card.tsx:142
+msgid "That file is too big. It must be under 5 MB."
+msgstr "ওই ফাইলটি অনেক বড়। এটি ৫ MB-এর কম হতে হবে।"
 
 #: ../../apps/web/src/features/people/components/people-screen.tsx:129
 msgid "That is your own address."
@@ -1796,7 +1892,7 @@ msgstr "তাঁর উর্বর দিন সম্ভবত {days}।"
 msgid "Their Google email address"
 msgstr "তাঁদের Google ইমেল ঠিকানা"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:114
+#: ../../apps/web/src/features/people/components/join-screen.tsx:119
 msgid "their name and avatar"
 msgstr "তাঁর নাম ও অবতার"
 
@@ -1808,7 +1904,7 @@ msgstr "তাঁর পরের পিরিয়ড সম্ভবত {like
 msgid "Their period is a few days away."
 msgstr "তাঁর পিরিয়ড কয়েক দিনের মধ্যে আসছে।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:121
+#: ../../apps/web/src/features/people/components/join-screen.tsx:126
 msgid "They can pause or stop this at any time, and so can you."
 msgstr "তাঁরা যেকোনো সময় এটি থামাতে বা বন্ধ করতে পারেন, আপনিও পারেন।"
 
@@ -1836,23 +1932,27 @@ msgstr "মোটা ভুরু"
 msgid "Thin brows"
 msgstr "পাতলা ভুরু"
 
+#: ../../apps/web/src/features/settings/components/import-card.tsx:166
+msgid "This app: the file from Download my data, or a spreadsheet with a date column."
+msgstr "এই অ্যাপ: \"আমার ডেটা ডাউনলোড করুন\" থেকে পাওয়া ফাইল, অথবা তারিখের কলামসহ একটি স্প্রেডশিট।"
+
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:120
 msgid "This day has not happened yet, so it cannot be logged."
 msgstr "এই দিনটি এখনও আসেনি, তাই লগ করা যাবে না।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:45
+#: ../../apps/web/src/features/people/components/join-screen.tsx:47
 msgid "This invite could not be found. Ask for a new one."
 msgstr "এই আমন্ত্রণ খুঁজে পাওয়া যায়নি। নতুন আমন্ত্রণ চান।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:47
+#: ../../apps/web/src/features/people/components/join-screen.tsx:49
 msgid "This invite has already been used."
 msgstr "এই আমন্ত্রণ আগেই ব্যবহার হয়ে গেছে।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:48
+#: ../../apps/web/src/features/people/components/join-screen.tsx:50
 msgid "This invite has run out. Ask for a new one."
 msgstr "এই আমন্ত্রণের মেয়াদ শেষ। নতুন আমন্ত্রণ চান।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:46
+#: ../../apps/web/src/features/people/components/join-screen.tsx:48
 msgid "This invite is for a different Google account, or it no longer exists. Sign in with the address it was made for."
 msgstr "এই আমন্ত্রণ অন্য একটি Google অ্যাকাউন্টের জন্য, অথবা এটি আর নেই। যে ঠিকানার জন্য এটি বানানো হয়েছিল সেটি দিয়ে সাইন ইন করুন।"
 
@@ -1860,7 +1960,7 @@ msgstr "এই আমন্ত্রণ অন্য একটি Google অ্�
 msgid "This is your choice. You can change it later in Settings."
 msgstr "এটি আপনার পছন্দ। পরে সেটিংসে বদলাতে পারবেন।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:69
+#: ../../apps/web/src/features/people/components/join-screen.tsx:74
 msgid "This link is not an invite. Ask for a new one."
 msgstr "এই লিংকটি আমন্ত্রণ নয়। নতুন আমন্ত্রণ চান।"
 
@@ -1876,7 +1976,7 @@ msgstr "এই পিরিয়ড"
 msgid "This removes what is on this device and uses your account's data."
 msgstr "এতে এই ডিভাইসের ডেটা সরে যায় এবং আপনার অ্যাকাউন্টের ডেটা ব্যবহার হয়।"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:70
+#: ../../apps/web/src/features/settings/components/data-section.tsx:132
 msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 msgstr "এতে আপনার প্রোফাইল, চক্র, লগ করা প্রতিটি দিন এবং সেটিংস এই ডিভাইস থেকে মুছে যাবে। এটি ফেরানো যাবে না, তাই কপি চাইলে আগে ডাউনলোড করে নিন।"
 
@@ -1886,7 +1986,7 @@ msgstr "আজ"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:33
 #: ../../apps/web/src/features/today/components/cycle-strip-view.tsx:119
-#: ../../apps/web/src/features/today/components/today-screen.tsx:63
+#: ../../apps/web/src/features/today/components/today-screen.tsx:71
 msgid "Today"
 msgstr "আজ"
 
@@ -1921,7 +2021,7 @@ msgstr "এখনই আপডেট করুন"
 msgid "Upturned eyes"
 msgstr "উপরমুখী চোখ"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:103
+#: ../../apps/web/src/features/people/components/join-screen.tsx:108
 msgid "Use another Google account"
 msgstr "অন্য Google অ্যাকাউন্ট ব্যবহার করুন"
 
@@ -2055,7 +2155,7 @@ msgstr "এটি কেন?"
 msgid "Year"
 msgstr "বছর"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:84
+#: ../../apps/web/src/features/settings/components/data-section.tsx:146
 msgid "Yes, delete everything"
 msgstr "হ্যাঁ, সব মুছে ফেলুন"
 
@@ -2076,7 +2176,7 @@ msgid "Yes, replace this device's data"
 msgstr "হ্যাঁ, এই ডিভাইসের ডেটা বদলে দিন"
 
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:51
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:77
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:80
 msgid "You"
 msgstr "আপনি"
 
@@ -2129,7 +2229,7 @@ msgstr "আপনার ১০টি অনুরোধ অপেক্ষায
 msgid "You logged {0} today, so the app is in {1}."
 msgstr "আপনি আজ {0} লগ করেছেন, তাই অ্যাপ এখন {1}-এ আছে।"
 
-#: ../../apps/web/src/features/people/components/join-screen.tsx:74
+#: ../../apps/web/src/features/people/components/join-screen.tsx:79
 msgid "You need a Google account to accept. Sign in with the address this invite was sent to. Nothing is shared with you until you accept."
 msgstr "গ্রহণ করতে আপনার একটি Google অ্যাকাউন্ট লাগবে। যে ঠিকানায় এই আমন্ত্রণ পাঠানো হয়েছে সেটি দিয়ে সাইন ইন করুন। আপনি গ্রহণ না করা পর্যন্ত আপনার সঙ্গে কিছুই শেয়ার করা হয় না।"
 
@@ -2137,7 +2237,7 @@ msgstr "গ্রহণ করতে আপনার একটি Google অ্�
 msgid "You said you do not know, so the app starts from typical figures and learns from what you log. Go back to enter your own."
 msgstr "আপনি বলেছেন জানেন না, তাই অ্যাপ সাধারণ হিসাব দিয়ে শুরু করে আপনার লগ থেকে শেখে। নিজের সংখ্যা দিতে চাইলে পেছনে যান।"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:77
+#: ../../apps/web/src/features/settings/components/data-section.tsx:139
 msgid "You will be signed out, and your account keeps its copy. Sign in again to get it back."
 msgstr "আপনি সাইন আউট হয়ে যাবেন, আর আপনার অ্যাকাউন্টে কপিটি থেকে যাবে। ফিরে পেতে আবার সাইন ইন করুন।"
 
@@ -2179,11 +2279,11 @@ msgstr "আজ আপনার চক্র"
 msgid "Your cycles are very irregular, so only ranges are shown."
 msgstr "আপনার চক্র খুবই অনিয়মিত, তাই শুধু সীমা দেখানো হচ্ছে।"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:26
+#: ../../apps/web/src/features/settings/components/data-section.tsx:53
 msgid "Your data"
 msgstr "আপনার ডেটা"
 
-#: ../../apps/web/src/features/settings/components/data-section.tsx:30
+#: ../../apps/web/src/features/settings/components/data-section.tsx:57
 msgid "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
 msgstr "আপনার ডেটা এই ডিভাইসে এবং আপনার অ্যাকাউন্টে আছে। আপনি একটি কপি নিতে পারেন, অথবা এই ডিভাইসের ডেটা সরিয়ে দিতে পারেন। আপনার অ্যাকাউন্টে নিজস্ব কপি থেকে যায়।"
 
@@ -2233,6 +2333,6 @@ msgstr "আপনার পিরিয়ড {expected} নাগাদ প্�
 msgid "Your period is later than expected, so the fertile window is hidden."
 msgstr "আপনার পিরিয়ড প্রত্যাশার চেয়ে দেরি হচ্ছে, তাই উর্বর সময় লুকানো আছে।"
 
-#: ../../apps/web/src/features/settings/components/settings-screen.tsx:189
+#: ../../apps/web/src/features/settings/components/settings-screen.tsx:204
 msgid "Your profile, your cycle, how the app looks and your data."
 msgstr "আপনার প্রোফাইল, চক্র, অ্যাপের চেহারা এবং আপনার ডেটা।"
