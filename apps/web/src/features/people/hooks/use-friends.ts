@@ -32,8 +32,7 @@ export function useFriendList() {
     refetchInterval: FRIEND_REFRESH_SECONDS * 1000,
     queryFn: async (): Promise<FriendsRead> => {
       if (!service) return { friends: [], waiting: 0 };
-      await service.settleSent().catch(() => false);
-      const found = await service.friends();
+      const found = await service.refresh();
       return {
         friends: found.friends.flatMap((f) => {
           const friend = stripFriend(f.uid, f.card, f.presence);

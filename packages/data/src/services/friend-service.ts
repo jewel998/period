@@ -58,6 +58,12 @@ export interface FriendServicePorts {
   now: () => number;
 }
 
+/** Her list of friends, and which of them are confirmed. */
+interface ListState {
+  friends: string[];
+  confirmed: string[];
+}
+
 /** What a screen already knows of her friends, so a request need not read it again. */
 export interface FriendCounts {
   friendCount: number;
@@ -180,6 +186,78 @@ export function createFriendService(ports: FriendServicePorts) {
     });
   }
 
+  /** One read of her friends: each friend's card and presence, and who is still waiting to add her back. */
+  async function readFriends({
+    friends: list,
+    confirmed,
+  }: ListState): Promise<{ friends: FriendRecord[]; waiting: number }> {
+    type Read =
+      | { kind: "friend"; friendUid: string; card: DocData; presence: Presence | null }
+      | { kind: "refused"; friendUid: string }
+      | { kind: "unknown"; friendUid: string };
+    const read: Read[] = await Promise.all(
+      list.map(async (friendUid): Promise<Read> => {
+        try {
+          // The card and the presence are read together. Presence she may not read means offline.
+          const [card, presence] = await Promise.all([
+            store.read(friendCardPath(friendUid), "server"),
+            store.read(friendPresencePath(friendUid), "server").catch(() => null),
+          ]);
+          if (!card) return { kind: "refused", friendUid };
+          return { kind: "friend", friendUid, card, presence: toPresence(presence) };
+        } catch (error) {
+          // Any other failure is left for the next try.
+          return { kind: isDenied(error) ? "refused" : "unknown", friendUid };
+        }
+      }),
+    );
+    const readable = read.filter((r) => r.kind === "friend").map((r) => r.friendUid);
+    const removedHer = read
+      .filter((r) => r.kind === "refused" && confirmed.includes(r.friendUid))
+      .map((r) => r.friendUid);
+    const nextFriends = list.filter((f) => !removedHer.includes(f));
+    const nextConfirmed = [...new Set([...confirmed, ...readable])].filter(
+      (f) => !removedHer.includes(f),
+    );
+    if (removedHer.length > 0 || nextConfirmed.length !== confirmed.length) {
+      await writeList(nextFriends, nextConfirmed).catch(() => undefined);
+    }
+    return {
+      friends: read.flatMap((r) =>
+        r.kind === "friend" ? [{ uid: r.friendUid, card: r.card, presence: r.presence }] : [],
+      ),
+      waiting: read.filter((r) => r.kind === "refused" && !confirmed.includes(r.friendUid)).length,
+    };
+  }
+
+  /**
+   * Takes the people who said yes to her requests onto her list, and deletes those requests so a friend she removes
+   * later is not added again. Her list and the deletions are separate documents that depend on nothing in each other, so
+   * they go in one batch, one round trip. It gives back the list as it is now, and whether it changed.
+   */
+  async function settleWith(
+    sent: readonly FriendRequestRecord[],
+    current: ListState,
+  ): Promise<{ list: ListState; changed: boolean }> {
+    const accepted = sent.filter((r) => r.status === "accepted" && r.acceptedByUid);
+    if (accepted.length === 0) return { list: current, changed: false };
+    const next = [...current.friends];
+    for (const r of accepted) {
+      if (r.acceptedByUid && !next.includes(r.acceptedByUid) && next.length < MAX_FRIENDS) {
+        next.push(r.acceptedByUid);
+      }
+    }
+    const changed = next.length !== current.friends.length;
+    await store.commit([
+      ...(changed ? [listWrite(next, current.confirmed)] : []),
+      ...accepted.map((r): DocWrite => ({ path: friendRequestPath(r.id), data: {}, delete: true })),
+    ]);
+    return {
+      list: { friends: next, confirmed: current.confirmed.filter((c) => next.includes(c)) },
+      changed,
+    };
+  }
+
   return {
     /** Her own list of friends, from this device if it has it. */
     friendUids: myFriendUids,
@@ -198,46 +276,21 @@ export function createFriendService(ports: FriendServicePorts) {
      * A card she cannot read is only "removed her" once she has read it before. Until then the friend is waiting, and
      * stays on her list. A friend who has removed her is taken off the list. Presence she may not read means offline.
      */
-    friends: async (): Promise<{ friends: FriendRecord[]; waiting: number }> => {
-      const { friends: list, confirmed } = await myList("server");
-      type Read =
-        | { kind: "friend"; friendUid: string; card: DocData; presence: Presence | null }
-        | { kind: "refused"; friendUid: string }
-        | { kind: "unknown"; friendUid: string };
-      const read: Read[] = await Promise.all(
-        list.map(async (friendUid): Promise<Read> => {
-          try {
-            // The card and the presence are read together. Presence she may not read means offline.
-            const [card, presence] = await Promise.all([
-              store.read(friendCardPath(friendUid), "server"),
-              store.read(friendPresencePath(friendUid), "server").catch(() => null),
-            ]);
-            if (!card) return { kind: "refused", friendUid };
-            return { kind: "friend", friendUid, card, presence: toPresence(presence) };
-          } catch (error) {
-            // Any other failure is left for the next try.
-            return { kind: isDenied(error) ? "refused" : "unknown", friendUid };
-          }
-        }),
-      );
-      const readable = read.filter((r) => r.kind === "friend").map((r) => r.friendUid);
-      const removedHer = read
-        .filter((r) => r.kind === "refused" && confirmed.includes(r.friendUid))
-        .map((r) => r.friendUid);
-      const nextFriends = list.filter((f) => !removedHer.includes(f));
-      const nextConfirmed = [...new Set([...confirmed, ...readable])].filter(
-        (f) => !removedHer.includes(f),
-      );
-      if (removedHer.length > 0 || nextConfirmed.length !== confirmed.length) {
-        await writeList(nextFriends, nextConfirmed).catch(() => undefined);
-      }
-      return {
-        friends: read.flatMap((r) =>
-          r.kind === "friend" ? [{ uid: r.friendUid, card: r.card, presence: r.presence }] : [],
-        ),
-        waiting: read.filter((r) => r.kind === "refused" && !confirmed.includes(r.friendUid))
-          .length,
-      };
+    friends: async (): Promise<{ friends: FriendRecord[]; waiting: number }> =>
+      readFriends(await myList("server")),
+
+    /**
+     * Everything the friends screen needs, in as few round trips as possible: the requests she sent and her list are
+     * read together, those who said yes are put on the list in one write, and then each friend is read. Before, each of
+     * these waited for the one before.
+     */
+    refresh: async (): Promise<{ friends: FriendRecord[]; waiting: number }> => {
+      const [sent, current] = await Promise.all([
+        requestsWhere("fromUid", uid).catch((): FriendRequestRecord[] => []),
+        myList("server", true),
+      ]);
+      const { list } = await settleWith(sent, current).catch(() => ({ list: current }));
+      return readFriends(list);
     },
 
     /** Requests addressed to her, still waiting and not run out. */
@@ -336,20 +389,10 @@ export function createFriendService(ports: FriendServicePorts) {
      */
     settleSent: async (): Promise<boolean> => {
       const sent = await requestsWhere("fromUid", uid);
-      const accepted = sent.filter((r) => r.status === "accepted" && r.acceptedByUid);
-      if (accepted.length === 0) return false;
-      const { friends, confirmed } = await myList("server", true);
-      const next = [...friends];
-      for (const r of accepted) {
-        if (r.acceptedByUid && !next.includes(r.acceptedByUid) && next.length < MAX_FRIENDS) {
-          next.push(r.acceptedByUid);
-        }
-      }
-      if (next.length !== friends.length) await writeList(next, confirmed);
-      await store.commit(
-        accepted.map((r): DocWrite => ({ path: friendRequestPath(r.id), data: {}, delete: true })),
-      );
-      return next.length !== friends.length;
+      // Her list is only read when someone said yes, so a check with nothing to do costs one read.
+      if (!sent.some((r) => r.status === "accepted" && r.acceptedByUid)) return false;
+      const { changed } = await settleWith(sent, await myList("server", true));
+      return changed;
     },
 
     /**

@@ -297,3 +297,83 @@ describe("friends", () => {
     expect(store.serverDoc(friendPresencePath("asha"))).toMatchObject({ lastSeen: 0, mood: null });
   });
 });
+
+describe("refreshing the friends", () => {
+  it("reads her requests and her list together, and settles who said yes in one write", async () => {
+    const { asha: a, ben: b, store } = setup();
+    await a.saveCard(asha);
+    await b.saveCard(ben);
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+    await b.answer(request, "accepted");
+
+    const seen = { inFlight: 0, most: 0, commits: [] as string[][] };
+    const watching = {
+      ...store,
+      read: async (...args: Parameters<typeof store.read>) => {
+        seen.inFlight += 1;
+        seen.most = Math.max(seen.most, seen.inFlight);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        seen.inFlight -= 1;
+        return store.read(...args);
+      },
+      query: async (...args: Parameters<typeof store.query>) => {
+        seen.inFlight += 1;
+        seen.most = Math.max(seen.most, seen.inFlight);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        seen.inFlight -= 1;
+        return store.query(...args);
+      },
+      commit: (writes: Parameters<typeof store.commit>[0]) => {
+        seen.commits.push(writes.map((w) => (w.delete ? `delete ${w.path}` : `write ${w.path}`)));
+        return store.commit(writes);
+      },
+    };
+    const refreshing = createFriendService({
+      store: watching,
+      uid: "asha",
+      email: "asha@example.com",
+      hash: (text) => Promise.resolve(`h${text.length}`),
+      now: () => NOW,
+    });
+
+    const result = await refreshing.refresh();
+
+    // The requests and her list were being read at the same moment. Her list and the request's removal went in one batch,
+    // and a second, later one only notes that ben's card could be read.
+    expect(seen.most).toBeGreaterThanOrEqual(2);
+    expect(seen.commits).toHaveLength(2);
+    expect(seen.commits[0]).toHaveLength(2);
+    expect(seen.commits[0]?.some((w) => w.startsWith("delete friendRequests/"))).toBe(true);
+    expect(seen.commits[1]).toHaveLength(1);
+    expect(result.friends.map((f) => f.uid)).toEqual(["ben"]);
+    expect(await a.friendUids("server")).toEqual(["ben"]);
+    expect(await a.outgoing()).toEqual([]);
+  });
+
+  it("writes nothing when nobody has said yes, and reads her list once", async () => {
+    const { asha: a, store } = setup();
+    let reads = 0;
+    const counted = {
+      ...store,
+      read: (...args: Parameters<typeof store.read>) => {
+        reads += 1;
+        return store.read(...args);
+      },
+    };
+    const refreshing = createFriendService({
+      store: counted,
+      uid: "asha",
+      email: "asha@example.com",
+      hash: (text) => Promise.resolve(`h${text.length}`),
+      now: () => NOW,
+    });
+    await a.befriend("ben");
+    reads = 0;
+    const result = await refreshing.refresh();
+    // Her list, then each friend's card and presence: three reads, and no more.
+    expect(reads).toBe(3);
+    expect(result.waiting).toBe(1);
+  });
+});

@@ -211,14 +211,21 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
     return b;
   }
 
-  /** Reads every wanted document the account has, and applies it. */
-  async function pullAll(mode: ApplyMode): Promise<Record<string, unknown>> {
-    const manifest = await store.read(manifestPath(uid), "server");
+  /**
+   * Reads every wanted document the account has, and applies it. The documents do not depend on each other, so they are
+   * read all at once and the wait is one round trip and not one for each. They are applied in order after all have
+   * arrived, and if any cannot be read nothing is applied. `readManifest` is the manifest when it has just been read.
+   */
+  async function pullAll(
+    mode: ApplyMode,
+    readManifest?: DocData | null,
+  ): Promise<Record<string, unknown>> {
+    const manifest =
+      readManifest === undefined ? await store.read(manifestPath(uid), "server") : readManifest;
     const counters = isRecord(manifest?.rev) ? manifest.rev : {};
-    for (const doc of wantedDocs()) {
-      if (!(doc.key in counters)) continue;
-      take(doc, await store.read(doc.path, "server"), mode);
-    }
+    const present = wantedDocs().filter((doc) => doc.key in counters);
+    const found = await Promise.all(present.map((doc) => store.read(doc.path, "server")));
+    present.forEach((doc, i) => take(doc, found[i] ?? null, mode));
     return counters;
   }
 
@@ -235,10 +242,10 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
   }
 
   /** Takes the account's data for a device that has nothing logged, then goes on as normal. */
-  async function adoptAccount(): Promise<boolean> {
+  async function adoptAccount(manifest: DocData | null): Promise<boolean> {
     let counters: Record<string, unknown>;
     try {
-      counters = await pullAll("replace");
+      counters = await pullAll("replace", manifest);
     } catch (error) {
       ports.onError(error);
       onState("offline");
@@ -305,7 +312,7 @@ export function createOwnerSync(ports: OwnerSyncPorts): OwnerSync {
       }
       if (accountHasData) {
         // Only the answers from setting up are on the device, so there is nothing to choose between.
-        await adoptAccount();
+        await adoptAccount(manifest);
         return;
       }
       const b = begin();

@@ -177,3 +177,45 @@ describe("the owner bridge", () => {
     expect(onDoc).not.toHaveBeenCalled();
   });
 });
+
+describe("the owner bridge, reading several documents", () => {
+  it("loads the documents another device changed all at once, and hands each on when it is ready", async () => {
+    const { store, bridge, onDoc } = setup();
+    const month = monthDoc(UID, "2026-12");
+    const profile = profileDoc(UID);
+    bridge.start();
+    await settle();
+    onDoc.mockClear();
+
+    const real = store.read.bind(store);
+    let inFlight = 0;
+    let most = 0;
+    store.read = async (path, source) => {
+      if (source !== "server") return real(path, source);
+      inFlight += 1;
+      most = Math.max(most, inFlight);
+      await settle();
+      inFlight -= 1;
+      return real(path, source);
+    };
+
+    // One batch changes both documents and the manifest once, so the bridge reads them in a single round.
+    store.writeFromElsewhere([
+      { path: month.path, data: { v: 1, rev: increment(1), days: { "08": { flow: "heavy" } } } },
+      { path: profile.path, data: { v: 1, rev: increment(1), displayName: "Asha" } },
+      {
+        path: manifestPath(UID),
+        data: { v: 1, rev: { [month.key]: increment(1), [profile.key]: increment(1) } },
+      },
+    ]);
+    await settle();
+    await settle();
+
+    expect(most).toBe(2);
+    expect(onDoc).toHaveBeenCalledWith(month.path, expect.objectContaining({ rev: 1 }));
+    expect(onDoc).toHaveBeenCalledWith(
+      profile.path,
+      expect.objectContaining({ displayName: "Asha" }),
+    );
+  });
+});

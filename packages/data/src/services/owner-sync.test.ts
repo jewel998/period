@@ -403,3 +403,55 @@ describe("the owner sync", () => {
     expect(store.serverDoc(monthDoc(UID, "2026-12").path)).toBeNull();
   });
 });
+
+/** Makes each server read take a moment, and notes how many were going on at once and which were asked for. */
+function watchReads(store: ReturnType<typeof setup>["store"]) {
+  const seen = { inFlight: 0, most: 0, paths: [] as string[] };
+  const real = store.read.bind(store);
+  store.read = async (path, source) => {
+    if (source !== "server") return real(path, source);
+    seen.paths.push(path);
+    seen.inFlight += 1;
+    seen.most = Math.max(seen.most, seen.inFlight);
+    await settle();
+    seen.inFlight -= 1;
+    return real(path, source);
+  };
+  return seen;
+}
+
+describe("how the account is read", () => {
+  it("reads the documents of a new device all at once, and the manifest only once", async () => {
+    const local = fakeLocal();
+    const { store, sync } = setup(local);
+    store.writeFromElsewhere([
+      ...otherDevice("2026-11", { "03": { flow: "light" } }),
+      ...otherDevice("2026-12", { "08": { flow: "heavy" } }),
+    ]);
+    const seen = watchReads(store);
+    await sync.start();
+    await settle();
+
+    // Both months were read together, so the wait was one round trip and not two.
+    expect(seen.most).toBe(2);
+    expect(seen.paths.filter((p) => p === manifestPath(UID))).toHaveLength(1);
+    expect(local.get().days.map((d) => d.date)).toEqual(["2026-11-03", "2026-12-08"]);
+  });
+
+  it("applies nothing when one of the documents cannot be read, and says it is offline", async () => {
+    const local = fakeLocal();
+    const { store, sync, states } = setup(local);
+    store.writeFromElsewhere([
+      ...otherDevice("2026-11", { "03": { flow: "light" } }),
+      ...otherDevice("2026-12", { "08": { flow: "heavy" } }),
+    ]);
+    const real = store.read.bind(store);
+    store.read = (path, source) =>
+      path === monthDoc(UID, "2026-12").path && source === "server"
+        ? Promise.reject(new Error("offline"))
+        : real(path, source);
+    await sync.start();
+    expect(states.at(-1)).toBe("offline");
+    expect(local.get().days).toEqual([]);
+  });
+});

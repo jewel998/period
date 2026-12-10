@@ -66,16 +66,21 @@ export function createOwnerBridge(ports: OwnerBridgePorts): OwnerBridge {
   }
 
   async function sync(revs: Readonly<Record<string, number>>, round: number) {
-    for (const doc of wanted()) {
-      const serverRev = revs[doc.key];
-      const seen = serverRev ?? "absent";
-      if (reported.get(doc.path) === seen) continue;
-      const data = await load(doc, serverRev);
-      // A newer manifest arrived while this one was being read, so this answer is out of date.
-      if (round !== generation) return;
-      if (onDoc(doc, data) === false) continue;
-      reported.set(doc.path, seen);
-    }
+    // The documents do not depend on each other, so those that changed are loaded all at once, and each is handed on as
+    // soon as its own read is done. A slow one does not hold the others back.
+    const changed = wanted().filter(
+      (doc) => reported.get(doc.path) !== (revs[doc.key] ?? "absent"),
+    );
+    await Promise.all(
+      changed.map(async (doc) => {
+        const serverRev = revs[doc.key];
+        const data = await load(doc, serverRev);
+        // A newer manifest arrived while this one was being read, so this answer is out of date.
+        if (round !== generation) return;
+        if (onDoc(doc, data) === false) return;
+        reported.set(doc.path, serverRev ?? "absent");
+      }),
+    );
   }
 
   function handle(revs: Readonly<Record<string, number>>) {

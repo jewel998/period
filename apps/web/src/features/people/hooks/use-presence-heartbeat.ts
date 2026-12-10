@@ -62,16 +62,15 @@ export function usePresenceHeartbeat(): void {
     if (listKnown.current) {
       if (visible()) beat(true);
     } else {
-      void service
-        .friendUids("server")
-        .catch(() => [])
-        .then(async () => {
-          // A friend who said yes to her request is added now, so the two of them see each other without her having to
-          // open People first.
-          await service.settleSent().catch(() => false);
-          listKnown.current = true;
-          if (!stopped && visible()) beat(true);
-        });
+      // Her list is read, and a friend who said yes to her request is added now, so the two of them see each other
+      // without her having to open People first. The two do not depend on each other, so they are read together.
+      void Promise.all([
+        service.friendUids("server").catch(() => []),
+        service.settleSent().catch(() => false),
+      ]).then(() => {
+        listKnown.current = true;
+        if (!stopped && visible()) beat(true);
+      });
     }
 
     const timer = setInterval(() => {
