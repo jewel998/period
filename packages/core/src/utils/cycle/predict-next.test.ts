@@ -162,8 +162,46 @@ describe("predictNext", () => {
   it("forecasts several cycles ahead with growing uncertainty", () => {
     const { result } = forecast([27, 29, 28, 30, 26, 28]);
     const widths = result.nextStarts.map((n) => diffDays(n.possible.to, n.possible.from));
-    expect(result.nextStarts).toHaveLength(3);
+    expect(result.nextStarts.length).toBeGreaterThanOrEqual(3);
     expect(widths[2]!).toBeGreaterThan(widths[0]!);
+  });
+
+  it("reaches about six months ahead, in order, and never more than the most cycles", () => {
+    const { result, today } = forecast([28, 28, 29, 28, 27, 28]);
+    const last = result.nextStarts.at(-1)!;
+    const days = diffDays(last.median, today);
+    expect(days).toBeGreaterThan(150);
+    expect(days).toBeLessThan(183 + 40);
+    expect(result.nextStarts.map((n) => n.cycle)).toEqual(result.nextStarts.map((_, i) => i + 1));
+    const medians = result.nextStarts.map((n) => n.median);
+    expect(medians).toEqual(medians.toSorted());
+
+    const short = forecast([21, 21, 22, 21, 21, 21]).result;
+    expect(short.nextStarts.length).toBeLessThanOrEqual(12);
+  });
+
+  it("widens later periods faster than a sum of independent cycles would, because the doubt about her usual length repeats", () => {
+    const { result } = forecast([27, 29, 28, 30, 26, 28]);
+    const widths = result.nextStarts.map((n) => diffDays(n.possible.to, n.possible.from));
+    // Independent cycles would make the sixth about sqrt(6) = 2.4 times the first. Shared doubt makes it more.
+    expect(widths[5]! / widths[0]!).toBeGreaterThan(2.6);
+    expect(result.nextStarts[0]?.cycle).toBe(1);
+  });
+
+  it("forecasts only three periods for an irregular cycle, where the ranges stop holding further out", () => {
+    const { result } = forecast([24, 33, 27, 36, 25, 31]);
+    expect(result.cycle.tier).toBe("irregular");
+    expect(result.nextStarts).toHaveLength(3);
+  });
+
+  it("gives a fertile window for each cycle that is certain enough, never twice for a day", () => {
+    const { result } = forecast([28, 28, 29, 28, 27, 28]);
+    const dates = result.fertile.days.map((d) => d.date);
+    expect(new Set(dates).size).toBe(dates.length);
+    expect(dates).toEqual(dates.toSorted());
+    expect(result.ovulations.length).toBeGreaterThanOrEqual(2);
+    const cycles = result.ovulations.map((o) => o.cycle);
+    expect(cycles).toEqual(cycles.toSorted((a, b) => a - b));
   });
 
   it("handles the modes", () => {

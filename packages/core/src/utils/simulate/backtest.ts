@@ -132,3 +132,68 @@ export function backtest(spec: PersonaSpec, options: BacktestOptions = {}): Back
     daysShown: daysShown / windows,
   };
 }
+
+export interface AheadRow {
+  /** 1 is the next period, 2 the one after, and so on. */
+  ahead: number;
+  samples: number;
+  /** Mean absolute error of the median start, in days. */
+  mae: number;
+  /** Share of true starts inside the likely (about 50%) and possible (about 90%) range. */
+  coverageLikely: number;
+  coveragePossible: number;
+  /** Mean width of the possible range, and of the likely range, in days. */
+  possibleWidth: number;
+  likelyWidth: number;
+}
+
+/**
+ * The same walk as `backtest`, scored for each period up to `ahead` cycles out and not only the next. It shows whether
+ * the ranges are honest at six months: the middle 90% should still hold the true start about nine times in ten.
+ */
+export function backtestAhead(
+  spec: PersonaSpec,
+  options: BacktestOptions & { ahead?: number } = {},
+): AheadRow[] {
+  const { cycles: total = 30, seeds = 40, warmup = 3, ahead = 6 } = options;
+  const profile = options.profile ?? defaultProfile();
+  const rows = Array.from({ length: ahead }, (_, i) => ({
+    ahead: i + 1,
+    n: 0,
+    err: 0,
+    likely: 0,
+    possible: 0,
+    width: 0,
+    narrow: 0,
+  }));
+  for (let seed = 1; seed <= seeds; seed += 1) {
+    const truth = simulateCycles(spec, total, seed * 7919);
+    for (let i = warmup; i < truth.length - ahead; i += 1) {
+      const current = truth[i]!;
+      if (!current.logged) continue;
+      const today: LocalDate = addDays(current.start, 1);
+      const starts = loggedStarts(truth, today);
+      const forecast = predictNext({ starts, notes: {}, profile, today });
+      for (const row of rows) {
+        const planned = forecast.nextStarts[row.ahead - 1];
+        const actual = truth[i + row.ahead]!.start;
+        if (!planned) continue;
+        row.n += 1;
+        row.err += Math.abs(diffDays(planned.median, actual));
+        if (actual >= planned.likely.from && actual <= planned.likely.to) row.likely += 1;
+        if (actual >= planned.possible.from && actual <= planned.possible.to) row.possible += 1;
+        row.width += diffDays(planned.possible.to, planned.possible.from);
+        row.narrow += diffDays(planned.likely.to, planned.likely.from);
+      }
+    }
+  }
+  return rows.map((r) => ({
+    ahead: r.ahead,
+    samples: r.n,
+    mae: r.err / r.n,
+    coverageLikely: r.likely / r.n,
+    coveragePossible: r.possible / r.n,
+    possibleWidth: r.width / r.n,
+    likelyWidth: r.narrow / r.n,
+  }));
+}

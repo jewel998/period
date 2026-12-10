@@ -1,3 +1,4 @@
+import { SHARED_FERTILE_WINDOWS, SHARED_FORECAST_CYCLES } from "../../constants/cycle-limits.ts";
 import type { StartRecord } from "../../types/cycle-pattern.ts";
 import type { Forecast } from "../../types/forecast.ts";
 import type { LocalDate } from "../../types/local-date.ts";
@@ -43,7 +44,7 @@ export function buildPeriodWindowView(
   const length = forecast.period.expectedDays;
   return {
     v: 1,
-    cycles: forecast.nextStarts.map((start) => ({
+    cycles: forecast.nextStarts.slice(0, SHARED_FORECAST_CYCLES).map((start) => ({
       likely: win(start.median, addDays(start.median, length - 1)),
       possible: win(
         start.likely.from < start.median ? start.likely.from : start.median,
@@ -88,7 +89,7 @@ export function buildFertilityWindowView(
     .toSorted();
   const windows = suppressed
     ? []
-    : forecast.ovulations.flatMap((ovulation) => {
+    : forecast.ovulations.slice(0, SHARED_FERTILE_WINDOWS).flatMap((ovulation) => {
         // The run of likely fertile days that ends at or just after this cycle's ovulation.
         const near = likely.filter((d) => Math.abs(diffDays(d, ovulation.median)) <= 7);
         const first = near[0];

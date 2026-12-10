@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { backtest } from "./backtest.ts";
+import { backtest, backtestAhead } from "./backtest.ts";
 import { PERSONAS, simulateCycles } from "./persona.ts";
 
 const byName = (name: string) => PERSONAS.find((p) => p.name === name)!;
@@ -49,5 +49,35 @@ describe("backtest against simulated people", () => {
     const regular = backtest(byName("typical"), { seeds: 25 });
     const irregular = backtest(byName("irregular"), { seeds: 25 });
     expect(irregular.shown).toBeLessThan(regular.shown * 0.6);
+  });
+});
+
+describe("backtest of periods up to six months ahead", () => {
+  it("keeps the ranges honest for every period, not only the next", () => {
+    for (const name of ["very regular", "typical", "short cycle"]) {
+      for (const row of backtestAhead(byName(name), { seeds: 20 })) {
+        // The middle 90% should hold the true start about nine times in ten. A typical person's next period itself
+        // reaches about 84% (docs/PREDICTION.md), so the floor is a little under that.
+        expect(row.coveragePossible, `${name}, ${row.ahead} ahead`).toBeGreaterThan(0.76);
+        expect(row.coverageLikely, `${name}, ${row.ahead} ahead`).toBeGreaterThan(0.4);
+        expect(row.coverageLikely, `${name}, ${row.ahead} ahead`).toBeLessThan(0.8);
+      }
+    }
+  });
+
+  it("falls short for variable people, as it does for their next period, and not by more than that", () => {
+    // A known weakness, stated in docs/PREDICTION.md. This holds the line so it does not get worse unnoticed.
+    for (const row of backtestAhead(byName("variable"), { seeds: 20 })) {
+      expect(row.coveragePossible, `variable, ${row.ahead} ahead`).toBeGreaterThan(0.6);
+    }
+  });
+
+  it("widens the ranges with every period ahead, and the error grows with them", () => {
+    const rows = backtestAhead(byName("very regular"), { seeds: 20 });
+    for (let i = 1; i < rows.length; i += 1) {
+      expect(rows[i]!.possibleWidth).toBeGreaterThan(rows[i - 1]!.possibleWidth);
+      expect(rows[i]!.likelyWidth).toBeGreaterThan(rows[i - 1]!.likelyWidth);
+      expect(rows[i]!.mae).toBeGreaterThan(rows[i - 1]!.mae);
+    }
   });
 });

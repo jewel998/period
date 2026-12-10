@@ -4,8 +4,12 @@ import {
   FERTILE_LIKELY,
   FERTILE_MIN_CYCLES,
   FERTILE_MIN_PEAK,
+  FERTILE_MIN_PEAK_LATER,
+  FERTILE_NEAR_CYCLES,
   FERTILE_POSSIBLE,
   FORECAST_CYCLES,
+  FORECAST_HORIZON_DAYS,
+  FORECAST_MAX_CYCLES,
   HIGH_CONFIDENCE_CYCLES,
   LATE_MASS,
   LIKELY_QUANTILES,
@@ -67,6 +71,12 @@ function lengthPmf(centre: number, sigma: number, min: number, max: number): Pmf
   const wide = sigma * TAIL_SIGMA_FACTOR;
   const tail = splitNormalPmf(centre, wide * (1 - SKEW), wide * (1 + SKEW), min, max);
   return mix(body, 1 - TAIL_WEIGHT, tail, TAIL_WEIGHT);
+}
+
+/** A bell around zero, for the part of the doubt that every cycle shares. */
+function sharedDoubtPmf(sd: number): Pmf {
+  const reach = Math.ceil(4 * sd);
+  return splitNormalPmf(0, sd, sd, -reach, reach);
 }
 
 /** A last resort when almost no probability is left: each further day is a bit less likely. */
@@ -163,15 +173,28 @@ export function predictNext(input: PredictInput): Forecast {
   const status: Forecast["status"] = maybeMissed ? "maybe-missed" : late ? "late" : "ok";
   if (late) reasons.push({ code: maybeMissed ? "maybe-missed" : "late" });
 
+  // Start dates reach about six months ahead. Each cycle adds its own variation, which averages out, and the doubt about
+  // her usual length, which does not: if the estimate is a day short it is a day short every cycle, so that part adds up
+  // with the number of cycles. The spread above counted it once per cycle, which is right for the next period and too
+  // narrow for later ones, so the rest is added here. For the next period nothing is added.
+  const centreDoubt = cycle.sigma * Math.sqrt(3 / (n0 + cycle.count));
+  const horizonEnd = addDays(today, FORECAST_HORIZON_DAYS);
   const nextStarts: StartForecast[] = [];
+  const startPmfs: Pmf[] = [];
   let cumulative = next;
-  for (let k = 1; k <= FORECAST_CYCLES; k += 1) {
+  for (let k = 1; k <= FORECAST_MAX_CYCLES; k += 1) {
     if (k > 1) cumulative = convolve(cumulative, prior);
+    const shared = centreDoubt * Math.sqrt(k * (k - 1));
+    const pmf = shared < 0.3 ? cumulative : convolve(cumulative, sharedDoubtPmf(shared));
+    const median = addDays(anchorDate, quantile(pmf, 0.5));
+    // Past the third period, an irregular cycle is not forecast at all: the backtest shows the ranges stop holding.
+    if (k > FORECAST_CYCLES && (median > horizonEnd || cycle.tier === "irregular")) break;
+    startPmfs.push(pmf);
     nextStarts.push({
       cycle: k,
-      median: addDays(anchorDate, quantile(cumulative, 0.5)),
-      likely: range(anchorDate, cumulative, LIKELY_QUANTILES),
-      possible: range(anchorDate, cumulative, POSSIBLE_QUANTILES),
+      median,
+      likely: range(anchorDate, pmf, LIKELY_QUANTILES),
+      possible: range(anchorDate, pmf, POSSIBLE_QUANTILES),
     });
   }
 
@@ -187,7 +210,7 @@ export function predictNext(input: PredictInput): Forecast {
     suppressed = "not-enough-data";
   } else if (late) suppressed = "late";
 
-  const fertileDays: FertileDay[] = [];
+  const fertileByDate = new Map<LocalDate, FertileDay>();
   const ovulations: OvulationForecast[] = [];
   if (suppressed === null) {
     const luteal = profile.lutealDays ?? DEFAULT_LUTEAL_DAYS;
@@ -204,8 +227,11 @@ export function predictNext(input: PredictInput): Forecast {
     ).pmf;
 
     let hidden = true;
-    for (let k = 0; k <= 1; k += 1) {
-      const ovulation = k === 0 ? follicular : convolve(next, follicular);
+    // The window of every cycle in the horizon. The farther ones are spread so wide that they fall below the least peak
+    // chance and are left out, which is how the forecast says it does not know.
+    for (let k = 0; k <= startPmfs.length; k += 1) {
+      const startPmf = startPmfs[k - 1];
+      const ovulation = k === 0 || !startPmf ? follicular : convolve(startPmf, follicular);
       let peak = 0;
       const days: FertileDay[] = [];
       for (let d = ovulation.offset - 1; d <= ovulation.offset + ovulation.p.length; d += 1) {
@@ -218,9 +244,14 @@ export function predictNext(input: PredictInput): Forecast {
           level: probability >= FERTILE_LIKELY ? "likely" : "possible",
         });
       }
-      if (peak < FERTILE_MIN_PEAK || days.length === 0) continue;
+      const leastPeak = k <= FERTILE_NEAR_CYCLES ? FERTILE_MIN_PEAK : FERTILE_MIN_PEAK_LATER;
+      if (peak < leastPeak || days.length === 0) continue;
       hidden = false;
-      fertileDays.push(...days);
+      // Windows of neighbouring cycles can overlap when they are wide. A day keeps its higher chance.
+      for (const day of days) {
+        const known = fertileByDate.get(day.date);
+        if (!known || known.probability < day.probability) fertileByDate.set(day.date, day);
+      }
       ovulations.push({
         cycle: k,
         median: addDays(anchorDate, quantile(ovulation, 0.5)),
@@ -232,6 +263,7 @@ export function predictNext(input: PredictInput): Forecast {
     if (profile.lutealDays === null)
       reasons.push({ code: "luteal-default", params: { days: luteal } });
   }
+  const fertileDays = [...fertileByDate.values()].toSorted((a, b) => a.date.localeCompare(b.date));
   if (suppressed !== null) reasons.push({ code: "fertile-hidden", params: { why: suppressed } });
 
   // --- Confidence, prompts, reasons ------------------------------------------------------------

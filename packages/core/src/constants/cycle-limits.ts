@@ -48,8 +48,27 @@ export const SKEW = 0.15;
 /** Share of probability given to a much wider component, so one odd cycle does not surprise. */
 export const TAIL_WEIGHT = 0.05;
 export const TAIL_SIGMA_FACTOR = 3;
-/** How many cycles ahead start dates are forecast. */
+/** The fewest cycles ahead start dates are forecast, whatever her cycle length. */
 export const FORECAST_CYCLES = 3;
+/** How far ahead the forecast reaches, so she can plan: about six months. A cycle is forecast while its median start falls inside. */
+export const FORECAST_HORIZON_DAYS = 183;
+/** The most cycles forecast, however short her cycles are. */
+export const FORECAST_MAX_CYCLES = 12;
+/** How many cycles a partner's or guardian's period view carries, and how many fertile windows its fertility view carries. */
+export const SHARED_FORECAST_CYCLES = 3;
+export const SHARED_FERTILE_WINDOWS = 2;
+/**
+ * What the calendar draws for the periods after the next one. A band is drawn only while the chances are narrow enough
+ * for it to mean something, and the next period is always drawn in full. From the backtest (docs/PREDICTION.md, section 7)
+ * a typical person's middle-half range is 7.6 days wide two periods ahead, 10 three ahead and 18 six ahead. Defaults.
+ *
+ * The best-guess run (her usual length from the median start) is drawn when the middle half spans at most this many days:
+ */
+export const CALENDAR_RUN_MAX_SPAN_DAYS = 6;
+/** The days the start could shift to are drawn when the middle half spans at most this many days. */
+export const CALENDAR_BAND_MAX_SPAN_DAYS = 8;
+/** The widest band, the middle nine in ten, is drawn when it spans at most this many days. */
+export const CALENDAR_WIDEST_MAX_SPAN_DAYS = 16;
 
 // --- Intervals, missed logs (Li 2022) -----------------------------------------------------------
 /** An interval this many times the usual length or more is a candidate for an unlogged period. */
@@ -81,6 +100,14 @@ export const FERTILE_LIKELY = 0.5;
 export const FERTILE_POSSIBLE = 0.15;
 /** Below this peak probability the window is too vague to show. Default. */
 export const FERTILE_MIN_PEAK = 0.3;
+/**
+ * A window for a cycle two or more ahead needs a day that is likely, a chance of 50% or more, to be drawn at all. Far
+ * out the chances are spread thin, and a window of nothing but possible days would shade the calendar for no use.
+ * The current cycle and the next keep the lower limit above. Default.
+ */
+export const FERTILE_MIN_PEAK_LATER = 0.5;
+/** How many cycles from now keep the lower limit: this one and the next. */
+export const FERTILE_NEAR_CYCLES = 1;
 /** Valid cycles needed before the fertile window is shown without a regularity statement. */
 export const FERTILE_MIN_CYCLES = 2;
 // --- Quantiles shown to the person --------------------------------------------------------------
