@@ -5,7 +5,13 @@ import { I18nProvider } from "@lingui/react";
 import { activate } from "@period/i18n/services/activate";
 import { withThemeByClassName, withThemeByDataAttribute } from "@storybook/addon-themes";
 import type { Preview } from "@storybook/react-vite";
+import { configure } from "storybook/test";
 import { themes } from "virtual:period-themes";
+
+// Testing Library waits one second for something to appear by default. Run with every story at once on a busy machine, or
+// when a screen's code is fetched for the first time, that is not enough, and a story fails for being slow and not for
+// being wrong. A story that is wrong still fails, a few seconds later.
+configure({ asyncUtilTimeout: 5000 });
 
 const palettes = Object.fromEntries(themes.map((t) => [t.name, t.id]));
 

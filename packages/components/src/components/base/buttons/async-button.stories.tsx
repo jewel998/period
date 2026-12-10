@@ -27,6 +27,9 @@ export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Save" });
+    // The web font starts loading once the button is drawn, and the text is a little wider when it arrives. The width is
+    // measured after that, or the two measures would differ for a reason that has nothing to do with the button.
+    await document.fonts.ready;
     const before = button.getBoundingClientRect().width;
     await userEvent.click(button);
     // A second press while it runs does nothing, even one made by the page itself.
