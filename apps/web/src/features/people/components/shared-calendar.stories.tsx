@@ -43,8 +43,8 @@ type Story = StoryObj<typeof meta>;
 
 /**
  * Someone's calendar as they shared it: likely period days, the days around them, and fertile days if they gave those.
- * It starts at this month and goes as far as what was shared. Tapping a day reads its state in words, and the dates are
- * listed below. Nothing here is something they logged.
+ * It starts at this month and goes as far as what was shared. Tapping a day reads its state in words. The dates are not
+ * listed again beside it. Nothing here is something they logged.
  */
 export const Default: Story = {
   play: async ({ canvasElement }) => {
@@ -89,6 +89,7 @@ export const Variants: Story = {
     await expect(
       canvas.getByText(/vary too much to say when their fertile days are/),
     ).toBeVisible();
-    await expect(canvas.getAllByText(/^Period likely/)).toHaveLength(1);
+    // The second period had dates that are not dates, so it is not drawn and the calendar stops in December.
+    await expect(canvas.getByRole("button", { name: "Next month" })).toBeDisabled();
   },
 };

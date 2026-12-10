@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Legend } from "../../../components/legend.tsx";
 import { MonthGrid } from "../../../components/month-grid.tsx";
 import { DAY_STATE_NAMES } from "../../../constants/day-state-names.ts";
-import { formatCivilDate, formatCivilRange } from "../../../utils/format-date.ts";
+import { formatCivilDate } from "../../../utils/format-date.ts";
 import { shiftMonth } from "../../../utils/month-grid.ts";
 import {
   hasSharedCalendar,
@@ -30,7 +30,8 @@ const monthIndex = (m: { year: number; month: number }) => m.year * 12 + m.month
  * Someone else's calendar, as they chose to share it: the days their next periods are likely on, the days around them
  * they could shift to, and their fertile days if they gave those. It looks and reads like her own calendar, with the same
  * patterns and words, but there is nothing in it that was logged: only the dates the other person's app worked out. Tapping
- * a day reads it in words. It reaches as far as what was shared, and no further.
+ * a day reads it in words. It reaches as far as what was shared, and no further. The calendar says it all, so the dates
+ * are not listed again beside it.
  */
 export function SharedCalendar({ views, today, firstDay }: SharedCalendarProps) {
   const { t, i18n } = useLingui();
@@ -66,7 +67,6 @@ export function SharedCalendar({ views, today, firstDay }: SharedCalendarProps) 
     ...(shared.fertile.length > 0 ? (["fertile-likely", "fertile-possible"] as const) : []),
   ];
   const selectedState = selected ? sharedDayState(selected, shared) : "none";
-  const range = (from: LocalDate, to: LocalDate) => formatCivilRange(from, to, i18n.locale);
 
   return (
     <div className="flex flex-col gap-4">
@@ -111,30 +111,6 @@ export function SharedCalendar({ views, today, firstDay }: SharedCalendarProps) 
       </div>
 
       <Legend states={states} />
-
-      <ul className="flex flex-col divide-y divide-secondary">
-        {shared.periods.map((period) => {
-          const likely = range(period.likely.start, period.likely.end);
-          const possible = range(period.possible.start, period.possible.end);
-          return (
-            <li
-              key={period.likely.start}
-              className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0"
-            >
-              <span className="text-md text-primary">{t`Period likely ${likely}`}</span>
-              <span className="text-sm text-tertiary">{t`Could shift to ${possible}.`}</span>
-            </li>
-          );
-        })}
-        {shared.fertile.map((window) => {
-          const days = range(window.fertile.start, window.fertile.end);
-          return (
-            <li key={window.fertile.start} className="py-2 first:pt-0 last:pb-0">
-              <span className="text-md text-primary">{t`Fertile days likely ${days}`}</span>
-            </li>
-          );
-        })}
-      </ul>
 
       <p className="text-sm text-tertiary">
         {shared.irregular ? (
