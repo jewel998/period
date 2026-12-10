@@ -29,7 +29,6 @@ const owner = (patch: Partial<GrantRequest>): GrantRequest => ({
   scope: "support-signal",
   shareStatus: "active",
   granted: [],
-  signedInAtMs: null,
   nowMs: NOW,
   ...patch,
 });
@@ -178,40 +177,13 @@ export const GRANT_CASES: readonly {
     problem: "missing-dependency",
   },
   {
-    name: "fertility-window needs a recent sign-in",
-    request: owner({
-      scope: "fertility-window",
-      granted: [on("period-window")],
-      signedInAtMs: NOW - 10 * 60_000,
-    }),
-    problem: "needs-recent-sign-in",
-  },
-  {
-    name: "fertility-window with an unknown sign-in time is refused",
-    request: owner({
-      scope: "fertility-window",
-      granted: [on("period-window")],
-      signedInAtMs: null,
-    }),
-    problem: "needs-recent-sign-in",
-  },
-  {
-    name: "fertility-window is allowed after a recent sign-in and period-window",
-    request: owner({
-      scope: "fertility-window",
-      granted: [on("period-window")],
-      signedInAtMs: NOW - 60_000,
-    }),
+    name: "fertility-window is allowed with period-window on, and asks for no sign-in",
+    request: owner({ scope: "fertility-window", granted: [on("period-window")] }),
     problem: null,
   },
   {
-    name: "the step-up comes before the dependency check",
-    request: owner({ scope: "fertility-window", granted: [], signedInAtMs: null }),
-    problem: "needs-recent-sign-in",
-  },
-  {
-    name: "fertility-window with a recent sign-in still needs period-window",
-    request: owner({ scope: "fertility-window", granted: [], signedInAtMs: NOW - 1000 }),
+    name: "fertility-window still needs period-window",
+    request: owner({ scope: "fertility-window", granted: [] }),
     problem: "missing-dependency",
   },
 ];

@@ -9,7 +9,6 @@ function ports(overrides: Partial<AuthPorts> = {}): AuthPorts {
   return {
     watch: () => () => {},
     signInWithGoogle: () => Promise.resolve(),
-    reauthenticateWithGoogle: () => Promise.resolve(),
     signOut: () => Promise.resolve(),
     ...overrides,
   };
@@ -21,7 +20,6 @@ describe("failureOf", () => {
     expect(failureOf({ code: "auth/popup-closed-by-user" })).toBe("popup-closed");
     expect(failureOf({ code: "auth/cancelled-popup-request" })).toBe("popup-closed");
     expect(failureOf({ code: "auth/network-request-failed" })).toBe("offline");
-    expect(failureOf({ code: "auth/user-mismatch" })).toBe("different-account");
     for (const code of [
       "auth/unauthorized-domain",
       "auth/operation-not-allowed",
@@ -58,36 +56,6 @@ describe("the auth service", () => {
       ports({ signInWithGoogle: () => Promise.reject({ code: "auth/popup-blocked" }) }),
     );
     await expect(service.signIn()).resolves.toEqual({ ok: false, reason: "popup-blocked" });
-  });
-
-  it("confirms the person again, and says so when she picks another account or the window is blocked", async () => {
-    const calls: string[] = [];
-    const service = createAuthService(
-      ports({
-        signInWithGoogle: () => {
-          calls.push("sign-in");
-          return Promise.resolve();
-        },
-        reauthenticateWithGoogle: () => {
-          calls.push("confirm");
-          return Promise.resolve();
-        },
-      }),
-    );
-    await expect(service.reauthenticate()).resolves.toEqual({ ok: true });
-    expect(calls).toEqual(["confirm"]);
-
-    const other = createAuthService(
-      ports({ reauthenticateWithGoogle: () => Promise.reject({ code: "auth/user-mismatch" }) }),
-    );
-    await expect(other.reauthenticate()).resolves.toEqual({
-      ok: false,
-      reason: "different-account",
-    });
-    const blocked = createAuthService(
-      ports({ reauthenticateWithGoogle: () => Promise.reject({ code: "auth/popup-blocked" }) }),
-    );
-    await expect(blocked.reauthenticate()).resolves.toEqual({ ok: false, reason: "popup-blocked" });
   });
 
   it("passes the signed-in person to a listener, and stops when told to", () => {

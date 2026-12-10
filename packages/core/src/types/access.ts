@@ -17,12 +17,7 @@ export interface GrantRecord {
 export type GrantState = "off" | "on" | "expired";
 
 /** Why the owner's app refuses to turn a scope on. */
-export type GrantProblem =
-  | "not-owner"
-  | "share-ended"
-  | "unknown-scope"
-  | "needs-recent-sign-in"
-  | "missing-dependency";
+export type GrantProblem = "not-owner" | "share-ended" | "unknown-scope" | "missing-dependency";
 
 /** What a viewer asks to read: a scope's view, or the name and avatar every active viewer may see. */
 export type ReadTarget = Scope | "identity";
@@ -42,10 +37,8 @@ export interface GrantRequest {
   scope: string;
   shareStatus: ShareStatus;
   granted: readonly GrantRecord[];
-  /** When the owner last signed in, in milliseconds, or `null` if unknown. */
-  signedInAtMs: number | null;
   nowMs: number;
 }
 
-/** Something that needs a recent sign-in: turning on a high-sensitivity scope, or deleting the account. */
-export type SensitiveAction = { kind: "grant"; scope: Scope } | { kind: "delete-account" };
+/** Something that needs a recent sign-in. Today that is deleting the account. Turning on a scope never does. */
+export type SensitiveAction = { kind: "delete-account" };

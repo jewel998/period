@@ -3,7 +3,6 @@ import {
   GoogleAuthProvider,
   getAuth,
   onAuthStateChanged,
-  reauthenticateWithPopup,
   signInWithPopup,
   signOut,
   type User,
@@ -33,11 +32,6 @@ export function createFirebaseAuth(config: FirebaseConfig): AuthService {
       onAuthStateChanged(auth, (user) => listener(user ? sessionUser(user) : null)),
     signInWithGoogle: async () => {
       await signInWithPopup(auth, provider);
-    },
-    reauthenticateWithGoogle: async () => {
-      const user = auth.currentUser;
-      if (!user) throw new Error("not signed in");
-      await reauthenticateWithPopup(user, provider);
     },
     signOut: () => signOut(auth),
   });

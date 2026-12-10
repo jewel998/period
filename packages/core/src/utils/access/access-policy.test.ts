@@ -104,10 +104,17 @@ describe("recent sign-in", () => {
     expect(isRecentSignIn(now + 1, now)).toBe(false);
   });
 
-  it("is needed for the fertility window and for deleting the account, and for nothing else", () => {
+  it("is needed for deleting the account, and never for turning on a scope, her fertile days included", () => {
     expect(needsRecentSignIn({ kind: "delete-account" })).toBe(true);
-    const needing = SCOPES.filter((scope) => needsRecentSignIn({ kind: "grant", scope }));
-    expect(needing).toEqual(["fertility-window"]);
+    expect(
+      checkGrant({
+        isOwner: true,
+        scope: "fertility-window",
+        shareStatus: "active",
+        granted: [{ scope: "period-window", expiresAtMs: null }],
+        nowMs: 1_800_000_000_000,
+      }),
+    ).toBeNull();
   });
 });
 
@@ -145,13 +152,12 @@ describe("the share lifecycle", () => {
 });
 
 describe("the policy as data", () => {
-  it("lists every scope once with its tier, needs and sign-in rule", () => {
+  it("lists every scope once with its tier and what it needs", () => {
     const policy = describePolicy();
     expect(policy.scopes.map((s) => s.scope)).toEqual([...SCOPES]);
     expect(policy.scopes.find((s) => s.scope === "fertility-window")).toMatchObject({
       tier: 3,
       requires: ["period-window"],
-      needsRecentSignIn: true,
       preTicked: { partner: false, guardian: false },
     });
     expect(policy.recentSignInSeconds).toBe(RECENT_SIGN_IN_SECONDS);

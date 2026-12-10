@@ -49,34 +49,3 @@ describe("the session store", () => {
     expect(useSessionStore.getState()).toMatchObject({ status: "signed-out", user: null });
   });
 });
-
-describe("when she last signed in", () => {
-  beforeEach(() => useSessionStore.setState(initial, true));
-
-  it("is unknown for someone the SDK signed in again from the last visit", () => {
-    useSessionStore.getState().userChanged(person);
-    expect(useSessionStore.getState().signedInAtMs).toBeNull();
-  });
-
-  it("is set by a sign-in she just did", () => {
-    useSessionStore.getState().signInStarted();
-    useSessionStore.getState().userChanged(person);
-    expect(useSessionStore.getState().signedInAtMs).not.toBeNull();
-  });
-
-  it("is set by confirming it is her, which the SDK says nothing about for the same person", () => {
-    useSessionStore.getState().userChanged(person);
-    expect(useSessionStore.getState().signedInAtMs).toBeNull();
-    const before = Date.now();
-    useSessionStore.getState().confirmedNow();
-    expect(useSessionStore.getState().signedInAtMs).toBeGreaterThanOrEqual(before);
-    expect(useSessionStore.getState().status).toBe("signed-in");
-  });
-
-  it("is forgotten when she signs out", () => {
-    useSessionStore.getState().userChanged(person);
-    useSessionStore.getState().confirmedNow();
-    useSessionStore.getState().userChanged(null);
-    expect(useSessionStore.getState().signedInAtMs).toBeNull();
-  });
-});

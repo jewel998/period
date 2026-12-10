@@ -52,7 +52,6 @@ export function AccountSection({
   const failureText: Record<Exclude<SignInFailure, "popup-closed">, string> = {
     "popup-blocked": t`Your browser blocked the sign-in window. Allow pop-ups for this site and try again.`,
     offline: t`You are offline. Connect to the internet to sign in.`,
-    "different-account": t`That was a different Google account. Choose the one you are signed in with.`,
     unavailable: t`Sign-in is not available right now. Nothing is wrong with your data.`,
     unknown: t`That did not work. Try again.`,
   };

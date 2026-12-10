@@ -7,7 +7,7 @@ import { createShareService } from "./share-service.ts";
 
 const NOW = Date.UTC(2026, 11, 9, 10, 0, 0);
 
-function setup(options: { signedInAtMs?: number | null; email?: string } = {}) {
+function setup(options: { email?: string } = {}) {
   const store = createMemoryDocStore();
   let counter = 0;
   const make = (uid: string, email: string) =>
@@ -15,8 +15,6 @@ function setup(options: { signedInAtMs?: number | null; email?: string } = {}) {
       store,
       uid,
       email,
-      signedInAtMs: () =>
-        options.signedInAtMs === undefined ? NOW - 60_000 : options.signedInAtMs,
       randomId: () => `id${String((counter += 1)).padStart(14, "0")}`,
       now: () => NOW,
     });
@@ -86,7 +84,6 @@ describe("starting a share", () => {
       store: counted,
       uid: "asha",
       email: "asha@example.com",
-      signedInAtMs: () => NOW - 60_000,
       randomId: () => "x".repeat(16),
       now: () => NOW,
     });
@@ -104,18 +101,15 @@ describe("starting a share", () => {
     });
   });
 
-  it("refuses phase without the period window, and the fertility window without a recent sign-in", async () => {
+  it("refuses phase without the period window, and turns on the fertile days with no sign-in asked", async () => {
     expect(await setup().owner.create({ ...ben, scopes: ["phase"] })).toEqual({
       ok: false,
       reason: "missing-dependency",
     });
-    const stale = setup({ signedInAtMs: NOW - 3_600_000 });
-    expect(
-      await stale.owner.create({ ...ben, scopes: ["period-window", "fertility-window"] }),
-    ).toEqual({
-      ok: false,
-      reason: "needs-recent-sign-in",
-    });
+    const { owner } = setup();
+    const made = await owner.create({ ...ben, scopes: ["period-window", "fertility-window"] });
+    if (!made.ok) throw new Error(`not made: ${made.reason}`);
+    expect(await owner.grantedScopes(made.shareId)).toEqual(["period-window", "fertility-window"]);
   });
 
   it("allows five shares at a time, and not a sixth", async () => {
@@ -176,7 +170,6 @@ describe("an invite the server will not show", () => {
       store: refusing,
       uid: "cai",
       email: "cai@example.com",
-      signedInAtMs: () => null,
       randomId: () => "x",
       now: () => NOW,
     });
@@ -200,7 +193,6 @@ describe("one person who watches four others", () => {
         store,
         uid,
         email,
-        signedInAtMs: () => NOW - 60_000,
         randomId: () => `id${String((counter += 1)).padStart(14, "0")}`,
         now: () => NOW,
       });

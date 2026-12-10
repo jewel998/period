@@ -3,11 +3,9 @@ import { Button } from "@period/components/base/buttons/button";
 import { Checkbox } from "@period/components/base/checkbox/checkbox";
 import type { Scope, ShareStatus } from "@period/core/types/access";
 import { requiredScopes, scopesAfterTurningOff } from "@period/core/utils/access/access-policy";
-import type { SignInFailure } from "@period/firebase/types/auth";
 import { Surface } from "@period/ui/components/surface";
 import { useId, useState } from "react";
 
-import { SignInProblem } from "../../../components/sign-in-problem.tsx";
 import { useBusy } from "../../../hooks/use-busy.ts";
 import { SCOPE_NAMES, VIEW_SCOPES } from "../constants/scope-names.ts";
 
@@ -21,10 +19,6 @@ type ShareCardProps = {
    * what went wrong, or `null` when it went through.
    */
   onScopes: (scopes: Scope[]) => Promise<string | null>;
-  /** Whether she signed in, or confirmed it is her, recently enough to turn on her fertile days. */
-  signedInRecently: () => boolean;
-  /** Asks her to confirm it is her, in a window. It says why that did not happen, or `null` when it did. */
-  onConfirm: () => Promise<SignInFailure | null>;
   onPause: () => unknown;
   onResume: () => unknown;
   /** Stops the share for good, or cancels an invite nobody has used. */
@@ -37,8 +31,6 @@ export function ShareCard({
   status,
   scopes,
   onScopes,
-  signedInRecently,
-  onConfirm,
   onPause,
   onResume,
   onStop,
@@ -51,24 +43,13 @@ export function ShareCard({
   const shown = wanted ?? scopes;
   // What went wrong with the last switch, so a refused one does not just spring back with no word.
   const [problem, setProblem] = useState<string | null>(null);
-  const [failure, setFailure] = useState<SignInFailure | null>(null);
 
   function change(scope: Scope, on: boolean) {
     const next = on
       ? [...new Set([...scopes, ...requiredScopes(scope), scope])]
       : scopesAfterTurningOff(scopes, scope);
     setProblem(null);
-    setFailure(null);
     void run("scopes", async () => {
-      // Her fertile days ask for a recent sign-in. The window opens in this very tap, with nothing waited for first,
-      // because Safari on an iPhone only opens a window in the moment of a tap.
-      if (on && scope === "fertility-window" && !signedInRecently()) {
-        const why = await onConfirm();
-        if (why) {
-          setFailure(why);
-          return;
-        }
-      }
       setWanted(next);
       try {
         setProblem(await onScopes(next));
@@ -110,7 +91,6 @@ export function ShareCard({
           {problem}
         </p>
       )}
-      {failure && <SignInProblem failure={failure} />}
       <div className="flex flex-wrap gap-2">
         {status === "active" && (
           <Button

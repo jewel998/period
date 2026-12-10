@@ -11,7 +11,6 @@ const FAILURES: Record<string, SignInFailure> = {
   "auth/popup-closed-by-user": "popup-closed",
   "auth/cancelled-popup-request": "popup-closed",
   "auth/network-request-failed": "offline",
-  "auth/user-mismatch": "different-account",
   "auth/unauthorized-domain": "unavailable",
   "auth/operation-not-allowed": "unavailable",
   "auth/configuration-not-found": "unavailable",
@@ -36,14 +35,6 @@ export function createAuthService(ports: AuthPorts): AuthService {
     signIn: async (): Promise<SignInResult> => {
       try {
         await ports.signInWithGoogle();
-        return { ok: true };
-      } catch (error) {
-        return { ok: false, reason: failureOf(error) };
-      }
-    },
-    reauthenticate: async (): Promise<SignInResult> => {
-      try {
-        await ports.reauthenticateWithGoogle();
         return { ok: true };
       } catch (error) {
         return { ok: false, reason: failureOf(error) };

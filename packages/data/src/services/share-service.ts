@@ -31,7 +31,6 @@ export interface ShareRecord {
 export type ShareProblem =
   | "bad-email"
   | "too-many-shares"
-  | "needs-recent-sign-in"
   | "missing-dependency"
   | "not-allowed"
   | "invite-not-found"
@@ -48,8 +47,6 @@ export interface ShareServicePorts {
   uid: string;
   /** The Google account's address, as the sign-in token has it. */
   email: string | null;
-  /** When she last signed in, in milliseconds, for the step-up some scopes need. */
-  signedInAtMs: () => number | null;
   /** A new random id of this many bytes, written as letters and digits. */
   randomId: (bytes: number) => string;
   now: () => number;
@@ -164,10 +161,8 @@ export function createShareService(ports: ShareServicePorts) {
         scope,
         shareStatus: status,
         granted,
-        signedInAtMs: ports.signedInAtMs(),
         nowMs: ports.now(),
       });
-      if (problem === "needs-recent-sign-in") return "needs-recent-sign-in" as const;
       if (problem)
         return problem === "missing-dependency"
           ? ("missing-dependency" as const)
@@ -184,7 +179,6 @@ export function createShareService(ports: ShareServicePorts) {
       grantedAt: ports.now(),
       grantedBy: uid,
       expiresAt: null,
-      stepUpAt: ports.signedInAtMs(),
     },
   });
 

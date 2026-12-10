@@ -17,7 +17,7 @@ export const SCOPE_NAMES = {
   },
   "fertility-window": {
     name: msg`My fertile days`,
-    about: msg`An estimate of your fertile days. Asks you to confirm it is you first.`,
+    about: msg`An estimate of your fertile days, as dates.`,
   },
 } as const satisfies Record<Scope, { name: unknown; about: unknown }>;
 

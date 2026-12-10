@@ -1,5 +1,4 @@
 import type { Scope } from "@period/core/types/access";
-import type { SignInFailure } from "@period/firebase/types/auth";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -14,8 +13,6 @@ const meta = {
     status: "active",
     scopes: ["period-window", "phase"],
     onScopes: fn(async (_scopes: Scope[]): Promise<string | null> => null),
-    signedInRecently: fn((): boolean => true),
-    onConfirm: fn(async (): Promise<SignInFailure | null> => null),
     onPause: fn(),
     onResume: fn(),
     onStop: fn(),
@@ -57,6 +54,12 @@ export const Default: Story = {
     await expect(args.onScopes).toHaveBeenLastCalledWith([]);
     await userEvent.click(canvas.getByRole("checkbox", { name: "Where I am in my cycle" }));
     await expect(args.onScopes).toHaveBeenLastCalledWith(["period-window", "phase"]);
+    await userEvent.click(canvas.getByRole("checkbox", { name: "My fertile days" }));
+    await expect(args.onScopes).toHaveBeenLastCalledWith([
+      "period-window",
+      "phase",
+      "fertility-window",
+    ]);
     await userEvent.click(canvas.getByRole("button", { name: "Pause" }));
     await expect(args.onPause).toHaveBeenCalledTimes(1);
     await userEvent.click(canvas.getByRole("button", { name: "Stop sharing" }));
@@ -65,52 +68,22 @@ export const Default: Story = {
 };
 
 /**
- * Her fertile days ask for a recent sign-in. When there is none, ticking the box opens the confirmation first, and the box
- * is ticked once she has confirmed. If she does not, it stays off and a sentence says why. A change the account refuses
- * is also told to her, and the box goes back.
+ * Her fertile days are one more switch: ticking it asks for nothing and the box is ticked at once. A change the account
+ * refuses puts the box back and says why in a sentence, so it never springs back with no word.
  */
-export const Confirming: Story = {
-  args: { signedInRecently: fn((): boolean => false) },
-  render: function Render(args) {
-    const [scopes, setScopes] = useState<readonly Scope[]>(args.scopes);
-    return (
-      <ShareCard
-        {...args}
-        scopes={scopes}
-        onScopes={async (next) => {
-          setScopes(next);
-          return args.onScopes(next);
-        }}
-      />
-    );
-  },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
-    const fertile = canvas.getByRole("checkbox", { name: "My fertile days" });
-    await userEvent.click(fertile);
-    await expect(args.onConfirm).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(fertile).toBeChecked());
-    await expect(args.onScopes).toHaveBeenLastCalledWith([
-      "period-window",
-      "phase",
-      "fertility-window",
-    ]);
-  },
-};
-
-/** A sign-in that does not happen leaves the box off and says why, and a refusal from the account is shown too. */
 export const Refused: Story = {
   args: {
-    signedInRecently: fn((): boolean => false),
-    onConfirm: fn(async (): Promise<SignInFailure | null> => "popup-blocked"),
+    scopes: ["period-window"],
+    onScopes: fn(async (_scopes: Scope[]): Promise<string | null> => "That did not go through."),
   },
+  render: (args) => <ShareCard {...args} />,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const fertile = canvas.getByRole("checkbox", { name: "My fertile days" });
     await userEvent.click(fertile);
-    await expect(await canvas.findByRole("status")).toHaveTextContent("blocked the sign-in window");
-    await expect(fertile).not.toBeChecked();
-    await expect(args.onScopes).not.toHaveBeenCalled();
+    await expect(args.onScopes).toHaveBeenLastCalledWith(["period-window", "fertility-window"]);
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("That did not go through.");
+    await waitFor(() => expect(fertile).not.toBeChecked());
   },
 };
 

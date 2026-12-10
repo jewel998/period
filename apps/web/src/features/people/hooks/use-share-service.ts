@@ -33,7 +33,6 @@ export function useShareService(): ShareService | null {
         store: createFirestoreStore(config),
         uid,
         email,
-        signedInAtMs: () => useSessionStore.getState().signedInAtMs,
         randomId,
         now: () => Date.now(),
       };

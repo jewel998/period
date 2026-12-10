@@ -81,26 +81,20 @@ export function isRecentSignIn(authTimeMs: number | null, nowMs: number): boolea
   return age >= 0 && age <= RECENT_SIGN_IN_SECONDS * 1000;
 }
 
-/** Whether the owner must sign in again first. High-sensitivity scopes and deleting the account. */
+/** Whether the owner must sign in again first. Only deleting the account. Turning on a scope never asks. */
 export function needsRecentSignIn(action: SensitiveAction): boolean {
-  return action.kind === "delete-account" || SCOPE_TIERS[action.scope] === 3;
+  return action.kind === "delete-account";
 }
 
 /**
  * Why the owner's app refuses to turn a scope on, or `null` if it may. The order follows the grant
- * diagram: owner and catalogue, then the sign-in step-up, then dependencies.
+ * diagram: owner and catalogue, then dependencies. Her fertile days are her own choice and ask for nothing more.
  */
 export function checkGrant(request: GrantRequest): GrantProblem | null {
   if (!request.isOwner) return "not-owner";
   if (request.shareStatus === "revoked" || request.shareStatus === "left") return "share-ended";
   if (!isScope(request.scope)) return "unknown-scope";
   const scope = request.scope;
-  if (
-    needsRecentSignIn({ kind: "grant", scope }) &&
-    !isRecentSignIn(request.signedInAtMs, request.nowMs)
-  ) {
-    return "needs-recent-sign-in";
-  }
   const missing = requiredScopes(scope).some((r) => !isOn(r, request.granted, request.nowMs));
   return missing ? "missing-dependency" : null;
 }
@@ -166,7 +160,6 @@ export function describePolicy() {
       scope,
       tier: SCOPE_TIERS[scope],
       requires: SCOPE_REQUIRES[scope],
-      needsRecentSignIn: needsRecentSignIn({ kind: "grant", scope }),
       preTicked: {
         partner: (PRE_TICKED.partner as readonly Scope[]).includes(scope),
         guardian: (PRE_TICKED.guardian as readonly Scope[]).includes(scope),
