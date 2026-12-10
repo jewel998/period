@@ -20,6 +20,7 @@ import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { useMoodStore } from "../../../stores/mood-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { useSyncStore } from "../../../stores/sync-store.ts";
+import { installMethod } from "../../../utils/install-method.ts";
 import { isStandalone } from "../../../utils/is-standalone.ts";
 import { buildCalendarFile, calendarFileName } from "../utils/build-calendar-file.ts";
 import { buildCsv, csvFileName } from "../utils/build-csv.ts";
@@ -66,13 +67,12 @@ export function SettingsScreen() {
   const syncFailed = useSyncStore((s) => s.errors.length > 0);
   const view = useThemeView();
   const forecast = useForecast();
-  const howToInstall = isStandalone()
-    ? "none"
-    : pwa.canInstall
-      ? "prompt"
-      : /iPad|iPhone|iPod/.test(navigator.userAgent)
-        ? "ios"
-        : "none";
+  const howToInstall = installMethod({
+    userAgent: navigator.userAgent,
+    maxTouchPoints: navigator.maxTouchPoints,
+    standalone: isStandalone(),
+    canPrompt: pwa.canInstall,
+  });
 
   const tabs = [
     {
