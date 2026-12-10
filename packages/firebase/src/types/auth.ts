@@ -12,6 +12,8 @@ export type SignInFailure =
   /** She closed the window, or started a second sign-in over the first. Not an error. */
   | "popup-closed"
   | "offline"
+  /** She chose another Google account than the one that is signed in, when confirming it is her. */
+  | "different-account"
   /** The project is not set up for this sign-in, such as an unlisted domain. Nothing she can fix. */
   | "unavailable"
   | "unknown";
@@ -23,6 +25,11 @@ export interface AuthService {
   /** Calls `listener` now and whenever the person signs in or out. Returns a function that stops listening. */
   observe: (listener: (user: SessionUser | null) => void) => () => void;
   signIn: () => Promise<SignInResult>;
+  /**
+   * Signs the person who is already signed in in again, in a window, so the app knows it is really her. It is for the
+   * things that ask for a recent sign-in. It fails with `different-account` if she picks another account.
+   */
+  reauthenticate: () => Promise<SignInResult>;
   signOut: () => Promise<void>;
 }
 
@@ -30,5 +37,6 @@ export interface AuthService {
 export interface AuthPorts {
   watch: (listener: (user: SessionUser | null) => void) => () => void;
   signInWithGoogle: () => Promise<void>;
+  reauthenticateWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
 }
