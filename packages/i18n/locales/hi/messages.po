@@ -145,7 +145,7 @@ msgstr "स्वीकार करें"
 msgid "Accept {0}"
 msgstr "{0} को स्वीकार करें"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:62
+#: ../../apps/web/src/features/settings/components/account-section.tsx:63
 msgid "Account"
 msgstr "खाता"
 
@@ -153,7 +153,7 @@ msgstr "खाता"
 msgid "Add"
 msgstr "जोड़ें"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:304
+#: ../../apps/web/src/features/people/components/people-screen.tsx:311
 #: ../ui/src/components/friend-strip.tsx:61
 msgid "Add a friend"
 msgstr "दोस्त जोड़ें"
@@ -188,8 +188,8 @@ msgid "Amber eyes"
 msgstr "एम्बर आँखें"
 
 #: ../../apps/web/src/features/people/constants/scope-names.ts:20
-msgid "An estimate of your fertile days. Asks you to sign in again first."
-msgstr "आपके उपजाऊ दिनों का अनुमान। इसके लिए पहले दोबारा साइन इन करना पड़ता है।"
+msgid "An estimate of your fertile days. Asks you to confirm it is you first."
+msgstr "आपके उपजाऊ दिनों का अनुमान। पहले आपसे पुष्टि करवाता है कि यह आप ही हैं।"
 
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
 #: ../../apps/web/src/features/people/components/join-screen.tsx:68
@@ -321,11 +321,11 @@ msgstr "कैलेंडर बंद है"
 msgid "Calm"
 msgstr "शांत"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:109
+#: ../../apps/web/src/features/settings/components/account-section.tsx:110
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:105
+#: ../../apps/web/src/features/people/components/share-card.tsx:144
 msgid "Cancel the invite"
 msgstr "निमंत्रण रद्द करें"
 
@@ -354,7 +354,7 @@ msgstr "अपना कनेक्शन जाँचें और फिर �
 msgid "Checking your account. If it has your details, you will not need to set up again."
 msgstr "आपका खाता देखा जा रहा है। अगर उसमें आपकी जानकारी है, तो दोबारा सेट अप नहीं करना पड़ेगा।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:121
+#: ../../apps/web/src/features/settings/components/account-section.tsx:122
 msgid "Checking your account…"
 msgstr "आपका खाता देखा जा रहा है…"
 
@@ -409,8 +409,8 @@ msgstr "हटाएँ"
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:214
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
-#: ../../apps/web/src/features/people/components/people-screen.tsx:305
-#: ../../apps/web/src/features/people/components/people-screen.tsx:320
+#: ../../apps/web/src/features/people/components/people-screen.tsx:312
+#: ../../apps/web/src/features/people/components/people-screen.tsx:327
 #: ../../apps/web/src/features/settings/components/data-section.tsx:112
 #: ../../apps/web/src/features/settings/components/data-section.tsx:128
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:93
@@ -430,13 +430,17 @@ msgstr "रंगों का पैलेट"
 msgid "Colours do not follow your mood, so the app wears your own palette."
 msgstr "रंग आपके मूड के हिसाब से नहीं बदलते, इसलिए ऐप आपका अपना पैलेट पहनता है।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:86
+#: ../../apps/web/src/features/settings/components/account-section.tsx:87
 msgid "Combine them"
 msgstr "इन्हें मिलाएँ"
 
 #: ../../apps/web/src/features/calendar/components/coming-up.tsx:26
 msgid "Coming up"
 msgstr "आगे आने वाले"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:122
+msgid "Confirm it is you first, then try once more. This is asked for before sharing your fertile days."
+msgstr "पहले पुष्टि करें कि यह आप ही हैं, फिर एक बार और कोशिश करें। उपजाऊ दिन साझा करने से पहले यह पूछा जाता है।"
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:93
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
@@ -812,8 +816,8 @@ msgstr "हार्मोनल गर्भनिरोधक"
 msgid "Hormonal contraception can change your cycle, so estimates are less certain."
 msgstr "हार्मोनल गर्भनिरोधक आपके चक्र को बदल सकते हैं, इसलिए अनुमान कम पक्के होते हैं।"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:83
-#: ../../apps/web/src/features/people/components/invite-form.tsx:84
+#: ../../apps/web/src/features/people/components/invite-form.tsx:126
+#: ../../apps/web/src/features/people/components/invite-form.tsx:127
 msgid "How are they related to you"
 msgstr "वे आपके क्या लगते हैं"
 
@@ -895,8 +899,8 @@ msgstr "ऐप इंस्टॉल करें"
 msgid "Invite"
 msgstr "निमंत्रण"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:227
-#: ../../apps/web/src/features/people/components/people-screen.tsx:319
+#: ../../apps/web/src/features/people/components/people-screen.tsx:234
+#: ../../apps/web/src/features/people/components/people-screen.tsx:326
 msgid "Invite someone"
 msgstr "किसी को निमंत्रण दें"
 
@@ -929,7 +933,7 @@ msgstr "अगले पीरियड से ठीक पहले"
 msgid "Keep my data"
 msgstr "मेरा डेटा रखें"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:89
+#: ../../apps/web/src/features/settings/components/account-section.tsx:90
 msgid "Keeps this device's version when both have the same day. Nothing is lost."
 msgstr "दोनों में एक ही दिन होने पर यह इस फ़ोन का वर्शन रखता है। कुछ भी खोता नहीं है।"
 
@@ -1070,7 +1074,7 @@ msgstr "मुख्य"
 msgid "Make a palette from my own colour"
 msgstr "मेरे अपने रंग से पैलेट बनाएँ"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:113
+#: ../../apps/web/src/features/people/components/invite-form.tsx:151
 msgid "Make an invite link"
 msgstr "निमंत्रण लिंक बनाएँ"
 
@@ -1290,11 +1294,11 @@ msgstr "उल्लू"
 msgid "Panda"
 msgstr "पांडा"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+#: ../../apps/web/src/features/people/components/invite-form.tsx:50
 msgid "Parent or guardian"
 msgstr "माता-पिता या अभिभावक"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+#: ../../apps/web/src/features/people/components/invite-form.tsx:50
 msgid "Partner"
 msgstr "पार्टनर"
 
@@ -1306,24 +1310,24 @@ msgstr "आपके दर्ज किए हुए से आपके चक
 msgid "Patterns in your cycle and your mood."
 msgstr "आपके चक्र और मूड के पैटर्न।"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:84
+#: ../../apps/web/src/features/people/components/share-card.tsx:123
 msgid "Pause"
 msgstr "रोकें"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:44
+#: ../../apps/web/src/features/people/components/share-card.tsx:83
 msgid "Paused"
 msgstr "रुका हुआ"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:36
-#: ../../apps/web/src/features/people/components/people-screen.tsx:168
+#: ../../apps/web/src/features/people/components/people-screen.tsx:170
 msgid "People"
 msgstr "लोग"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:253
+#: ../../apps/web/src/features/people/components/people-screen.tsx:260
 msgid "People sharing with you"
 msgstr "जो आपके साथ साझा कर रहे हैं"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:197
+#: ../../apps/web/src/features/people/components/people-screen.tsx:199
 msgid "People you share with"
 msgstr "जिनके साथ आप साझा करती हैं"
 
@@ -1467,7 +1471,7 @@ msgstr "यह लॉग हटाएँ"
 msgid "Request made. Nothing is emailed, so {sentTo} sees it when they next sign in. You can tell them to look."
 msgstr "अनुरोध भेज दिया गया। ईमेल कुछ नहीं जाता, इसलिए {sentTo} इसे अगली बार साइन इन करने पर देखेंगे। आप उन्हें देखने को कह सकते हैं।"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:95
+#: ../../apps/web/src/features/people/components/share-card.tsx:134
 msgid "Resume"
 msgstr "फिर शुरू करें"
 
@@ -1505,7 +1509,7 @@ msgstr "नाम सहेजें"
 msgid "Saved. Your forecast has been updated."
 msgstr "सहेज लिया। आपका अनुमान अपडेट हो गया है।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:135
+#: ../../apps/web/src/features/settings/components/account-section.tsx:136
 msgid "Saving to your account…"
 msgstr "आपके खाते में सहेजा जा रहा है…"
 
@@ -1545,16 +1549,16 @@ msgstr "सेटिंग्स के हिस्से"
 msgid "Share it…"
 msgstr "साझा करें…"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:175
-#: ../../apps/web/src/features/people/components/share-card.tsx:43
+#: ../../apps/web/src/features/people/components/people-screen.tsx:177
+#: ../../apps/web/src/features/people/components/share-card.tsx:82
 msgid "Sharing"
 msgstr "साझा करना"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:177
+#: ../../apps/web/src/features/people/components/people-screen.tsx:179
 msgid "Sharing needs an account"
 msgstr "साझा करने के लिए खाता चाहिए"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:235
+#: ../../apps/web/src/features/people/components/people-screen.tsx:242
 msgid "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 msgstr "अपना चक्र साझा करना उनके लिए है जो चक्र ट्रैक करते हैं। आप फिर भी देख सकते हैं कि दूसरे आपके साथ क्या साझा करते हैं, और दोस्त जोड़ सकते हैं।"
 
@@ -1571,45 +1575,41 @@ msgstr "सबसे छोटा"
 msgid "Show as a table"
 msgstr "तालिका के रूप में दिखाएँ"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:120
-msgid "Sign in again first, then try once more. This is asked for before sharing your fertile days."
-msgstr "पहले दोबारा साइन इन करें, फिर एक बार और कोशिश करें। उपजाऊ दिन साझा करने से पहले यह पूछा जाता है।"
-
-#: ../../apps/web/src/features/people/components/people-screen.tsx:186
+#: ../../apps/web/src/features/people/components/people-screen.tsx:188
 msgid "Sign in from Settings to add friends, or to see what someone shares with you. You choose who can see anything, and you can stop at any time."
 msgstr "दोस्त जोड़ने, या यह देखने के लिए कि कोई आपके साथ क्या साझा करता है, सेटिंग्स से साइन इन करें। कौन कुछ देख सकता है, यह आप तय करते हैं, और आप कभी भी रोक सकते हैं।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:181
+#: ../../apps/web/src/features/people/components/people-screen.tsx:183
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "किसी साथी या माता-पिता के साथ साझा करने, या दोस्त जोड़ने के लिए सेटिंग्स से साइन इन करें। हर व्यक्ति क्या देखे, यह आप तय करते हैं, और आप कभी भी रोक सकते हैं।"
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:85
-#: ../../apps/web/src/features/settings/components/account-section.tsx:165
+#: ../../apps/web/src/features/settings/components/account-section.tsx:166
 msgid "Sign in with Google"
 msgstr "Google से साइन इन करें"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:144
+#: ../../apps/web/src/features/settings/components/account-section.tsx:145
 msgid "Sign out"
 msgstr "साइन आउट करें"
 
-#: ../../apps/web/src/components/sign-in-problem.tsx:19
-#: ../../apps/web/src/features/settings/components/account-section.tsx:55
+#: ../../apps/web/src/components/sign-in-problem.tsx:20
+#: ../../apps/web/src/features/settings/components/account-section.tsx:56
 msgid "Sign-in is not available right now. Nothing is wrong with your data."
 msgstr "साइन-इन अभी उपलब्ध नहीं है। आपके डेटा में कोई गड़बड़ी नहीं है।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:67
+#: ../../apps/web/src/features/settings/components/account-section.tsx:68
 msgid "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
 msgstr "ऐप की इस कॉपी में साइन-इन अभी सेट नहीं है। इसके बिना भी सब कुछ चलता है, और आपका डेटा इसी फ़ोन में रहता है।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:75
+#: ../../apps/web/src/features/settings/components/account-section.tsx:76
 msgid "Signed in as {email}."
 msgstr "{email} के रूप में साइन इन हैं।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:150
+#: ../../apps/web/src/features/settings/components/account-section.tsx:151
 msgid "Signing in is optional. It saves your data to your account, so another device can show the same. Without it, everything stays on this device."
 msgstr "साइन इन करना ज़रूरी नहीं है। इससे आपका डेटा आपके खाते में सहेजा जाता है, ताकि दूसरा डिवाइस भी वही दिखा सके। इसके बिना सब कुछ इसी फ़ोन में रहता है।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:163
+#: ../../apps/web/src/features/settings/components/account-section.tsx:164
 msgid "Signing in…"
 msgstr "साइन इन हो रहा है…"
 
@@ -1665,16 +1665,16 @@ msgstr "सीधे कंटेंट पर जाएँ"
 msgid "Sleepy eyes"
 msgstr "नींद भरी आँखें"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:127
+#: ../../apps/web/src/features/settings/components/account-section.tsx:128
 msgid "Some changes could not be saved to your account. They are still on this device."
 msgstr "कुछ बदलाव आपके खाते में सहेजे नहीं जा सके। वे अभी भी इस फ़ोन में हैं।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:121
+#: ../../apps/web/src/features/people/components/people-screen.tsx:123
 msgid "Some of what you ticked needs another switch first."
 msgstr "आपने जो चुना है उसमें से कुछ के लिए पहले एक और स्विच चाहिए।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:257
-#: ../../apps/web/src/features/people/components/people-screen.tsx:276
+#: ../../apps/web/src/features/people/components/people-screen.tsx:264
+#: ../../apps/web/src/features/people/components/people-screen.tsx:283
 msgid "Someone"
 msgstr "कोई"
 
@@ -1734,11 +1734,11 @@ msgstr "देखना बंद करें"
 msgid "Stop seeing {name}'s cycle"
 msgstr "{name} का साइकिल देखना बंद करें"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:105
+#: ../../apps/web/src/features/people/components/share-card.tsx:144
 msgid "Stop sharing"
 msgstr "साझा करना बंद करें"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:45
+#: ../../apps/web/src/features/people/components/share-card.tsx:84
 msgid "Stopped"
 msgstr "बंद किया गया"
 
@@ -1803,8 +1803,8 @@ msgid "That date has not happened yet"
 msgstr "वह तारीख़ अभी आई नहीं है"
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:51
-#: ../../apps/web/src/features/people/components/people-screen.tsx:123
-#: ../../apps/web/src/features/people/components/people-screen.tsx:134
+#: ../../apps/web/src/features/people/components/people-screen.tsx:125
+#: ../../apps/web/src/features/people/components/people-screen.tsx:136
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "यह नहीं हो पाया। अपना कनेक्शन जाँचें और फिर कोशिश करें।"
@@ -1813,10 +1813,10 @@ msgstr "यह नहीं हो पाया। अपना कनेक्�
 msgid "That did not go through. Try again."
 msgstr "यह नहीं हो पाया। फिर कोशिश करें।"
 
-#: ../../apps/web/src/components/sign-in-problem.tsx:20
+#: ../../apps/web/src/components/sign-in-problem.tsx:21
 #: ../../apps/web/src/features/people/components/join-screen.tsx:104
-#: ../../apps/web/src/features/people/components/people-screen.tsx:124
-#: ../../apps/web/src/features/settings/components/account-section.tsx:56
+#: ../../apps/web/src/features/people/components/people-screen.tsx:126
+#: ../../apps/web/src/features/settings/components/account-section.tsx:57
 msgid "That did not work. Try again."
 msgstr "यह नहीं हो पाया। फिर से कोशिश करें।"
 
@@ -1828,7 +1828,7 @@ msgstr "वह फ़ाइल खाली है।"
 msgid "That file is too big. It must be under 5 MB."
 msgstr "वह फ़ाइल बहुत बड़ी है। वह 5 MB से कम होनी चाहिए।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:129
+#: ../../apps/web/src/features/people/components/people-screen.tsx:131
 msgid "That is your own address."
 msgstr "यह आपका अपना पता है।"
 
@@ -1836,8 +1836,13 @@ msgstr "यह आपका अपना पता है।"
 msgid "That page is not here"
 msgstr "यह पेज यहाँ नहीं है"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:122
-#: ../../apps/web/src/features/people/components/people-screen.tsx:133
+#: ../../apps/web/src/components/sign-in-problem.tsx:19
+#: ../../apps/web/src/features/settings/components/account-section.tsx:55
+msgid "That was a different Google account. Choose the one you are signed in with."
+msgstr "वह दूसरा Google खाता था। वही खाता चुनें जिससे आप साइन इन हैं।"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:124
+#: ../../apps/web/src/features/people/components/people-screen.tsx:135
 msgid "The account refused that. Sign out and in again, then try once more."
 msgstr "खाते ने इसे नहीं माना। साइन आउट करके दोबारा साइन इन करें, फिर एक बार और कोशिश करें।"
 
@@ -1886,7 +1891,7 @@ msgstr "उपजाऊ अवधि कम भरोसे के साथ द
 msgid "The name people you share with will see."
 msgstr "वह नाम जो आपके साथ शेयर करने वाले लोग देखेंगे।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:169
+#: ../../apps/web/src/features/people/components/people-screen.tsx:171
 msgid "The people you share with, and the friends you choose."
 msgstr "जिनके साथ आप साझा करती हैं, और आपके चुने हुए दोस्त।"
 
@@ -1908,7 +1913,7 @@ msgid "Their fertile days are likely {days}."
 msgstr "उनके उपजाऊ दिन संभवतः {days} हैं।"
 
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:76
-#: ../../apps/web/src/features/people/components/invite-form.tsx:67
+#: ../../apps/web/src/features/people/components/invite-form.tsx:110
 msgid "Their Google email address"
 msgstr "उनका Google ईमेल पता"
 
@@ -1932,7 +1937,7 @@ msgstr "वे इसे कभी भी रोक या बंद कर स�
 msgid "They could use some support today."
 msgstr "आज उन्हें थोड़े सहारे की ज़रूरत हो सकती है।"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:46
+#: ../../apps/web/src/features/people/components/share-card.tsx:85
 msgid "They left"
 msgstr "उन्होंने छोड़ दिया"
 
@@ -1992,7 +1997,7 @@ msgstr "यह सिर्फ़ वही बताता है जो आप
 msgid "This period"
 msgstr "यह पीरियड"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:96
+#: ../../apps/web/src/features/settings/components/account-section.tsx:97
 msgid "This removes what is on this device and uses your account's data."
 msgstr "इससे इस फ़ोन का डेटा हट जाएगा और आपके खाते का डेटा इस्तेमाल होगा।"
 
@@ -2023,9 +2028,9 @@ msgid "Try again"
 msgstr "फिर कोशिश करें"
 
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:34
-#: ../../apps/web/src/features/people/components/invite-form.tsx:54
-#: ../../apps/web/src/features/people/components/people-screen.tsx:118
-#: ../../apps/web/src/features/people/components/people-screen.tsx:128
+#: ../../apps/web/src/features/people/components/invite-form.tsx:88
+#: ../../apps/web/src/features/people/components/people-screen.tsx:120
+#: ../../apps/web/src/features/people/components/people-screen.tsx:130
 msgid "Type the full address of their Google account."
 msgstr "उनके Google खाते का पूरा पता लिखें।"
 
@@ -2049,7 +2054,7 @@ msgstr "दूसरे Google खाते का उपयोग करें"
 msgid "Use mood colours"
 msgstr "मूड के रंग इस्तेमाल करें"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:114
+#: ../../apps/web/src/features/settings/components/account-section.tsx:115
 msgid "Use my account's data"
 msgstr "मेरे खाते का डेटा इस्तेमाल करें"
 
@@ -2057,7 +2062,7 @@ msgstr "मेरे खाते का डेटा इस्तेमाल �
 msgid "Use only my numbers"
 msgstr "सिर्फ़ मेरे आँकड़े इस्तेमाल करें"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:69
+#: ../../apps/web/src/features/people/components/invite-form.tsx:112
 msgid "Use the exact address of the account they sign in with. The invite only opens for that account."
 msgstr "उस खाते का ठीक वही पता इस्तेमाल करें जिससे वे साइन इन करते हैं। निमंत्रण केवल उसी खाते के लिए खुलता है।"
 
@@ -2087,11 +2092,11 @@ msgstr "बहुत अनियमित"
 msgid "Waiting for {0}"
 msgstr "{0} के जवाब का इंतज़ार"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:123
+#: ../../apps/web/src/features/settings/components/account-section.tsx:124
 msgid "Waiting for a connection to start saving to your account. Nothing is lost."
 msgstr "आपके खाते में सहेजना शुरू करने के लिए कनेक्शन का इंतज़ार है। कुछ भी खोता नहीं है।"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:42
+#: ../../apps/web/src/features/people/components/share-card.tsx:81
 msgid "Waiting for them to accept"
 msgstr "उनके स्वीकार करने का इंतज़ार है"
 
@@ -2111,7 +2116,7 @@ msgstr "हम आपके खाते तक नहीं पहुँच स
 msgid "We could not read your details"
 msgstr "हम आपकी जानकारी नहीं पढ़ सके"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:57
+#: ../../apps/web/src/features/people/components/share-card.tsx:96
 msgid "What {name} can see"
 msgstr "{name} क्या देख सकते हैं"
 
@@ -2127,11 +2132,11 @@ msgstr "दोस्त क्या देखते हैं"
 msgid "What the days mean"
 msgstr "दिनों का मतलब"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:91
+#: ../../apps/web/src/features/people/components/invite-form.tsx:134
 msgid "What they can see"
 msgstr "वे क्या देख सकते हैं"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:76
+#: ../../apps/web/src/features/people/components/invite-form.tsx:119
 msgid "What you call them"
 msgstr "आप उन्हें क्या कहती हैं"
 
@@ -2191,7 +2196,7 @@ msgstr "हाँ, शुरू हुआ"
 msgid "Yes, it started that day"
 msgstr "हाँ, उसी दिन शुरू हुआ"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:106
+#: ../../apps/web/src/features/settings/components/account-section.tsx:107
 msgid "Yes, replace this device's data"
 msgstr "हाँ, इस फ़ोन का डेटा बदल दें"
 
@@ -2200,33 +2205,33 @@ msgstr "हाँ, इस फ़ोन का डेटा बदल दें"
 msgid "You"
 msgstr "आप"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:132
+#: ../../apps/web/src/features/people/components/people-screen.tsx:134
 msgid "You already asked this person. They have not answered yet."
 msgstr "आप इस व्यक्ति से पहले ही पूछ चुके हैं। उन्होंने अभी जवाब नहीं दिया है।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:214
+#: ../../apps/web/src/features/people/components/people-screen.tsx:221
 msgid "You are not sharing with anyone yet."
 msgstr "आप अभी किसी के साथ साझा नहीं कर रही हैं।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:131
+#: ../../apps/web/src/features/settings/components/account-section.tsx:132
 msgid "You are offline. Changes stay on this device and are sent when you are back."
 msgstr "आप ऑफ़लाइन हैं। बदलाव इस फ़ोन में रहते हैं और आपके वापस आने पर भेज दिए जाएँगे।"
 
 #: ../../apps/web/src/components/sign-in-problem.tsx:18
 #: ../../apps/web/src/features/settings/components/account-section.tsx:54
-#: ../../apps/web/src/features/settings/components/account-section.tsx:170
+#: ../../apps/web/src/features/settings/components/account-section.tsx:171
 msgid "You are offline. Connect to the internet to sign in."
 msgstr "आप ऑफ़लाइन हैं। साइन इन करने के लिए इंटरनेट से जुड़ें।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:75
+#: ../../apps/web/src/features/settings/components/account-section.tsx:76
 msgid "You are signed in."
 msgstr "आप साइन इन हैं।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:130
+#: ../../apps/web/src/features/people/components/people-screen.tsx:132
 msgid "You can have up to 20 friends. Remove one to add another."
 msgstr "आपके अधिकतम 20 दोस्त हो सकते हैं। नया जोड़ने के लिए किसी को हटाएँ।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:119
+#: ../../apps/web/src/features/people/components/people-screen.tsx:121
 msgid "You can share with up to five people at a time. Stop one to invite another."
 msgstr "आप एक समय में अधिकतम पाँच लोगों के साथ साझा कर सकती हैं। नया निमंत्रण देने के लिए किसी एक को रोकें।"
 
@@ -2239,7 +2244,7 @@ msgstr "आप जब चाहें, सेटिंग्स में चक
 msgid "You chose Not today, so the app wears your own palette until tomorrow."
 msgstr "आपने आज नहीं चुना, इसलिए कल तक ऐप आपका अपना पैलेट पहनता है।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:131
+#: ../../apps/web/src/features/people/components/people-screen.tsx:133
 msgid "You have 10 requests waiting. Take one back to send another."
 msgstr "आपके 10 अनुरोध इंतज़ार में हैं। नया भेजने के लिए एक वापस लें।"
 
@@ -2261,7 +2266,7 @@ msgstr "आपने कहा कि आपको नहीं पता, इ�
 msgid "You will be signed out, and your account keeps its copy. Sign in again to get it back."
 msgstr "आप साइन आउट हो जाएँगी, और आपके खाते में उसकी कॉपी बनी रहेगी। उसे वापस पाने के लिए फिर साइन इन करें।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:80
+#: ../../apps/web/src/features/settings/components/account-section.tsx:81
 msgid "Your account already has data, and so does this device. How do you want to bring them together?"
 msgstr "आपके खाते में पहले से डेटा है, और इस फ़ोन में भी है। आप इन्हें कैसे मिलाना चाहती हैं?"
 
@@ -2307,7 +2312,7 @@ msgstr "आपका डेटा"
 msgid "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
 msgstr "आपका डेटा इस फ़ोन में और आपके खाते में है। आप उसकी कॉपी ले सकती हैं, या इस फ़ोन का डेटा हटा सकती हैं। आपके खाते में उसकी अपनी कॉपी बनी रहती है।"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:137
+#: ../../apps/web/src/features/settings/components/account-section.tsx:138
 msgid "Your data is saved to your account and kept in step across your devices."
 msgstr "आपका डेटा आपके खाते में सहेजा जाता है और आपके सभी डिवाइस पर एक जैसा रखा जाता है।"
 

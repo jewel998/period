@@ -145,7 +145,7 @@ msgstr "Accept"
 msgid "Accept {0}"
 msgstr "Accept {0}"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:62
+#: ../../apps/web/src/features/settings/components/account-section.tsx:63
 msgid "Account"
 msgstr "Account"
 
@@ -153,7 +153,7 @@ msgstr "Account"
 msgid "Add"
 msgstr "Add"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:304
+#: ../../apps/web/src/features/people/components/people-screen.tsx:311
 #: ../ui/src/components/friend-strip.tsx:61
 msgid "Add a friend"
 msgstr "Add a friend"
@@ -188,8 +188,8 @@ msgid "Amber eyes"
 msgstr "Amber eyes"
 
 #: ../../apps/web/src/features/people/constants/scope-names.ts:20
-msgid "An estimate of your fertile days. Asks you to sign in again first."
-msgstr "An estimate of your fertile days. Asks you to sign in again first."
+msgid "An estimate of your fertile days. Asks you to confirm it is you first."
+msgstr "An estimate of your fertile days. Asks you to confirm it is you first."
 
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:52
 #: ../../apps/web/src/features/people/components/join-screen.tsx:68
@@ -321,11 +321,11 @@ msgstr "Calendar is off"
 msgid "Calm"
 msgstr "Calm"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:109
+#: ../../apps/web/src/features/settings/components/account-section.tsx:110
 msgid "Cancel"
 msgstr "Cancel"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:105
+#: ../../apps/web/src/features/people/components/share-card.tsx:144
 msgid "Cancel the invite"
 msgstr "Cancel the invite"
 
@@ -354,7 +354,7 @@ msgstr "Check your connection and try again. Your details are kept in your accou
 msgid "Checking your account. If it has your details, you will not need to set up again."
 msgstr "Checking your account. If it has your details, you will not need to set up again."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:121
+#: ../../apps/web/src/features/settings/components/account-section.tsx:122
 msgid "Checking your account…"
 msgstr "Checking your account…"
 
@@ -409,8 +409,8 @@ msgstr "Clear"
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:214
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
-#: ../../apps/web/src/features/people/components/people-screen.tsx:305
-#: ../../apps/web/src/features/people/components/people-screen.tsx:320
+#: ../../apps/web/src/features/people/components/people-screen.tsx:312
+#: ../../apps/web/src/features/people/components/people-screen.tsx:327
 #: ../../apps/web/src/features/settings/components/data-section.tsx:112
 #: ../../apps/web/src/features/settings/components/data-section.tsx:128
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:93
@@ -430,13 +430,17 @@ msgstr "Colour palette"
 msgid "Colours do not follow your mood, so the app wears your own palette."
 msgstr "Colours do not follow your mood, so the app wears your own palette."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:86
+#: ../../apps/web/src/features/settings/components/account-section.tsx:87
 msgid "Combine them"
 msgstr "Combine them"
 
 #: ../../apps/web/src/features/calendar/components/coming-up.tsx:26
 msgid "Coming up"
 msgstr "Coming up"
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:122
+msgid "Confirm it is you first, then try once more. This is asked for before sharing your fertile days."
+msgstr "Confirm it is you first, then try once more. This is asked for before sharing your fertile days."
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:93
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
@@ -812,8 +816,8 @@ msgstr "Hormonal contraception"
 msgid "Hormonal contraception can change your cycle, so estimates are less certain."
 msgstr "Hormonal contraception can change your cycle, so estimates are less certain."
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:83
-#: ../../apps/web/src/features/people/components/invite-form.tsx:84
+#: ../../apps/web/src/features/people/components/invite-form.tsx:126
+#: ../../apps/web/src/features/people/components/invite-form.tsx:127
 msgid "How are they related to you"
 msgstr "How are they related to you"
 
@@ -895,8 +899,8 @@ msgstr "Install the app"
 msgid "Invite"
 msgstr "Invite"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:227
-#: ../../apps/web/src/features/people/components/people-screen.tsx:319
+#: ../../apps/web/src/features/people/components/people-screen.tsx:234
+#: ../../apps/web/src/features/people/components/people-screen.tsx:326
 msgid "Invite someone"
 msgstr "Invite someone"
 
@@ -929,7 +933,7 @@ msgstr "Just before your next period"
 msgid "Keep my data"
 msgstr "Keep my data"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:89
+#: ../../apps/web/src/features/settings/components/account-section.tsx:90
 msgid "Keeps this device's version when both have the same day. Nothing is lost."
 msgstr "Keeps this device's version when both have the same day. Nothing is lost."
 
@@ -1070,7 +1074,7 @@ msgstr "Main"
 msgid "Make a palette from my own colour"
 msgstr "Make a palette from my own colour"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:113
+#: ../../apps/web/src/features/people/components/invite-form.tsx:151
 msgid "Make an invite link"
 msgstr "Make an invite link"
 
@@ -1290,11 +1294,11 @@ msgstr "Owl"
 msgid "Panda"
 msgstr "Panda"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+#: ../../apps/web/src/features/people/components/invite-form.tsx:50
 msgid "Parent or guardian"
 msgstr "Parent or guardian"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:41
+#: ../../apps/web/src/features/people/components/invite-form.tsx:50
 msgid "Partner"
 msgstr "Partner"
 
@@ -1306,24 +1310,24 @@ msgstr "Patterns in your cycle and your mood, from what you have logged."
 msgid "Patterns in your cycle and your mood."
 msgstr "Patterns in your cycle and your mood."
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:84
+#: ../../apps/web/src/features/people/components/share-card.tsx:123
 msgid "Pause"
 msgstr "Pause"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:44
+#: ../../apps/web/src/features/people/components/share-card.tsx:83
 msgid "Paused"
 msgstr "Paused"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:36
-#: ../../apps/web/src/features/people/components/people-screen.tsx:168
+#: ../../apps/web/src/features/people/components/people-screen.tsx:170
 msgid "People"
 msgstr "People"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:253
+#: ../../apps/web/src/features/people/components/people-screen.tsx:260
 msgid "People sharing with you"
 msgstr "People sharing with you"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:197
+#: ../../apps/web/src/features/people/components/people-screen.tsx:199
 msgid "People you share with"
 msgstr "People you share with"
 
@@ -1467,7 +1471,7 @@ msgstr "Remove this log"
 msgid "Request made. Nothing is emailed, so {sentTo} sees it when they next sign in. You can tell them to look."
 msgstr "Request made. Nothing is emailed, so {sentTo} sees it when they next sign in. You can tell them to look."
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:95
+#: ../../apps/web/src/features/people/components/share-card.tsx:134
 msgid "Resume"
 msgstr "Resume"
 
@@ -1505,7 +1509,7 @@ msgstr "Save name"
 msgid "Saved. Your forecast has been updated."
 msgstr "Saved. Your forecast has been updated."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:135
+#: ../../apps/web/src/features/settings/components/account-section.tsx:136
 msgid "Saving to your account…"
 msgstr "Saving to your account…"
 
@@ -1545,16 +1549,16 @@ msgstr "Settings sections"
 msgid "Share it…"
 msgstr "Share it…"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:175
-#: ../../apps/web/src/features/people/components/share-card.tsx:43
+#: ../../apps/web/src/features/people/components/people-screen.tsx:177
+#: ../../apps/web/src/features/people/components/share-card.tsx:82
 msgid "Sharing"
 msgstr "Sharing"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:177
+#: ../../apps/web/src/features/people/components/people-screen.tsx:179
 msgid "Sharing needs an account"
 msgstr "Sharing needs an account"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:235
+#: ../../apps/web/src/features/people/components/people-screen.tsx:242
 msgid "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 msgstr "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 
@@ -1571,45 +1575,41 @@ msgstr "Shortest"
 msgid "Show as a table"
 msgstr "Show as a table"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:120
-msgid "Sign in again first, then try once more. This is asked for before sharing your fertile days."
-msgstr "Sign in again first, then try once more. This is asked for before sharing your fertile days."
-
-#: ../../apps/web/src/features/people/components/people-screen.tsx:186
+#: ../../apps/web/src/features/people/components/people-screen.tsx:188
 msgid "Sign in from Settings to add friends, or to see what someone shares with you. You choose who can see anything, and you can stop at any time."
 msgstr "Sign in from Settings to add friends, or to see what someone shares with you. You choose who can see anything, and you can stop at any time."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:181
+#: ../../apps/web/src/features/people/components/people-screen.tsx:183
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:85
-#: ../../apps/web/src/features/settings/components/account-section.tsx:165
+#: ../../apps/web/src/features/settings/components/account-section.tsx:166
 msgid "Sign in with Google"
 msgstr "Sign in with Google"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:144
+#: ../../apps/web/src/features/settings/components/account-section.tsx:145
 msgid "Sign out"
 msgstr "Sign out"
 
-#: ../../apps/web/src/components/sign-in-problem.tsx:19
-#: ../../apps/web/src/features/settings/components/account-section.tsx:55
+#: ../../apps/web/src/components/sign-in-problem.tsx:20
+#: ../../apps/web/src/features/settings/components/account-section.tsx:56
 msgid "Sign-in is not available right now. Nothing is wrong with your data."
 msgstr "Sign-in is not available right now. Nothing is wrong with your data."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:67
+#: ../../apps/web/src/features/settings/components/account-section.tsx:68
 msgid "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
 msgstr "Sign-in is not set up in this copy of the app yet. Everything works without it, and your data stays on this device."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:75
+#: ../../apps/web/src/features/settings/components/account-section.tsx:76
 msgid "Signed in as {email}."
 msgstr "Signed in as {email}."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:150
+#: ../../apps/web/src/features/settings/components/account-section.tsx:151
 msgid "Signing in is optional. It saves your data to your account, so another device can show the same. Without it, everything stays on this device."
 msgstr "Signing in is optional. It saves your data to your account, so another device can show the same. Without it, everything stays on this device."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:163
+#: ../../apps/web/src/features/settings/components/account-section.tsx:164
 msgid "Signing in…"
 msgstr "Signing in…"
 
@@ -1665,16 +1665,16 @@ msgstr "Skip to the content"
 msgid "Sleepy eyes"
 msgstr "Sleepy eyes"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:127
+#: ../../apps/web/src/features/settings/components/account-section.tsx:128
 msgid "Some changes could not be saved to your account. They are still on this device."
 msgstr "Some changes could not be saved to your account. They are still on this device."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:121
+#: ../../apps/web/src/features/people/components/people-screen.tsx:123
 msgid "Some of what you ticked needs another switch first."
 msgstr "Some of what you ticked needs another switch first."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:257
-#: ../../apps/web/src/features/people/components/people-screen.tsx:276
+#: ../../apps/web/src/features/people/components/people-screen.tsx:264
+#: ../../apps/web/src/features/people/components/people-screen.tsx:283
 msgid "Someone"
 msgstr "Someone"
 
@@ -1734,11 +1734,11 @@ msgstr "Stop seeing"
 msgid "Stop seeing {name}'s cycle"
 msgstr "Stop seeing {name}'s cycle"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:105
+#: ../../apps/web/src/features/people/components/share-card.tsx:144
 msgid "Stop sharing"
 msgstr "Stop sharing"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:45
+#: ../../apps/web/src/features/people/components/share-card.tsx:84
 msgid "Stopped"
 msgstr "Stopped"
 
@@ -1803,8 +1803,8 @@ msgid "That date has not happened yet"
 msgstr "That date has not happened yet"
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:51
-#: ../../apps/web/src/features/people/components/people-screen.tsx:123
-#: ../../apps/web/src/features/people/components/people-screen.tsx:134
+#: ../../apps/web/src/features/people/components/people-screen.tsx:125
+#: ../../apps/web/src/features/people/components/people-screen.tsx:136
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "That did not go through. Check your connection and try again."
@@ -1813,10 +1813,10 @@ msgstr "That did not go through. Check your connection and try again."
 msgid "That did not go through. Try again."
 msgstr "That did not go through. Try again."
 
-#: ../../apps/web/src/components/sign-in-problem.tsx:20
+#: ../../apps/web/src/components/sign-in-problem.tsx:21
 #: ../../apps/web/src/features/people/components/join-screen.tsx:104
-#: ../../apps/web/src/features/people/components/people-screen.tsx:124
-#: ../../apps/web/src/features/settings/components/account-section.tsx:56
+#: ../../apps/web/src/features/people/components/people-screen.tsx:126
+#: ../../apps/web/src/features/settings/components/account-section.tsx:57
 msgid "That did not work. Try again."
 msgstr "That did not work. Try again."
 
@@ -1828,7 +1828,7 @@ msgstr "That file is empty."
 msgid "That file is too big. It must be under 5 MB."
 msgstr "That file is too big. It must be under 5 MB."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:129
+#: ../../apps/web/src/features/people/components/people-screen.tsx:131
 msgid "That is your own address."
 msgstr "That is your own address."
 
@@ -1836,8 +1836,13 @@ msgstr "That is your own address."
 msgid "That page is not here"
 msgstr "That page is not here"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:122
-#: ../../apps/web/src/features/people/components/people-screen.tsx:133
+#: ../../apps/web/src/components/sign-in-problem.tsx:19
+#: ../../apps/web/src/features/settings/components/account-section.tsx:55
+msgid "That was a different Google account. Choose the one you are signed in with."
+msgstr "That was a different Google account. Choose the one you are signed in with."
+
+#: ../../apps/web/src/features/people/components/people-screen.tsx:124
+#: ../../apps/web/src/features/people/components/people-screen.tsx:135
 msgid "The account refused that. Sign out and in again, then try once more."
 msgstr "The account refused that. Sign out and in again, then try once more."
 
@@ -1886,7 +1891,7 @@ msgstr "The fertile window is shown with low certainty."
 msgid "The name people you share with will see."
 msgstr "The name people you share with will see."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:169
+#: ../../apps/web/src/features/people/components/people-screen.tsx:171
 msgid "The people you share with, and the friends you choose."
 msgstr "The people you share with, and the friends you choose."
 
@@ -1908,7 +1913,7 @@ msgid "Their fertile days are likely {days}."
 msgstr "Their fertile days are likely {days}."
 
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:76
-#: ../../apps/web/src/features/people/components/invite-form.tsx:67
+#: ../../apps/web/src/features/people/components/invite-form.tsx:110
 msgid "Their Google email address"
 msgstr "Their Google email address"
 
@@ -1932,7 +1937,7 @@ msgstr "They can pause or stop this at any time, and so can you."
 msgid "They could use some support today."
 msgstr "They could use some support today."
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:46
+#: ../../apps/web/src/features/people/components/share-card.tsx:85
 msgid "They left"
 msgstr "They left"
 
@@ -1992,7 +1997,7 @@ msgstr "This only describes what you logged. It is never shown to the people you
 msgid "This period"
 msgstr "This period"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:96
+#: ../../apps/web/src/features/settings/components/account-section.tsx:97
 msgid "This removes what is on this device and uses your account's data."
 msgstr "This removes what is on this device and uses your account's data."
 
@@ -2023,9 +2028,9 @@ msgid "Try again"
 msgstr "Try again"
 
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:34
-#: ../../apps/web/src/features/people/components/invite-form.tsx:54
-#: ../../apps/web/src/features/people/components/people-screen.tsx:118
-#: ../../apps/web/src/features/people/components/people-screen.tsx:128
+#: ../../apps/web/src/features/people/components/invite-form.tsx:88
+#: ../../apps/web/src/features/people/components/people-screen.tsx:120
+#: ../../apps/web/src/features/people/components/people-screen.tsx:130
 msgid "Type the full address of their Google account."
 msgstr "Type the full address of their Google account."
 
@@ -2049,7 +2054,7 @@ msgstr "Use another Google account"
 msgid "Use mood colours"
 msgstr "Use mood colours"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:114
+#: ../../apps/web/src/features/settings/components/account-section.tsx:115
 msgid "Use my account's data"
 msgstr "Use my account's data"
 
@@ -2057,7 +2062,7 @@ msgstr "Use my account's data"
 msgid "Use only my numbers"
 msgstr "Use only my numbers"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:69
+#: ../../apps/web/src/features/people/components/invite-form.tsx:112
 msgid "Use the exact address of the account they sign in with. The invite only opens for that account."
 msgstr "Use the exact address of the account they sign in with. The invite only opens for that account."
 
@@ -2087,11 +2092,11 @@ msgstr "Very irregular"
 msgid "Waiting for {0}"
 msgstr "Waiting for {0}"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:123
+#: ../../apps/web/src/features/settings/components/account-section.tsx:124
 msgid "Waiting for a connection to start saving to your account. Nothing is lost."
 msgstr "Waiting for a connection to start saving to your account. Nothing is lost."
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:42
+#: ../../apps/web/src/features/people/components/share-card.tsx:81
 msgid "Waiting for them to accept"
 msgstr "Waiting for them to accept"
 
@@ -2111,7 +2116,7 @@ msgstr "We could not reach your account"
 msgid "We could not read your details"
 msgstr "We could not read your details"
 
-#: ../../apps/web/src/features/people/components/share-card.tsx:57
+#: ../../apps/web/src/features/people/components/share-card.tsx:96
 msgid "What {name} can see"
 msgstr "What {name} can see"
 
@@ -2127,11 +2132,11 @@ msgstr "What friends see"
 msgid "What the days mean"
 msgstr "What the days mean"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:91
+#: ../../apps/web/src/features/people/components/invite-form.tsx:134
 msgid "What they can see"
 msgstr "What they can see"
 
-#: ../../apps/web/src/features/people/components/invite-form.tsx:76
+#: ../../apps/web/src/features/people/components/invite-form.tsx:119
 msgid "What you call them"
 msgstr "What you call them"
 
@@ -2191,7 +2196,7 @@ msgstr "Yes, it started"
 msgid "Yes, it started that day"
 msgstr "Yes, it started that day"
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:106
+#: ../../apps/web/src/features/settings/components/account-section.tsx:107
 msgid "Yes, replace this device's data"
 msgstr "Yes, replace this device's data"
 
@@ -2200,33 +2205,33 @@ msgstr "Yes, replace this device's data"
 msgid "You"
 msgstr "You"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:132
+#: ../../apps/web/src/features/people/components/people-screen.tsx:134
 msgid "You already asked this person. They have not answered yet."
 msgstr "You already asked this person. They have not answered yet."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:214
+#: ../../apps/web/src/features/people/components/people-screen.tsx:221
 msgid "You are not sharing with anyone yet."
 msgstr "You are not sharing with anyone yet."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:131
+#: ../../apps/web/src/features/settings/components/account-section.tsx:132
 msgid "You are offline. Changes stay on this device and are sent when you are back."
 msgstr "You are offline. Changes stay on this device and are sent when you are back."
 
 #: ../../apps/web/src/components/sign-in-problem.tsx:18
 #: ../../apps/web/src/features/settings/components/account-section.tsx:54
-#: ../../apps/web/src/features/settings/components/account-section.tsx:170
+#: ../../apps/web/src/features/settings/components/account-section.tsx:171
 msgid "You are offline. Connect to the internet to sign in."
 msgstr "You are offline. Connect to the internet to sign in."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:75
+#: ../../apps/web/src/features/settings/components/account-section.tsx:76
 msgid "You are signed in."
 msgstr "You are signed in."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:130
+#: ../../apps/web/src/features/people/components/people-screen.tsx:132
 msgid "You can have up to 20 friends. Remove one to add another."
 msgstr "You can have up to 20 friends. Remove one to add another."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:119
+#: ../../apps/web/src/features/people/components/people-screen.tsx:121
 msgid "You can share with up to five people at a time. Stop one to invite another."
 msgstr "You can share with up to five people at a time. Stop one to invite another."
 
@@ -2239,7 +2244,7 @@ msgstr "You can turn cycle tracking on in Settings whenever you like."
 msgid "You chose Not today, so the app wears your own palette until tomorrow."
 msgstr "You chose Not today, so the app wears your own palette until tomorrow."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:131
+#: ../../apps/web/src/features/people/components/people-screen.tsx:133
 msgid "You have 10 requests waiting. Take one back to send another."
 msgstr "You have 10 requests waiting. Take one back to send another."
 
@@ -2261,7 +2266,7 @@ msgstr "You said you do not know, so the app starts from typical figures and lea
 msgid "You will be signed out, and your account keeps its copy. Sign in again to get it back."
 msgstr "You will be signed out, and your account keeps its copy. Sign in again to get it back."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:80
+#: ../../apps/web/src/features/settings/components/account-section.tsx:81
 msgid "Your account already has data, and so does this device. How do you want to bring them together?"
 msgstr "Your account already has data, and so does this device. How do you want to bring them together?"
 
@@ -2307,7 +2312,7 @@ msgstr "Your data"
 msgid "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
 msgstr "Your data is on this device and in your account. You can take a copy, or remove what is on this device. Your account keeps its own copy."
 
-#: ../../apps/web/src/features/settings/components/account-section.tsx:137
+#: ../../apps/web/src/features/settings/components/account-section.tsx:138
 msgid "Your data is saved to your account and kept in step across your devices."
 msgstr "Your data is saved to your account and kept in step across your devices."
 
