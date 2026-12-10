@@ -115,6 +115,10 @@ msgstr "{name}, en línea, {moodName}"
 msgid "{waiting} friends will show here when they open the app."
 msgstr "{waiting} amistades aparecerán aquí cuando abran la app."
 
+#: ../../apps/web/src/features/people/components/people-screen.tsx:339
+msgid "{watchedName}'s calendar"
+msgstr "Calendario de {watchedName}"
+
 #: ../../apps/web/src/features/people/components/friends-card.tsx:63
 msgid "1 friend will show here when they open the app."
 msgstr "1 amistad aparecerá aquí cuando abra la app."
@@ -153,7 +157,7 @@ msgstr "Cuenta"
 msgid "Add"
 msgstr "Agregar"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:311
+#: ../../apps/web/src/features/people/components/people-screen.tsx:322
 #: ../ui/src/components/friend-strip.tsx:61
 msgid "Add a friend"
 msgstr "Agregar una amistad"
@@ -409,8 +413,9 @@ msgstr "Borrar"
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:214
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
-#: ../../apps/web/src/features/people/components/people-screen.tsx:312
-#: ../../apps/web/src/features/people/components/people-screen.tsx:327
+#: ../../apps/web/src/features/people/components/people-screen.tsx:323
+#: ../../apps/web/src/features/people/components/people-screen.tsx:340
+#: ../../apps/web/src/features/people/components/people-screen.tsx:355
 #: ../../apps/web/src/features/settings/components/data-section.tsx:112
 #: ../../apps/web/src/features/settings/components/data-section.tsx:128
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:93
@@ -438,7 +443,7 @@ msgstr "Combínalos"
 msgid "Coming up"
 msgstr "Próximamente"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:122
+#: ../../apps/web/src/features/people/components/people-screen.tsx:130
 msgid "Confirm it is you first, then try once more. This is asked for before sharing your fertile days."
 msgstr "Primero confirma que eres tú y vuelve a intentarlo. Se pide antes de compartir tus días fértiles."
 
@@ -459,6 +464,10 @@ msgstr "Copiar la dirección de la app"
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:44
 msgid "Copy the link"
 msgstr "Copiar el enlace"
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:125
+msgid "Could shift to {possible}."
+msgstr "Podría moverse a {possible}."
 
 #: ../ui/src/constants/trait-messages.ts:22
 msgid "Curly"
@@ -685,11 +694,15 @@ msgstr "Los días fértiles son una estimación. No sirven para evitar un embara
 msgid "Fertile days are likely {fertile}."
 msgstr "Es probable que tus días fértiles sean {fertile}."
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:12
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:133
+msgid "Fertile days likely {days}"
+msgstr "Días fértiles probables {days}"
+
+#: ../../apps/web/src/constants/day-state-names.ts:12
 msgid "Fertile, likely"
 msgstr "Fértil, probable"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:13
+#: ../../apps/web/src/constants/day-state-names.ts:13
 msgid "Fertile, possible"
 msgstr "Fértil, posible"
 
@@ -899,8 +912,8 @@ msgstr "Instalar la app"
 msgid "Invite"
 msgstr "Invitación"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:234
-#: ../../apps/web/src/features/people/components/people-screen.tsx:326
+#: ../../apps/web/src/features/people/components/people-screen.tsx:242
+#: ../../apps/web/src/features/people/components/people-screen.tsx:354
 msgid "Invite someone"
 msgstr "Invitar a alguien"
 
@@ -1163,6 +1176,7 @@ msgid "Next"
 msgstr "Siguiente"
 
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:126
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:86
 msgid "Next month"
 msgstr "Mes siguiente"
 
@@ -1246,7 +1260,11 @@ msgstr "No se espera ni se registra nada para este día."
 msgid "Nothing is logged for today yet, so the app wears your own palette."
 msgstr "Aún no hay nada registrado hoy, así que la app usa tu propia paleta."
 
-#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:37
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:106
+msgid "nothing marked"
+msgstr "nada marcado"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:47
 msgid "Nothing to show right now."
 msgstr "No hay nada que mostrar por ahora."
 
@@ -1319,15 +1337,15 @@ msgid "Paused"
 msgstr "En pausa"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:36
-#: ../../apps/web/src/features/people/components/people-screen.tsx:170
+#: ../../apps/web/src/features/people/components/people-screen.tsx:178
 msgid "People"
 msgstr "Personas"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:260
+#: ../../apps/web/src/features/people/components/people-screen.tsx:268
 msgid "People sharing with you"
 msgstr "Personas que comparten contigo"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:199
+#: ../../apps/web/src/features/people/components/people-screen.tsx:207
 msgid "People you share with"
 msgstr "Personas con las que compartes"
 
@@ -1375,23 +1393,27 @@ msgstr "Periodo previsto."
 msgid "Period length"
 msgstr "Duración del periodo"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:8
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:124
+msgid "Period likely {likely}"
+msgstr "Regla probable {likely}"
+
+#: ../../apps/web/src/constants/day-state-names.ts:8
 msgid "Period, assumed, not logged"
 msgstr "Periodo, supuesto, sin registrar"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:11
+#: ../../apps/web/src/constants/day-state-names.ts:11
 msgid "Period, less likely"
 msgstr "Periodo, menos probable"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:9
+#: ../../apps/web/src/constants/day-state-names.ts:9
 msgid "Period, likely"
 msgstr "Periodo, probable"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:7
+#: ../../apps/web/src/constants/day-state-names.ts:7
 msgid "Period, logged"
 msgstr "Periodo, registrado"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:10
+#: ../../apps/web/src/constants/day-state-names.ts:10
 msgid "Period, possible"
 msgstr "Periodo, posible"
 
@@ -1430,6 +1452,7 @@ msgid "Preview mood"
 msgstr "Vista previa del ánimo"
 
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:117
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:77
 msgid "Previous month"
 msgstr "Mes anterior"
 
@@ -1513,6 +1536,14 @@ msgstr "Guardado. Tu pronóstico se ha actualizado."
 msgid "Saving to your account…"
 msgstr "Guardando en tu cuenta…"
 
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:58
+msgid "See their calendar"
+msgstr "Ver su calendario"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:55
+msgid "See their calendar for {name}"
+msgstr "Ver el calendario de {name}"
+
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:76
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:84
 msgid "Select"
@@ -1549,16 +1580,16 @@ msgstr "Secciones de ajustes"
 msgid "Share it…"
 msgstr "Compartir…"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:177
+#: ../../apps/web/src/features/people/components/people-screen.tsx:185
 #: ../../apps/web/src/features/people/components/share-card.tsx:82
 msgid "Sharing"
 msgstr "Compartir"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:179
+#: ../../apps/web/src/features/people/components/people-screen.tsx:187
 msgid "Sharing needs an account"
 msgstr "Compartir necesita una cuenta"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:242
+#: ../../apps/web/src/features/people/components/people-screen.tsx:250
 msgid "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 msgstr "Compartir tu ciclo es para quienes llevan uno. Aun así puedes ver lo que otras personas comparten contigo y añadir amistades."
 
@@ -1575,11 +1606,11 @@ msgstr "Más corto"
 msgid "Show as a table"
 msgstr "Mostrar como tabla"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:188
+#: ../../apps/web/src/features/people/components/people-screen.tsx:196
 msgid "Sign in from Settings to add friends, or to see what someone shares with you. You choose who can see anything, and you can stop at any time."
 msgstr "Inicia sesión desde Ajustes para añadir amistades o ver lo que alguien comparte contigo. Tú eliges quién puede ver algo y puedes parar en cualquier momento."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:183
+#: ../../apps/web/src/features/people/components/people-screen.tsx:191
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "Inicia sesión desde Ajustes para compartir con tu pareja o con un familiar, o para añadir amistades. Tú eliges qué ve cada persona y puedes parar en cualquier momento."
 
@@ -1669,12 +1700,13 @@ msgstr "Ojos somnolientos"
 msgid "Some changes could not be saved to your account. They are still on this device."
 msgstr "Algunos cambios no se pudieron guardar en tu cuenta. Siguen en este dispositivo."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:123
+#: ../../apps/web/src/features/people/components/people-screen.tsx:131
 msgid "Some of what you ticked needs another switch first."
 msgstr "Algo de lo que marcaste necesita antes otro interruptor."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:264
-#: ../../apps/web/src/features/people/components/people-screen.tsx:283
+#: ../../apps/web/src/features/people/components/people-screen.tsx:118
+#: ../../apps/web/src/features/people/components/people-screen.tsx:272
+#: ../../apps/web/src/features/people/components/people-screen.tsx:294
 msgid "Someone"
 msgstr "Alguien"
 
@@ -1682,7 +1714,7 @@ msgstr "Alguien"
 msgid "Someone would like to share part of their cycle with you."
 msgstr "Alguien quiere compartir contigo una parte de su ciclo."
 
-#: ../../apps/web/src/features/calendar/components/month-grid.tsx:138
+#: ../../apps/web/src/components/month-grid.tsx:138
 msgid "something logged"
 msgstr "algo registrado"
 
@@ -1726,11 +1758,11 @@ msgstr "Pasos"
 msgid "Stop reading"
 msgstr "Dejar de escuchar"
 
-#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:46
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:67
 msgid "Stop seeing"
 msgstr "Dejar de ver"
 
-#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:43
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:64
 msgid "Stop seeing {name}'s cycle"
 msgstr "Dejar de ver el ciclo de {name}"
 
@@ -1803,8 +1835,8 @@ msgid "That date has not happened yet"
 msgstr "Esa fecha aún no ha llegado"
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:51
-#: ../../apps/web/src/features/people/components/people-screen.tsx:125
-#: ../../apps/web/src/features/people/components/people-screen.tsx:136
+#: ../../apps/web/src/features/people/components/people-screen.tsx:133
+#: ../../apps/web/src/features/people/components/people-screen.tsx:144
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "No se pudo completar. Revisa tu conexión e inténtalo de nuevo."
@@ -1815,7 +1847,7 @@ msgstr "No se pudo completar. Inténtalo de nuevo."
 
 #: ../../apps/web/src/components/sign-in-problem.tsx:21
 #: ../../apps/web/src/features/people/components/join-screen.tsx:104
-#: ../../apps/web/src/features/people/components/people-screen.tsx:126
+#: ../../apps/web/src/features/people/components/people-screen.tsx:134
 #: ../../apps/web/src/features/settings/components/account-section.tsx:57
 msgid "That did not work. Try again."
 msgstr "No funcionó. Inténtalo de nuevo."
@@ -1828,7 +1860,7 @@ msgstr "Ese archivo está vacío."
 msgid "That file is too big. It must be under 5 MB."
 msgstr "Ese archivo es demasiado grande. Debe pesar menos de 5 MB."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:131
+#: ../../apps/web/src/features/people/components/people-screen.tsx:139
 msgid "That is your own address."
 msgstr "Esa es tu propia dirección."
 
@@ -1841,8 +1873,8 @@ msgstr "Esa página no está aquí"
 msgid "That was a different Google account. Choose the one you are signed in with."
 msgstr "Esa era otra cuenta de Google. Elige la cuenta con la que has iniciado sesión."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:124
-#: ../../apps/web/src/features/people/components/people-screen.tsx:135
+#: ../../apps/web/src/features/people/components/people-screen.tsx:132
+#: ../../apps/web/src/features/people/components/people-screen.tsx:143
 msgid "The account refused that. Sign out and in again, then try once more."
 msgstr "La cuenta lo rechazó. Cierra sesión, vuelve a iniciarla y prueba otra vez."
 
@@ -1891,7 +1923,7 @@ msgstr "La ventana fértil se muestra con poca certeza."
 msgid "The name people you share with will see."
 msgstr "El nombre que verán las personas con quienes compartes."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:171
+#: ../../apps/web/src/features/people/components/people-screen.tsx:179
 msgid "The people you share with, and the friends you choose."
 msgstr "Las personas con las que compartes y las amistades que eliges."
 
@@ -1904,9 +1936,14 @@ msgstr "La ventana de inicio de sesión se cerró antes de terminar. Inténtalo 
 msgid "The week starts on"
 msgstr "La semana empieza el"
 
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:148
 #: ../../apps/web/src/features/people/utils/view-lines.ts:87
 msgid "Their cycles vary too much to say when their fertile days are."
 msgstr "Sus ciclos varían demasiado para decir cuándo son sus días fértiles."
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:141
+msgid "Their cycles vary, so these dates are wide guesses and can move."
+msgstr "Sus ciclos varían, así que estas fechas son estimaciones muy amplias y pueden cambiar."
 
 #: ../../apps/web/src/features/people/utils/view-lines.ts:90
 msgid "Their fertile days are likely {days}."
@@ -1928,6 +1965,14 @@ msgstr "Su próximo periodo es probablemente {likely}."
 #: ../../apps/web/src/features/people/utils/view-lines.ts:81
 msgid "Their period is a few days away."
 msgstr "Su periodo llega en unos pocos días."
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:54
+msgid "There are no dates to show yet."
+msgstr "Todavía no hay fechas que mostrar."
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:143
+msgid "These dates are estimates and can move."
+msgstr "Estas fechas son estimaciones y pueden cambiar."
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:126
 msgid "They can pause or stop this at any time, and so can you."
@@ -2005,7 +2050,7 @@ msgstr "Esto borra lo que hay en este dispositivo y usa los datos de tu cuenta."
 msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 msgstr "Esto borra de este dispositivo tu perfil, tu ciclo, todos los días registrados y tus ajustes. No se puede deshacer, así que descarga antes una copia si la quieres."
 
-#: ../../apps/web/src/features/calendar/components/month-grid.tsx:139
+#: ../../apps/web/src/components/month-grid.tsx:139
 msgid "today"
 msgstr "hoy"
 
@@ -2029,8 +2074,8 @@ msgstr "Intentar de nuevo"
 
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:34
 #: ../../apps/web/src/features/people/components/invite-form.tsx:88
-#: ../../apps/web/src/features/people/components/people-screen.tsx:120
-#: ../../apps/web/src/features/people/components/people-screen.tsx:130
+#: ../../apps/web/src/features/people/components/people-screen.tsx:128
+#: ../../apps/web/src/features/people/components/people-screen.tsx:138
 msgid "Type the full address of their Google account."
 msgstr "Escribe la dirección completa de su cuenta de Google."
 
@@ -2128,7 +2173,7 @@ msgstr "Qué significa cada color"
 msgid "What friends see"
 msgstr "Qué ven tus amistades"
 
-#: ../../apps/web/src/features/calendar/components/legend.tsx:15
+#: ../../apps/web/src/components/legend.tsx:15
 msgid "What the days mean"
 msgstr "Qué significan los días"
 
@@ -2205,11 +2250,11 @@ msgstr "Sí, reemplazar los datos de este dispositivo"
 msgid "You"
 msgstr "Tú"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:134
+#: ../../apps/web/src/features/people/components/people-screen.tsx:142
 msgid "You already asked this person. They have not answered yet."
 msgstr "Ya se lo pediste a esta persona. Aún no ha respondido."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:221
+#: ../../apps/web/src/features/people/components/people-screen.tsx:229
 msgid "You are not sharing with anyone yet."
 msgstr "Todavía no compartes con nadie."
 
@@ -2227,11 +2272,11 @@ msgstr "Estás sin conexión. Conéctate a internet para iniciar sesión."
 msgid "You are signed in."
 msgstr "Has iniciado sesión."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:132
+#: ../../apps/web/src/features/people/components/people-screen.tsx:140
 msgid "You can have up to 20 friends. Remove one to add another."
 msgstr "Puedes tener hasta 20 amistades. Quita una para añadir otra."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:121
+#: ../../apps/web/src/features/people/components/people-screen.tsx:129
 msgid "You can share with up to five people at a time. Stop one to invite another."
 msgstr "Puedes compartir con hasta cinco personas a la vez. Detén una para invitar a otra."
 
@@ -2244,7 +2289,7 @@ msgstr "Puedes activar el seguimiento del ciclo en Ajustes cuando quieras."
 msgid "You chose Not today, so the app wears your own palette until tomorrow."
 msgstr "Elegiste Hoy no, así que la app usa tu propia paleta hasta mañana."
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:133
+#: ../../apps/web/src/features/people/components/people-screen.tsx:141
 msgid "You have 10 requests waiting. Take one back to send another."
 msgstr "Tienes 10 solicitudes en espera. Retira una para enviar otra."
 

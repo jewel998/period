@@ -115,6 +115,10 @@ msgstr "{name}, অনলাইন, {moodName}"
 msgid "{waiting} friends will show here when they open the app."
 msgstr "{waiting} জন বন্ধু অ্যাপ খুললে এখানে দেখা যাবে।"
 
+#: ../../apps/web/src/features/people/components/people-screen.tsx:339
+msgid "{watchedName}'s calendar"
+msgstr "{watchedName}-এর ক্যালেন্ডার"
+
 #: ../../apps/web/src/features/people/components/friends-card.tsx:63
 msgid "1 friend will show here when they open the app."
 msgstr "১ জন বন্ধু অ্যাপ খুললে এখানে দেখা যাবে।"
@@ -153,7 +157,7 @@ msgstr "অ্যাকাউন্ট"
 msgid "Add"
 msgstr "যোগ করুন"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:311
+#: ../../apps/web/src/features/people/components/people-screen.tsx:322
 #: ../ui/src/components/friend-strip.tsx:61
 msgid "Add a friend"
 msgstr "বন্ধু যোগ করুন"
@@ -409,8 +413,9 @@ msgstr "মুছুন"
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:214
 #: ../../apps/web/src/features/calendar/components/day-sheet.tsx:73
-#: ../../apps/web/src/features/people/components/people-screen.tsx:312
-#: ../../apps/web/src/features/people/components/people-screen.tsx:327
+#: ../../apps/web/src/features/people/components/people-screen.tsx:323
+#: ../../apps/web/src/features/people/components/people-screen.tsx:340
+#: ../../apps/web/src/features/people/components/people-screen.tsx:355
 #: ../../apps/web/src/features/settings/components/data-section.tsx:112
 #: ../../apps/web/src/features/settings/components/data-section.tsx:128
 #: ../../apps/web/src/features/settings/components/profile-section.tsx:93
@@ -438,7 +443,7 @@ msgstr "একসঙ্গে মেলান"
 msgid "Coming up"
 msgstr "সামনে যা আসছে"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:122
+#: ../../apps/web/src/features/people/components/people-screen.tsx:130
 msgid "Confirm it is you first, then try once more. This is asked for before sharing your fertile days."
 msgstr "আগে নিশ্চিত করুন যে এটি আপনিই, তারপর আরেকবার চেষ্টা করুন। উর্বর দিন শেয়ার করার আগে এটি জিজ্ঞাসা করা হয়।"
 
@@ -459,6 +464,10 @@ msgstr "অ্যাপের ঠিকানা কপি করুন"
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:44
 msgid "Copy the link"
 msgstr "লিংক কপি করুন"
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:125
+msgid "Could shift to {possible}."
+msgstr "{possible}-এ সরে যেতে পারে।"
 
 #: ../ui/src/constants/trait-messages.ts:22
 msgid "Curly"
@@ -685,11 +694,15 @@ msgstr "উর্বর দিন একটি অনুমান মাত্�
 msgid "Fertile days are likely {fertile}."
 msgstr "উর্বর দিন সম্ভবত {fertile}।"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:12
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:133
+msgid "Fertile days likely {days}"
+msgstr "উর্বর দিন সম্ভবত {days}"
+
+#: ../../apps/web/src/constants/day-state-names.ts:12
 msgid "Fertile, likely"
 msgstr "উর্বর, সম্ভাব্য"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:13
+#: ../../apps/web/src/constants/day-state-names.ts:13
 msgid "Fertile, possible"
 msgstr "উর্বর, হতে পারে"
 
@@ -899,8 +912,8 @@ msgstr "অ্যাপ ইনস্টল করুন"
 msgid "Invite"
 msgstr "আমন্ত্রণ"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:234
-#: ../../apps/web/src/features/people/components/people-screen.tsx:326
+#: ../../apps/web/src/features/people/components/people-screen.tsx:242
+#: ../../apps/web/src/features/people/components/people-screen.tsx:354
 msgid "Invite someone"
 msgstr "কাউকে আমন্ত্রণ জানান"
 
@@ -1163,6 +1176,7 @@ msgid "Next"
 msgstr "পরবর্তী"
 
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:126
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:86
 msgid "Next month"
 msgstr "পরের মাস"
 
@@ -1246,7 +1260,11 @@ msgstr "এই দিনের জন্য কিছু প্রত্যা�
 msgid "Nothing is logged for today yet, so the app wears your own palette."
 msgstr "আজকের জন্য এখনও কিছু লগ করা নেই, তাই অ্যাপে আপনার নিজের প্যালেট দেখানো হচ্ছে।"
 
-#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:37
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:106
+msgid "nothing marked"
+msgstr "কিছু চিহ্নিত নেই"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:47
 msgid "Nothing to show right now."
 msgstr "এখন দেখানোর মতো কিছু নেই।"
 
@@ -1319,15 +1337,15 @@ msgid "Paused"
 msgstr "থামানো আছে"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:36
-#: ../../apps/web/src/features/people/components/people-screen.tsx:170
+#: ../../apps/web/src/features/people/components/people-screen.tsx:178
 msgid "People"
 msgstr "মানুষ"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:260
+#: ../../apps/web/src/features/people/components/people-screen.tsx:268
 msgid "People sharing with you"
 msgstr "যাঁরা আপনার সঙ্গে শেয়ার করছেন"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:199
+#: ../../apps/web/src/features/people/components/people-screen.tsx:207
 msgid "People you share with"
 msgstr "যাঁদের সঙ্গে আপনি শেয়ার করেন"
 
@@ -1375,23 +1393,27 @@ msgstr "পিরিয়ডের সময় হয়েছে।"
 msgid "Period length"
 msgstr "পিরিয়ডের দৈর্ঘ্য"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:8
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:124
+msgid "Period likely {likely}"
+msgstr "পিরিয়ড সম্ভবত {likely}"
+
+#: ../../apps/web/src/constants/day-state-names.ts:8
 msgid "Period, assumed, not logged"
 msgstr "পিরিয়ড, ধরে নেওয়া, লগ করা নেই"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:11
+#: ../../apps/web/src/constants/day-state-names.ts:11
 msgid "Period, less likely"
 msgstr "পিরিয়ড, কম সম্ভাবনা"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:9
+#: ../../apps/web/src/constants/day-state-names.ts:9
 msgid "Period, likely"
 msgstr "পিরিয়ড, সম্ভাব্য"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:7
+#: ../../apps/web/src/constants/day-state-names.ts:7
 msgid "Period, logged"
 msgstr "পিরিয়ড, লগ করা"
 
-#: ../../apps/web/src/features/calendar/constants/day-state-names.ts:10
+#: ../../apps/web/src/constants/day-state-names.ts:10
 msgid "Period, possible"
 msgstr "পিরিয়ড, হতে পারে"
 
@@ -1430,6 +1452,7 @@ msgid "Preview mood"
 msgstr "মেজাজ প্রিভিউ"
 
 #: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:117
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:77
 msgid "Previous month"
 msgstr "আগের মাস"
 
@@ -1513,6 +1536,14 @@ msgstr "সেভ হয়েছে। আপনার পূর্বাভা
 msgid "Saving to your account…"
 msgstr "আপনার অ্যাকাউন্টে সেভ হচ্ছে…"
 
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:58
+msgid "See their calendar"
+msgstr "তাদের ক্যালেন্ডার দেখুন"
+
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:55
+msgid "See their calendar for {name}"
+msgstr "{name}-এর ক্যালেন্ডার দেখুন"
+
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:76
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:84
 msgid "Select"
@@ -1549,16 +1580,16 @@ msgstr "সেটিংসের বিভাগ"
 msgid "Share it…"
 msgstr "শেয়ার করুন…"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:177
+#: ../../apps/web/src/features/people/components/people-screen.tsx:185
 #: ../../apps/web/src/features/people/components/share-card.tsx:82
 msgid "Sharing"
 msgstr "শেয়ার করা"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:179
+#: ../../apps/web/src/features/people/components/people-screen.tsx:187
 msgid "Sharing needs an account"
 msgstr "শেয়ার করতে অ্যাকাউন্ট লাগে"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:242
+#: ../../apps/web/src/features/people/components/people-screen.tsx:250
 msgid "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 msgstr "নিজের চক্র শেয়ার করা তাঁদের জন্য যাঁরা চক্র ট্র্যাক করেন। তবুও অন্যরা আপনার সঙ্গে কী শেয়ার করে তা আপনি দেখতে পারবেন, আর বন্ধু যোগ করতে পারবেন।"
 
@@ -1575,11 +1606,11 @@ msgstr "সবচেয়ে ছোট"
 msgid "Show as a table"
 msgstr "টেবিল হিসেবে দেখান"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:188
+#: ../../apps/web/src/features/people/components/people-screen.tsx:196
 msgid "Sign in from Settings to add friends, or to see what someone shares with you. You choose who can see anything, and you can stop at any time."
 msgstr "বন্ধু যোগ করতে, বা কেউ আপনার সঙ্গে কী শেয়ার করে তা দেখতে সেটিংস থেকে সাইন ইন করুন। কে কী দেখবে তা আপনি ঠিক করেন, এবং যেকোনো সময় থামাতে পারেন।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:183
+#: ../../apps/web/src/features/people/components/people-screen.tsx:191
 msgid "Sign in from Settings to share with a partner or a parent, or to add friends. You choose what each person sees, and you can stop at any time."
 msgstr "সঙ্গী বা অভিভাবকের সঙ্গে শেয়ার করতে, বা বন্ধু যোগ করতে সেটিংস থেকে সাইন ইন করুন। প্রত্যেকে কী দেখবে তা আপনি ঠিক করেন, এবং যেকোনো সময় থামাতে পারেন।"
 
@@ -1669,12 +1700,13 @@ msgstr "ঘুমন্ত চোখ"
 msgid "Some changes could not be saved to your account. They are still on this device."
 msgstr "কিছু পরিবর্তন আপনার অ্যাকাউন্টে সেভ করা যায়নি। সেগুলো এখনও এই ডিভাইসে আছে।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:123
+#: ../../apps/web/src/features/people/components/people-screen.tsx:131
 msgid "Some of what you ticked needs another switch first."
 msgstr "আপনি যা বেছেছেন তার কিছুর জন্য আগে আরেকটি সুইচ দরকার।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:264
-#: ../../apps/web/src/features/people/components/people-screen.tsx:283
+#: ../../apps/web/src/features/people/components/people-screen.tsx:118
+#: ../../apps/web/src/features/people/components/people-screen.tsx:272
+#: ../../apps/web/src/features/people/components/people-screen.tsx:294
 msgid "Someone"
 msgstr "কেউ একজন"
 
@@ -1682,7 +1714,7 @@ msgstr "কেউ একজন"
 msgid "Someone would like to share part of their cycle with you."
 msgstr "কেউ নিজের চক্রের কিছু অংশ আপনার সঙ্গে শেয়ার করতে চান।"
 
-#: ../../apps/web/src/features/calendar/components/month-grid.tsx:138
+#: ../../apps/web/src/components/month-grid.tsx:138
 msgid "something logged"
 msgstr "কিছু লগ করা হয়েছে"
 
@@ -1726,11 +1758,11 @@ msgstr "ধাপ"
 msgid "Stop reading"
 msgstr "পড়া বন্ধ করুন"
 
-#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:46
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:67
 msgid "Stop seeing"
 msgstr "দেখা বন্ধ করুন"
 
-#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:43
+#: ../../apps/web/src/features/people/components/shared-with-me-card.tsx:64
 msgid "Stop seeing {name}'s cycle"
 msgstr "{name}-এর চক্র দেখা বন্ধ করুন"
 
@@ -1803,8 +1835,8 @@ msgid "That date has not happened yet"
 msgstr "সেই তারিখ এখনও আসেনি"
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:51
-#: ../../apps/web/src/features/people/components/people-screen.tsx:125
-#: ../../apps/web/src/features/people/components/people-screen.tsx:136
+#: ../../apps/web/src/features/people/components/people-screen.tsx:133
+#: ../../apps/web/src/features/people/components/people-screen.tsx:144
 #: ../../apps/web/src/features/people/components/support-signal-card.tsx:28
 msgid "That did not go through. Check your connection and try again."
 msgstr "এটি হয়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।"
@@ -1815,7 +1847,7 @@ msgstr "এটি হয়নি। আবার চেষ্টা করু�
 
 #: ../../apps/web/src/components/sign-in-problem.tsx:21
 #: ../../apps/web/src/features/people/components/join-screen.tsx:104
-#: ../../apps/web/src/features/people/components/people-screen.tsx:126
+#: ../../apps/web/src/features/people/components/people-screen.tsx:134
 #: ../../apps/web/src/features/settings/components/account-section.tsx:57
 msgid "That did not work. Try again."
 msgstr "কাজ হয়নি। আবার চেষ্টা করুন।"
@@ -1828,7 +1860,7 @@ msgstr "ওই ফাইলটি খালি।"
 msgid "That file is too big. It must be under 5 MB."
 msgstr "ওই ফাইলটি অনেক বড়। এটি ৫ MB-এর কম হতে হবে।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:131
+#: ../../apps/web/src/features/people/components/people-screen.tsx:139
 msgid "That is your own address."
 msgstr "এটি আপনার নিজের ঠিকানা।"
 
@@ -1841,8 +1873,8 @@ msgstr "এই পাতাটি এখানে নেই"
 msgid "That was a different Google account. Choose the one you are signed in with."
 msgstr "ওটি অন্য একটি Google অ্যাকাউন্ট ছিল। আপনি যেটি দিয়ে সাইন ইন করেছেন সেটিই বেছে নিন।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:124
-#: ../../apps/web/src/features/people/components/people-screen.tsx:135
+#: ../../apps/web/src/features/people/components/people-screen.tsx:132
+#: ../../apps/web/src/features/people/components/people-screen.tsx:143
 msgid "The account refused that. Sign out and in again, then try once more."
 msgstr "অ্যাকাউন্ট এটি মানেনি। সাইন আউট করে আবার সাইন ইন করুন, তারপর আরেকবার চেষ্টা করুন।"
 
@@ -1891,7 +1923,7 @@ msgstr "উর্বর সময় কম নিশ্চয়তার স�
 msgid "The name people you share with will see."
 msgstr "যাদের সঙ্গে আপনি শেয়ার করেন তারা যে নাম দেখবে।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:171
+#: ../../apps/web/src/features/people/components/people-screen.tsx:179
 msgid "The people you share with, and the friends you choose."
 msgstr "যাঁদের সঙ্গে আপনি শেয়ার করেন, আর আপনার বেছে নেওয়া বন্ধুরা।"
 
@@ -1904,9 +1936,14 @@ msgstr "সাইন-ইনের উইন্ডোটি শেষ হওয�
 msgid "The week starts on"
 msgstr "সপ্তাহ শুরু হয়"
 
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:148
 #: ../../apps/web/src/features/people/utils/view-lines.ts:87
 msgid "Their cycles vary too much to say when their fertile days are."
 msgstr "তাঁর চক্র এত বদলায় যে উর্বর দিন বলা সম্ভব নয়।"
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:141
+msgid "Their cycles vary, so these dates are wide guesses and can move."
+msgstr "তাদের চক্র বদলায়, তাই এই তারিখগুলি বিস্তৃত অনুমান এবং বদলে যেতে পারে।"
 
 #: ../../apps/web/src/features/people/utils/view-lines.ts:90
 msgid "Their fertile days are likely {days}."
@@ -1928,6 +1965,14 @@ msgstr "তাঁর পরের পিরিয়ড সম্ভবত {like
 #: ../../apps/web/src/features/people/utils/view-lines.ts:81
 msgid "Their period is a few days away."
 msgstr "তাঁর পিরিয়ড কয়েক দিনের মধ্যে আসছে।"
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:54
+msgid "There are no dates to show yet."
+msgstr "এখনও দেখানোর মতো কোনো তারিখ নেই।"
+
+#: ../../apps/web/src/features/people/components/shared-calendar.tsx:143
+msgid "These dates are estimates and can move."
+msgstr "এই তারিখগুলি অনুমান এবং বদলে যেতে পারে।"
 
 #: ../../apps/web/src/features/people/components/join-screen.tsx:126
 msgid "They can pause or stop this at any time, and so can you."
@@ -2005,7 +2050,7 @@ msgstr "এতে এই ডিভাইসের ডেটা সরে যা�
 msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 msgstr "এতে আপনার প্রোফাইল, চক্র, লগ করা প্রতিটি দিন এবং সেটিংস এই ডিভাইস থেকে মুছে যাবে। এটি ফেরানো যাবে না, তাই কপি চাইলে আগে ডাউনলোড করে নিন।"
 
-#: ../../apps/web/src/features/calendar/components/month-grid.tsx:139
+#: ../../apps/web/src/components/month-grid.tsx:139
 msgid "today"
 msgstr "আজ"
 
@@ -2029,8 +2074,8 @@ msgstr "আবার চেষ্টা করুন"
 
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:34
 #: ../../apps/web/src/features/people/components/invite-form.tsx:88
-#: ../../apps/web/src/features/people/components/people-screen.tsx:120
-#: ../../apps/web/src/features/people/components/people-screen.tsx:130
+#: ../../apps/web/src/features/people/components/people-screen.tsx:128
+#: ../../apps/web/src/features/people/components/people-screen.tsx:138
 msgid "Type the full address of their Google account."
 msgstr "তাঁদের Google অ্যাকাউন্টের পুরো ঠিকানা লিখুন।"
 
@@ -2128,7 +2173,7 @@ msgstr "প্রতিটি রঙের মানে কী"
 msgid "What friends see"
 msgstr "বন্ধুরা কী দেখে"
 
-#: ../../apps/web/src/features/calendar/components/legend.tsx:15
+#: ../../apps/web/src/components/legend.tsx:15
 msgid "What the days mean"
 msgstr "দিনগুলোর মানে কী"
 
@@ -2205,11 +2250,11 @@ msgstr "হ্যাঁ, এই ডিভাইসের ডেটা বদল�
 msgid "You"
 msgstr "আপনি"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:134
+#: ../../apps/web/src/features/people/components/people-screen.tsx:142
 msgid "You already asked this person. They have not answered yet."
 msgstr "আপনি এই ব্যক্তিকে আগেই জিজ্ঞাসা করেছেন। তিনি এখনও উত্তর দেননি।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:221
+#: ../../apps/web/src/features/people/components/people-screen.tsx:229
 msgid "You are not sharing with anyone yet."
 msgstr "আপনি এখনও কারও সঙ্গে শেয়ার করছেন না।"
 
@@ -2227,11 +2272,11 @@ msgstr "আপনি অফলাইন আছেন। সাইন ইন ক�
 msgid "You are signed in."
 msgstr "আপনি সাইন ইন করা আছেন।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:132
+#: ../../apps/web/src/features/people/components/people-screen.tsx:140
 msgid "You can have up to 20 friends. Remove one to add another."
 msgstr "আপনার সর্বোচ্চ ২০ জন বন্ধু থাকতে পারে। নতুন যোগ করতে একজনকে সরান।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:121
+#: ../../apps/web/src/features/people/components/people-screen.tsx:129
 msgid "You can share with up to five people at a time. Stop one to invite another."
 msgstr "একসঙ্গে সর্বোচ্চ পাঁচজনের সঙ্গে শেয়ার করা যায়। নতুন আমন্ত্রণ জানাতে একজনকে থামান।"
 
@@ -2244,7 +2289,7 @@ msgstr "যখন খুশি সেটিংসে চক্র ট্র্�
 msgid "You chose Not today, so the app wears your own palette until tomorrow."
 msgstr "আপনি আজ নয় বেছে নিয়েছেন, তাই কাল পর্যন্ত অ্যাপে আপনার নিজের প্যালেট থাকবে।"
 
-#: ../../apps/web/src/features/people/components/people-screen.tsx:133
+#: ../../apps/web/src/features/people/components/people-screen.tsx:141
 msgid "You have 10 requests waiting. Take one back to send another."
 msgstr "আপনার ১০টি অনুরোধ অপেক্ষায় আছে। নতুন পাঠাতে একটি ফিরিয়ে নিন।"
 
