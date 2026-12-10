@@ -1,12 +1,20 @@
 import { FRIEND_REFRESH_SECONDS } from "@period/core/constants/friends";
+import { normalizeEmail } from "@period/core/utils/profile/email";
 import type { FriendProblem, FriendRequestRecord } from "@period/data/services/friend-service";
 import { avatarToDoc } from "@period/data/utils/owner-documents";
+import type { StripFriend } from "@period/ui/components/friend-strip";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { useSessionStore } from "../../../stores/session-store.ts";
 import { stripFriend } from "../utils/friend-view.ts";
 import { useFriendService } from "./use-friend-service.ts";
+
+/** What the friends list holds once read. */
+interface FriendsRead {
+  friends: StripFriend[];
+  waiting: number;
+}
 
 /**
  * Her friends, the requests to her and the requests from her. Friends are read on demand, and again every minute
@@ -17,11 +25,23 @@ export function useFriends() {
   const service = useFriendService();
   const { profile } = useProfile();
   const uid = useSessionStore((s) => s.user?.uid ?? null);
+  const sessionEmail = useSessionStore((s) => s.user?.email ?? null);
   const queryClient = useQueryClient();
-  const reload = () => queryClient.invalidateQueries({ queryKey: ["friends", uid] });
+  const listKey = ["friends", uid, "list"];
+  const incomingKey = ["friends", uid, "incoming"];
+  const outgoingKey = ["friends", uid, "outgoing"];
+  // A change is shown at once from what the service answered, and the list is read again in the background to
+  // confirm it. Waiting for that read would hold every button for several more round trips.
+  const changeRequests = (
+    key: readonly unknown[],
+    change: (list: FriendRequestRecord[]) => FriendRequestRecord[],
+  ) => {
+    queryClient.setQueryData<FriendRequestRecord[]>(key, (list) => (list ? change(list) : list));
+    void queryClient.invalidateQueries({ queryKey: key });
+  };
 
   const friends = useQuery({
-    queryKey: ["friends", uid, "list"],
+    queryKey: listKey,
     enabled: service !== null,
     refetchInterval: FRIEND_REFRESH_SECONDS * 1000,
     queryFn: async () => {
@@ -39,13 +59,13 @@ export function useFriends() {
   });
 
   const incoming = useQuery({
-    queryKey: ["friends", uid, "incoming"],
+    queryKey: incomingKey,
     enabled: service !== null,
     queryFn: () => service?.incoming() ?? [],
   });
 
   const outgoing = useQuery({
-    queryKey: ["friends", uid, "outgoing"],
+    queryKey: outgoingKey,
     enabled: service !== null,
     queryFn: async () => ((await service?.outgoing()) ?? []).filter((r) => r.status !== "accepted"),
   });
@@ -65,23 +85,46 @@ export function useFriends() {
       // on its own, and a failure to write it must not stop the request or be reported as one.
       const result = await service.send(email, me);
       void service.saveCard(me);
-      await reload();
-      return result.ok ? null : result.reason;
+      if (!result.ok) return result.reason;
+      if (uid) {
+        const sent: FriendRequestRecord = {
+          id: result.id,
+          fromUid: uid,
+          fromEmail: normalizeEmail(sessionEmail ?? ""),
+          fromCard: me,
+          toEmail: normalizeEmail(email),
+          status: "pending",
+          acceptedByUid: null,
+          createdAt: Date.now(),
+        };
+        changeRequests(outgoingKey, (list) => [...list.filter((r) => r.id !== sent.id), sent]);
+      }
+      return null;
     },
     answer: async (request: FriendRequestRecord, answer: "accepted" | "declined" | "blocked") => {
       const result = await service?.answer(request, answer);
-      await reload();
+      if (result?.ok) {
+        // A new friend needs their card read, so that one is waited for. Everything else is shown at once.
+        if (answer === "accepted") await queryClient.invalidateQueries({ queryKey: listKey });
+        changeRequests(incomingKey, (list) => list.filter((r) => r.id !== request.id));
+      }
       return result;
     },
     cancel: async (request: FriendRequestRecord) => {
       const result = await service?.cancel(request);
-      await reload();
+      if (result?.ok)
+        changeRequests(outgoingKey, (list) => list.filter((r) => r.id !== request.id));
       return result;
     },
     remove: async (friendUid: string) => {
-      const ok = await service?.remove(friendUid);
-      await reload();
-      return ok ?? false;
+      const ok = (await service?.remove(friendUid)) ?? false;
+      if (ok) {
+        queryClient.setQueryData<FriendsRead>(listKey, (read) =>
+          read ? { ...read, friends: read.friends.filter((f) => f.id !== friendUid) } : read,
+        );
+        void queryClient.invalidateQueries({ queryKey: listKey });
+      }
+      return ok;
     },
   };
 }
