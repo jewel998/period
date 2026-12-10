@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { BottomSheet } from "@period/components/base/bottom-sheet/bottom-sheet";
 import { Button } from "@period/components/base/buttons/button";
 import { categorizeMood } from "@period/core/utils/mood/categorize-mood";
 import { defaultHumanTraits } from "@period/core/utils/profile/human-traits";
@@ -36,7 +37,8 @@ type TodayScreenProps = {
  * Today: the date, how she feels (first, so it is one tap from opening the app, and saved for the day), what the cycle
  * forecast says and a way to log a day (for someone who tracks a cycle). Someone who does not track a cycle sees the mood
  * picker alone. The log sheet is in the
- * address (`?sheet=log`), so the back button closes it.
+ * address (`?sheet=log`), so the back button closes it. `?sheet=mood` opens a small sheet to pick today's mood, which is
+ * where the Home Screen shortcut "How do I feel" lands.
  */
 export function TodayScreen({ friends }: TodayScreenProps) {
   const { t, i18n } = useLingui();
@@ -61,7 +63,7 @@ export function TodayScreen({ friends }: TodayScreenProps) {
   // Nothing is selected until she picks a mood, so tapping any face, even the calm one, saves it for today.
   const shown = moodToday ? categorizeMood(moodToday) : null;
   const tracks = profile?.tracksCycle === true;
-  const setSheet = (next: "log" | undefined) =>
+  const setSheet = (next: "log" | "mood" | undefined) =>
     void navigate({ search: (prev) => ({ ...prev, sheet: next }) });
 
   return (
@@ -87,6 +89,23 @@ export function TodayScreen({ friends }: TodayScreenProps) {
       </Surface>
 
       {friends}
+
+      <BottomSheet
+        isOpen={sheet === "mood"}
+        onOpenChange={(open) => setSheet(open ? "mood" : undefined)}
+        title={t`How do you feel`}
+        closeLabel={t`Close`}
+      >
+        <MoodPicker
+          avatar={avatar}
+          value={shown}
+          onChange={(mood) => {
+            logMood(today, mood);
+            setSheet(undefined);
+          }}
+          label={t`How do you feel today`}
+        />
+      </BottomSheet>
 
       {tracks && forecast && (
         <ForecastOverview

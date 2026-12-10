@@ -12,6 +12,10 @@ describe("the search parameters", () => {
     expect(v.parse(searchSchema, {})).toEqual({});
   });
 
+  it("accepts the mood sheet, which the Home Screen shortcut opens", () => {
+    expect(v.parse(searchSchema, { sheet: "mood" })).toEqual({ sheet: "mood" });
+  });
+
   it("drops a value that does not fit, instead of throwing", () => {
     const parsed = v.parse(searchSchema, { date: "next tuesday", sheet: "evil" });
     expect(parsed.date).toBeUndefined();

@@ -46,6 +46,22 @@ const pwa = VitePWA({
     orientation: "portrait",
     background_color: "#faf8f5",
     theme_color: "#7f56d9",
+    // Long-press the installed app for a way straight in. Android and desktop browsers show these. Safari on an iPhone
+    // does not, so there the same addresses work from the Shortcuts app or a bookmark.
+    shortcuts: [
+      {
+        name: "How do I feel today",
+        short_name: "Mood",
+        url: "/period/?sheet=mood",
+        icons: [{ src: "icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+      {
+        name: "Log a day",
+        short_name: "Log",
+        url: "/period/?sheet=log",
+        icons: [{ src: "icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+      },
+    ],
     icons: [
       { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },

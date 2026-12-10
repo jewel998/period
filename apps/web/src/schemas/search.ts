@@ -6,7 +6,7 @@ import * as v from "valibot";
  */
 export const searchSchema = v.object({
   date: v.fallback(v.optional(v.pipe(v.string(), v.regex(/^\d{4}-\d{2}-\d{2}$/))), undefined),
-  sheet: v.fallback(v.optional(v.picklist(["log", "day"])), undefined),
+  sheet: v.fallback(v.optional(v.picklist(["log", "day", "mood"])), undefined),
 });
 
 export type AppSearch = v.InferOutput<typeof searchSchema>;
