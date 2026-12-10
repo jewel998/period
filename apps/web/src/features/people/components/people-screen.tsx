@@ -6,6 +6,7 @@ import { Surface } from "@period/ui/components/surface";
 import { useState } from "react";
 
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { useAuth } from "../../../hooks/use-auth.ts";
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
@@ -97,6 +98,7 @@ export function PeopleScreen() {
   const { t, i18n } = useLingui();
   const today = useClockStore((s) => s.today);
   const status = useSessionStore((s) => s.status);
+  const auth = useAuth();
   const { profile } = useProfile();
   const shares = useShares();
   const support = useSupportSignal();
@@ -117,7 +119,7 @@ export function PeopleScreen() {
   const words = {
     email: t`Type the full address of their Google account.`,
     many: t`You can share with up to five people at a time. Stop one to invite another.`,
-    signIn: t`Sign in again first, then try once more. This is asked for before sharing your fertile days.`,
+    signIn: t`Confirm it is you first, then try once more. This is asked for before sharing your fertile days.`,
     need: t`Some of what you ticked needs another switch first.`,
     refused: t`The account refused that. Sign out and in again, then try once more.`,
     offline: t`That did not go through. Check your connection and try again.`,
@@ -201,7 +203,12 @@ export function PeopleScreen() {
                   name={share.label || share.inviteeEmail}
                   status={share.status}
                   scopes={scopes}
-                  onScopes={(next) => shares.setScopes(share, next)}
+                  onScopes={async (next) => {
+                    const result = await shares.setScopes(share, next);
+                    return result && !result.ok ? problemText(result.reason, words) : null;
+                  }}
+                  signedInRecently={auth.signedInRecently}
+                  onConfirm={auth.confirmIt}
                   onPause={() => shares.setStatus(share, "pause")}
                   onResume={() => shares.setStatus(share, "resume")}
                   onStop={() =>
@@ -322,7 +329,11 @@ export function PeopleScreen() {
         {created ? (
           <InviteLinkCard link={created.link} email={created.email} />
         ) : (
-          <InviteForm onCreate={create} />
+          <InviteForm
+            onCreate={create}
+            signedInRecently={auth.signedInRecently}
+            onConfirm={auth.confirmIt}
+          />
         )}
       </BottomSheet>
     </>

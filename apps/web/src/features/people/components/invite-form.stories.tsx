@@ -1,3 +1,4 @@
+import type { SignInFailure } from "@period/firebase/types/auth";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
@@ -6,7 +7,11 @@ import { InviteForm } from "./invite-form.tsx";
 const meta = {
   title: "People/InviteForm",
   component: InviteForm,
-  args: { onCreate: fn(async () => null) },
+  args: {
+    onCreate: fn(async () => null),
+    signedInRecently: fn((): boolean => true),
+    onConfirm: fn(async (): Promise<SignInFailure | null> => null),
+  },
   decorators: [
     (Story) => (
       <main className="mx-auto max-w-md p-4">
@@ -48,5 +53,21 @@ export const Default: Story = {
         label: "Ben",
       }),
     );
+  },
+};
+
+/**
+ * Her fertile days ask for a recent sign-in. With none, ticking the box opens the confirmation, and it is ticked once she
+ * has confirmed. If the window is blocked, the box stays off and a sentence says so.
+ */
+export const Variants: Story = {
+  args: { signedInRecently: fn((): boolean => false) },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const fertile = canvas.getByRole("checkbox", { name: "My fertile days" });
+    await userEvent.click(fertile);
+    await expect(args.onConfirm).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(fertile).toBeChecked());
+    await expect(canvas.getByRole("checkbox", { name: "When my period is likely" })).toBeChecked();
   },
 };

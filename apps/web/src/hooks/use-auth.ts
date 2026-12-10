@@ -1,4 +1,5 @@
-import type { AuthService } from "@period/firebase/types/auth";
+import { isRecentSignIn } from "@period/core/utils/access/access-policy";
+import type { AuthService, SignInFailure } from "@period/firebase/types/auth";
 import { useEffect } from "react";
 
 import { useSessionStore } from "../stores/session-store.ts";
@@ -64,6 +65,7 @@ function signIn(): Promise<void> {
     const answer = service.signIn().then((result) => {
       // On success the SDK reports the person, which sets the signed-in state.
       if (!result.ok) session.signInFailed(result.reason);
+      else session.confirmedNow();
     });
     const giveUp = new Promise<void>((resolve) => {
       setTimeout(() => {
@@ -74,6 +76,29 @@ function signIn(): Promise<void> {
     return Promise.race([answer, giveUp]);
   };
   return loaded ? run(loaded) : loadAuth().then(run);
+}
+
+function reauthenticate(service: AuthService | null): Promise<SignInFailure | null> {
+  if (!service) return Promise.resolve("unavailable");
+  return service.reauthenticate().then((result) => {
+    if (!result.ok) return result.reason;
+    useSessionStore.getState().confirmedNow();
+    return null;
+  });
+}
+
+/**
+ * Asks the person who is signed in to prove it is her again, in a window, for the things that need a recent sign-in. It
+ * gives back why it did not happen, or `null` when it did. Like the sign-in window, it is opened with no wait first,
+ * because Safari on an iPhone only opens a window in the moment of a tap.
+ */
+function confirmIt(): Promise<SignInFailure | null> {
+  return loaded ? reauthenticate(loaded) : loadAuth().then(reauthenticate);
+}
+
+/** Whether she signed in, or confirmed it is her, recently enough for the things that ask for it. */
+function signedInRecently(): boolean {
+  return isRecentSignIn(useSessionStore.getState().signedInAtMs, Date.now());
 }
 
 async function signOut() {
@@ -91,5 +116,14 @@ export function useAuth() {
   const status = useSessionStore((s) => s.status);
   const user = useSessionStore((s) => s.user);
   const failure = useSessionStore((s) => s.failure);
-  return { availability, status, email: user?.email ?? null, failure, signIn, signOut };
+  return {
+    availability,
+    status,
+    email: user?.email ?? null,
+    failure,
+    signIn,
+    signOut,
+    confirmIt,
+    signedInRecently,
+  };
 }

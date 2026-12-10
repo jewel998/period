@@ -21,6 +21,8 @@ type SessionState = {
   notSetUp: () => void;
   signInStarted: () => void;
   signInFailed: (reason: SignInFailure) => void;
+  /** She just signed in or confirmed it is her, in a window. The SDK says nothing when the same person signs in again. */
+  confirmedNow: () => void;
   /** The person signed in or out, as the SDK reports it. This also fires on start, for a returning person. */
   userChanged: (user: SessionUser | null) => void;
 };
@@ -36,6 +38,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
   notSetUp: () => set({ availability: "not-set-up", status: "signed-out", user: null }),
   signInStarted: () => set({ status: "signing-in", failure: null }),
   signInFailed: (failure) => set({ status: "signed-out", failure }),
+  confirmedNow: () => set({ signedInAtMs: Date.now() }),
   userChanged: (user) =>
     set(
       user

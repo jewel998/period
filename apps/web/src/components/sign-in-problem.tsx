@@ -16,6 +16,7 @@ export function SignInProblem({ failure }: SignInProblemProps) {
     "popup-blocked": t`Your browser blocked the sign-in window. Allow pop-ups for this site and try again.`,
     "popup-closed": t`The sign-in window was closed before it finished. Try again.`,
     offline: t`You are offline. Connect to the internet to sign in.`,
+    "different-account": t`That was a different Google account. Choose the one you are signed in with.`,
     unavailable: t`Sign-in is not available right now. Nothing is wrong with your data.`,
     unknown: t`That did not work. Try again.`,
   };
