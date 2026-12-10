@@ -1,82 +1,105 @@
 import { useEffect, useSyncExternalStore } from "react";
 
-import { pickVoice, splitSentences } from "../utils/speech.ts";
-
-/** Whether the app is reading now. It is shared, because the browser has one speaker for the whole page. */
-let speaking = false;
-const speakingListeners = new Set<() => void>();
-
-function setSpeaking(next: boolean) {
-  speaking = next;
-  for (const listener of speakingListeners) listener();
-}
-
-const subscribeSpeaking = (listener: () => void) => {
-  speakingListeners.add(listener);
-  return () => void speakingListeners.delete(listener);
-};
-
-/** Voices arrive some time after the page opens in most browsers, and this says when. */
-const subscribeVoices = (listener: () => void) => {
-  speechSynthesis.addEventListener("voiceschanged", listener);
-  return () => speechSynthesis.removeEventListener("voiceschanged", listener);
-};
-const noSubscription = () => () => undefined;
+import { createSpeaker, type SpeakerState } from "../utils/speaker.ts";
+import { pickVoice } from "../utils/speech.ts";
 
 const supported = typeof window !== "undefined" && "speechSynthesis" in window;
+
+/** What the speaker is doing. It is shared, because the browser has one speaker for the whole page. */
+let state: SpeakerState = "idle";
+const stateListeners = new Set<() => void>();
+
+function setState(next: SpeakerState) {
+  state = next;
+  for (const listener of stateListeners) listener();
+}
+
+const subscribeState = (listener: () => void) => {
+  stateListeners.add(listener);
+  return () => void stateListeners.delete(listener);
+};
+
+const speaker = supported
+  ? createSpeaker<SpeechSynthesisVoice, SpeechSynthesisUtterance>({
+      synth: speechSynthesis,
+      makeUtterance: (text) => new SpeechSynthesisUtterance(text),
+      later: (run, ms) => {
+        const id = setTimeout(run, ms);
+        return () => clearTimeout(id);
+      },
+      onState: setState,
+    })
+  : null;
+
+/** The voices on the device. The list only changes when voices arrive, so a screen is not drawn again for nothing. */
+let voices: readonly SpeechSynthesisVoice[] = [];
+const voiceListeners = new Set<() => void>();
+
+function refreshVoices() {
+  const found = speechSynthesis.getVoices();
+  if (found.length === voices.length) return;
+  voices = found;
+  for (const listener of voiceListeners) listener();
+}
+
+/**
+ * Voices arrive some time after the page opens. Most browsers say so with `voiceschanged`, but Safari on an iPhone lists
+ * them a moment after the first request and does not always say so, so the list is also looked at a few times a second
+ * until there is a voice.
+ */
+const subscribeVoices = (listener: () => void) => {
+  voiceListeners.add(listener);
+  speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+  refreshVoices();
+  let looks = 0;
+  const timer = setInterval(() => {
+    refreshVoices();
+    looks += 1;
+    if (voices.length > 0 || looks >= 24) clearInterval(timer);
+  }, 250);
+  return () => {
+    voiceListeners.delete(listener);
+    speechSynthesis.removeEventListener("voiceschanged", refreshVoices);
+    clearInterval(timer);
+  };
+};
+const noSubscription = () => () => undefined;
 
 /**
  * Reading text aloud with the device's own voices. `available` is false when the browser cannot speak or has no voice on
  * the device for the language, and then nothing should be offered. Reading only starts when `speak` is called, one
- * sentence at a time, and `stop` ends it. Nothing is sent over the network, because only voices on the device are used.
+ * sentence at a time, and `stop` ends it. `failed` is true when a reading never began, which on a phone usually means
+ * the voice is not downloaded or the phone is on silent, so the screen can say so. Nothing is sent over the network,
+ * because only voices on the device are used.
  */
 export function useSpeech(language: string) {
-  const voiceCount = useSyncExternalStore(
+  const list = useSyncExternalStore(
     supported ? subscribeVoices : noSubscription,
-    () => (supported ? speechSynthesis.getVoices().length : 0),
-    () => 0,
+    () => voices,
+    () => [],
   );
-  const isSpeaking = useSyncExternalStore(
-    subscribeSpeaking,
-    () => speaking,
-    () => false,
+  const current = useSyncExternalStore(
+    subscribeState,
+    () => state,
+    () => "idle" as const,
   );
-  const voice = voiceCount > 0 ? pickVoice(speechSynthesis.getVoices(), language) : null;
+  const voice = list.length > 0 ? pickVoice(list, language) : null;
 
   // A page that is left stops talking.
   useEffect(
     () => () => {
-      if (supported && speaking) {
-        speechSynthesis.cancel();
-        setSpeaking(false);
-      }
+      if (speaker && state === "speaking") speaker.stop();
     },
     [],
   );
 
-  const stop = () => {
-    if (!supported) return;
-    speechSynthesis.cancel();
-    setSpeaking(false);
+  return {
+    available: voice !== null,
+    speaking: current === "speaking",
+    failed: current === "failed",
+    speak: (text: string) => {
+      if (speaker && voice) speaker.speak(text, voice);
+    },
+    stop: () => speaker?.stop(),
   };
-
-  const speak = (text: string) => {
-    if (!supported || !voice) return;
-    speechSynthesis.cancel();
-    const sentences = splitSentences(text);
-    if (sentences.length === 0) return;
-    setSpeaking(true);
-    sentences.forEach((sentence, index) => {
-      const utterance = new SpeechSynthesisUtterance(sentence);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      if (index === sentences.length - 1) {
-        utterance.addEventListener("end", () => setSpeaking(false));
-      }
-      utterance.addEventListener("error", () => setSpeaking(false));
-      speechSynthesis.speak(utterance);
-    });
-  };
-
-  return { available: voice !== null, speaking: isSpeaking, speak, stop };
 }

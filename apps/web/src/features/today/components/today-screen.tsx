@@ -134,6 +134,14 @@ export function TodayScreen({ friends }: TodayScreenProps) {
           )}
         </div>
       )}
+      {tracks && speech.failed && (
+        <output className="block text-sm text-tertiary">
+          <Trans>
+            Reading aloud did not start. Check that your phone is not on silent and that a voice for
+            your language is downloaded in its settings.
+          </Trans>
+        </output>
+      )}
 
       {tracks && (
         <LogDaySheet
