@@ -222,6 +222,10 @@ service cloud.firestore {
     function shareOwner(id) {
       return signedIn() && shareNow(id).ownerUid == request.auth.uid;
     }
+    // The same, but for the share as it will be once the batch lands, so a share and its grants can be created together.
+    function shareOwnerAfter(id) {
+      return signedIn() && shareAfter(id).ownerUid == request.auth.uid;
+    }
     function activeViewer(id) {
       return signedIn() && shareNow(id).viewerUid == request.auth.uid && shareNow(id).status == 'active';
     }
@@ -310,13 +314,13 @@ service cloud.firestore {
 
       match /grants/{scope} {
         allow read: if shareOwner(id) || activeViewer(id);
-        allow create, update: if shareOwner(id)
+        allow create, update: if shareOwnerAfter(id)
           && scope in ['support-signal', 'period-window', 'phase', 'fertility-window']
           && incoming().keys().hasOnly(['scope', 'grantedAt', 'grantedBy', 'expiresAt', 'stepUpAt'])
           && incoming().scope == scope
           && incoming().grantedBy == request.auth.uid
           && (incoming().expiresAt == null || incoming().expiresAt is number)
-          && shareNow(id).status in ['active', 'paused', 'pending']
+          && shareAfter(id).status in ['active', 'paused', 'pending']
           && dependenciesExist(id, scope);
         allow delete: if shareOwner(id);
       }
@@ -402,7 +406,7 @@ service cloud.firestore {
         && incoming().inviteeEmail == incoming().inviteeEmail.lower()
         && incoming().scopes is list && incoming().scopes.size() <= 4
         && incoming().expiresAt is number && incoming().expiresAt > request.time.toMillis()
-        && get(shareDoc(incoming().shareId)).data.ownerUid == request.auth.uid;
+        && getAfter(shareDoc(incoming().shareId)).data.ownerUid == request.auth.uid;
       // Marking it used, once, by the invited account, in the same batch that makes her the share's viewer.
       allow update: if signedIn()
         && resource.data.used == false

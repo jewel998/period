@@ -50,28 +50,29 @@ Rows 1 to 10 are the owner's own data. Rows 11 to 41 are shares, grants, views, 
 
 The expected results for the read and grant cases come from `packages/core/src/constants/access-cases.ts`, which the access policy is tested against. When a rule here changes, add the case there first.
 
-| #   | Who | Request                                                        | Expected    | Result |
-| --- | --- | -------------------------------------------------------------- | ----------- | ------ |
-| 11  | A   | create `shares/s1` with `ownerUid` A                           | allow       |        |
-| 12  | A   | create a share with `ownerUid` C                               | deny        |        |
-| 13  | A   | create a sixth share                                           | deny        |        |
-| 14  | B   | get `shares/s1` (viewer, active)                               | allow       |        |
-| 15  | C   | get `shares/s1`                                                | deny        |        |
-| 16  | A   | create `grants/period-window`                                  | allow       |        |
-| 17  | A   | create `grants/fertility-window` with no `period-window` grant | deny        |        |
-| 18  | A   | create a grant named `mood`                                    | deny        |        |
-| 19  | B   | create any grant                                               | deny        |        |
-| 20  | B   | get `views/period-window` with the grant present               | allow       |        |
-| 21  | B   | get `views/phase` with no `phase` grant                        | deny        |        |
-| 22  | B   | get a view whose grant `expiresAt` has passed                  | deny        |        |
-| 23  | B   | get a view while the share status is `paused` or `revoked`     | deny        |        |
-| 24  | B   | get `views/identity` with no grant, share active               | allow       |        |
-| 25  | B   | get `views/identity` when the share is `paused`                | deny        |        |
-| 26  | B   | write any `views/*` document                                   | deny        |        |
-| 27  | A   | delete `grants/phase`, then delete `views/phase`               | allow       |        |
-| 28  | B   | update `shares/s1` field `lastViewedAt`                        | allow       |        |
-| 29  | B   | update `shares/s1` field `status` or `ownerUid`                | deny        |        |
-| 31  | B   | create `audit/e1`, then update or delete it                    | allow, deny |        |
+| #   | Who | Request                                                                     | Expected    | Result |
+| --- | --- | --------------------------------------------------------------------------- | ----------- | ------ |
+| 11  | A   | create `shares/s1` with `ownerUid` A                                        | allow       |        |
+| 12  | A   | create a share with `ownerUid` C                                            | deny        |        |
+| 13  | A   | create a sixth share                                                        | deny        |        |
+| 14  | B   | get `shares/s1` (viewer, active)                                            | allow       |        |
+| 15  | C   | get `shares/s1`                                                             | deny        |        |
+| 16  | A   | create `grants/period-window`                                               | allow       |        |
+| 16a | A   | one batch: create share `s2`, its grants and `invites/t2`, with audit entry | allow       |        |
+| 17  | A   | create `grants/fertility-window` with no `period-window` grant              | deny        |        |
+| 18  | A   | create a grant named `mood`                                                 | deny        |        |
+| 19  | B   | create any grant                                                            | deny        |        |
+| 20  | B   | get `views/period-window` with the grant present                            | allow       |        |
+| 21  | B   | get `views/phase` with no `phase` grant                                     | deny        |        |
+| 22  | B   | get a view whose grant `expiresAt` has passed                               | deny        |        |
+| 23  | B   | get a view while the share status is `paused` or `revoked`                  | deny        |        |
+| 24  | B   | get `views/identity` with no grant, share active                            | allow       |        |
+| 25  | B   | get `views/identity` when the share is `paused`                             | deny        |        |
+| 26  | B   | write any `views/*` document                                                | deny        |        |
+| 27  | A   | delete `grants/phase`, then delete `views/phase`                            | allow       |        |
+| 28  | B   | update `shares/s1` field `lastViewedAt`                                     | allow       |        |
+| 29  | B   | update `shares/s1` field `status` or `ownerUid`                             | deny        |        |
+| 31  | B   | create `audit/e1`, then update or delete it                                 | allow, deny |        |
 
 ## Invites by email (needs two real accounts)
 

@@ -58,6 +58,13 @@ export interface FriendServicePorts {
   now: () => number;
 }
 
+/** What a screen already knows of her friends, so a request need not read it again. */
+export interface FriendCounts {
+  friendCount: number;
+  /** The addresses she asked who have not answered. */
+  pendingTo: readonly string[];
+}
+
 /** Her own name and avatar, as the card holds them. */
 export interface CardInput {
   displayName: string;
@@ -144,20 +151,22 @@ export function createFriendService(ports: FriendServicePorts) {
    * Writes her list of friends. It is a document only she can read. Her card and her presence, which her friends read,
    * hold no list, so one friend cannot see who the others are. The rules look this list up to decide who may read them.
    */
+  const listWrite = (
+    friendUids: readonly string[],
+    confirmedUids: readonly string[],
+  ): DocWrite => ({
+    path: friendListPath(uid),
+    data: {
+      v: 1,
+      friendUids: [...friendUids],
+      confirmedUids: confirmedUids.filter((c) => friendUids.includes(c)),
+    },
+  });
   async function writeList(
     friendUids: readonly string[],
     confirmedUids: readonly string[],
   ): Promise<void> {
-    await store.commit([
-      {
-        path: friendListPath(uid),
-        data: {
-          v: 1,
-          friendUids: [...friendUids],
-          confirmedUids: confirmedUids.filter((c) => friendUids.includes(c)),
-        },
-      },
-    ]);
+    await store.commit([listWrite(friendUids, confirmedUids)]);
   }
 
   async function requestsWhere(field: "toEmail" | "fromUid", value: string) {
@@ -243,19 +252,33 @@ export function createFriendService(ports: FriendServicePorts) {
     },
 
     /** Asks someone to be a friend. Nothing is sent: it is a document they find when they sign in. */
-    send: (toEmailRaw: string, me: CardInput): Promise<FriendResult<{ id: string }>> =>
+    send: (
+      toEmailRaw: string,
+      me: CardInput,
+      known?: FriendCounts,
+    ): Promise<FriendResult<{ id: string }>> =>
       attempt(async () => {
         if (!ports.email) return { ok: false, reason: "needs-email" };
         const toEmail = normalizeEmail(toEmailRaw);
-        const [friends, sent] = await Promise.all([
-          myFriendUids("server"),
-          requestsWhere("fromUid", uid),
-        ]);
+        // The screen has usually read both already, and the limits are the app's own courtesy, so a screen that knows
+        // them says so and the request is one round trip. Otherwise they are read first.
+        const counts: FriendCounts =
+          known ??
+          (await (async () => {
+            const [friends, sent] = await Promise.all([
+              myFriendUids("server"),
+              requestsWhere("fromUid", uid),
+            ]);
+            return {
+              friendCount: friends.length,
+              pendingTo: sent.filter((r) => r.status === "pending").map((r) => r.toEmail),
+            };
+          })());
         const problem = friendRequestProblem({
           toEmail,
           ownEmail: ports.email,
-          friendCount: friends.length,
-          pendingTo: sent.filter((r) => r.status === "pending").map((r) => r.toEmail),
+          friendCount: counts.friendCount,
+          pendingTo: counts.pendingTo,
         });
         if (problem) return { ok: false, reason: problem };
         const id = `${uid}_${await ports.hash(toEmail)}`;
@@ -288,8 +311,9 @@ export function createFriendService(ports: FriendServicePorts) {
         if (answer === "accepted") {
           const { friends, confirmed } = await myList("server");
           if (friends.length >= MAX_FRIENDS) return { ok: false, reason: "too-many-friends" };
+          // Her list and the answer are two documents that depend on nothing in each other, so they go together.
           if (!friends.includes(request.fromUid)) {
-            await writeList([...friends, request.fromUid], confirmed);
+            writes.push(listWrite([...friends, request.fromUid], confirmed));
           }
         }
         writes.push({

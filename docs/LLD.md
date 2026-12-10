@@ -441,8 +441,10 @@ Details that matter:
 - **Accepting** is one batch: share `viewerUid` set to the caller and status `active`, invite `used`
   set true, and an audit entry. The rules use `getAfter()` to check that all happen together, the
   invite is unused and not expired, it matches the share, and `viewerUid` was empty.
-- **Creating a share** is two batches, so none nears the limits: first the share, its grants and an
-  audit entry, then the invite last. A viewer cannot act before the grants exist.
+- **Creating a share** is one batch: the share, its grants, an audit entry and the invite. It lands all
+  together or not at all, so a viewer cannot act before the grants exist, and it costs one round trip
+  instead of three. The grant, audit and invite rules read the share with `getAfter()`, so they see it in the
+  same batch. ❓ Not yet run against real Firebase: the checklist row 16a covers it.
 - **Lookup limits** (confirmed in Firebase's docs): 10 document lookups per single request and 20 per
   batched write, with each operation also capped at 10. Each rule above uses at most 3, and some
   lookups are cached. Lookups are **billed as reads even when the rule rejects**. A viewer opening a

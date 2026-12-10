@@ -69,7 +69,11 @@ export function useShares() {
     mine,
     withMe,
     create: async (input: { email: string; role: Role; scopes: Scope[]; label: string }) => {
-      const result = await service?.create(input);
+      const open = mine.data?.filter(
+        ({ share }) =>
+          share.status === "pending" || share.status === "active" || share.status === "paused",
+      ).length;
+      const result = await service?.create(input, open);
       if (!result) return { ok: false, reason: "offline" } as const;
       if (result.ok && uid) {
         const share: ShareRecord = {
@@ -86,7 +90,8 @@ export function useShares() {
       return result;
     },
     setScopes: async (share: ShareRecord, scopes: Scope[]) => {
-      const result = await service?.setScopes(share, scopes);
+      const shown = mine.data?.find((m) => m.share.id === share.id)?.scopes;
+      const result = await service?.setScopes(share, scopes, shown);
       if (result?.ok) {
         changeMine((list) =>
           list.map((m) => (m.share.id === share.id ? { ...m, scopes: result.scopes } : m)),

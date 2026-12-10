@@ -75,6 +75,63 @@ describe("asking and answering", () => {
     expect(await a.send("asha@example.com", asha)).toEqual({ ok: false, reason: "own-email" });
   });
 
+  it("sends with no read first when the screen knows the counts, and checks the limits from them", async () => {
+    const { asha: a, store } = setup();
+    let reads = 0;
+    const counted = {
+      ...store,
+      read: (...args: Parameters<typeof store.read>) => {
+        reads += 1;
+        return store.read(...args);
+      },
+      query: (...args: Parameters<typeof store.query>) => {
+        reads += 1;
+        return store.query(...args);
+      },
+    };
+    const quick = createFriendService({
+      store: counted,
+      uid: "asha",
+      email: "asha@example.com",
+      hash: (text) => Promise.resolve(`h${text.length}`),
+      now: () => NOW,
+    });
+    expect(
+      await quick.send("ben@example.com", asha, { friendCount: 0, pendingTo: [] }),
+    ).toMatchObject({ ok: true });
+    expect(reads).toBe(0);
+    expect(await quick.send("cai@example.com", asha, { friendCount: 20, pendingTo: [] })).toEqual({
+      ok: false,
+      reason: "too-many-friends",
+    });
+    expect((await a.outgoing()).map((r) => r.toEmail)).toEqual(["ben@example.com"]);
+  });
+
+  it("accepting writes her list and the answer in one batch", async () => {
+    const { asha: a, ben: b, store } = setup();
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+    let commits = 0;
+    const counted = {
+      ...store,
+      commit: (writes: Parameters<typeof store.commit>[0]) => {
+        commits += 1;
+        return store.commit(writes);
+      },
+    };
+    const answering = createFriendService({
+      store: counted,
+      uid: "ben",
+      email: "ben@example.com",
+      hash: (text) => Promise.resolve(`h${text.length}`),
+      now: () => NOW,
+    });
+    expect(await answering.answer(request, "accepted")).toEqual({ ok: true });
+    expect(commits).toBe(1);
+    expect(await b.friendUids("server")).toEqual(["asha"]);
+  });
+
   it("puts each person on the other's list once both sides have done their part", async () => {
     const { asha: a, ben: b } = setup();
     await a.saveCard(asha);

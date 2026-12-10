@@ -83,7 +83,17 @@ export function useFriends() {
       if (!service || !me) return "offline";
       // The request carries her name and avatar itself, so it does not wait for her card. The card is kept up to date
       // on its own, and a failure to write it must not stop the request or be reported as one.
-      const result = await service.send(email, me);
+      // When the screen has read her friends and her open requests, the limits are checked from those, so the request
+      // is one round trip.
+      const read = friends.data;
+      const known =
+        read && outgoing.data
+          ? {
+              friendCount: read.friends.length + read.waiting,
+              pendingTo: outgoing.data.filter((r) => r.status === "pending").map((r) => r.toEmail),
+            }
+          : undefined;
+      const result = await service.send(email, me, known);
       void service.saveCard(me);
       if (!result.ok) return result.reason;
       if (uid) {
@@ -104,8 +114,13 @@ export function useFriends() {
     answer: async (request: FriendRequestRecord, answer: "accepted" | "declined" | "blocked") => {
       const result = await service?.answer(request, answer);
       if (result?.ok) {
-        // A new friend needs their card read, so that one is waited for. Everything else is shown at once.
-        if (answer === "accepted") await queryClient.invalidateQueries({ queryKey: listKey });
+        // The new friend cannot be read until they have added her back, so for now they are one more waiting.
+        if (answer === "accepted") {
+          queryClient.setQueryData<FriendsRead>(listKey, (read) =>
+            read ? { ...read, waiting: read.waiting + 1 } : read,
+          );
+          void queryClient.invalidateQueries({ queryKey: listKey });
+        }
         changeRequests(incomingKey, (list) => list.filter((r) => r.id !== request.id));
       }
       return result;

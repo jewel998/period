@@ -201,27 +201,32 @@ export function createShareService(ports: ShareServicePorts) {
      * Starts a share with one person: the share, the scopes she ticked, and an invite link's token. Nothing is sent
      * anywhere. The token goes into a link she hands over herself.
      */
-    create: (input: {
-      email: string;
-      role: Role;
-      scopes: readonly Scope[];
-      label: string;
-    }): Promise<ShareResult<{ shareId: string; token: string }>> =>
+    create: (
+      input: {
+        email: string;
+        role: Role;
+        scopes: readonly Scope[];
+        label: string;
+      },
+      /** How many shares she has open, when the screen already knows, so it need not be read again. */
+      openShares?: number,
+    ): Promise<ShareResult<{ shareId: string; token: string }>> =>
       attempt(async () => {
         const email = normalizeEmail(input.email);
         if (!isPlausibleEmail(email)) return { ok: false, reason: "bad-email" };
-        const mine = await sharesWhere("ownerUid");
-        const open = mine.filter(
-          (s) => s.status === "pending" || s.status === "active" || s.status === "paused",
-        );
-        if (open.length >= MAX_SHARES_PER_OWNER) return { ok: false, reason: "too-many-shares" };
+        const open =
+          openShares ??
+          (await sharesWhere("ownerUid")).filter(
+            (s) => s.status === "pending" || s.status === "active" || s.status === "paused",
+          ).length;
+        if (open >= MAX_SHARES_PER_OWNER) return { ok: false, reason: "too-many-shares" };
         const problem = checkScopes(input.scopes, "pending", []);
         if (problem) return { ok: false, reason: problem };
 
         const shareId = ports.randomId(16);
         const token = ports.randomId(16);
-        // Three batches, each after the last has been taken. The rules read the share while checking its grants, and
-        // the invite while checking the share, so each must already exist when the next is written.
+        // One batch: it all lands together or not at all, so nobody can use the invite before the grants it offers
+        // exist. The rules look at the batch as it will be (`getAfter`, `existsAfter`), so each part sees the others.
         await store.commit([
           {
             path: sharePath(shareId),
@@ -236,13 +241,8 @@ export function createShareService(ports: ShareServicePorts) {
               label: input.label.trim().slice(0, 40),
             },
           },
-        ]);
-        await store.commit([
           ...SCOPES.filter((s) => input.scopes.includes(s)).map((s) => grantWrite(shareId, s)),
           audit(shareId, "owner", "share-created"),
-        ]);
-        // The invite goes last, so nobody can use it before the grants it offers exist.
-        await store.commit([
           {
             path: invitePath(token),
             data: {
@@ -264,10 +264,12 @@ export function createShareService(ports: ShareServicePorts) {
     setScopes: (
       share: ShareRecord,
       wanted: readonly Scope[],
+      /** The scopes the screen already shows as on, so they need not be read again. */
+      shown?: readonly Scope[],
     ): Promise<ShareResult<{ scopes: Scope[] }>> =>
       attempt(async () => {
         if (share.ownerUid !== uid) return { ok: false, reason: "not-allowed" };
-        const current = await grantedScopes(share.id);
+        const current = shown ?? (await grantedScopes(share.id));
         // Turning a scope off also turns off what needs it.
         let keep: Scope[] = SCOPES.filter((s) => wanted.includes(s));
         for (const scope of current.filter((s) => !wanted.includes(s))) {

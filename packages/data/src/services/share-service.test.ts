@@ -67,6 +67,35 @@ describe("starting a share", () => {
     expect(await owner.grantedScopes(result.shareId)).toEqual(["support-signal", "period-window"]);
   });
 
+  it("writes everything in one batch and one round trip, with no read first when the count is known", async () => {
+    const { owner, store } = setup();
+    let commits = 0;
+    let reads = 0;
+    const counted = {
+      ...store,
+      commit: (writes: Parameters<typeof store.commit>[0]) => {
+        commits += 1;
+        return store.commit(writes);
+      },
+      query: (...args: Parameters<typeof store.query>) => {
+        reads += 1;
+        return store.query(...args);
+      },
+    };
+    const make = createShareService({
+      store: counted,
+      uid: "asha",
+      email: "asha@example.com",
+      signedInAtMs: () => NOW - 60_000,
+      randomId: () => "x".repeat(16),
+      now: () => NOW,
+    });
+    const result = await make.create({ ...ben, scopes: ["period-window", "phase"] }, 0);
+    expect(result.ok).toBe(true);
+    expect({ commits, reads }).toEqual({ commits: 1, reads: 0 });
+    expect(await owner.listMine()).toHaveLength(1);
+  });
+
   it("refuses an email that is not one", async () => {
     const { owner } = setup();
     expect(await owner.create({ ...ben, email: "not an email", scopes: [] })).toEqual({
