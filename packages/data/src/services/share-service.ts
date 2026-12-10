@@ -359,15 +359,19 @@ export function createShareService(ports: ShareServicePorts) {
     /** What she may read of one share: the name and avatar, and each view she has been given. */
     readShared: (shareId: string): Promise<ShareResult<{ views: Record<string, DocData> }>> =>
       attempt(async () => {
+        // Every view is read at once, so the wait is one round trip and not one per view.
+        const found = await Promise.all(
+          ["identity", ...SCOPES].map(async (scope) => {
+            try {
+              return [scope, await store.read(viewPath(shareId, scope), "server")] as const;
+            } catch {
+              // A view she has not been given is refused by the rules, and that is not an error here.
+              return [scope, null] as const;
+            }
+          }),
+        );
         const views: Record<string, DocData> = {};
-        for (const scope of ["identity", ...SCOPES]) {
-          try {
-            const data = await store.read(viewPath(shareId, scope), "server");
-            if (data) views[scope] = data;
-          } catch {
-            // A view she has not been given is refused by the rules, and that is not an error here.
-          }
-        }
+        for (const [scope, data] of found) if (data) views[scope] = data;
         return { ok: true, views };
       }),
 

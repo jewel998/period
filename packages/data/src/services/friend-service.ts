@@ -195,11 +195,12 @@ export function createFriendService(ports: FriendServicePorts) {
       const read: Read[] = await Promise.all(
         list.map(async (friendUid): Promise<Read> => {
           try {
-            const card = await store.read(friendCardPath(friendUid), "server");
+            // The card and the presence are read together. Presence she may not read means offline.
+            const [card, presence] = await Promise.all([
+              store.read(friendCardPath(friendUid), "server"),
+              store.read(friendPresencePath(friendUid), "server").catch(() => null),
+            ]);
             if (!card) return { kind: "refused", friendUid };
-            const presence = await store
-              .read(friendPresencePath(friendUid), "server")
-              .catch(() => null);
             return { kind: "friend", friendUid, card, presence: toPresence(presence) };
           } catch (error) {
             // Any other failure is left for the next try.
