@@ -83,3 +83,27 @@ describe("the cycle store", () => {
     expect(store.getState().days).toHaveLength(4);
   });
 });
+
+describe("adding days from outside", () => {
+  it("adds only dates with nothing logged, keeps what she wrote, stamps the new ones and says how many", () => {
+    const storage = memoryStorage();
+    let time = 1000;
+    const store = createCycleStore(storage, () => (time += 1));
+    store.getState().logDay({ date: "2026-12-02", flow: "heavy" });
+    const added = store.getState().addMissingDays([
+      { date: "2026-12-03", flow: "light" },
+      { date: "2026-12-02", flow: "spotting" },
+      { date: "2026-12-03", flow: "heavy" },
+      { date: "2026-12-01", flow: "medium" },
+    ]);
+    expect(added).toBe(2);
+    expect(store.getState().days.map((d) => [d.date, d.flow])).toEqual([
+      ["2026-12-01", "medium"],
+      ["2026-12-02", "heavy"],
+      ["2026-12-03", "light"],
+    ]);
+    expect(store.getState().days.every((d) => d.updatedAt !== undefined)).toBe(true);
+    expect(createCycleStore(storage).getState().days).toEqual(store.getState().days);
+    expect(store.getState().addMissingDays([{ date: "2026-12-03", flow: "heavy" }])).toBe(0);
+  });
+});

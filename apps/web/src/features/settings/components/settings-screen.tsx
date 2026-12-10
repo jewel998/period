@@ -22,6 +22,7 @@ import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { useSyncStore } from "../../../stores/sync-store.ts";
 import { isStandalone } from "../../../utils/is-standalone.ts";
 import { buildCalendarFile, calendarFileName } from "../utils/build-calendar-file.ts";
+import { buildCsv, csvFileName } from "../utils/build-csv.ts";
 import { buildExport, exportFileName } from "../utils/build-export.ts";
 import { deleteLocalData } from "../utils/delete-local-data.ts";
 import { AccountSection } from "./account-section.tsx";
@@ -53,6 +54,8 @@ export function SettingsScreen() {
   const cycle = useCycleStore((s) => s.profile);
   const setCycle = useCycleStore((s) => s.setProfile);
   const days = useCycleStore((s) => s.days);
+  const addMissingDays = useCycleStore((s) => s.addMissingDays);
+  const addMissingLogs = useMoodStore((s) => s.addMissingLogs);
   const moods = useMoodStore((s) => s.logs);
   const prefs = usePrefsStore();
   const pwa = usePwa();
@@ -157,6 +160,18 @@ export function SettingsScreen() {
                     });
                     if (file) download(calendarFileName(today), file, "text/calendar");
                   }
+                : undefined
+            }
+            today={today}
+            loggedDays={days}
+            loggedMoods={moods}
+            onExportCsv={() => download(csvFileName(today), buildCsv(days, moods), "text/csv")}
+            onImport={
+              profile?.tracksCycle
+                ? (newDays, newMoods) => ({
+                    days: addMissingDays(newDays),
+                    moods: addMissingLogs(newMoods),
+                  })
                 : undefined
             }
             onExport={() =>

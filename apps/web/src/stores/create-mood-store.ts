@@ -15,6 +15,8 @@ type MoodState = {
   logs: readonly MoodLog[];
   /** Saves the mood face she picked for a day, replacing that day's log. */
   logMood: (date: LocalDate, category: MoodCategory) => void;
+  /** Adds moods from outside. A day that already has one is left as it is. It says how many were added. */
+  addMissingLogs: (entries: readonly MoodLog[]) => number;
   /** Takes back a day's mood. */
   clearMood: (date: LocalDate) => void;
   /** Takes the whole list of logs at once, for example from the account. */
@@ -56,6 +58,21 @@ export function createMoodStore(storage: KeyValueStorage, now?: () => number) {
       ].toSorted((a, b) => a.date.localeCompare(b.date));
       write(storage, logs);
       set({ logs });
+    },
+    addMissingLogs: (entries) => {
+      const have = new Set(get().logs.map((l) => l.date));
+      const added = new Map<string, MoodLog>();
+      for (const entry of entries) {
+        if (have.has(entry.date) || added.has(entry.date)) continue;
+        added.set(entry.date, now ? { ...entry, updatedAt: now() } : entry);
+      }
+      if (added.size === 0) return 0;
+      const logs = [...get().logs, ...added.values()].toSorted((a, b) =>
+        a.date.localeCompare(b.date),
+      );
+      write(storage, logs);
+      set({ logs });
+      return added.size;
     },
     clearMood: (date) => {
       const logs = get().logs.filter((l) => l.date !== date);

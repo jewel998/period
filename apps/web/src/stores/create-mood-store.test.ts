@@ -37,3 +37,17 @@ describe("the mood store", () => {
     expect(store.getState().logs).toEqual([]);
   });
 });
+
+describe("adding moods from outside", () => {
+  it("adds only days with no mood, and says how many", () => {
+    const store = createMoodStore(fakeStorage());
+    store.getState().logMood("2026-12-02", "happy");
+    const added = store.getState().addMissingLogs([
+      { date: "2026-12-02", score: 1 },
+      { date: "2026-12-01", score: 4 },
+    ]);
+    expect(added).toBe(1);
+    expect(store.getState().logs.map((l) => l.date)).toEqual(["2026-12-01", "2026-12-02"]);
+    expect(store.getState().logs[1]?.score).not.toBe(1);
+  });
+});

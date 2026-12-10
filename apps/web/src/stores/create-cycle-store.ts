@@ -24,6 +24,11 @@ type CycleState = {
    * the days between it and nearby logged days. Days already logged are left alone. See `planPeriodDays`.
    */
   logPeriodDay: (entry: DayEntry, startedDaysAgo?: number) => void;
+  /**
+   * Adds days from outside, such as another app's file. A date that already has a log is left exactly as it is, so an
+   * import never changes what she wrote herself. It says how many days were added.
+   */
+  addMissingDays: (entries: readonly DayEntry[]) => number;
   /** Removes whatever was logged for a date. */
   removeDay: (date: LocalDate) => void;
   /** Takes the whole list of logged days at once, for example from the account. */
@@ -81,6 +86,20 @@ export function createCycleStore(storage: KeyValueStorage, now?: () => number) {
       const days = [...byDate.values()].toSorted((a, b) => a.date.localeCompare(b.date));
       write(storage, DAYS_KEY, days);
       set({ days });
+    },
+    addMissingDays: (entries) => {
+      const have = new Set(get().days.map((d) => d.date));
+      const added = new Map<LocalDate, DayEntry>();
+      for (const entry of entries) {
+        if (!have.has(entry.date) && !added.has(entry.date)) added.set(entry.date, stamped(entry));
+      }
+      if (added.size === 0) return 0;
+      const days = [...get().days, ...added.values()].toSorted((a, b) =>
+        a.date.localeCompare(b.date),
+      );
+      write(storage, DAYS_KEY, days);
+      set({ days });
+      return added.size;
     },
     removeDay: (date) => {
       const days = get().days.filter((d) => d.date !== date);
