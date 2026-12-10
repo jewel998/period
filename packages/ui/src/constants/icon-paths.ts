@@ -42,6 +42,7 @@ export const ICON_PATHS = {
   back: ["M15 5l-7 7 7 7"],
   next: ["M9 5l7 7-7 7"],
   download: ["M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"],
+  upload: ["M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19h14"],
   trash: ["M4.5 7h15M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"],
   dice: [
     "M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z",
