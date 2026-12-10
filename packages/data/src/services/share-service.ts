@@ -314,7 +314,7 @@ export function createShareService(ports: ShareServicePorts) {
     /** Reads an invite she was given a link to, so the screen can say what is on offer before she accepts. */
     lookUpInvite: (
       token: string,
-    ): Promise<ShareResult<{ role: Role; scopes: Scope[]; shareId: string }>> =>
+    ): Promise<ShareResult<{ role: Role; scopes: Scope[]; shareId: string; ownerUid: string }>> =>
       attempt(async () => {
         const invite = await readInvite(store, token);
         if (invite === "denied") return { ok: false, reason: "invite-not-for-you" };
@@ -325,11 +325,17 @@ export function createShareService(ports: ShareServicePorts) {
         const scopes = Array.isArray(invite.scopes)
           ? SCOPES.filter((s) => (invite.scopes as readonly unknown[]).includes(s))
           : [];
-        return { ok: true, role, scopes, shareId: String(invite.shareId) };
+        return {
+          ok: true,
+          role,
+          scopes,
+          shareId: String(invite.shareId),
+          ownerUid: String(invite.ownerUid),
+        };
       }),
 
     /** Accepting is one batch: she becomes the share's viewer, the invite is used up, and it is written down. */
-    accept: (token: string): Promise<ShareResult<{ shareId: string }>> =>
+    accept: (token: string): Promise<ShareResult<{ shareId: string; ownerUid: string }>> =>
       attempt(async () => {
         const invite = await readInvite(store, token);
         if (invite === "denied") return { ok: false, reason: "invite-not-for-you" };
@@ -342,7 +348,7 @@ export function createShareService(ports: ShareServicePorts) {
           { path: invitePath(token), data: { used: true } },
           audit(shareId, "viewer", "accepted"),
         ]);
-        return { ok: true, shareId };
+        return { ok: true, shareId, ownerUid: String(invite.ownerUid) };
       }),
 
     /** She stops being someone's viewer. */

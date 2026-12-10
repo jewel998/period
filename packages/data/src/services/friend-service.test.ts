@@ -107,6 +107,27 @@ describe("asking and answering", () => {
     expect((await a.outgoing()).map((r) => r.toEmail)).toEqual(["ben@example.com"]);
   });
 
+  it("puts someone on her list with no request, once, and never over a list it could not read", async () => {
+    const { asha: a, store } = setup();
+    expect(await a.befriend("ben")).toBe("added");
+    expect(await a.befriend("ben")).toBe("added");
+    expect(await a.friendUids("server")).toEqual(["ben"]);
+
+    const failing = createFriendService({
+      store: {
+        ...store,
+        read: () => Promise.reject(new Error("offline")),
+      },
+      uid: "asha",
+      email: "asha@example.com",
+      hash: (text) => Promise.resolve(`h${text.length}`),
+      now: () => NOW,
+    });
+    expect(await failing.befriend("cai")).toBe("failed");
+    expect(await failing.remove("ben")).toBe(false);
+    expect(await a.friendUids("server")).toEqual(["ben"]);
+  });
+
   it("accepting writes her list and the answer in one batch", async () => {
     const { asha: a, ben: b, store } = setup();
     await a.send("ben@example.com", asha);

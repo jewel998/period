@@ -139,8 +139,11 @@ export function createFriendService(ports: FriendServicePorts) {
   /** Her friends, and which of them are confirmed: she has read their card, so they have added her too. */
   const myList = async (
     source: "cache" | "server",
+    /** A change to the list must stop when the list cannot be read, or it would write over friends it never saw. */
+    strict = false,
   ): Promise<{ friends: string[]; confirmed: string[] }> => {
-    const list = await store.read(friendListPath(uid), source).catch(() => null);
+    const read = store.read(friendListPath(uid), source);
+    const list = await (strict ? read : read.catch(() => null));
     const friends = textList(list?.friendUids);
     return { friends, confirmed: textList(list?.confirmedUids).filter((f) => friends.includes(f)) };
   };
@@ -309,7 +312,7 @@ export function createFriendService(ports: FriendServicePorts) {
       attempt(async () => {
         const writes: DocWrite[] = [];
         if (answer === "accepted") {
-          const { friends, confirmed } = await myList("server");
+          const { friends, confirmed } = await myList("server", true);
           if (friends.length >= MAX_FRIENDS) return { ok: false, reason: "too-many-friends" };
           // Her list and the answer are two documents that depend on nothing in each other, so they go together.
           if (!friends.includes(request.fromUid)) {
@@ -335,7 +338,7 @@ export function createFriendService(ports: FriendServicePorts) {
       const sent = await requestsWhere("fromUid", uid);
       const accepted = sent.filter((r) => r.status === "accepted" && r.acceptedByUid);
       if (accepted.length === 0) return false;
-      const { friends, confirmed } = await myList("server");
+      const { friends, confirmed } = await myList("server", true);
       const next = [...friends];
       for (const r of accepted) {
         if (r.acceptedByUid && !next.includes(r.acceptedByUid) && next.length < MAX_FRIENDS) {
@@ -349,6 +352,23 @@ export function createFriendService(ports: FriendServicePorts) {
       return next.length !== friends.length;
     },
 
+    /**
+     * Puts someone on her list with no request, for a person she has just shared with or been shared with. Adding them
+     * only lets them see her card and presence, and she can remove them at any time. It says what happened.
+     */
+    befriend: async (otherUid: string): Promise<"added" | "full" | "failed"> => {
+      if (otherUid === uid) return "added";
+      try {
+        const { friends, confirmed } = await myList("server", true);
+        if (friends.includes(otherUid)) return "added";
+        if (friends.length >= MAX_FRIENDS) return "full";
+        await writeList([...friends, otherUid], confirmed);
+        return "added";
+      } catch {
+        return "failed";
+      }
+    },
+
     /** Takes back a request she sent, or clears one. */
     cancel: (request: FriendRequestRecord): Promise<FriendResult<unknown>> =>
       attempt(async () => {
@@ -359,7 +379,7 @@ export function createFriendService(ports: FriendServicePorts) {
 
     /** Removes a friend. They can no longer read her card or presence from this moment. */
     remove: (friendUid: string): Promise<boolean> =>
-      myList("server")
+      myList("server", true)
         .then(({ friends, confirmed }) =>
           writeList(
             friends.filter((f) => f !== friendUid),

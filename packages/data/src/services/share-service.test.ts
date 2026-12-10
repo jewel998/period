@@ -135,7 +135,7 @@ describe("starting a share", () => {
 describe("accepting", () => {
   it("makes her the viewer, uses the invite up and writes it down, all in one batch", async () => {
     const { viewer, store, shareId, token } = await started();
-    expect(await viewer.accept(token)).toEqual({ ok: true, shareId });
+    expect(await viewer.accept(token)).toEqual({ ok: true, shareId, ownerUid: "asha" });
     expect(store.serverDoc(sharePath(shareId))).toMatchObject({
       viewerUid: "ben",
       status: "active",
@@ -160,6 +160,7 @@ describe("accepting", () => {
       role: "partner",
       scopes: ["period-window"],
       shareId,
+      ownerUid: "asha",
     });
   });
 });
