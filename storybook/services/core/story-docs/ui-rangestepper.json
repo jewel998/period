@@ -1,0 +1,22 @@
+{
+  "components": {
+    "ui-rangestepper": {
+      "id": "ui-rangestepper",
+      "name": "RangeStepper",
+      "path": "../../packages/ui/src/components/range-stepper.stories.tsx",
+      "import": "import { RangeStepper } from './range-stepper.tsx';",
+      "stories": {
+        "ui-rangestepper--default": {
+          "id": "ui-rangestepper--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo start={{ shortest: 24, usual: 28, longest: 38 }} />;",
+          "template": [
+            "const Default = () => <Demo start={{ shortest: 24, usual: 28, longest: 38 }} />;"
+          ],
+          "description": "Press plus and minus, or type. Raising \"Shortest\" past \"Usual\" pushes \"Usual\" up, and lowering \"Longest\" below\n\"Usual\" pulls it down, so the order always holds. The buttons stop at the limits."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

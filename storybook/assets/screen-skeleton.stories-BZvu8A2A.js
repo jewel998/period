@@ -1,0 +1,6 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-BBPpYFU7.js";import{t as r}from"./jsx-runtime-DclU3Yl9.js";import{n as i,t as a}from"./screen-skeleton-A8AmddHj.js";var o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i(),o=r(),t(),{expect:s,within:c}=__STORYBOOK_MODULE_TEST__,l={title:`App/ScreenSkeleton`,component:a,decorators:[e=>(0,o.jsx)(`main`,{className:`mx-auto max-w-md p-4`,children:(0,o.jsx)(e,{})})]},u={play:async({canvasElement:e})=>{await s(c(e).getByText(`Loading`)).toBeInTheDocument(),await s(e.querySelectorAll(`.skeleton`)).toHaveLength(4)}},d=[`Default`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText("Loading")).toBeInTheDocument();
+    await expect(canvasElement.querySelectorAll(".skeleton")).toHaveLength(4);
+  },
+}`,...u.parameters?.docs?.source},description:{story:`Shown while a screen's code loads. A screen reader hears "Loading", and the shapes are only a picture.`,...u.parameters?.docs?.description}}}})))()}f();export{u as Default,d as __namedExportsOrder,l as default};

@@ -1,0 +1,118 @@
+{
+  "components": {
+    "today-moodcolournote": {
+      "id": "today-moodcolournote",
+      "path": "../web/src/features/today/components/mood-colour-note.stories.tsx",
+      "name": "MoodColourNote",
+      "description": "Shown on Today when colours follow her mood: one tap puts her own palette back for the rest of the day, and\none tap brings the mood colours back. A colour that follows her mood can feel like a verdict, so this is always\nwithin reach and it never needs an explanation first.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MoodColourNote",
+        "exportName": "MoodColourNote",
+        "filePath": "../web/src/features/today/components/mood-colour-note.tsx",
+        "props": {
+          "resting": {
+            "name": "resting",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Today's colours have been put back to her own palette with \"Not today\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodColourNoteProps",
+              "fileName": "../web/src/features/today/components/mood-colour-note.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/mood-colour-note.tsx"
+              }
+            ]
+          },
+          "onNotToday": {
+            "name": "onNotToday",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodColourNoteProps",
+              "fileName": "../web/src/features/today/components/mood-colour-note.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/mood-colour-note.tsx"
+              }
+            ]
+          },
+          "onUseMood": {
+            "name": "onUseMood",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodColourNoteProps",
+              "fileName": "../web/src/features/today/components/mood-colour-note.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/mood-colour-note.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "resting": {
+          "name": "resting",
+          "description": "Today's colours have been put back to her own palette with \"Not today\".",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onNotToday": {
+          "name": "onNotToday",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onUseMood": {
+          "name": "onUseMood",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "components": {
+    "settings-installsection": {
+      "id": "settings-installsection",
+      "name": "InstallSection",
+      "path": "../web/src/features/settings/components/install-section.stories.tsx",
+      "import": "import { InstallSection } from './install-section.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "settings-installsection--default": {
+          "id": "settings-installsection--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InstallSection how=\"prompt\" onInstall={fn()} />;",
+          "template": [
+            "const Default = () => <InstallSection",
+            {
+              "kind": "attr",
+              "arg": "how",
+              "text": " how=\"prompt\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onInstall",
+              "text": " onInstall={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "how",
+                "onInstall"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Where the browser offers an install, there is one button."
+        },
+        "settings-installsection--variants": {
+          "id": "settings-installsection--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => {\n  const [how, setHow] = useState<(typeof CHOICES)[number][0]>(\"ios-safari\");\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex flex-wrap gap-2\">\n        {CHOICES.map(([id, label]) => (\n          <button\n            key={id}\n            type=\"button\"\n            className=\"rounded-lg border border-primary px-2 py-1 text-sm text-primary\"\n            onClick={() => setHow(id)}\n          >\n            {label}\n          </button>\n        ))}\n      </div>\n      <InstallSection how={how} onInstall={fn()} />\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = () => {\n  const [how, setHow] = useState<(typeof CHOICES)[number][0]>(\"ios-safari\");\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex flex-wrap gap-2\">\n        {CHOICES.map(([id, label]) => (\n          <button\n            key={id}\n            type=\"button\"\n            className=\"rounded-lg border border-primary px-2 py-1 text-sm text-primary\"\n            onClick={() => setHow(id)}\n          >\n            {label}\n          </button>\n        ))}\n      </div>\n      <InstallSection how={how}",
+            {
+              "kind": "attr",
+              "arg": "onInstall",
+              "text": " onInstall={fn()}",
+              "space": " "
+            },
+            " />\n    </div>\n  );\n};"
+          ],
+          "description": "Where there is no install button the steps are written for that browser and device: Safari on an iPhone, another\nbrowser on an iPhone, Safari on a Mac, an Android browser, and Chrome or Edge on a computer. A browser that cannot\ninstall says so, and nothing shows once the app is installed. The buttons above the card only switch what is shown."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

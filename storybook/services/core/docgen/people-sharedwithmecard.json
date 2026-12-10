@@ -1,0 +1,190 @@
+{
+  "components": {
+    "people-sharedwithmecard": {
+      "id": "people-sharedwithmecard",
+      "path": "../web/src/features/people/components/shared-with-me-card.stories.tsx",
+      "name": "SharedWithMeCard",
+      "description": "Someone else's name and avatar, what they chose to show, and a way to stop being shown it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SharedWithMeCard",
+        "exportName": "SharedWithMeCard",
+        "filePath": "../web/src/features/people/components/shared-with-me-card.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedWithMeCardProps",
+              "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+              }
+            ]
+          },
+          "avatar": {
+            "name": "avatar",
+            "required": true,
+            "type": {
+              "name": "Avatar | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedWithMeCardProps",
+              "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+              }
+            ]
+          },
+          "lines": {
+            "name": "lines",
+            "required": true,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Each line says one thing she was allowed to see, in words.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedWithMeCardProps",
+              "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+              }
+            ]
+          },
+          "onOpenCalendar": {
+            "name": "onOpenCalendar",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Opens their calendar. Left out when they have shared no dates to draw on one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedWithMeCardProps",
+              "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+              }
+            ]
+          },
+          "onLeave": {
+            "name": "onLeave",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "Stopping may take a moment, and the button shows a spinner meanwhile.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedWithMeCardProps",
+              "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-with-me-card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "avatar": {
+          "name": "avatar",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Avatar | null"
+          },
+          "table": {
+            "type": {
+              "summary": "Avatar | null"
+            }
+          }
+        },
+        "lines": {
+          "name": "lines",
+          "description": "Each line says one thing she was allowed to see, in words.",
+          "type": {
+            "required": true,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "onOpenCalendar": {
+          "name": "onOpenCalendar",
+          "description": "Opens their calendar. Left out when they have shared no dates to draw on one.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onLeave": {
+          "name": "onLeave",
+          "description": "Stopping may take a moment, and the button shows a spinner meanwhile.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        }
+      }
+    }
+  }
+}

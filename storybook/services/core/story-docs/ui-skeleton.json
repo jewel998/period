@@ -1,0 +1,39 @@
+{
+  "components": {
+    "ui-skeleton": {
+      "id": "ui-skeleton",
+      "name": "Skeleton",
+      "path": "../../packages/ui/src/components/skeleton.stories.tsx",
+      "import": "import { Skeleton } from './skeleton.tsx';\nimport { Surface } from './surface.tsx';",
+      "stories": {
+        "ui-skeleton--default": {
+          "id": "ui-skeleton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Skeleton className=\"h-6 w-2/3\" />;",
+          "template": [
+            "const Default = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-6 w-2/3\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A placeholder block that shimmers. It is hidden from a screen reader, and the busy area around it is named."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

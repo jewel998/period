@@ -1,0 +1,117 @@
+{
+  "components": {
+    "people-sharedcalendar": {
+      "id": "people-sharedcalendar",
+      "path": "../web/src/features/people/components/shared-calendar.stories.tsx",
+      "name": "SharedCalendar",
+      "description": "Someone else's calendar, as they chose to share it: the days their next periods are likely on, the days around them\nthey could shift to, and their fertile days if they gave those. It looks and reads like her own calendar, with the same\npatterns and words, but there is nothing in it that was logged: only the dates the other person's app worked out. Tapping\na day reads it in words. It reaches as far as what was shared, and no further. The calendar says it all, so the dates\nare not listed again beside it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SharedCalendar",
+        "exportName": "SharedCalendar",
+        "filePath": "../web/src/features/people/components/shared-calendar.tsx",
+        "props": {
+          "views": {
+            "name": "views",
+            "required": true,
+            "type": {
+              "name": "Record<string, DocData>"
+            },
+            "description": "The views the other person shared, as they came from the account. They are checked here before they are drawn.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedCalendarProps",
+              "fileName": "../web/src/features/people/components/shared-calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-calendar.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedCalendarProps",
+              "fileName": "../web/src/features/people/components/shared-calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-calendar.tsx"
+              }
+            ]
+          },
+          "firstDay": {
+            "name": "firstDay",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "1 (Monday) to 7 (Sunday).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedCalendarProps",
+              "fileName": "../web/src/features/people/components/shared-calendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/shared-calendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "views": {
+          "name": "views",
+          "description": "The views the other person shared, as they came from the account. They are checked here before they are drawn.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Record<string, DocData>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, DocData>"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "firstDay": {
+          "name": "firstDay",
+          "description": "1 (Monday) to 7 (Sunday).",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

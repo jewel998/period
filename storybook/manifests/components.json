@@ -1,0 +1,599 @@
+{
+  "v": 1,
+  "components": {
+    "components-bottomsheet": {
+      "id": "components-bottomsheet",
+      "name": "BottomSheet",
+      "description": "A sheet that rises from the bottom of the screen, built on Vaul. It can be dragged down to close, and a\nquick flick closes it too. It is also a modal dialog: a labelled title, a visible close button, focus kept\ninside while it is open, Escape or a tap outside to close, and focus returned to what opened it. Lists\ninside it, such as a `Select`, open within the sheet, so choosing from one does not count as leaving it.\nFlat, with no shadow: a dim layer behind it separates it from the page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-bottomsheet.json#/components/components-bottomsheet"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-bottomsheet.json#/components/components-bottomsheet"
+      }
+    },
+    "components-asyncbutton": {
+      "id": "components-asyncbutton",
+      "name": "AsyncButton",
+      "description": "A `Button` that shows its own loading state while its action is running. The spinner replaces the label without\nchanging the button's size, so nothing around it moves.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-asyncbutton.json#/components/components-asyncbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-asyncbutton.json#/components/components-asyncbutton"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-filebutton": {
+      "id": "components-filebutton",
+      "name": "FileButton",
+      "description": "A `Button` that opens the device's file picker. It looks and works like every other button, so it can be reached with\nthe keyboard and read by a screen reader, and it gives back one file.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-filebutton.json#/components/components-filebutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-filebutton.json#/components/components-filebutton"
+      }
+    },
+    "components-select": {
+      "id": "components-select",
+      "name": "Select",
+      "description": "A single choice from a list. The field is a button that opens a list under it, the list scrolls, and\nthe chosen row has a tick. It is built on React Aria's Select, so a screen reader hears \"Month,\ncollapsed, pop-up button\", the arrow keys, type-ahead and Escape all work, and a form still gets\nthe value. Flat, with no shadow: the list is separated from the page by a ring, not a drop shadow.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-select.json#/components/components-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-select.json#/components/components-select"
+      }
+    },
+    "components-textfield": {
+      "id": "components-textfield",
+      "name": "TextField",
+      "description": "A single line of text. It is built on React Aria's TextField, so the label, the hint and the error\nare tied to the input and read out with it, and the invalid state is announced. Flat, with a ring\nthat turns heavier on focus and red when invalid.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-textfield.json#/components/components-textfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-textfield.json#/components/components-textfield"
+      }
+    },
+    "ui-avatarbuilder": {
+      "id": "ui-avatarbuilder",
+      "name": "AvatarBuilder",
+      "description": "The face builder. Ten choices over four icon tabs, a large preview you can set to any mood, and\na dice button that picks a random face. Controlled: it holds no state of its own, so the parent\ndecides what \"Done\" means.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-avatarbuilder.json#/components/ui-avatarbuilder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-avatarbuilder.json#/components/ui-avatarbuilder"
+      }
+    },
+    "ui-who-sees-which-avatar": {
+      "id": "ui-who-sees-which-avatar",
+      "name": "Whoseeswhichavatar",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-who-sees-which-avatar.json#/components/ui-who-sees-which-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-who-sees-which-avatar.json#/components/ui-who-sees-which-avatar"
+      }
+    },
+    "ui-avatar": {
+      "id": "ui-avatar",
+      "name": "Avatar",
+      "description": "Any avatar in any mood. The drawing comes from `@period/avatars` and is memoised per face and mood.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-avatar.json#/components/ui-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-avatar.json#/components/ui-avatar"
+      }
+    },
+    "ui-friendstrip": {
+      "id": "ui-friendstrip",
+      "name": "FriendStrip",
+      "description": "Friends in a row. An online friend shows a dot. The mood a friend shared shows whether or not they are online, for a\nday after they wrote it, and a friend with no fresh mood shows the calm face (`viewFriend` decides).",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-friendstrip.json#/components/ui-friendstrip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-friendstrip.json#/components/ui-friendstrip"
+      }
+    },
+    "ui-iconbutton": {
+      "id": "ui-iconbutton",
+      "name": "IconButton",
+      "description": "A 44 pixel round button that shows only an icon. The label is its accessible name and its tooltip.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-iconbutton.json#/components/ui-iconbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-iconbutton.json#/components/ui-iconbutton"
+      }
+    },
+    "ui-icontogglegroup": {
+      "id": "ui-icontogglegroup",
+      "name": "IconToggleGroup<Mode>",
+      "description": "A few choices as icon buttons in one bordered group, only one of them on. It is a radio group, so the arrow keys move\nbetween them. The chosen one is filled solid and the others are plain, so the difference is one of weight and not only of hue,\nand each has its name in a tooltip.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-icontogglegroup.json#/components/ui-icontogglegroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-icontogglegroup.json#/components/ui-icontogglegroup"
+      }
+    },
+    "ui-icon": {
+      "id": "ui-icon",
+      "name": "Icon",
+      "description": "A line icon. It is always hidden from screen readers: the control around it carries the name, so\nan icon on its own never needs one. For a control that is only an icon, use `IconButton`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-icon.json#/components/ui-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-icon.json#/components/ui-icon"
+      }
+    },
+    "ui-moodpicker": {
+      "id": "ui-moodpicker",
+      "name": "MoodPicker",
+      "description": "Choose today's mood by tapping your own face in it. Each button is named with the mood word, so the\nmood never depends on reading the drawing.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-moodpicker.json#/components/ui-moodpicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-moodpicker.json#/components/ui-moodpicker"
+      }
+    },
+    "ui-rangestepper": {
+      "id": "ui-rangestepper",
+      "name": "RangeStepper",
+      "description": "The three numbers that describe a range in your own experience: the shortest, the usual and the longest.\nEach has a minus and a plus and can be typed. Moving one past its neighbour moves the neighbour too, so\nthe order shortest, usual, longest always holds.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-rangestepper.json#/components/ui-rangestepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-rangestepper.json#/components/ui-rangestepper"
+      }
+    },
+    "ui-sectiontabs": {
+      "id": "ui-sectiontabs",
+      "name": "SectionTabs",
+      "description": "Splits a long screen into a few named parts, one shown at a time. Arrow keys move between the tabs, the tab\nnames are always words, and only the open part is in the page, so a screen reader meets one part and not all\nof them. For a screen that is long, this is easier to scan than one scroll.\n\nThe tabs are drawn as folder tabs on a line. The open tab has an outline on its top and sides with rounded top\ncorners, the line breaks under it, and its lower corners curve out into the line. The others have only the line.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-sectiontabs.json#/components/ui-sectiontabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-sectiontabs.json#/components/ui-sectiontabs"
+      }
+    },
+    "ui-skeleton": {
+      "id": "ui-skeleton",
+      "name": "Skeleton",
+      "description": "A shimmering placeholder for something that is loading. It says nothing to a screen reader: the area it sits in is\nmarked busy with a word for it, and this is only the picture of the content to come.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-skeleton.json#/components/ui-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-skeleton.json#/components/ui-skeleton"
+      }
+    },
+    "ui-squircle-corners": {
+      "id": "ui-squircle-corners",
+      "name": "Squirclecorners",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-squircle-corners.json#/components/ui-squircle-corners"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-squircle-corners.json#/components/ui-squircle-corners"
+      }
+    },
+    "ui-stepper": {
+      "id": "ui-stepper",
+      "name": "Stepper",
+      "description": "A long form made into short steps: one idea at a time, a progress bar with the step's name, and Back and\nNext. Every step keeps its answers when she goes back, because the content lives in the parent. The title\nof each new step takes focus, so a screen reader starts reading from it. Nothing is lost by stepping back.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-stepper.json#/components/ui-stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-stepper.json#/components/ui-stepper"
+      }
+    },
+    "ui-surface": {
+      "id": "ui-surface",
+      "name": "Surface",
+      "description": "A flat, hairline-bordered container. Children that sit on its padding edge use `surface-inner`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-surface.json#/components/ui-surface"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-surface.json#/components/ui-surface"
+      }
+    },
+    "ui-tooltip": {
+      "id": "ui-tooltip",
+      "name": "Tooltip",
+      "description": "The one tooltip of the app. It wraps whatever it explains, and shows a small label with an arrow above it (or below,\nwhen there is no room), when a\nmouse is over it, when something inside it has keyboard focus, or (with `tap`) when it is tapped. Escape, a second\ntap, or a press anywhere else puts it away. When it only repeats the control's name it is hidden from a screen reader, and when it adds to the name it is the\ncontrol's description.",
+      "docgen": {
+        "$ref": "../services/core/docgen/ui-tooltip.json#/components/ui-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/ui-tooltip.json#/components/ui-tooltip"
+      }
+    },
+    "app-shell": {
+      "id": "app-shell",
+      "name": "Shell",
+      "docgen": {
+        "$ref": "../services/core/docgen/app-shell.json#/components/app-shell"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/app-shell.json#/components/app-shell"
+      }
+    },
+    "app-logdaysheet": {
+      "id": "app-logdaysheet",
+      "name": "LogDaySheet",
+      "description": "Logs one day: which day and how much bleeding. It asks when the period began only when the day would begin one of its\nown, and not when it sits next to days that are already logged. The first day of a\nperiod is never asked: it is worked out from the days that have flow, so a day cannot be called a start by hand. The fields\nstart fresh each time the sheet opens, on today with a medium flow, or on the day and entry it is given. \"No bleeding\" clears the day.",
+      "docgen": {
+        "$ref": "../services/core/docgen/app-logdaysheet.json#/components/app-logdaysheet"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/app-logdaysheet.json#/components/app-logdaysheet"
+      }
+    },
+    "calendar-monthgrid": {
+      "id": "calendar-monthgrid",
+      "name": "MonthGrid",
+      "description": "One month as a grid of days. Each day is a button named by its full date and its state in words\n(\"Wednesday 9 December 2026, period, logged, today\"), and every state also has its own pattern, so\ncolour is never the only cue. One day is a tab stop. Arrow keys move by a day or a week, Home and End\ngo to the first and last day, and Page up and Page down change month.",
+      "docgen": {
+        "$ref": "../services/core/docgen/calendar-monthgrid.json#/components/calendar-monthgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/calendar-monthgrid.json#/components/calendar-monthgrid"
+      }
+    },
+    "app-screenskeleton": {
+      "id": "app-screenskeleton",
+      "name": "ScreenSkeleton",
+      "description": "What a screen shows while its code is being fetched: the title, the line under it and two cards, about the size they\nwill be, so the tab bar and the page do not move when the screen arrives.",
+      "docgen": {
+        "$ref": "../services/core/docgen/app-screenskeleton.json#/components/app-screenskeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/app-screenskeleton.json#/components/app-screenskeleton"
+      }
+    },
+    "app-updatetoast": {
+      "id": "app-updatetoast",
+      "name": "UpdateToast",
+      "description": "Tells her when a new version is ready, and asks before using it, so the screen never changes under her.\nIt floats over the top of every screen, the setup screens and sign-in included, so it is never hidden.\nThe first time the app is saved for offline use it says so once. It is a polite announcement, so a screen\nreader hears it without losing its place.",
+      "docgen": {
+        "$ref": "../services/core/docgen/app-updatetoast.json#/components/app-updatetoast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/app-updatetoast.json#/components/app-updatetoast"
+      }
+    },
+    "calendar-comingup": {
+      "id": "calendar-comingup",
+      "name": "ComingUp",
+      "description": "The periods the forecast expects over the next months, for planning a trip or a week. Each says one date to plan\nround, and then two ranges: where the start falls half the time, and where it falls nine times in ten. The ranges\nwiden with each period, and that is the point: the list is honest about how little is known further out. The calendar\nabove draws only the periods whose chances are narrow enough to shade.",
+      "docgen": {
+        "$ref": "../services/core/docgen/calendar-comingup.json#/components/calendar-comingup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/calendar-comingup.json#/components/calendar-comingup"
+      }
+    },
+    "calendar-daysheet": {
+      "id": "calendar-daysheet",
+      "name": "DaySheet",
+      "description": "One day of the calendar: what the day is, what was logged for it, and what she can do about it. A day\ninside an assumed period asks the question before anything else, as a plain choice, because the app is\nonly guessing there. Days that have not happened yet can be read but not logged.",
+      "docgen": {
+        "$ref": "../services/core/docgen/calendar-daysheet.json#/components/calendar-daysheet"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/calendar-daysheet.json#/components/calendar-daysheet"
+      }
+    },
+    "insights-cyclelengths": {
+      "id": "insights-cyclelengths",
+      "name": "CycleLengths",
+      "description": "How long each cycle was, as bars with their numbers beside them, and the average with the shortest and longest.\nThe bars carry no dates: a screen reader still hears when each cycle started, and the table lists them. Every value\nis also in the table, which she can switch to and which is remembered, so the chart is never the only way to read\nit. Cycles that were skipped or split by a missed log are left out, and the note says so.",
+      "docgen": {
+        "$ref": "../services/core/docgen/insights-cyclelengths.json#/components/insights-cyclelengths"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/insights-cyclelengths.json#/components/insights-cyclelengths"
+      }
+    },
+    "insights-moodbyphase": {
+      "id": "insights-moodbyphase",
+      "name": "MoodByPhase",
+      "description": "How she has felt in each part of her cycle, as the share of each mood, from the same profile that the mood\npredictor learns. A part of the cycle with too few logs says so instead of drawing a guess. The bars carry no\nnumbers: each part shows its share in a tooltip on hover, focus or tap. The table view has every percentage, and\nevery mood has a name in the key.",
+      "docgen": {
+        "$ref": "../services/core/docgen/insights-moodbyphase.json#/components/insights-moodbyphase"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/insights-moodbyphase.json#/components/insights-moodbyphase"
+      }
+    },
+    "onboarding-ageblocked": {
+      "id": "onboarding-ageblocked",
+      "name": "AgeBlocked",
+      "description": "Shown after the age screen blocks a visitor. Kind and final: there is no way around it here.",
+      "docgen": {
+        "$ref": "../services/core/docgen/onboarding-ageblocked.json#/components/onboarding-ageblocked"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/onboarding-ageblocked.json#/components/onboarding-ageblocked"
+      }
+    },
+    "onboarding-agegate": {
+      "id": "onboarding-agegate",
+      "name": "AgeGate",
+      "description": "A neutral age screen: it asks for a birth month and year without saying which age is allowed.\nThe month and year are lists that open under the field, so they look the same on every device.",
+      "docgen": {
+        "$ref": "../services/core/docgen/onboarding-agegate.json#/components/onboarding-agegate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/onboarding-agegate.json#/components/onboarding-agegate"
+      }
+    },
+    "onboarding-onboardingflow": {
+      "id": "onboarding-onboardingflow",
+      "name": "OnboardingFlow",
+      "description": "The two steps after the age screen: about you, then your avatar. The first step keeps its answers\nwhen the person comes back from the second. Focus moves to the heading at each step change.",
+      "docgen": {
+        "$ref": "../services/core/docgen/onboarding-onboardingflow.json#/components/onboarding-onboardingflow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/onboarding-onboardingflow.json#/components/onboarding-onboardingflow"
+      }
+    },
+    "onboarding-restoring": {
+      "id": "onboarding-restoring",
+      "name": "Restoring",
+      "description": "Shown while her account is checked for her details, right after she signs in on a new device. If the account has\nthem, the age question and the setup are skipped. If it takes a long time, she is offered a way to carry on without.",
+      "docgen": {
+        "$ref": "../services/core/docgen/onboarding-restoring.json#/components/onboarding-restoring"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/onboarding-restoring.json#/components/onboarding-restoring"
+      }
+    },
+    "people-addfriendform": {
+      "id": "people-addfriendform",
+      "name": "AddFriendForm",
+      "description": "Asking someone to be a friend by the Google address they sign in with. No email is sent: the request waits until\nthey next open the app, so once it is made she is offered the app's address to pass on.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-addfriendform.json#/components/people-addfriendform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-addfriendform.json#/components/people-addfriendform"
+      }
+    },
+    "people-friendrequestscard": {
+      "id": "people-friendrequestscard",
+      "name": "FriendRequestsCard",
+      "description": "Friend requests. A request to her shows who sent it, with their address, and she can accept, decline or block. A block\nstays. A request she sent stays until it is answered, and she can take it back. Nobody is told by email: the request is\nfound when the other person next signs in.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-friendrequestscard.json#/components/people-friendrequestscard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-friendrequestscard.json#/components/people-friendrequestscard"
+      }
+    },
+    "people-friendscard": {
+      "id": "people-friendscard",
+      "name": "FriendsCard",
+      "description": "Her friends, in a row, with who is online and the mood they logged today. A friend sees her name, her avatar, whether\nshe is online and, while she is, the mood she logged today. Never anything about her cycle. Two switches control it,\nand a friend can be removed at any time.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-friendscard.json#/components/people-friendscard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-friendscard.json#/components/people-friendscard"
+      }
+    },
+    "people-inviteform": {
+      "id": "people-inviteform",
+      "name": "InviteForm",
+      "description": "Inviting one person: the Google address she signs in with, how she is related, and which of the four things she\nmay see. What starts ticked depends on the role, and the fertile days are never ticked for anyone. Nothing is sent\nto anyone: she gets a link to hand over herself.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-inviteform.json#/components/people-inviteform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-inviteform.json#/components/people-inviteform"
+      }
+    },
+    "people-invitelinkcard": {
+      "id": "people-invitelinkcard",
+      "name": "InviteLinkCard",
+      "description": "The invite link, to hand over herself: nothing is sent anywhere. It only opens for the Google account with the\naddress she typed, so a link that leaks is no use to anyone else. It can be copied, or shared with the phone's own\nshare sheet where there is one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-invitelinkcard.json#/components/people-invitelinkcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-invitelinkcard.json#/components/people-invitelinkcard"
+      }
+    },
+    "people-peopleskeleton": {
+      "id": "people-peopleskeleton",
+      "name": "PeopleSkeleton",
+      "description": "What the People screen shows while its cards are being read from the account: blocks the size of the cards to come,\nso the screen does not jump when they arrive. The area is marked busy, with one word for it for a screen reader.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-peopleskeleton.json#/components/people-peopleskeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-peopleskeleton.json#/components/people-peopleskeleton"
+      }
+    },
+    "people-sharecard": {
+      "id": "people-sharecard",
+      "name": "ShareCard",
+      "description": "One person she shares with: what they can see, as switches she can turn off at any time, and pause or stop.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-sharecard.json#/components/people-sharecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-sharecard.json#/components/people-sharecard"
+      }
+    },
+    "people-sharedcalendar": {
+      "id": "people-sharedcalendar",
+      "name": "SharedCalendar",
+      "description": "Someone else's calendar, as they chose to share it: the days their next periods are likely on, the days around them\nthey could shift to, and their fertile days if they gave those. It looks and reads like her own calendar, with the same\npatterns and words, but there is nothing in it that was logged: only the dates the other person's app worked out. Tapping\na day reads it in words. It reaches as far as what was shared, and no further. The calendar says it all, so the dates\nare not listed again beside it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-sharedcalendar.json#/components/people-sharedcalendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-sharedcalendar.json#/components/people-sharedcalendar"
+      }
+    },
+    "people-sharedwithmecard": {
+      "id": "people-sharedwithmecard",
+      "name": "SharedWithMeCard",
+      "description": "Someone else's name and avatar, what they chose to show, and a way to stop being shown it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-sharedwithmecard.json#/components/people-sharedwithmecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-sharedwithmecard.json#/components/people-sharedwithmecard"
+      }
+    },
+    "people-supportsignalcard": {
+      "id": "people-supportsignalcard",
+      "name": "SupportSignalCard",
+      "description": "One tap tells the people who have this switched on that she could use some support today. No reason goes with it,\nand it can be taken back. Nothing is pushed to their phones: they see it when they next open the app.",
+      "docgen": {
+        "$ref": "../services/core/docgen/people-supportsignalcard.json#/components/people-supportsignalcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/people-supportsignalcard.json#/components/people-supportsignalcard"
+      }
+    },
+    "settings-accountsection": {
+      "id": "settings-accountsection",
+      "name": "AccountSection",
+      "description": "Her account. Signing in is optional: the app works fully without it, and everything stays on this device. Signed in,\nher data is also kept in her account, so another device shows the same. When the device and the account both\nalready have data, nothing happens until she chooses how to bring them together, and the choice that replaces\nwhat is on the device asks once more. A failed sign-in always gets a sentence that says what she can do, and\nclosing the window is not treated as an error.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-accountsection.json#/components/settings-accountsection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-accountsection.json#/components/settings-accountsection"
+      }
+    },
+    "settings-appearancesection": {
+      "id": "settings-appearancesection",
+      "name": "AppearanceSection",
+      "description": "How the app looks: light or dark, the palette, and whether the palette follows her mood. Following the mood is\non until she turns it off, and \"Why this colour?\" says in words what chose today's palette. The app never says\nwhat mood it expects: for a prediction, only that her own logs point to the colour. A discreet look keeps\neverything grey, whatever else is chosen.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-appearancesection.json#/components/settings-appearancesection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-appearancesection.json#/components/settings-appearancesection"
+      }
+    },
+    "settings-cyclesection": {
+      "id": "settings-cyclesection",
+      "name": "CycleSection",
+      "description": "Your cycle, as the app understands it, in four short steps: how regular it is, your numbers, how the\napp should treat it right now and learn, and two fine-tuning details. The numbers are only a rough guide\nthat the app blends with what she logs, and \"I don't know\" keeps the typical figures. Nothing is saved\nuntil the last step's Save, and a profile that fails the rules is never stored.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-cyclesection.json#/components/settings-cyclesection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-cyclesection.json#/components/settings-cyclesection"
+      }
+    },
+    "settings-datasection": {
+      "id": "settings-datasection",
+      "name": "DataSection",
+      "description": "Your data: a download of everything, and deleting everything from this device after a confirmation.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-datasection.json#/components/settings-datasection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-datasection.json#/components/settings-datasection"
+      }
+    },
+    "settings-installsection": {
+      "id": "settings-installsection",
+      "name": "InstallSection",
+      "description": "Put the app on the device, so it opens like any other app and keeps its storage. It says how for this browser.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-installsection.json#/components/settings-installsection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-installsection.json#/components/settings-installsection"
+      }
+    },
+    "settings-profilesection": {
+      "id": "settings-profilesection",
+      "name": "ProfileSection",
+      "description": "Who she is in the app: the name people see, the avatar, and whether she tracks a cycle. The birthday is\nnot shown or editable, because it is only checked once. Turning cycle tracking on sends her to cycle\nsetup, which the app shows at once, and turning it off hides the calendar and insights but keeps her\nlogs on the device.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-profilesection.json#/components/settings-profilesection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-profilesection.json#/components/settings-profilesection"
+      }
+    },
+    "settings-regionsection": {
+      "id": "settings-regionsection",
+      "name": "RegionSection",
+      "description": "Her language, and her calendar's first day of the week. By default the device decides, and these override it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/settings-regionsection.json#/components/settings-regionsection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/settings-regionsection.json#/components/settings-regionsection"
+      }
+    },
+    "setup-cyclesetup": {
+      "id": "setup-cyclesetup",
+      "name": "CycleSetup",
+      "description": "Cycle setup, for someone who tracks a cycle, in three short steps: how regular it is, the three numbers for\nthe days between periods and for the days of bleeding, and when the last period began. \"I don't know\" skips\nthe numbers and keeps the population figures, and the app learns from what she logs. The date is optional.",
+      "docgen": {
+        "$ref": "../services/core/docgen/setup-cyclesetup.json#/components/setup-cyclesetup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/setup-cyclesetup.json#/components/setup-cyclesetup"
+      }
+    },
+    "today-forecastoverview": {
+      "id": "today-forecastoverview",
+      "name": "ForecastOverview",
+      "description": "What the forecast says today, readable at a glance and never as a verdict. A big number says how many days to the\nnext period (or which day of the period she is on), a strip shows the whole cycle with the period, the fertile days\nand today on it, and one line gives the expected date with the few days it could shift by. Late, possibly missed\nand paused each have their own wording, and a late period never mentions pregnancy. Every number comes from the\nforecast, and \"Why this?\" lists the reasons behind it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/today-forecastoverview.json#/components/today-forecastoverview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/today-forecastoverview.json#/components/today-forecastoverview"
+      }
+    },
+    "today-moodcolournote": {
+      "id": "today-moodcolournote",
+      "name": "MoodColourNote",
+      "description": "Shown on Today when colours follow her mood: one tap puts her own palette back for the rest of the day, and\none tap brings the mood colours back. A colour that follows her mood can feel like a verdict, so this is always\nwithin reach and it never needs an explanation first.",
+      "docgen": {
+        "$ref": "../services/core/docgen/today-moodcolournote.json#/components/today-moodcolournote"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/today-moodcolournote.json#/components/today-moodcolournote"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

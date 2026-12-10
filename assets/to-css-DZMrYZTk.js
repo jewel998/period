@@ -1,0 +1,3 @@
+import{n as e,stepAfter as t}from"./resolve-BNc3BHdR.js";var n=`600`;function r(r,i){let a={};if(i===`light`)for(let t of e)a[`--color-brand-${t}`]=r.scale[t];return r.solid!==n&&(a[`--color-bg-brand-solid`]=`var(--color-brand-${r.solid})`,a[`--color-bg-brand-solid_hover`]=`var(--color-brand-${t(r.solid,i===`light`?1:-1)})`),a}function i(e,t){return`${e} {\n${Object.entries(t).map(([e,t])=>`  ${e}: ${t};`).join(`
+`)}\n}`}function a(e){let t=`[data-theme="${e.id}"]`,n=[i(t,r(e,`light`))],a=r(e,`dark`);return Object.keys(a).length>0&&n.push(i(`${t}.dark-mode`,a)),n.join(`
+`)}export{a as themeToCss,r as themeToVars};

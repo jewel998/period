@@ -1,0 +1,1 @@
+import{nt as e}from"./index-CdchCwf9.js";function t(e){return Array.isArray(e)}function n(n){return typeof n==`object`&&!!n&&!t(n)&&!e(n)}export{n,t};

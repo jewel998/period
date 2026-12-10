@@ -1,0 +1,31 @@
+{
+  "components": {
+    "ui-friendstrip": {
+      "id": "ui-friendstrip",
+      "name": "FriendStrip",
+      "path": "../../packages/ui/src/components/friend-strip.stories.tsx",
+      "import": "import { FriendStrip } from './friend-strip.tsx';",
+      "stories": {
+        "ui-friendstrip--presence-board": {
+          "id": "ui-friendstrip--presence-board",
+          "name": "Presence Board",
+          "snippet": "const PresenceBoard = ({ devOnline, devMood, miraOnline, miraMood, samMinutesAgo, samCachedMood, showAdd }) => {\n  const friends: StripFriend[] = [\n    {\n      id: \"dev\",\n      identity: identity(\"Dev\", \"male\", { hair: \"short\", skin: \"tone-3\" }),\n      presence: {\n        lastSeenMs: devOnline ? NOW - 20_000 : 0,\n        mood: mood(devMood),\n        moodAtMs: mood(devMood) ? NOW - 20_000 : null,\n      },\n    },\n    {\n      id: \"mira\",\n      identity: identity(\"Mira\", \"female\", { hair: \"buns\", hairColor: \"black\", skin: \"tone-6\" }),\n      presence: {\n        lastSeenMs: miraOnline ? NOW - 40_000 : 0,\n        mood: mood(miraMood),\n        moodAtMs: mood(miraMood) ? NOW - 40_000 : null,\n      },\n    },\n    {\n      id: \"sam\",\n      identity: identity(\"Sam\", \"non-binary\", {\n        hair: \"curly\",\n        hairColor: \"auburn\",\n        freckles: \"heavy\",\n      }),\n      presence: {\n        lastSeenMs: NOW - samMinutesAgo * 60_000,\n        mood: mood(samCachedMood),\n        moodAtMs: mood(samCachedMood) ? NOW - samMinutesAgo * 60_000 : null,\n      },\n    },\n  ];\n  return (\n    <div className=\"w-80 p-4\">\n      <FriendStrip friends={friends} nowMs={NOW} onAdd={showAdd ? fn() : undefined} />\n    </div>\n  );\n};",
+          "template": [
+            "const PresenceBoard = ({ devOnline, devMood, miraOnline, miraMood, samMinutesAgo, samCachedMood, showAdd }) => {\n  const friends: StripFriend[] = [\n    {\n      id: \"dev\",\n      identity: identity(\"Dev\", \"male\", { hair: \"short\", skin: \"tone-3\" }),\n      presence: {\n        lastSeenMs: devOnline ? NOW - 20_000 : 0,\n        mood: mood(devMood),\n        moodAtMs: mood(devMood) ? NOW - 20_000 : null,\n      },\n    },\n    {\n      id: \"mira\",\n      identity: identity(\"Mira\", \"female\", { hair: \"buns\", hairColor: \"black\", skin: \"tone-6\" }),\n      presence: {\n        lastSeenMs: miraOnline ? NOW - 40_000 : 0,\n        mood: mood(miraMood),\n        moodAtMs: mood(miraMood) ? NOW - 40_000 : null,\n      },\n    },\n    {\n      id: \"sam\",\n      identity: identity(\"Sam\", \"non-binary\", {\n        hair: \"curly\",\n        hairColor: \"auburn\",\n        freckles: \"heavy\",\n      }),\n      presence: {\n        lastSeenMs: NOW - samMinutesAgo * 60_000,\n        mood: mood(samCachedMood),\n        moodAtMs: mood(samCachedMood) ? NOW - samMinutesAgo * 60_000 : null,\n      },\n    },\n  ];\n  return (\n    <div className=\"w-80 p-4\">\n      <FriendStrip friends={friends} nowMs={NOW} onAdd={showAdd ? fn() : undefined} />\n    </div>\n  );\n};"
+          ],
+          "description": "Toggle online and offline, change moods, and slide how long ago a friend was last seen. Past the 5 minute window the\nfriend loses the online dot, and keeps the mood they shared. A mood is shown for a day after it was written. That is\nthe rule the app relies on."
+        },
+        "ui-friendstrip--variants": {
+          "id": "ui-friendstrip--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => {\n  return (\n    <div className=\"flex w-80 flex-col gap-6 p-4\">\n      <FriendStrip friends={[]} nowMs={NOW} onAdd={fn()} />\n      <FriendStrip\n        nowMs={NOW}\n        friends={[\n          friend(\"a\", \"Sam\", \"non-binary\", NOW - 3_600_000, \"irritable\", { hair: \"curly\" }),\n          friend(\"b\", \"Ana\", \"female\", NOW - 86_400_000, \"happy\", {\n            hair: \"buns\",\n            skin: \"tone-6\",\n          }),\n        ]}\n      />\n      <FriendStrip\n        nowMs={NOW}\n        onAdd={fn()}\n        friends={[\n          friend(\"c\", \"Dev\", \"male\", NOW - 20_000, \"energetic\", { hair: \"short\" }),\n          friend(\"d\", \"Mira\", \"female\", NOW - 40_000, null, { hair: \"buns\", skin: \"tone-6\" }),\n          friend(\"e\", \"Lee\", \"male\", NOW - 60_000, \"low\", { hair: \"locs\", skin: \"tone-9\" }),\n        ]}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = () => {\n  return (\n    <div className=\"flex w-80 flex-col gap-6 p-4\">\n      <FriendStrip friends={[]} nowMs={NOW} onAdd={fn()} />\n      <FriendStrip\n        nowMs={NOW}\n        friends={[\n          friend(\"a\", \"Sam\", \"non-binary\", NOW - 3_600_000, \"irritable\", { hair: \"curly\" }),\n          friend(\"b\", \"Ana\", \"female\", NOW - 86_400_000, \"happy\", {\n            hair: \"buns\",\n            skin: \"tone-6\",\n          }),\n        ]}\n      />\n      <FriendStrip\n        nowMs={NOW}\n        onAdd={fn()}\n        friends={[\n          friend(\"c\", \"Dev\", \"male\", NOW - 20_000, \"energetic\", { hair: \"short\" }),\n          friend(\"d\", \"Mira\", \"female\", NOW - 40_000, null, { hair: \"buns\", skin: \"tone-6\" }),\n          friend(\"e\", \"Lee\", \"male\", NOW - 60_000, \"low\", { hair: \"locs\", skin: \"tone-9\" }),\n        ]}\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "No friends yet, offline friends (the mood they shared stays for a day, then goes), and online friends in moods."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

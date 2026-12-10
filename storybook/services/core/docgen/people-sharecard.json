@@ -1,0 +1,303 @@
+{
+  "components": {
+    "people-sharecard": {
+      "id": "people-sharecard",
+      "path": "../web/src/features/people/components/share-card.stories.tsx",
+      "name": "ShareCard",
+      "description": "One person she shares with: what they can see, as switches she can turn off at any time, and pause or stop.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ShareCard",
+        "exportName": "ShareCard",
+        "filePath": "../web/src/features/people/components/share-card.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What she calls them, or their address when she gave no name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"active\" | \"left\" | \"paused\" | \"pending\" | \"revoked\"",
+              "value": [
+                {
+                  "value": "\"active\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"paused\""
+                },
+                {
+                  "value": "\"pending\""
+                },
+                {
+                  "value": "\"revoked\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          },
+          "scopes": {
+            "name": "scopes",
+            "required": true,
+            "type": {
+              "name": "readonly (\"support-signal\" | \"period-window\" | \"phase\" | \"fertility-window\")[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"fertility-window\" | \"period-window\" | \"phase\" | \"support-signal\"",
+                "value": [
+                  {
+                    "value": "\"fertility-window\""
+                  },
+                  {
+                    "value": "\"period-window\""
+                  },
+                  {
+                    "value": "\"phase\""
+                  },
+                  {
+                    "value": "\"support-signal\""
+                  }
+                ]
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          },
+          "onScopes": {
+            "name": "onScopes",
+            "required": true,
+            "type": {
+              "name": "(scopes: (\"support-signal\" | \"period-window\" | \"phase\" | \"fertility-window\")[]) => Promise<string | null>"
+            },
+            "description": "The scopes on now become exactly this. It may take a moment, and the switches wait meanwhile. It says in a sentence\nwhat went wrong, or `null` when it went through.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          },
+          "onPause": {
+            "name": "onPause",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          },
+          "onResume": {
+            "name": "onResume",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          },
+          "onStop": {
+            "name": "onStop",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "Stops the share for good, or cancels an invite nobody has used.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShareCardProps",
+              "fileName": "../web/src/features/people/components/share-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/share-card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "What she calls them, or their address when she gave no name.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"active\" | \"left\" | \"paused\" | \"pending\" | \"revoked\"",
+            "name": "enum",
+            "value": [
+              "active",
+              "left",
+              "paused",
+              "pending",
+              "revoked"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"active\" | \"left\" | \"paused\" | \"pending\" | \"revoked\""
+            }
+          }
+        },
+        "scopes": {
+          "name": "scopes",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly (\"support-signal\" | \"period-window\" | \"phase\" | \"fertility-window\")[]",
+            "name": "array",
+            "value": {
+              "raw": "\"fertility-window\" | \"period-window\" | \"phase\" | \"support-signal\"",
+              "name": "enum",
+              "value": [
+                "fertility-window",
+                "period-window",
+                "phase",
+                "support-signal"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly (\"support-signal\" | \"period-window\" | \"phase\" | \"fertility-window\")[]"
+            }
+          }
+        },
+        "onScopes": {
+          "name": "onScopes",
+          "description": "The scopes on now become exactly this. It may take a moment, and the switches wait meanwhile. It says in a sentence\nwhat went wrong, or `null` when it went through.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(scopes: (\"support-signal\" | \"period-window\" | \"phase\" | \"fertility-window\")[]) => Promise<string | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(scopes: (\"support-signal\" | \"period-window\" | \"phase\" | \"fertility-window\")[]) => Promise<string | null>"
+            }
+          }
+        },
+        "onPause": {
+          "name": "onPause",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        },
+        "onResume": {
+          "name": "onResume",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        },
+        "onStop": {
+          "name": "onStop",
+          "description": "Stops the share for good, or cancels an invite nobody has used.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        }
+      }
+    }
+  }
+}

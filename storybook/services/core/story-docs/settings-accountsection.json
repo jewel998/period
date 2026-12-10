@@ -1,0 +1,205 @@
+{
+  "components": {
+    "settings-accountsection": {
+      "id": "settings-accountsection",
+      "name": "AccountSection",
+      "path": "../web/src/features/settings/components/account-section.stories.tsx",
+      "import": "import { AccountSection } from './account-section.tsx';\nimport { Button } from '@period/components/base/buttons/button';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "settings-accountsection--default": {
+          "id": "settings-accountsection--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AccountSection\n    availability=\"ready\"\n    status=\"signed-out\"\n    email={null}\n    failure={null}\n    online\n    sync=\"syncing\"\n    pending={0}\n    syncFailed={false}\n    onSignIn={fn()}\n    onSignOut={fn()}\n    onChoose={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AccountSection",
+            {
+              "kind": "attr",
+              "arg": "availability",
+              "text": "\n    availability=\"ready\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"signed-out\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "email",
+              "text": "\n    email={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "failure",
+              "text": "\n    failure={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "online",
+              "text": "\n    online",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sync",
+              "text": "\n    sync=\"syncing\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pending",
+              "text": "\n    pending={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "syncFailed",
+              "text": "\n    syncFailed={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSignIn",
+              "text": "\n    onSignIn={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSignOut",
+              "text": "\n    onSignOut={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChoose",
+              "text": "\n    onChoose={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "availability",
+                "status",
+                "email",
+                "failure",
+                "online",
+                "sync",
+                "pending",
+                "syncFailed",
+                "onSignIn",
+                "onSignOut",
+                "onChoose"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Signed out: one button, and it says plainly that signing in is optional and nothing is uploaded yet."
+        },
+        "settings-accountsection--variants": {
+          "id": "settings-accountsection--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => {\n  const [index, setIndex] = useState(0);\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex flex-wrap gap-2\">\n        {STATES.map((state, i) => (\n          <Button key={state.label} size=\"sm\" color=\"secondary\" onPress={() => setIndex(i)}>\n            {state.label}\n          </Button>\n        ))}\n      </div>\n      <AccountSection\n        availability=\"ready\"\n        status=\"signed-out\"\n        email={null}\n        failure={null}\n        online\n        sync=\"syncing\"\n        pending={0}\n        syncFailed={false}\n        onSignIn={fn()}\n        onSignOut={fn()}\n        onChoose={fn()}\n        {...STATES[index]?.props}\n      />\n    </div>\n  );\n};",
+          "template": [
+            "const Variants = () => {\n  const [index, setIndex] = useState(0);\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex flex-wrap gap-2\">\n        {STATES.map((state, i) => (\n          <Button key={state.label} size=\"sm\" color=\"secondary\" onPress={() => setIndex(i)}>\n            {state.label}\n          </Button>\n        ))}\n      </div>\n      <AccountSection",
+            {
+              "kind": "attr",
+              "arg": "availability",
+              "text": "\n        availability=\"ready\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n        status=\"signed-out\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "email",
+              "text": "\n        email={null}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "failure",
+              "text": "\n        failure={null}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "online",
+              "text": "\n        online",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "sync",
+              "text": "\n        sync=\"syncing\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "pending",
+              "text": "\n        pending={0}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "syncFailed",
+              "text": "\n        syncFailed={false}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSignIn",
+              "text": "\n        onSignIn={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSignOut",
+              "text": "\n        onSignOut={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChoose",
+              "text": "\n        onChoose={fn()}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "availability",
+                "status",
+                "email",
+                "failure",
+                "online",
+                "sync",
+                "pending",
+                "syncFailed",
+                "onSignIn",
+                "onSignOut",
+                "onChoose"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        {...STATES[index]?.props}\n      />\n    </div>\n  );\n};"
+          ],
+          "description": "The other states, one at a time: signed in, no project set up, offline, a blocked sign-in window, saving, a change that\nwas not saved, and the choice between the device's data and the account's. They are\nshown one at a time because each one is a landmark with the same name, and a page should not have two."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

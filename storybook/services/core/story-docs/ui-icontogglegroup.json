@@ -1,0 +1,48 @@
+{
+  "components": {
+    "ui-icontogglegroup": {
+      "id": "ui-icontogglegroup",
+      "name": "IconToggleGroup<Mode>",
+      "path": "../../packages/ui/src/components/icon-toggle-group.stories.tsx",
+      "import": "import { IconToggleGroup } from './icon-toggle-group.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-icontogglegroup--default": {
+          "id": "ui-icontogglegroup--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [value, setValue] = useState(args.value);\n  return (\n    <IconToggleGroup\n      label=\"Light or dark\" options={[\n        { value: \"system\", label: \"System\", icon: \"monitor\" },\n        { value: \"light\", label: \"Light\", icon: \"sun\" },\n        { value: \"dark\", label: \"Dark\", icon: \"moon\" },\n      ]}\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [value, setValue] = useState(args.value);\n  return (\n    <IconToggleGroup",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n      label=\"Light or dark\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={[\n        { value: \"system\", label: \"System\", icon: \"monitor\" },\n        { value: \"light\", label: \"Light\", icon: \"sun\" },\n        { value: \"dark\", label: \"Dark\", icon: \"moon\" },\n      ]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "label",
+                "options"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onChange={(next) => {\n        setValue(next);\n        args.onChange(next);\n      }}\n    />\n  );\n};"
+          ],
+          "description": "Three icon buttons joined into one group. Only one is on, the arrow keys move between them, and each says its name in a tooltip."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

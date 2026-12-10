@@ -1,0 +1,70 @@
+{
+  "components": {
+    "people-peopleskeleton": {
+      "id": "people-peopleskeleton",
+      "path": "../web/src/features/people/components/people-skeletons.stories.tsx",
+      "name": "PeopleSkeleton",
+      "description": "What the People screen shows while its cards are being read from the account: blocks the size of the cards to come,\nso the screen does not jump when they arrive. The area is marked busy, with one word for it for a screen reader.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PeopleSkeleton",
+        "exportName": "PeopleSkeleton",
+        "filePath": "../web/src/features/people/components/people-skeletons.tsx",
+        "props": {
+          "part": {
+            "name": "part",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"shares\" | \"friends\" | \"shared-with-me\"",
+              "value": [
+                {
+                  "value": "\"shares\""
+                },
+                {
+                  "value": "\"friends\""
+                },
+                {
+                  "value": "\"shared-with-me\""
+                }
+              ]
+            },
+            "description": "Which part of the screen is loading. Each is about the size of the card that will replace it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PeopleSkeletonProps",
+              "fileName": "../web/src/features/people/components/people-skeletons.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/people-skeletons.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "part": {
+          "name": "part",
+          "description": "Which part of the screen is loading. Each is about the size of the card that will replace it.",
+          "type": {
+            "required": true,
+            "raw": "\"shares\" | \"friends\" | \"shared-with-me\"",
+            "name": "enum",
+            "value": [
+              "shares",
+              "friends",
+              "shared-with-me"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"shares\" | \"friends\" | \"shared-with-me\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "components": {
+    "today-forecastoverview": {
+      "id": "today-forecastoverview",
+      "path": "../web/src/features/today/components/forecast-overview.stories.tsx",
+      "name": "ForecastOverview",
+      "description": "What the forecast says today, readable at a glance and never as a verdict. A big number says how many days to the\nnext period (or which day of the period she is on), a strip shows the whole cycle with the period, the fertile days\nand today on it, and one line gives the expected date with the few days it could shift by. Late, possibly missed\nand paused each have their own wording, and a late period never mentions pregnancy. Every number comes from the\nforecast, and \"Why this?\" lists the reasons behind it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ForecastOverview",
+        "exportName": "ForecastOverview",
+        "filePath": "../web/src/features/today/components/forecast-overview.tsx",
+        "props": {
+          "forecast": {
+            "name": "forecast",
+            "required": true,
+            "type": {
+              "name": "Forecast"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForecastOverviewProps",
+              "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+              }
+            ]
+          },
+          "onLog": {
+            "name": "onLog",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Opens the sheet where a day or a period is logged.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForecastOverviewProps",
+              "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+              }
+            ]
+          },
+          "onConfirmStart": {
+            "name": "onConfirmStart",
+            "required": true,
+            "type": {
+              "name": "(at: string) => void"
+            },
+            "description": "She says the period that was due around `at` did start. The caller logs that day as a start.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForecastOverviewProps",
+              "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+              }
+            ]
+          },
+          "onNotStarted": {
+            "name": "onNotStarted",
+            "required": true,
+            "type": {
+              "name": "(at: string) => void"
+            },
+            "description": "She says it has not started yet. The caller stores the answer, and the forecast turns to \"late\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForecastOverviewProps",
+              "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The surface's name for a screen reader. Defaults to \"Your cycle today\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ForecastOverviewProps",
+              "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/today/components/forecast-overview.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "forecast": {
+          "name": "forecast",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Forecast"
+          },
+          "table": {
+            "type": {
+              "summary": "Forecast"
+            }
+          }
+        },
+        "onLog": {
+          "name": "onLog",
+          "description": "Opens the sheet where a day or a period is logged.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onConfirmStart": {
+          "name": "onConfirmStart",
+          "description": "She says the period that was due around `at` did start. The caller logs that day as a start.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(at: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(at: string) => void"
+            }
+          }
+        },
+        "onNotStarted": {
+          "name": "onNotStarted",
+          "description": "She says it has not started yet. The caller stores the answer, and the forecast turns to \"late\".",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(at: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(at: string) => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The surface's name for a screen reader. Defaults to \"Your cycle today\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

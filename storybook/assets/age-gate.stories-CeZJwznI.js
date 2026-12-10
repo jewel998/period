@@ -1,0 +1,26 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{d as t,f as n,u as r}from"./iframe-BDlR2zkW.js";import{n as i,t as a}from"./runtime-BBPpYFU7.js";import{t as o}from"./react-Dl6wxFMh.js";import{t as s}from"./jsx-runtime-DclU3Yl9.js";import{n as c,t as l}from"./brand-CvqTZuEU.js";import{n as u,t as d}from"./button-xs_Qz9pn.js";import{n as f,t as p}from"./select-BgjnO9gD.js";import{n as m}from"./month-names-CNfUcC0N.js";import{n as h,t as g}from"./sign-in-problem-BOHc9211.js";import{n as _,r as v,t as y}from"./age-d4fZmfld.js";function b({today:e,onPassed:t,onBlocked:i,onSignIn:a,signingIn:o=!1,signInFailure:s=null}){let{i18n:c,_:u}=n(),f=(0,x.useId)(),h=(0,x.useId)(),[_,b]=(0,x.useState)(``),[C,w]=(0,x.useState)(``),T=m(c.locale),E=y(e);function D(n){n.preventDefault();let r={year:Number(C),month:Number(_)};v(r,e,16)?t():i()}return(0,S.jsxs)(`form`,{"aria-labelledby":f,"aria-describedby":h,onSubmit:D,className:`flex flex-col gap-5 surface`,children:[(0,S.jsx)(`p`,{className:`label-caps text-tertiary`,children:l}),(0,S.jsx)(`h1`,{id:f,className:`font-display text-display-md text-primary`,children:(0,S.jsx)(r,{id:`alcJCd`})}),(0,S.jsx)(`p`,{id:h,className:`text-md text-tertiary`,children:(0,S.jsx)(r,{id:`UWHaQj`})}),(0,S.jsxs)(`div`,{className:`grid grid-cols-2 gap-3`,children:[(0,S.jsx)(p,{label:u({id:`HajiZl`}),placeholder:u({id:`rG3WVm`}),options:T.map((e,t)=>({id:String(t+1),label:e})),value:_||null,onChange:b,isRequired:!0}),(0,S.jsx)(p,{label:u({id:`3PAU4M`}),placeholder:u({id:`rG3WVm`}),options:E.map(e=>({id:String(e),label:String(e)})),value:C||null,onChange:w,isRequired:!0})]}),(0,S.jsx)(d,{type:`submit`,size:`lg`,isDisabled:_===``||C===``,children:(0,S.jsx)(r,{id:`xGVfLh`})}),a&&(0,S.jsx)(d,{type:`button`,size:`lg`,color:`tertiary`,isLoading:o,onPress:a,children:(0,S.jsx)(r,{id:`Hm0uw5`})}),a&&(0,S.jsx)(g,{failure:s})]})}var x,S;function C(){return(C=e((()=>{t(),u(),f(),x=o(),h(),c(),_(),S=s()})))()}async function w(e,t,n){let r=k(e);await O.click(r.getByRole(`button`,{name:/Month/})),await O.click(k(document.body).getByRole(`option`,{name:t})),await O.click(r.getByRole(`button`,{name:/Year/})),await O.click(k(document.body).getByRole(`option`,{name:n})),await O.click(r.getByRole(`button`,{name:`Continue`}))}var T,E,D,O,k,A,j,M,N;function P(){return(P=e((()=>{a(),C(),T=s(),i(),{expect:E,fn:D,userEvent:O,within:k}=__STORYBOOK_MODULE_TEST__,A={title:`Onboarding/AgeGate`,component:b,args:{today:{year:2026,month:12},onPassed:D(),onBlocked:D()},decorators:[e=>(0,T.jsx)(`main`,{className:`mx-auto flex min-h-dvh max-w-md flex-col justify-center p-4`,children:(0,T.jsx)(e,{})})]},j={play:async({canvasElement:e,args:t})=>{let n=k(e);await E(n.getByRole(`button`,{name:`Continue`})).toBeDisabled(),await w(e,`June`,`2012`),await E(t.onBlocked).toHaveBeenCalledTimes(1),await w(e,`December`,`2010`),await E(t.onBlocked).toHaveBeenCalledTimes(2),await E(t.onPassed).not.toHaveBeenCalled(),await w(e,`January`,`1990`),await E(t.onPassed).toHaveBeenCalledTimes(1)}},M={args:{onSignIn:D(),signInFailure:`popup-blocked`},play:async({canvasElement:e,args:t})=>{let n=k(e);await E(n.getByRole(`status`)).toHaveTextContent(`blocked the sign-in window`),await O.click(n.getByRole(`button`,{name:`I already have an account`})),await E(t.onSignIn).toHaveBeenCalledTimes(1)}},N=[`Default`,`Variants`],j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("button", { name: "Continue" })).toBeDisabled();
+
+    await choose(canvasElement, "June", "2012");
+    await expect(args.onBlocked).toHaveBeenCalledTimes(1);
+    await choose(canvasElement, "December", "2010");
+    await expect(args.onBlocked).toHaveBeenCalledTimes(2);
+    await expect(args.onPassed).not.toHaveBeenCalled();
+
+    await choose(canvasElement, "January", "1990");
+    await expect(args.onPassed).toHaveBeenCalledTimes(1);
+  },
+}`,...j.parameters?.docs?.source},description:{story:`Continue stays off until a month and a year are chosen. A birth year that makes the person an adult
+passes; a younger one is blocked, and so is the month of the 16th birthday itself, so the check is
+never too generous.`,...j.parameters?.docs?.description}}},M.parameters={...M.parameters,docs:{...M.parameters?.docs,source:{originalSource:`{
+  args: { onSignIn: fn(), signInFailure: "popup-blocked" },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("status")).toHaveTextContent("blocked the sign-in window");
+    await userEvent.click(canvas.getByRole("button", { name: "I already have an account" }));
+    await expect(args.onSignIn).toHaveBeenCalledTimes(1);
+  },
+}`,...M.parameters?.docs?.source},description:{story:`Someone who already has an account can sign in here instead of answering, and her details come from the account.
+When the sign-in does not happen, a sentence under the button says why. Pick a reason in "signInFailure" to see it.`,...M.parameters?.docs?.description}}}})))()}P();export{j as Default,M as Variants,N as __namedExportsOrder,A as default};

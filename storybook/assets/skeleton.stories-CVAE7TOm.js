@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-BBPpYFU7.js";import{t as r}from"./jsx-runtime-DclU3Yl9.js";import{n as i,t as a}from"./skeleton-BI5cKAP-.js";import{n as o,t as s}from"./surface-CThv8Jqu.js";var c,l,u,d,f;function p(){return(p=e((()=>{n(),i(),o(),c=r(),t(),{expect:l}=__STORYBOOK_MODULE_TEST__,u={title:`UI/Skeleton`,component:a,args:{className:`h-6 w-2/3`},decorators:[e=>(0,c.jsx)(`main`,{className:`mx-auto max-w-md p-4`,children:(0,c.jsxs)(s,{"aria-label":`Loading example`,"aria-busy":`true`,className:`flex flex-col gap-3`,children:[(0,c.jsx)(e,{}),(0,c.jsx)(a,{className:`h-4 w-full`}),(0,c.jsx)(a,{className:`h-11 w-full`})]})})]},d={play:async({canvasElement:e})=>{let t=e.querySelectorAll(`.skeleton`);await l(t).toHaveLength(3);for(let e of t)await l(e).toHaveAttribute(`aria-hidden`,`true`)}},f=[`Default`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  play: async ({ canvasElement }) => {
+    const blocks = canvasElement.querySelectorAll(".skeleton");
+    await expect(blocks).toHaveLength(3);
+    for (const block of blocks) await expect(block).toHaveAttribute("aria-hidden", "true");
+  },
+}`,...d.parameters?.docs?.source},description:{story:`A placeholder block that shimmers. It is hidden from a screen reader, and the busy area around it is named.`,...d.parameters?.docs?.description}}}})))()}p();export{d as Default,f as __namedExportsOrder,u as default};

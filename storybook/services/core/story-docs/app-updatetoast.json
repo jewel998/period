@@ -1,0 +1,107 @@
+{
+  "components": {
+    "app-updatetoast": {
+      "id": "app-updatetoast",
+      "name": "UpdateToast",
+      "path": "../web/src/components/update-toast.stories.tsx",
+      "import": "import { UpdateToast } from './update-toast.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "app-updatetoast--default": {
+          "id": "app-updatetoast--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <UpdateToast\n    needRefresh\n    offlineReady={false}\n    onUpdate={fn()}\n    onDismiss={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <UpdateToast",
+            {
+              "kind": "attr",
+              "arg": "needRefresh",
+              "text": "\n    needRefresh",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "offlineReady",
+              "text": "\n    offlineReady={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onUpdate",
+              "text": "\n    onUpdate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": "\n    onDismiss={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "needRefresh",
+                "offlineReady",
+                "onUpdate",
+                "onDismiss"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A waiting version asks first: \"Update now\" reloads, \"Later\" keeps the page as it is. Turn on \"offlineReady\" to\nsee the one-time note that the app now works without a connection, and turn both off to see nothing at all."
+        },
+        "app-updatetoast--variants": {
+          "id": "app-updatetoast--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <UpdateToast\n    needRefresh={false}\n    offlineReady\n    onUpdate={fn()}\n    onDismiss={fn()}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <UpdateToast",
+            {
+              "kind": "attr",
+              "arg": "needRefresh",
+              "text": "\n    needRefresh={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "offlineReady",
+              "text": "\n    offlineReady",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onUpdate",
+              "text": "\n    onUpdate={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": "\n    onDismiss={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "needRefresh",
+                "offlineReady",
+                "onUpdate",
+                "onDismiss"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The one-time note after the first visit, and nothing when there is nothing to say."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

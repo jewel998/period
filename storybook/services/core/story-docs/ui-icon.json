@@ -1,0 +1,55 @@
+{
+  "components": {
+    "ui-icon": {
+      "id": "ui-icon",
+      "name": "Icon",
+      "path": "../../packages/ui/src/components/icon.stories.tsx",
+      "import": "import { Icon } from './icon.tsx';",
+      "stories": {
+        "ui-icon--default": {
+          "id": "ui-icon--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Icon name=\"people\" className=\"size-12 text-brand-primary\" />\n);",
+          "template": [
+            "const Default = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"people\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"size-12 text-brand-primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Pick any name. The size follows `className`, so try `size-8` or `size-12`. An icon never has its own name."
+        },
+        "ui-icon--variants": {
+          "id": "ui-icon--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <ul className=\"grid max-w-xl grid-cols-5 gap-3 p-4 sm:grid-cols-7\">\n    {names.map((name) => (\n      <li key={name} className=\"flex flex-col items-center gap-1 text-secondary\">\n        <Icon name={name} className=\"size-7\" />\n        <span className=\"text-xs text-tertiary\">{name}</span>\n      </li>\n    ))}\n  </ul>\n);",
+          "template": [
+            "const Variants = () => (\n  <ul className=\"grid max-w-xl grid-cols-5 gap-3 p-4 sm:grid-cols-7\">\n    {names.map((name) => (\n      <li key={name} className=\"flex flex-col items-center gap-1 text-secondary\">\n        <Icon name={name} className=\"size-7\" />\n        <span className=\"text-xs text-tertiary\">{name}</span>\n      </li>\n    ))}\n  </ul>\n);"
+          ],
+          "description": "Every icon we have. They are placeholders until the set is chosen, and swapping it means editing one file."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,392 @@
+{
+  "components": {
+    "components-textfield": {
+      "id": "components-textfield",
+      "path": "../../packages/components/src/components/base/text-field/text-field.stories.tsx",
+      "name": "TextField",
+      "description": "A single line of text. It is built on React Aria's TextField, so the label, the hint and the error\nare tied to the input and read out with it, and the invalid state is announced. Flat, with a ring\nthat turns heavier on focus and red when invalid.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextField",
+        "exportName": "TextField",
+        "filePath": "../../packages/components/src/components/base/text-field/text-field.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Always shown above the field, and its name for a screen reader.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A line under the field that helps, such as a limit. Read with the field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "When set, the field is marked invalid and this is shown and read out.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The most characters the field takes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"email\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"email\""
+                }
+              ]
+            },
+            "description": "`email` gives the keyboard an @ and a dot, stops the first letter becoming a capital and the text being\ncorrected, and lets the browser know it is an address. Text by default.",
+            "defaultValue": {
+              "value": "\"text\""
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "autoComplete": {
+            "name": "autoComplete",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/text-field/text-field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Always shown above the field, and its name for a screen reader.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "A line under the field that helps, such as a limit. Read with the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "When set, the field is marked invalid and this is shown and read out.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "The most characters the field takes.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "`email` gives the keyboard an @ and a dot, stops the first letter becoming a capital and the text being\ncorrected, and lets the browser know it is an address. Text by default.",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"email\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "email"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"email\""
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            }
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

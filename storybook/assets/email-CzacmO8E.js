@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return e.trim().toLowerCase()}function n(e){let n=t(e);return n.length<=i&&a.test(n)}function r(e,n){return t(e)===t(n)}var i,a;function o(){return(o=e((()=>{i=254,a=/^[^\s@]+@[^\s@]+\.[^\s@]+$/})))()}export{r as i,n,t as r,o as t};

@@ -1,0 +1,86 @@
+{
+  "components": {
+    "settings-cyclesection": {
+      "id": "settings-cyclesection",
+      "path": "../web/src/features/settings/components/cycle-section.stories.tsx",
+      "name": "CycleSection",
+      "description": "Your cycle, as the app understands it, in four short steps: how regular it is, your numbers, how the\napp should treat it right now and learn, and two fine-tuning details. The numbers are only a rough guide\nthat the app blends with what she logs, and \"I don't know\" keeps the typical figures. Nothing is saved\nuntil the last step's Save, and a profile that fails the rules is never stored.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CycleSection",
+        "exportName": "CycleSection",
+        "filePath": "../web/src/features/settings/components/cycle-section.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "CycleProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleSectionProps",
+              "fileName": "../web/src/features/settings/components/cycle-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/cycle-section.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": true,
+            "type": {
+              "name": "(profile: CycleProfile) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleSectionProps",
+              "fileName": "../web/src/features/settings/components/cycle-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/cycle-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "CycleProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "CycleProfile"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(profile: CycleProfile) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(profile: CycleProfile) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

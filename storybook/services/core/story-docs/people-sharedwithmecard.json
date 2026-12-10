@@ -1,0 +1,121 @@
+{
+  "components": {
+    "people-sharedwithmecard": {
+      "id": "people-sharedwithmecard",
+      "name": "SharedWithMeCard",
+      "path": "../web/src/features/people/components/shared-with-me-card.stories.tsx",
+      "import": "import { SharedWithMeCard } from './shared-with-me-card.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-sharedwithmecard--default": {
+          "id": "people-sharedwithmecard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SharedWithMeCard\n    name=\"Asha\"\n    avatar={{ class: \"animal\", character: \"fox\" }}\n    lines={[\"Their next period is likely Dec 28 – Jan 1.\", \"Their period is a few days away.\"]}\n    onOpenCalendar={fn()}\n    onLeave={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SharedWithMeCard",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"Asha\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatar",
+              "text": "\n    avatar={{ class: \"animal\", character: \"fox\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": "\n    lines={[\"Their next period is likely Dec 28 – Jan 1.\", \"Their period is a few days away.\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenCalendar",
+              "text": "\n    onOpenCalendar={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLeave",
+              "text": "\n    onLeave={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "avatar",
+                "lines",
+                "onOpenCalendar",
+                "onLeave"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Someone's name and avatar, what they chose to show in words, and a way to stop seeing it."
+        },
+        "people-sharedwithmecard--variants": {
+          "id": "people-sharedwithmecard--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <SharedWithMeCard\n    name=\"Asha\"\n    avatar={null}\n    lines={[]}\n    onOpenCalendar={undefined}\n    onLeave={fn()}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <SharedWithMeCard",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"Asha\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "avatar",
+              "text": "\n    avatar={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lines",
+              "text": "\n    lines={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenCalendar",
+              "text": "\n    onOpenCalendar={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLeave",
+              "text": "\n    onLeave={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "avatar",
+                "lines",
+                "onOpenCalendar",
+                "onLeave"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With nothing shared it says so, there is no calendar to open, and an avatar that could not be read is left out."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

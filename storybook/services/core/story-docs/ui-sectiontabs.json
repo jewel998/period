@@ -1,0 +1,46 @@
+{
+  "components": {
+    "ui-sectiontabs": {
+      "id": "ui-sectiontabs",
+      "name": "SectionTabs",
+      "path": "../../packages/ui/src/components/section-tabs.stories.tsx",
+      "import": "import { SectionTabs } from './section-tabs.tsx';",
+      "stories": {
+        "ui-sectiontabs--default": {
+          "id": "ui-sectiontabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SectionTabs\n    label=\"Example sections\"\n    tabs={[\n      { id: \"you\", label: \"You\", content: <p>About you.</p> },\n      { id: \"cycle\", label: \"Cycle\", content: <p>About your cycle.</p> },\n      { id: \"look\", label: \"Look\", content: <p>How it looks.</p> },\n      { id: \"data\", label: \"Data\", content: <p>Your data.</p> },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SectionTabs",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Example sections\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabs",
+              "text": "\n    tabs={[\n      { id: \"you\", label: \"You\", content: <p>About you.</p> },\n      { id: \"cycle\", label: \"Cycle\", content: <p>About your cycle.</p> },\n      { id: \"look\", label: \"Look\", content: <p>How it looks.</p> },\n      { id: \"data\", label: \"Data\", content: <p>Your data.</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "tabs"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "One part at a time. Arrow keys move between the tabs, and only the open part is in the page."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

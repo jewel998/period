@@ -1,0 +1,107 @@
+{
+  "components": {
+    "onboarding-agegate": {
+      "id": "onboarding-agegate",
+      "name": "AgeGate",
+      "path": "../web/src/features/onboarding/components/age-gate.stories.tsx",
+      "import": "import { AgeGate } from './age-gate.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "onboarding-agegate--default": {
+          "id": "onboarding-agegate--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AgeGate today={{ year: 2026, month: 12 }} onPassed={fn()} onBlocked={fn()} />\n);",
+          "template": [
+            "const Default = () => (\n  <AgeGate",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": " today={{ year: 2026, month: 12 }}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPassed",
+              "text": " onPassed={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlocked",
+              "text": " onBlocked={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "onPassed",
+                "onBlocked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Continue stays off until a month and a year are chosen. A birth year that makes the person an adult\npasses; a younger one is blocked, and so is the month of the 16th birthday itself, so the check is\nnever too generous."
+        },
+        "onboarding-agegate--variants": {
+          "id": "onboarding-agegate--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <AgeGate\n    today={{ year: 2026, month: 12 }}\n    onPassed={fn()}\n    onBlocked={fn()}\n    onSignIn={fn()}\n    signInFailure=\"popup-blocked\"\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <AgeGate",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today={{ year: 2026, month: 12 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPassed",
+              "text": "\n    onPassed={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlocked",
+              "text": "\n    onBlocked={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSignIn",
+              "text": "\n    onSignIn={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signInFailure",
+              "text": "\n    signInFailure=\"popup-blocked\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "onPassed",
+                "onBlocked",
+                "onSignIn",
+                "signInFailure"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Someone who already has an account can sign in here instead of answering, and her details come from the account.\nWhen the sign-in does not happen, a sentence under the button says why. Pick a reason in \"signInFailure\" to see it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

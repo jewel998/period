@@ -1,0 +1,53 @@
+{
+  "components": {
+    "onboarding-onboardingflow": {
+      "id": "onboarding-onboardingflow",
+      "name": "OnboardingFlow",
+      "path": "../web/src/features/onboarding/components/onboarding-flow.stories.tsx",
+      "import": "import { OnboardingFlow } from './onboarding-flow.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "onboarding-onboardingflow--default": {
+          "id": "onboarding-onboardingflow--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <OnboardingFlow today=\"2026-12-09\" onFinish={fn()} onTooYoung={fn()} />\n);",
+          "template": [
+            "const Default = () => (\n  <OnboardingFlow",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": " today=\"2026-12-09\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": " onFinish={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onTooYoung",
+              "text": " onTooYoung={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "onFinish",
+                "onTooYoung"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "About you, then your avatar. Continuing with nothing filled in shows an error on each field. A birthday\nunder 16 is refused and blocks. A valid answer moves on, the second step offers a built face or an\nanimal, and Done hands back the finished profile. Set `today` to see the dates move."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

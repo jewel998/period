@@ -1,0 +1,89 @@
+{
+  "components": {
+    "calendar-monthgrid": {
+      "id": "calendar-monthgrid",
+      "name": "MonthGrid",
+      "path": "../web/src/components/month-grid.stories.tsx",
+      "import": "import { Legend } from './legend.tsx';\nimport { MonthGrid } from './month-grid.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "calendar-monthgrid--default": {
+          "id": "calendar-monthgrid--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MonthGrid\n    year={2026}\n    month={12}\n    today=\"2026-12-09\"\n    firstDay={1}\n    stateOf={(date) => STATES[date] ?? \"none\"}\n    hasEntry={(date) => [\"2026-12-01\", \"2026-12-07\"].includes(date)}\n    onSelect={fn()}\n    onStep={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <MonthGrid",
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "month",
+              "text": "\n    month={12}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today=\"2026-12-09\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firstDay",
+              "text": "\n    firstDay={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stateOf",
+              "text": "\n    stateOf={(date) => STATES[date] ?? \"none\"}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasEntry",
+              "text": "\n    hasEntry={(date) => [\"2026-12-01\", \"2026-12-07\"].includes(date)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onStep",
+              "text": "\n    onStep={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "year",
+                "month",
+                "today",
+                "firstDay",
+                "stateOf",
+                "hasEntry",
+                "onSelect",
+                "onStep"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Every state has its own pattern and its own words. Tab goes to today and no further, because the grid is one\ntab stop. Arrow keys move by a day or a week and stop at the ends of the month, Home and End jump to the\nfirst and last day, and Page up and Page down ask for another month. Enter or a tap picks the day.",
+          "warning": "Incomplete snippet: `STATES` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

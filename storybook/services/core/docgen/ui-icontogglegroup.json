@@ -1,0 +1,175 @@
+{
+  "components": {
+    "ui-icontogglegroup": {
+      "id": "ui-icontogglegroup",
+      "path": "../../packages/ui/src/components/icon-toggle-group.stories.tsx",
+      "name": "IconToggleGroup<Mode>",
+      "description": "A few choices as icon buttons in one bordered group, only one of them on. It is a radio group, so the arrow keys move\nbetween them. The chosen one is filled solid and the others are plain, so the difference is one of weight and not only of hue,\nand each has its name in a tooltip.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "IconToggleGroup",
+        "exportName": "IconToggleGroup",
+        "filePath": "../../packages/ui/src/components/icon-toggle-group.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the group chooses, read by a screen reader.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconToggleGroupProps",
+              "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"dark\" | \"light\" | \"system\"",
+              "value": [
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"system\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconToggleGroupProps",
+              "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: Mode) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconToggleGroupProps",
+              "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "readonly IconToggleOption<Mode>[]",
+              "element": {
+                "name": "IconToggleOption<Mode>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconToggleGroupProps",
+              "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/icon-toggle-group.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "What the group chooses, read by a screen reader.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"dark\" | \"light\" | \"system\"",
+            "name": "enum",
+            "value": [
+              "dark",
+              "light",
+              "system"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dark\" | \"light\" | \"system\""
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: Mode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: Mode) => void"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly IconToggleOption<Mode>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "IconToggleOption<Mode>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly IconToggleOption<Mode>[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

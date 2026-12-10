@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-BBPpYFU7.js";import{t as r}from"./jsx-runtime-DclU3Yl9.js";import{n as i,t as a}from"./invite-link-card-Gd4QpN2P.js";var o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i(),o=r(),t(),{expect:s,within:c}=__STORYBOOK_MODULE_TEST__,l={title:`People/InviteLinkCard`,component:a,args:{link:`https://jewel998.github.io/period/join#0123456789abcdef0123456789abcdef`,email:`ben@example.com`},decorators:[e=>(0,o.jsx)(`main`,{className:`mx-auto max-w-md p-4`,children:(0,o.jsx)(e,{})})]},u={play:async({canvasElement:e})=>{let t=c(e);await s(t.getByText(/only opens for ben@example.com/)).toBeVisible(),await s(t.getByRole(`button`,{name:`Copy the link`})).toBeVisible()}},d=[`Default`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/only opens for ben@example.com/)).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Copy the link" })).toBeVisible();
+  },
+}`,...u.parameters?.docs?.source},description:{story:`The link to hand over, who it opens for and for how long, and a way to copy it. Nothing is sent anywhere.`,...u.parameters?.docs?.description}}}})))()}f();export{u as Default,d as __namedExportsOrder,l as default};

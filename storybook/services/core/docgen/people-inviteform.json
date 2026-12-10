@@ -1,0 +1,53 @@
+{
+  "components": {
+    "people-inviteform": {
+      "id": "people-inviteform",
+      "path": "../web/src/features/people/components/invite-form.stories.tsx",
+      "name": "InviteForm",
+      "description": "Inviting one person: the Google address she signs in with, how she is related, and which of the four things she\nmay see. What starts ticked depends on the role, and the fertile days are never ticked for anyone. Nothing is sent\nto anyone: she gets a link to hand over herself.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InviteForm",
+        "exportName": "InviteForm",
+        "filePath": "../web/src/features/people/components/invite-form.tsx",
+        "props": {
+          "onCreate": {
+            "name": "onCreate",
+            "required": true,
+            "type": {
+              "name": "(input: InviteInput) => Promise<string | null>"
+            },
+            "description": "Makes the share. It says what went wrong in a sentence, or `null` when it went through.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InviteFormProps",
+              "fileName": "../web/src/features/people/components/invite-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/invite-form.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onCreate": {
+          "name": "onCreate",
+          "description": "Makes the share. It says what went wrong in a sentence, or `null` when it went through.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(input: InviteInput) => Promise<string | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(input: InviteInput) => Promise<string | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

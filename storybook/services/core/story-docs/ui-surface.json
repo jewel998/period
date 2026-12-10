@@ -1,0 +1,47 @@
+{
+  "components": {
+    "ui-surface": {
+      "id": "ui-surface",
+      "name": "Surface",
+      "path": "../../packages/ui/src/components/surface.stories.tsx",
+      "import": "import { Surface } from './surface.tsx';",
+      "stories": {
+        "ui-surface--default": {
+          "id": "ui-surface--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Surface aria-label=\"Example\">\n    <div className=\"surface-inner bg-secondary p-4 text-md text-secondary\">\n      Inner corner follows the outer one.\n    </div>\n  </Surface>\n);",
+          "template": [
+            "const Default = () => (\n  <Surface",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Example\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"surface-inner bg-secondary p-4 text-md text-secondary\">\n      Inner corner follows the outer one.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Surface>\n);"
+          ],
+          "description": "A flat container with a hairline border. The inner element's radius follows the outer one."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

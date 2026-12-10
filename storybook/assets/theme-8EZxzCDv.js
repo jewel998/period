@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t,n,r,i;function a(){return(a=e((()=>{t=`mono`,n=`custom`,r=`lavender`,i={happy:`sunset`,calm:`ocean`,energetic:`forest`,low:`lavender`,irritable:`rose`}})))()}export{a,t as i,i as n,r,n as t};

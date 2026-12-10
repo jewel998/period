@@ -1,0 +1,219 @@
+{
+  "components": {
+    "calendar-daysheet": {
+      "id": "calendar-daysheet",
+      "name": "DaySheet",
+      "path": "../web/src/features/calendar/components/day-sheet.stories.tsx",
+      "import": "import { DaySheet } from './day-sheet.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "calendar-daysheet--default": {
+          "id": "calendar-daysheet--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo\n  isOpen={false}\n  onOpenChange={fn()}\n  date=\"2026-12-03\"\n  today=\"2026-12-09\"\n  state=\"logged-period\"\n  entry={{ date: \"2026-12-03\", flow: \"medium\", startOverride: \"start\" }}\n  assumedStart={null}\n  startsHere\n  onLog={fn()}\n  onRemove={fn()}\n  onConfirmStart={fn()}\n  onNotStarted={fn()}\n/>;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n  date=\"2026-12-03\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n  today=\"2026-12-09\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "state",
+              "text": "\n  state=\"logged-period\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "entry",
+              "text": "\n  entry={{ date: \"2026-12-03\", flow: \"medium\", startOverride: \"start\" }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "assumedStart",
+              "text": "\n  assumedStart={null}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsHere",
+              "text": "\n  startsHere",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLog",
+              "text": "\n  onLog={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n  onRemove={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirmStart",
+              "text": "\n  onConfirmStart={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNotStarted",
+              "text": "\n  onNotStarted={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "date",
+                "today",
+                "state",
+                "entry",
+                "assumedStart",
+                "startsHere",
+                "onLog",
+                "onRemove",
+                "onConfirmStart",
+                "onNotStarted"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "A day with a logged period can be changed or removed. Try the controls: an assumed day asks whether the\nperiod started, with three plain answers and no log or remove buttons, and a day that has not happened yet\ncan be read but not logged. Removing closes the sheet."
+        },
+        "calendar-daysheet--variants": {
+          "id": "calendar-daysheet--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <VariantsDemo\n  isOpen={false}\n  onOpenChange={fn()}\n  date=\"2026-12-03\"\n  today=\"2026-12-09\"\n  state=\"none\"\n  entry={undefined}\n  assumedStart={null}\n  startsHere={false}\n  onLog={fn()}\n  onRemove={fn()}\n  onConfirmStart={fn()}\n  onNotStarted={fn()}\n/>;",
+          "template": [
+            "const Variants = () => <VariantsDemo",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n  date=\"2026-12-03\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n  today=\"2026-12-09\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "state",
+              "text": "\n  state=\"none\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "entry",
+              "text": "\n  entry={undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "assumedStart",
+              "text": "\n  assumedStart={null}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsHere",
+              "text": "\n  startsHere={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLog",
+              "text": "\n  onLog={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n  onRemove={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirmStart",
+              "text": "\n  onConfirmStart={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNotStarted",
+              "text": "\n  onNotStarted={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "date",
+                "today",
+                "state",
+                "entry",
+                "assumedStart",
+                "startsHere",
+                "onLog",
+                "onRemove",
+                "onConfirmStart",
+                "onNotStarted"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "The other kinds of day: the question for an assumed period, and a day that has not happened yet."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,177 @@
+{
+  "components": {
+    "ui-avatarbuilder": {
+      "id": "ui-avatarbuilder",
+      "path": "../../packages/ui/src/components/avatar-builder.stories.tsx",
+      "name": "AvatarBuilder",
+      "description": "The face builder. Ten choices over four icon tabs, a large preview you can set to any mood, and\na dice button that picks a random face. Controlled: it holds no state of its own, so the parent\ndecides what \"Done\" means.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AvatarBuilder",
+        "exportName": "AvatarBuilder",
+        "filePath": "../../packages/ui/src/components/avatar-builder.tsx",
+        "props": {
+          "traits": {
+            "name": "traits",
+            "required": true,
+            "type": {
+              "name": "HumanTraits"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarBuilderProps",
+              "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(traits: HumanTraits) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarBuilderProps",
+              "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+              }
+            ]
+          },
+          "mood": {
+            "name": "mood",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"calm\" | \"energetic\" | \"happy\" | \"irritable\" | \"low\"",
+              "value": [
+                {
+                  "value": "\"calm\""
+                },
+                {
+                  "value": "\"energetic\""
+                },
+                {
+                  "value": "\"happy\""
+                },
+                {
+                  "value": "\"irritable\""
+                },
+                {
+                  "value": "\"low\""
+                }
+              ]
+            },
+            "description": "The mood shown in the large preview.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarBuilderProps",
+              "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+              }
+            ]
+          },
+          "onMoodChange": {
+            "name": "onMoodChange",
+            "required": true,
+            "type": {
+              "name": "(mood: \"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\") => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarBuilderProps",
+              "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar-builder.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "traits": {
+          "name": "traits",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "HumanTraits"
+          },
+          "table": {
+            "type": {
+              "summary": "HumanTraits"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(traits: HumanTraits) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(traits: HumanTraits) => void"
+            }
+          }
+        },
+        "mood": {
+          "name": "mood",
+          "description": "The mood shown in the large preview.",
+          "type": {
+            "required": true,
+            "raw": "\"calm\" | \"energetic\" | \"happy\" | \"irritable\" | \"low\"",
+            "name": "enum",
+            "value": [
+              "calm",
+              "energetic",
+              "happy",
+              "irritable",
+              "low"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"calm\" | \"energetic\" | \"happy\" | \"irritable\" | \"low\""
+            }
+          }
+        },
+        "onMoodChange": {
+          "name": "onMoodChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(mood: \"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\") => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(mood: \"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\") => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

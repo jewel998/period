@@ -1,0 +1,286 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "path": "../../packages/components/src/components/base/select/select.stories.tsx",
+      "name": "Select",
+      "description": "A single choice from a list. The field is a button that opens a list under it, the list scrolls, and\nthe chosen row has a tick. It is built on React Aria's Select, so a screen reader hears \"Month,\ncollapsed, pop-up button\", the arrow keys, type-ahead and Escape all work, and a form still gets\nthe value. Flat, with no shadow: the list is separated from the page by a ring, not a drop shadow.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "../../packages/components/src/components/base/select/select.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Always shown above the field, and the control's name for a screen reader.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Shown until something is chosen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "readonly SelectOption<string>[]",
+              "element": {
+                "name": "SelectOption<string>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "`null` when nothing is chosen yet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "../../packages/components/src/components/base/select/select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/select/select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Always shown above the field, and the control's name for a screen reader.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Shown until something is chosen.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly SelectOption<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectOption<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SelectOption<string>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "`null` when nothing is chosen yet.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

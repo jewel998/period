@@ -1,0 +1,232 @@
+{
+  "components": {
+    "people-friendrequestscard": {
+      "id": "people-friendrequestscard",
+      "path": "../web/src/features/people/components/friend-requests-card.stories.tsx",
+      "name": "FriendRequestsCard",
+      "description": "Friend requests. A request to her shows who sent it, with their address, and she can accept, decline or block. A block\nstays. A request she sent stays until it is answered, and she can take it back. Nobody is told by email: the request is\nfound when the other person next signs in.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FriendRequestsCard",
+        "exportName": "FriendRequestsCard",
+        "filePath": "../web/src/features/people/components/friend-requests-card.tsx",
+        "props": {
+          "incoming": {
+            "name": "incoming",
+            "required": true,
+            "type": {
+              "name": "readonly IncomingRequest[]",
+              "element": {
+                "name": "IncomingRequest"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendRequestsCardProps",
+              "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+              }
+            ]
+          },
+          "outgoing": {
+            "name": "outgoing",
+            "required": true,
+            "type": {
+              "name": "readonly OutgoingRequest[]",
+              "element": {
+                "name": "OutgoingRequest"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendRequestsCardProps",
+              "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+              }
+            ]
+          },
+          "onAccept": {
+            "name": "onAccept",
+            "required": true,
+            "type": {
+              "name": "(id: string) => unknown"
+            },
+            "description": "Each answer may take a moment. While it runs, its button shows a spinner and the others wait.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendRequestsCardProps",
+              "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+              }
+            ]
+          },
+          "onDecline": {
+            "name": "onDecline",
+            "required": true,
+            "type": {
+              "name": "(id: string) => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendRequestsCardProps",
+              "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+              }
+            ]
+          },
+          "onBlock": {
+            "name": "onBlock",
+            "required": true,
+            "type": {
+              "name": "(id: string) => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendRequestsCardProps",
+              "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": true,
+            "type": {
+              "name": "(id: string) => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendRequestsCardProps",
+              "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friend-requests-card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "incoming": {
+          "name": "incoming",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly IncomingRequest[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "IncomingRequest"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly IncomingRequest[]"
+            }
+          }
+        },
+        "outgoing": {
+          "name": "outgoing",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly OutgoingRequest[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "OutgoingRequest"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly OutgoingRequest[]"
+            }
+          }
+        },
+        "onAccept": {
+          "name": "onAccept",
+          "description": "Each answer may take a moment. While it runs, its button shows a spinner and the others wait.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => unknown"
+            }
+          }
+        },
+        "onDecline": {
+          "name": "onDecline",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => unknown"
+            }
+          }
+        },
+        "onBlock": {
+          "name": "onBlock",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => unknown"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => unknown"
+            }
+          }
+        }
+      }
+    }
+  }
+}

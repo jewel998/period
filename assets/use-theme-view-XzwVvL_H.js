@@ -1,0 +1,1 @@
+import{i as e}from"./index-CdchCwf9.js";var t=()=>e(e=>e.view);export{t};

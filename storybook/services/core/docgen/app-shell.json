@@ -1,0 +1,14 @@
+{
+  "components": {
+    "app-shell": {
+      "id": "app-shell",
+      "path": "../web/src/components/app-shell.stories.tsx",
+      "name": "Shell",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n../web/src/components/app-shell.stories.tsx: (25:0)\n> 25 | const meta = {\n     | ^\n\n../web/src/components/app-shell.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\nimport { RouterProvider, createMemoryHistory } from \"@tanstack/react-router\";\nimport { useState } from \"react\";\nimport { expect, userEvent, waitFor, within } from \"storybook/test\";\n\nimport { createAppRouter } from \"../app/router.ts\";\n\n/** The whole app frame with its five tabs, on an address kept in memory instead of the browser. */\nfunction Harness() {\n  const [queryClient] = useState(() => new QueryClient());\n  const [router] = useState(() =>\n    createAppRouter(queryClient, {\n      history: createMemoryHistory({ initialEntries: [\"/\"] }),\n      basepath: \"\",\n    }),\n  );\n  return (\n    <QueryClientProvider client={queryClient}>\n      <RouterProvider router={router} />\n    </QueryClientProvider>\n  );\n}\n\nconst meta = {\n  title: \"App/Shell\",\n  parameters: { layout: \"fullscreen\" },\n  render: () => <Harness />,\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\n/**\n * Press a tab: the screen changes, the new heading takes focus, the tab is marked as the current page,\n * and the change is announced. The test walks every tab.\n */\nexport const Default: Story = {\n  play: async ({ canvasElement }) => {\n    const canvas = within(canvasElement);\n    const nav = await canvas.findByRole(\"navigation\", { name: \"Main\" });\n    await expect(within(nav).getAllByRole(\"link\")).toHaveLength(5);\n    await expect(await canvas.findByRole(\"heading\", { level: 1, name: \"Today\" })).toBeVisible();\n\n    for (const name of [\"Calendar\", \"Insights\", \"People\", \"Settings\"]) {\n      await userEvent.click(within(nav).getByRole(\"link\", { name }));\n      const heading = await canvas.findByRole(\"heading\", { level: 1, name });\n      await waitFor(() => expect(heading).toHaveFocus());\n      await expect(within(nav).getByRole(\"link\", { name })).toHaveAttribute(\"aria-current\", \"page\");\n    }\n  },\n};\n"
+      }
+    }
+  }
+}

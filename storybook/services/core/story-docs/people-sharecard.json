@@ -1,0 +1,234 @@
+{
+  "components": {
+    "people-sharecard": {
+      "id": "people-sharecard",
+      "name": "ShareCard",
+      "path": "../web/src/features/people/components/share-card.stories.tsx",
+      "import": "import { ShareCard } from './share-card.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-sharecard--default": {
+          "id": "people-sharecard--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [scopes, setScopes] = useState<readonly Scope[]>(args.scopes);\n  return (\n    <ShareCard\n      name=\"Ben\" status=\"active\" onPause={fn()} onResume={fn()} onStop={fn()}\n      scopes={scopes}\n      onScopes={(next) => {\n        setScopes(next);\n        return args.onScopes(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [scopes, setScopes] = useState<readonly Scope[]>(args.scopes);\n  return (\n    <ShareCard",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n      name=\"Ben\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"active\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPause",
+              "text": " onPause={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onResume",
+              "text": " onResume={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onStop",
+              "text": " onStop={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scopes",
+                "onScopes",
+                "name",
+                "status",
+                "onPause",
+                "onResume",
+                "onStop"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      scopes={scopes}\n      onScopes={(next) => {\n        setScopes(next);\n        return args.onScopes(next);\n      }}\n    />\n  );\n};"
+          ],
+          "description": "What Ben can see, as switches. Turning off the period window turns off the phase with it, because the phase needs\nit, and turning the phase on turns the period window on. Pause and stop are one press each."
+        },
+        "people-sharecard--refused": {
+          "id": "people-sharecard--refused",
+          "name": "Refused",
+          "snippet": "const Refused = () => <ShareCard\n  name=\"Ben\"\n  status=\"active\"\n  scopes={[\"period-window\"]}\n  onScopes={fn(async (_scopes: Scope[]): Promise<string | null> => \"That did not go through.\")}\n  onPause={fn()}\n  onResume={fn()}\n  onStop={fn()}\n/>;",
+          "template": [
+            "const Refused = () => <ShareCard",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n  name=\"Ben\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n  status=\"active\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "scopes",
+              "text": "\n  scopes={[\"period-window\"]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onScopes",
+              "text": "\n  onScopes={fn(async (_scopes: Scope[]): Promise<string | null> => \"That did not go through.\")}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPause",
+              "text": "\n  onPause={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onResume",
+              "text": "\n  onResume={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onStop",
+              "text": "\n  onStop={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "scopes",
+                "onScopes",
+                "onPause",
+                "onResume",
+                "onStop"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Her fertile days are one more switch: ticking it asks for nothing and the box is ticked at once. A change the account\nrefuses puts the box back and says why in a sentence, so it never springs back with no word."
+        },
+        "people-sharecard--variants": {
+          "id": "people-sharecard--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <div className=\"flex flex-col gap-4\">\n  <ShareCard\n    onScopes={fn(async (_scopes: Scope[]): Promise<string | null> => null)}\n    onPause={fn()}\n    onResume={fn()}\n    onStop={fn()}\n    name=\"Asha's mother\"\n    status=\"pending\"\n    scopes={[]}\n  />\n  <ShareCard\n    scopes={[\"period-window\", \"phase\"]}\n    onScopes={fn(async (_scopes: Scope[]): Promise<string | null> => null)}\n    onPause={fn()}\n    onResume={fn()}\n    onStop={fn()}\n    name=\"Ben\"\n    status=\"paused\"\n  />\n</div>;",
+          "template": [
+            "const Variants = () => <div className=\"flex flex-col gap-4\">\n  <ShareCard",
+            {
+              "kind": "attr",
+              "arg": "onScopes",
+              "text": "\n    onScopes={fn(async (_scopes: Scope[]): Promise<string | null> => null)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPause",
+              "text": "\n    onPause={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onResume",
+              "text": "\n    onResume={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onStop",
+              "text": "\n    onStop={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "scopes",
+                "onScopes",
+                "onPause",
+                "onResume",
+                "onStop"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    name=\"Asha's mother\"\n    status=\"pending\"\n    scopes={[]}\n  />\n  <ShareCard",
+            {
+              "kind": "attr",
+              "arg": "scopes",
+              "text": "\n    scopes={[\"period-window\", \"phase\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onScopes",
+              "text": "\n    onScopes={fn(async (_scopes: Scope[]): Promise<string | null> => null)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPause",
+              "text": "\n    onPause={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onResume",
+              "text": "\n    onResume={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onStop",
+              "text": "\n    onStop={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "status",
+                "scopes",
+                "onScopes",
+                "onPause",
+                "onResume",
+                "onStop"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    name=\"Ben\"\n    status=\"paused\"\n  />\n</div>;"
+          ],
+          "description": "An invite nobody has used can be cancelled, and a paused share can be resumed."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

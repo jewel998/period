@@ -1,0 +1,456 @@
+{
+  "components": {
+    "settings-appearancesection": {
+      "id": "settings-appearancesection",
+      "path": "../web/src/features/settings/components/appearance-section.stories.tsx",
+      "name": "AppearanceSection",
+      "description": "How the app looks: light or dark, the palette, and whether the palette follows her mood. Following the mood is\non until she turns it off, and \"Why this colour?\" says in words what chose today's palette. The app never says\nwhat mood it expects: for a prediction, only that her own logs point to the colour. A discreet look keeps\neverything grey, whatever else is chosen.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AppearanceSection",
+        "exportName": "AppearanceSection",
+        "filePath": "../web/src/features/settings/components/appearance-section.tsx",
+        "props": {
+          "mode": {
+            "name": "mode",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"system\" | \"light\" | \"dark\"",
+              "value": [
+                {
+                  "value": "\"system\""
+                },
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"dark\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "theme": {
+            "name": "theme",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "The chosen palette id, or `null` for the default.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "palettes": {
+            "name": "palettes",
+            "required": true,
+            "type": {
+              "name": "readonly Palette[]",
+              "element": {
+                "name": "Palette"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "adaptive": {
+            "name": "adaptive",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"off\" | \"logged\" | \"logged+predicted\"",
+              "value": [
+                {
+                  "value": "\"off\""
+                },
+                {
+                  "value": "\"logged\""
+                },
+                {
+                  "value": "\"logged+predicted\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "discreet": {
+            "name": "discreet",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "customSeed": {
+            "name": "customSeed",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "The colour her own palette is made from, as `#rrggbb`, or `null` while she has not made one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "view": {
+            "name": "view",
+            "required": true,
+            "type": {
+              "name": "ThemeView"
+            },
+            "description": "Today's decision, so the section can say why the app is the colour it is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "onMode": {
+            "name": "onMode",
+            "required": true,
+            "type": {
+              "name": "(mode: ThemeMode) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "onTheme": {
+            "name": "onTheme",
+            "required": true,
+            "type": {
+              "name": "(theme: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "onAdaptive": {
+            "name": "onAdaptive",
+            "required": true,
+            "type": {
+              "name": "(adaptive: AdaptiveMode) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "onDiscreet": {
+            "name": "onDiscreet",
+            "required": true,
+            "type": {
+              "name": "(discreet: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          },
+          "onCustomSeed": {
+            "name": "onCustomSeed",
+            "required": true,
+            "type": {
+              "name": "(seed: string) => void"
+            },
+            "description": "She picked a colour of her own. The caller also makes it her palette.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppearanceSectionProps",
+              "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/appearance-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "mode": {
+          "name": "mode",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"system\" | \"light\" | \"dark\"",
+            "name": "enum",
+            "value": [
+              "system",
+              "light",
+              "dark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"system\" | \"light\" | \"dark\""
+            }
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "The chosen palette id, or `null` for the default.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "palettes": {
+          "name": "palettes",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Palette[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Palette"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Palette[]"
+            }
+          }
+        },
+        "adaptive": {
+          "name": "adaptive",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"off\" | \"logged\" | \"logged+predicted\"",
+            "name": "enum",
+            "value": [
+              "off",
+              "logged",
+              "logged+predicted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"off\" | \"logged\" | \"logged+predicted\""
+            }
+          }
+        },
+        "discreet": {
+          "name": "discreet",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "customSeed": {
+          "name": "customSeed",
+          "description": "The colour her own palette is made from, as `#rrggbb`, or `null` while she has not made one.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "view": {
+          "name": "view",
+          "description": "Today's decision, so the section can say why the app is the colour it is.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ThemeView"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeView"
+            }
+          }
+        },
+        "onMode": {
+          "name": "onMode",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(mode: ThemeMode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(mode: ThemeMode) => void"
+            }
+          }
+        },
+        "onTheme": {
+          "name": "onTheme",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(theme: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(theme: string) => void"
+            }
+          }
+        },
+        "onAdaptive": {
+          "name": "onAdaptive",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(adaptive: AdaptiveMode) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(adaptive: AdaptiveMode) => void"
+            }
+          }
+        },
+        "onDiscreet": {
+          "name": "onDiscreet",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(discreet: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(discreet: boolean) => void"
+            }
+          }
+        },
+        "onCustomSeed": {
+          "name": "onCustomSeed",
+          "description": "She picked a colour of her own. The caller also makes it her palette.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(seed: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(seed: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

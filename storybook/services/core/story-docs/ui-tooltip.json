@@ -1,0 +1,48 @@
+{
+  "components": {
+    "ui-tooltip": {
+      "id": "ui-tooltip",
+      "name": "Tooltip",
+      "path": "../../packages/ui/src/components/tooltip.stories.tsx",
+      "import": "import { Tooltip } from './tooltip.tsx';",
+      "stories": {
+        "ui-tooltip--default": {
+          "id": "ui-tooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Tooltip\n  text=\"Low: not much history yet, or it varies a lot.\"\n  tap\n  className=\"inline-flex\"\n>\n  {(describedBy) => (\n    <button\n      type=\"button\"\n      aria-label=\"About this forecast\"\n      aria-describedby={describedBy}\n      className=\"min-h-11 min-w-11 rounded-full bg-secondary\"\n    >\n      <span aria-hidden=\"true\">?</span>\n    </button>\n  )}\n</Tooltip>;",
+          "template": [
+            "const Default = () => <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n  text=\"Low: not much history yet, or it varies a lot.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tap",
+              "text": "\n  tap",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "text",
+                "tap",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"inline-flex\"\n>\n  {(describedBy) => (\n    <button\n      type=\"button\"\n      aria-label=\"About this forecast\"\n      aria-describedby={describedBy}\n      className=\"min-h-11 min-w-11 rounded-full bg-secondary\"\n    >\n      <span aria-hidden=\"true\">?</span>\n    </button>\n  )}\n</Tooltip>;"
+          ],
+          "description": "The one tooltip of the app: a label with an arrow above what it explains. It opens for a mouse over it and for\nkeyboard focus, and with `tap` also when it is tapped, and Escape or a tap elsewhere closes it. Beside the screen's\nedge it moves in and its arrow keeps pointing at the control."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

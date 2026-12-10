@@ -1,0 +1,85 @@
+{
+  "components": {
+    "setup-cyclesetup": {
+      "id": "setup-cyclesetup",
+      "path": "../web/src/features/setup/components/cycle-setup.stories.tsx",
+      "name": "CycleSetup",
+      "description": "Cycle setup, for someone who tracks a cycle, in three short steps: how regular it is, the three numbers for\nthe days between periods and for the days of bleeding, and when the last period began. \"I don't know\" skips\nthe numbers and keeps the population figures, and the app learns from what she logs. The date is optional.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CycleSetup",
+        "exportName": "CycleSetup",
+        "filePath": "../web/src/features/setup/components/cycle-setup.tsx",
+        "props": {
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleSetupProps",
+              "fileName": "../web/src/features/setup/components/cycle-setup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/setup/components/cycle-setup.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": true,
+            "type": {
+              "name": "(profile: CycleProfile, firstStart: string | null) => void"
+            },
+            "description": "`firstStart` is the day the last period began, or `null` if she did not say.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleSetupProps",
+              "fileName": "../web/src/features/setup/components/cycle-setup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/setup/components/cycle-setup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "`firstStart` is the day the last period began, or `null` if she did not say.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(profile: CycleProfile, firstStart: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(profile: CycleProfile, firstStart: string | null) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

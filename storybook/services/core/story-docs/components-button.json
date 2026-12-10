@@ -1,0 +1,54 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "../../packages/components/src/components/base/buttons/button.stories.tsx",
+      "import": "import { Button } from './button.tsx';",
+      "stories": {
+        "components-button--default": {
+          "id": "components-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button size=\"lg\">Log today</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"lg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Log today"
+            },
+            "</Button>;"
+          ]
+        },
+        "components-button--variants": {
+          "id": "components-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div className=\"flex flex-col gap-6\">\n    {([\"primary\", \"secondary\", \"tertiary\", \"link-color\", \"link-gray\", \"primary-destructive\"] as const).map(\n      (color) => (\n        <div key={color} className=\"flex flex-wrap items-center gap-3\">\n          <span className=\"w-40 text-sm text-tertiary\">{color}</span>\n          {([\"xs\", \"sm\", \"md\", \"lg\", \"xl\"] as const).map((size) => (\n            <Button key={size} color={color} size={size}>\n              {size}\n            </Button>\n          ))}\n          <Button color={color} size=\"md\" isDisabled>\n            disabled\n          </Button>\n        </div>\n      ),\n    )}\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div className=\"flex flex-col gap-6\">\n    {([\"primary\", \"secondary\", \"tertiary\", \"link-color\", \"link-gray\", \"primary-destructive\"] as const).map(\n      (color) => (\n        <div key={color} className=\"flex flex-wrap items-center gap-3\">\n          <span className=\"w-40 text-sm text-tertiary\">{color}</span>\n          {([\"xs\", \"sm\", \"md\", \"lg\", \"xl\"] as const).map((size) => (\n            <Button key={size} color={color} size={size}>\n              {size}\n            </Button>\n          ))}\n          <Button color={color} size=\"md\" isDisabled>\n            disabled\n          </Button>\n        </div>\n      ),\n    )}\n  </div>\n);"
+          ],
+          "description": "Every colour and size we can use, and the disabled state."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

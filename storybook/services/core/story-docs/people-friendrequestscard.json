@@ -1,0 +1,74 @@
+{
+  "components": {
+    "people-friendrequestscard": {
+      "id": "people-friendrequestscard",
+      "name": "FriendRequestsCard",
+      "path": "../web/src/features/people/components/friend-requests-card.stories.tsx",
+      "import": "import { FriendRequestsCard } from './friend-requests-card.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-friendrequestscard--default": {
+          "id": "people-friendrequestscard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FriendRequestsCard\n    incoming={[\n      {\n        id: \"r1\",\n        name: \"Ben\",\n        avatar: { class: \"animal\", character: \"fox\" },\n        email: \"ben@example.com\",\n      },\n    ]}\n    outgoing={[{ id: \"r2\", email: \"cai@example.com\" }]}\n    onAccept={fn()}\n    onDecline={fn()}\n    onBlock={fn()}\n    onCancel={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FriendRequestsCard",
+            {
+              "kind": "attr",
+              "arg": "incoming",
+              "text": "\n    incoming={[\n      {\n        id: \"r1\",\n        name: \"Ben\",\n        avatar: { class: \"animal\", character: \"fox\" },\n        email: \"ben@example.com\",\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "outgoing",
+              "text": "\n    outgoing={[{ id: \"r2\", email: \"cai@example.com\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAccept",
+              "text": "\n    onAccept={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDecline",
+              "text": "\n    onDecline={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlock",
+              "text": "\n    onBlock={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "incoming",
+                "outgoing",
+                "onAccept",
+                "onDecline",
+                "onBlock",
+                "onCancel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Who asked, with their address, and three answers. A request she sent can be taken back."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

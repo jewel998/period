@@ -1,0 +1,147 @@
+{
+  "components": {
+    "people-friendscard": {
+      "id": "people-friendscard",
+      "name": "FriendsCard",
+      "path": "../web/src/features/people/components/friends-card.stories.tsx",
+      "import": "import { FriendsCard } from './friends-card.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-friendscard--default": {
+          "id": "people-friendscard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FriendsCard\n    nowMs={Date.UTC(2026, 11, 9, 10, 0, 0)}\n    friends={[\n      {\n        id: \"ben\",\n        identity: { displayName: \"Ben\", avatar: { class: \"animal\", character: \"fox\" } },\n        presence: { lastSeenMs: NOW - 60_000, mood: \"happy\", moodAtMs: NOW - 60_000 },\n      },\n      {\n        id: \"cai\",\n        identity: { displayName: \"Cai\", avatar: { class: \"animal\", character: \"owl\" } },\n        presence: null,\n      },\n    ]}\n    seeMood\n    appearOffline={false}\n    onAdd={fn()}\n    onRemove={fn()}\n    onSeeMood={fn()}\n    onAppearOffline={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FriendsCard",
+            {
+              "kind": "attr",
+              "arg": "nowMs",
+              "text": "\n    nowMs={Date.UTC(2026, 11, 9, 10, 0, 0)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "friends",
+              "text": "\n    friends={[\n      {\n        id: \"ben\",\n        identity: { displayName: \"Ben\", avatar: { class: \"animal\", character: \"fox\" } },\n        presence: { lastSeenMs: NOW - 60_000, mood: \"happy\", moodAtMs: NOW - 60_000 },\n      },\n      {\n        id: \"cai\",\n        identity: { displayName: \"Cai\", avatar: { class: \"animal\", character: \"owl\" } },\n        presence: null,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "seeMood",
+              "text": "\n    seeMood",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "appearOffline",
+              "text": "\n    appearOffline={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAdd",
+              "text": "\n    onAdd={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n    onRemove={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSeeMood",
+              "text": "\n    onSeeMood={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAppearOffline",
+              "text": "\n    onAppearOffline={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "nowMs",
+                "friends",
+                "seeMood",
+                "appearOffline",
+                "onAdd",
+                "onRemove",
+                "onSeeMood",
+                "onAppearOffline"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Friends in a row, the two switches, and a way to remove each one. An online friend shows their mood.",
+          "warning": "Incomplete snippet: `NOW` could not be resolved statically."
+        },
+        "people-friendscard--variants": {
+          "id": "people-friendscard--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <FriendsCard\n  nowMs={Date.UTC(2026, 11, 9, 10, 0, 0)}\n  onAdd={fn()}\n  onRemove={fn()}\n  onSeeMood={fn()}\n  onAppearOffline={fn()}\n  friends={[]}\n  seeMood={false}\n  appearOffline\n  waiting={2}\n/>;",
+          "template": [
+            "const Variants = () => <FriendsCard",
+            {
+              "kind": "attr",
+              "arg": "nowMs",
+              "text": "\n  nowMs={Date.UTC(2026, 11, 9, 10, 0, 0)}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAdd",
+              "text": "\n  onAdd={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n  onRemove={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSeeMood",
+              "text": "\n  onSeeMood={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAppearOffline",
+              "text": "\n  onAppearOffline={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "friends",
+                "seeMood",
+                "appearOffline",
+                "waiting",
+                "nowMs",
+                "onAdd",
+                "onRemove",
+                "onSeeMood",
+                "onAppearOffline"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  friends={[]}\n  seeMood={false}\n  appearOffline\n  waiting={2}\n/>;"
+          ],
+          "warning": "Incomplete snippet: `NOW` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

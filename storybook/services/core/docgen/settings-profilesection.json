@@ -1,0 +1,86 @@
+{
+  "components": {
+    "settings-profilesection": {
+      "id": "settings-profilesection",
+      "path": "../web/src/features/settings/components/profile-section.stories.tsx",
+      "name": "ProfileSection",
+      "description": "Who she is in the app: the name people see, the avatar, and whether she tracks a cycle. The birthday is\nnot shown or editable, because it is only checked once. Turning cycle tracking on sends her to cycle\nsetup, which the app shows at once, and turning it off hides the calendar and insights but keeps her\nlogs on the device.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfileSection",
+        "exportName": "ProfileSection",
+        "filePath": "../web/src/features/settings/components/profile-section.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "UserProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileSectionProps",
+              "fileName": "../web/src/features/settings/components/profile-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/profile-section.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(profile: UserProfile) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileSectionProps",
+              "fileName": "../web/src/features/settings/components/profile-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/profile-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "UserProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "UserProfile"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(profile: UserProfile) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(profile: UserProfile) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "components": {
+    "components-asyncbutton": {
+      "id": "components-asyncbutton",
+      "name": "AsyncButton",
+      "path": "../../packages/components/src/components/base/buttons/async-button.stories.tsx",
+      "import": "import { AsyncButton } from '@period/components/base/buttons/async-button';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-asyncbutton--default": {
+          "id": "components-asyncbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AsyncButton onPress={fn(() => new Promise((resolve) => setTimeout(resolve, 300)))}>\n    Save\n  </AsyncButton>\n);",
+          "template": [
+            "const Default = () => (\n  <AsyncButton",
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn(() => new Promise((resolve) => setTimeout(resolve, 300)))}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onPress",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Save",
+              "space": "\n    "
+            },
+            "\n  </AsyncButton>\n);"
+          ],
+          "description": "While the action runs the button shows a spinner, is disabled, and keeps its size."
+        },
+        "components-asyncbutton--variants": {
+          "id": "components-asyncbutton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <AsyncButton onPress={fn()}>Save</AsyncButton>;",
+          "template": [
+            "const Variants = () => <AsyncButton",
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onPress",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Save"
+            },
+            "</AsyncButton>;"
+          ],
+          "description": "An action that is not a promise runs at once, with no spinner."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

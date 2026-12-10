@@ -1,0 +1,76 @@
+{
+  "components": {
+    "components-select": {
+      "id": "components-select",
+      "name": "Select",
+      "path": "../../packages/components/src/components/base/select/select.stories.tsx",
+      "import": "import { Select } from './select.tsx';",
+      "stories": {
+        "components-select--default": {
+          "id": "components-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Controlled\n  label=\"Month\"\n  placeholder=\"Select\"\n  options={[\"January\", \"February\", \"March\", \"April\", \"May\", \"June\"].map((label) => ({\n      id: label.toLowerCase(),\n      label,\n  }))}\n  value={null}\n  onChange={() => {}}\n/>;",
+          "template": [
+            "const Default = () => <Controlled",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Month\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Select\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[\"January\", \"February\", \"March\", \"April\", \"May\", \"June\"].map((label) => ({\n      id: label.toLowerCase(),\n      label,\n  }))}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={null}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "options",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Open the list and pick a row with the pointer or the keyboard. Set `value` or `isDisabled` in the controls."
+        },
+        "components-select--variants": {
+          "id": "components-select--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n    <div className=\"flex w-72 flex-col gap-4\">\n        <Select label=\"Empty\" placeholder=\"Select\" options={OPTIONS} value={null} onChange={() => {}} />\n        <Select label=\"Chosen\" placeholder=\"Select\" options={OPTIONS} value=\"march\" onChange={() => {}} />\n        <Select label=\"Disabled\" placeholder=\"Select\" options={OPTIONS} value={null} onChange={() => {}} isDisabled />\n        <Select\n            label=\"Many rows\"\n            placeholder=\"Select a year\"\n            options={Array.from({ length: 80 }, (_, i) => ({ id: String(2026 - i), label: String(2026 - i) }))}\n            value={null}\n            onChange={() => {}}\n        />\n    </div>\n);",
+          "template": [
+            "const Variants = () => (\n    <div className=\"flex w-72 flex-col gap-4\">\n        <Select label=\"Empty\" placeholder=\"Select\" options={OPTIONS} value={null} onChange={() => {}} />\n        <Select label=\"Chosen\" placeholder=\"Select\" options={OPTIONS} value=\"march\" onChange={() => {}} />\n        <Select label=\"Disabled\" placeholder=\"Select\" options={OPTIONS} value={null} onChange={() => {}} isDisabled />\n        <Select\n            label=\"Many rows\"\n            placeholder=\"Select a year\"\n            options={Array.from({ length: 80 }, (_, i) => ({ id: String(2026 - i), label: String(2026 - i) }))}\n            value={null}\n            onChange={() => {}}\n        />\n    </div>\n);"
+          ],
+          "description": "Empty, chosen, disabled and a long list that scrolls."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

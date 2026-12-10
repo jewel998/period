@@ -1,0 +1,123 @@
+{
+  "components": {
+    "settings-installsection": {
+      "id": "settings-installsection",
+      "path": "../web/src/features/settings/components/install-section.stories.tsx",
+      "name": "InstallSection",
+      "description": "Put the app on the device, so it opens like any other app and keeps its storage. It says how for this browser.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InstallSection",
+        "exportName": "InstallSection",
+        "filePath": "../web/src/features/settings/components/install-section.tsx",
+        "props": {
+          "how": {
+            "name": "how",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"prompt\" | \"ios-safari\" | \"ios-other\" | \"mac-safari\" | \"android\" | \"desktop-chromium\" | \"unsupported\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"prompt\""
+                },
+                {
+                  "value": "\"ios-safari\""
+                },
+                {
+                  "value": "\"ios-other\""
+                },
+                {
+                  "value": "\"mac-safari\""
+                },
+                {
+                  "value": "\"android\""
+                },
+                {
+                  "value": "\"desktop-chromium\""
+                },
+                {
+                  "value": "\"unsupported\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "How this browser can install the app. `prompt` is a button. The others are steps written out for that browser and\ndevice, and `unsupported` says the browser cannot. `none` is already installed, so nothing is shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InstallSectionProps",
+              "fileName": "../web/src/features/settings/components/install-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/install-section.tsx"
+              }
+            ]
+          },
+          "onInstall": {
+            "name": "onInstall",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "The browser's install prompt may take a moment, and the button shows a spinner until it is answered.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InstallSectionProps",
+              "fileName": "../web/src/features/settings/components/install-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/install-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "how": {
+          "name": "how",
+          "description": "How this browser can install the app. `prompt` is a button. The others are steps written out for that browser and\ndevice, and `unsupported` says the browser cannot. `none` is already installed, so nothing is shown.",
+          "type": {
+            "required": true,
+            "raw": "\"prompt\" | \"ios-safari\" | \"ios-other\" | \"mac-safari\" | \"android\" | \"desktop-chromium\" | \"unsupported\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "prompt",
+              "ios-safari",
+              "ios-other",
+              "mac-safari",
+              "android",
+              "desktop-chromium",
+              "unsupported",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"prompt\" | \"ios-safari\" | \"ios-other\" | \"mac-safari\" | \"android\" | \"desktop-chromium\" | \"unsupported\" | \"none\""
+            }
+          }
+        },
+        "onInstall": {
+          "name": "onInstall",
+          "description": "The browser's install prompt may take a moment, and the button shows a spinner until it is answered.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        }
+      }
+    }
+  }
+}

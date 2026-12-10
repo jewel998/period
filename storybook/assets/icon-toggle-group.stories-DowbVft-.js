@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./runtime-BBPpYFU7.js";import{t as r}from"./react-Dl6wxFMh.js";import{t as i}from"./jsx-runtime-DclU3Yl9.js";import{n as a,t as o}from"./icon-toggle-group-NDv3QQ5m.js";var s,c,l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),s=r(),a(),c=i(),t(),{expect:l,fn:u,userEvent:d,within:f}=__STORYBOOK_MODULE_TEST__,p={title:`UI/IconToggleGroup`,component:o,args:{label:`Light or dark`,value:`system`,options:[{value:`system`,label:`System`,icon:`monitor`},{value:`light`,label:`Light`,icon:`sun`},{value:`dark`,label:`Dark`,icon:`moon`}],onChange:u()},decorators:[e=>(0,c.jsx)(`div`,{className:`p-4`,children:(0,c.jsx)(e,{})})],render:function(e){let[t,n]=(0,s.useState)(e.value);return(0,c.jsx)(o,{...e,value:t,onChange:t=>{n(t),e.onChange(t)}})}},m={play:async({canvasElement:e,args:t})=>{let n=f(e);await l(n.getByRole(`radio`,{name:`System`})).toBeChecked(),await d.click(n.getByRole(`radio`,{name:`Dark`})),await l(t.onChange).toHaveBeenLastCalledWith(`dark`),await l(n.getByRole(`radio`,{name:`Dark`})).toBeChecked(),await d.keyboard(`{ArrowLeft}`),await l(t.onChange).toHaveBeenLastCalledWith(`light`)}},h=[`Default`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("radio", { name: "System" })).toBeChecked();
+    await userEvent.click(canvas.getByRole("radio", { name: "Dark" }));
+    await expect(args.onChange).toHaveBeenLastCalledWith("dark");
+    await expect(canvas.getByRole("radio", { name: "Dark" })).toBeChecked();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(args.onChange).toHaveBeenLastCalledWith("light");
+  },
+}`,...m.parameters?.docs?.source},description:{story:`Three icon buttons joined into one group. Only one is on, the arrow keys move between them, and each says its name in a tooltip.`,...m.parameters?.docs?.description}}}})))()}g();export{m as Default,h as __namedExportsOrder,p as default};

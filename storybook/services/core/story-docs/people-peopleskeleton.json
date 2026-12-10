@@ -1,0 +1,48 @@
+{
+  "components": {
+    "people-peopleskeleton": {
+      "id": "people-peopleskeleton",
+      "name": "PeopleSkeleton",
+      "path": "../web/src/features/people/components/people-skeletons.stories.tsx",
+      "import": "import { PeopleSkeleton } from './people-skeletons.tsx';",
+      "stories": {
+        "people-peopleskeleton--default": {
+          "id": "people-peopleskeleton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PeopleSkeleton part=\"shares\" />;",
+          "template": [
+            "const Default = () => <PeopleSkeleton",
+            {
+              "kind": "attr",
+              "arg": "part",
+              "text": " part=\"shares\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "part"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A shimmering stand-in the size of a card, marked busy, with \"Loading\" for a screen reader."
+        },
+        "people-peopleskeleton--variants": {
+          "id": "people-peopleskeleton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div className=\"flex flex-col gap-4\">\n    <PeopleSkeleton part=\"friends\" />\n    <PeopleSkeleton part=\"shared-with-me\" />\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div className=\"flex flex-col gap-4\">\n    <PeopleSkeleton part=\"friends\" />\n    <PeopleSkeleton part=\"shared-with-me\" />\n  </div>\n);"
+          ],
+          "description": "The same for the friends card and for someone else's card."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

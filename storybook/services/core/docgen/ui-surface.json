@@ -1,0 +1,18 @@
+{
+  "components": {
+    "ui-surface": {
+      "id": "ui-surface",
+      "path": "../../packages/ui/src/components/surface.stories.tsx",
+      "name": "Surface",
+      "description": "A flat, hairline-bordered container. Children that sit on its padding edge use `surface-inner`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Surface",
+        "exportName": "Surface",
+        "filePath": "../../packages/ui/src/components/surface.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "components": {
+    "people-supportsignalcard": {
+      "id": "people-supportsignalcard",
+      "path": "../web/src/features/people/components/support-signal-card.stories.tsx",
+      "name": "SupportSignalCard",
+      "description": "One tap tells the people who have this switched on that she could use some support today. No reason goes with it,\nand it can be taken back. Nothing is pushed to their phones: they see it when they next open the app.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SupportSignalCard",
+        "exportName": "SupportSignalCard",
+        "filePath": "../web/src/features/people/components/support-signal-card.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many people the signal would reach.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportSignalCardProps",
+              "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+              }
+            ]
+          },
+          "sent": {
+            "name": "sent",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The signal has been sent today.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportSignalCardProps",
+              "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+              }
+            ]
+          },
+          "onSend": {
+            "name": "onSend",
+            "required": true,
+            "type": {
+              "name": "() => Promise<boolean>"
+            },
+            "description": "Says whether every person was reached.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportSignalCardProps",
+              "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+              }
+            ]
+          },
+          "onWithdraw": {
+            "name": "onWithdraw",
+            "required": true,
+            "type": {
+              "name": "() => Promise<boolean>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SupportSignalCardProps",
+              "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/support-signal-card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "How many people the signal would reach.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "sent": {
+          "name": "sent",
+          "description": "The signal has been sent today.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onSend": {
+          "name": "onSend",
+          "description": "Says whether every person was reached.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => Promise<boolean>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<boolean>"
+            }
+          }
+        },
+        "onWithdraw": {
+          "name": "onWithdraw",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => Promise<boolean>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<boolean>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "components": {
+    "people-addfriendform": {
+      "id": "people-addfriendform",
+      "path": "../web/src/features/people/components/add-friend-form.stories.tsx",
+      "name": "AddFriendForm",
+      "description": "Asking someone to be a friend by the Google address they sign in with. No email is sent: the request waits until\nthey next open the app, so once it is made she is offered the app's address to pass on.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AddFriendForm",
+        "exportName": "AddFriendForm",
+        "filePath": "../web/src/features/people/components/add-friend-form.tsx",
+        "props": {
+          "onSend": {
+            "name": "onSend",
+            "required": true,
+            "type": {
+              "name": "(email: string) => Promise<string | null>"
+            },
+            "description": "Sends the request. It says what went wrong in a sentence, or `null` when it went through.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AddFriendFormProps",
+              "fileName": "../web/src/features/people/components/add-friend-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/add-friend-form.tsx"
+              }
+            ]
+          },
+          "appLink": {
+            "name": "appLink",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The address of the app, for her to hand over so the other person knows to look.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AddFriendFormProps",
+              "fileName": "../web/src/features/people/components/add-friend-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/add-friend-form.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onSend": {
+          "name": "onSend",
+          "description": "Sends the request. It says what went wrong in a sentence, or `null` when it went through.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(email: string) => Promise<string | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "(email: string) => Promise<string | null>"
+            }
+          }
+        },
+        "appLink": {
+          "name": "appLink",
+          "description": "The address of the app, for her to hand over so the other person knows to look.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

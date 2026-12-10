@@ -1,0 +1,71 @@
+{
+  "components": {
+    "insights-moodbyphase": {
+      "id": "insights-moodbyphase",
+      "name": "MoodByPhase",
+      "path": "../web/src/features/insights/components/mood-by-phase.stories.tsx",
+      "import": "import { MoodByPhase } from './mood-by-phase.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "insights-moodbyphase--default": {
+          "id": "insights-moodbyphase--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <MoodByPhase\n    profile={{\n      menstrual: stats({ happy: 0.1, calm: 0.2, energetic: 0, low: 0.5, irritable: 0.2 }, 4, 16),\n      follicular: stats({ happy: 0.4, calm: 0.3, energetic: 0.3, low: 0, irritable: 0 }, 4, 20),\n      fertile: stats({ happy: 0.5, calm: 0.1, energetic: 0.4, low: 0, irritable: 0 }, 4, 12),\n      \"early-luteal\": stats({ happy: 0.2, calm: 0.6, energetic: 0, low: 0.1, irritable: 0.1 }, 2, 5),\n      \"late-luteal\": stats({ happy: 0, calm: 0.2, energetic: 0, low: 0.4, irritable: 0.4 }, 4, 14),\n    }}\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};",
+          "template": [
+            "const Default = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <MoodByPhase",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n      menstrual: stats({ happy: 0.1, calm: 0.2, energetic: 0, low: 0.5, irritable: 0.2 }, 4, 16),\n      follicular: stats({ happy: 0.4, calm: 0.3, energetic: 0.3, low: 0, irritable: 0 }, 4, 20),\n      fertile: stats({ happy: 0.5, calm: 0.1, energetic: 0.4, low: 0, irritable: 0 }, 4, 12),\n      \"early-luteal\": stats({ happy: 0.2, calm: 0.6, energetic: 0, low: 0.1, irritable: 0.1 }, 2, 5),\n      \"late-luteal\": stats({ happy: 0, calm: 0.2, energetic: 0, low: 0.4, irritable: 0.4 }, 4, 14),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asTable",
+                "onAsTable",
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};"
+          ],
+          "description": "A bar for each part of the cycle, with every share written under it, and a table. A part with logs\nin fewer than three cycles says \"Not enough logs yet\" instead of drawing a guess.",
+          "warning": "Incomplete snippet: `stats` could not be resolved statically."
+        },
+        "insights-moodbyphase--variants": {
+          "id": "insights-moodbyphase--variants",
+          "name": "Variants",
+          "snippet": "const Variants = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <MoodByPhase\n    profile={{\n      menstrual: none,\n      follicular: none,\n      fertile: none,\n      \"early-luteal\": none,\n      \"late-luteal\": none,\n    }}\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};",
+          "template": [
+            "const Variants = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <MoodByPhase",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n      menstrual: none,\n      follicular: none,\n      fertile: none,\n      \"early-luteal\": none,\n      \"late-luteal\": none,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asTable",
+                "onAsTable",
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};"
+          ],
+          "description": "With no mood logged at all, it explains how to start.",
+          "warning": "Incomplete snippet: `none` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

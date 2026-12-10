@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){try{let t=new Intl.Locale(e),n=Reflect.get(t,`getWeekInfo`),r=typeof n==`function`?Reflect.apply(n,t,[]):Reflect.get(t,`weekInfo`);if(typeof r==`object`&&r&&`firstDay`in r){let e=r.firstDay;if(typeof e==`number`&&e>=1&&e<=7)return e}}catch{}return 1}function n(){return(n=e((()=>{})))()}export{n,t};

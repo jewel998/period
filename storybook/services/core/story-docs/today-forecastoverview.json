@@ -1,0 +1,71 @@
+{
+  "components": {
+    "today-forecastoverview": {
+      "id": "today-forecastoverview",
+      "name": "ForecastOverview",
+      "path": "../web/src/features/today/components/forecast-overview.stories.tsx",
+      "import": "import { ForecastOverview } from './forecast-overview.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "today-forecastoverview--default": {
+          "id": "today-forecastoverview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ForecastOverview\n    forecast={forecastFor(\"2026-11-12\")}\n    onLog={fn()}\n    onConfirmStart={fn()}\n    onNotStarted={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ForecastOverview",
+            {
+              "kind": "attr",
+              "arg": "forecast",
+              "text": "\n    forecast={forecastFor(\"2026-11-12\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLog",
+              "text": "\n    onLog={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirmStart",
+              "text": "\n    onConfirmStart={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNotStarted",
+              "text": "\n    onNotStarted={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "forecast",
+                "onLog",
+                "onConfirmStart",
+                "onNotStarted"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Eight days into a cycle: how many days to the next period as one big number, the strip with the period, the fertile\ndays and today on it, and the few days the start could shift by. \"Why this?\" opens the reasons behind it.",
+          "warning": "Incomplete snippet: `forecastFor` could not be resolved statically."
+        },
+        "today-forecastoverview--variants": {
+          "id": "today-forecastoverview--variants",
+          "name": "Variants",
+          "snippet": "const Variants = (args) => (\n  <div className=\"flex flex-col gap-6\">\n    {SCENARIOS.map(({ label, forecast }) => (\n      <ForecastOverview key={label} {...args} label={label} forecast={forecast} />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Variants = (args) => (\n  <div className=\"flex flex-col gap-6\">\n    {SCENARIOS.map(({ label, forecast }) => (\n      <ForecastOverview key={label} {...args} label={label} forecast={forecast} />\n    ))}\n  </div>\n);"
+          ],
+          "description": "Every state the forecast can be in: nothing logged, a period that was due and not logged (it asks), a\nperiod she says has not come, one that may have gone unlogged, and paused. None of the wording mentions\npregnancy, and the question buttons call back with the date.",
+          "warning": "Incomplete snippet: `forecastFor` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

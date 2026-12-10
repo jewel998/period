@@ -1,0 +1,30 @@
+{
+  "components": {
+    "onboarding-ageblocked": {
+      "id": "onboarding-ageblocked",
+      "name": "AgeBlocked",
+      "path": "../web/src/features/onboarding/components/age-blocked.stories.tsx",
+      "import": "import { AgeBlocked } from './age-blocked.tsx';",
+      "stories": {
+        "onboarding-ageblocked--default": {
+          "id": "onboarding-ageblocked--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AgeBlocked />;",
+          "template": [
+            "const Default = () => <AgeBlocked",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

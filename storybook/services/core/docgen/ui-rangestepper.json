@@ -1,0 +1,182 @@
+{
+  "components": {
+    "ui-rangestepper": {
+      "id": "ui-rangestepper",
+      "path": "../../packages/ui/src/components/range-stepper.stories.tsx",
+      "name": "RangeStepper",
+      "description": "The three numbers that describe a range in your own experience: the shortest, the usual and the longest.\nEach has a minus and a plus and can be typed. Moving one past its neighbour moves the neighbour too, so\nthe order shortest, usual, longest always holds.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RangeStepper",
+        "exportName": "RangeStepper",
+        "filePath": "../../packages/ui/src/components/range-stepper.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Names the group, for example \"Days between periods\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeStepperProps",
+              "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "LengthRange"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeStepperProps",
+              "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: LengthRange) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeStepperProps",
+              "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeStepperProps",
+              "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RangeStepperProps",
+              "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/range-stepper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Names the group, for example \"Days between periods\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "LengthRange"
+          },
+          "table": {
+            "type": {
+              "summary": "LengthRange"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: LengthRange) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: LengthRange) => void"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

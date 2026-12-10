@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t,n,r;function i(){return(i=e((()=>{t=`Happy House`,n=`A private, offline-first cycle and wellbeing tracker, built with care.`,r={name:t,description:n}})))()}var a;function o(){return(o=e((()=>{i(),a=r.name})))()}export{o as n,a as t};

@@ -1,0 +1,52 @@
+{
+  "components": {
+    "ui-skeleton": {
+      "id": "ui-skeleton",
+      "path": "../../packages/ui/src/components/skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "A shimmering placeholder for something that is loading. It says nothing to a screen reader: the area it sits in is\nmarked busy with a word for it, and this is only the picture of the content to come.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Skeleton",
+        "exportName": "Skeleton",
+        "filePath": "../../packages/ui/src/components/skeleton.tsx",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Its size and shape, the same as what will replace it, so nothing moves when that arrives.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "../../packages/ui/src/components/skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/skeleton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "Its size and shape, the same as what will replace it, so nothing moves when that arrives.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

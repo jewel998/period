@@ -1,0 +1,95 @@
+{
+  "components": {
+    "people-sharedcalendar": {
+      "id": "people-sharedcalendar",
+      "name": "SharedCalendar",
+      "path": "../web/src/features/people/components/shared-calendar.stories.tsx",
+      "import": "import { SharedCalendar } from './shared-calendar.tsx';",
+      "stories": {
+        "people-sharedcalendar--default": {
+          "id": "people-sharedcalendar--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SharedCalendar\n    today=\"2026-12-10\"\n    firstDay={1}\n    views={{\n      \"period-window\": {\n        v: 1,\n        cycles: [\n          { likely: win(\"2026-12-20\", \"2026-12-24\"), possible: win(\"2026-12-18\", \"2026-12-26\") },\n          { likely: win(\"2027-01-17\", \"2027-01-21\"), possible: win(\"2027-01-13\", \"2027-01-25\") },\n        ],\n        irregular: false,\n      },\n      \"fertility-window\": {\n        v: 1,\n        windows: [\n          { ovulation: win(\"2026-12-31\", \"2027-01-02\"), fertile: win(\"2026-12-28\", \"2027-01-01\") },\n        ],\n        suppressed: false,\n      },\n    }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SharedCalendar",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today=\"2026-12-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firstDay",
+              "text": "\n    firstDay={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "views",
+              "text": "\n    views={{\n      \"period-window\": {\n        v: 1,\n        cycles: [\n          { likely: win(\"2026-12-20\", \"2026-12-24\"), possible: win(\"2026-12-18\", \"2026-12-26\") },\n          { likely: win(\"2027-01-17\", \"2027-01-21\"), possible: win(\"2027-01-13\", \"2027-01-25\") },\n        ],\n        irregular: false,\n      },\n      \"fertility-window\": {\n        v: 1,\n        windows: [\n          { ovulation: win(\"2026-12-31\", \"2027-01-02\"), fertile: win(\"2026-12-28\", \"2027-01-01\") },\n        ],\n        suppressed: false,\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "firstDay",
+                "views"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Someone's calendar as they shared it: likely period days, the days around them, and fertile days if they gave those.\nIt starts at this month and goes as far as what was shared. Tapping a day reads its state in words. The dates are not\nlisted again beside it. Nothing here is something they logged.",
+          "warning": "Incomplete snippet: `win` could not be resolved statically."
+        },
+        "people-sharedcalendar--variants": {
+          "id": "people-sharedcalendar--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <SharedCalendar\n    today=\"2026-12-10\"\n    firstDay={1}\n    views={{\n      \"period-window\": {\n        v: 1,\n        cycles: [\n          { likely: win(\"2026-12-20\", \"2026-12-24\"), possible: win(\"2026-12-18\", \"2026-12-26\") },\n          { likely: win(\"not a date\", \"2027-01-21\"), possible: win(\"2027-01-13\", \"2027-01-25\") },\n        ],\n        irregular: true,\n      },\n      \"fertility-window\": { v: 1, windows: [], suppressed: true },\n    }}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <SharedCalendar",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today=\"2026-12-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firstDay",
+              "text": "\n    firstDay={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "views",
+              "text": "\n    views={{\n      \"period-window\": {\n        v: 1,\n        cycles: [\n          { likely: win(\"2026-12-20\", \"2026-12-24\"), possible: win(\"2026-12-18\", \"2026-12-26\") },\n          { likely: win(\"not a date\", \"2027-01-21\"), possible: win(\"2027-01-13\", \"2027-01-25\") },\n        ],\n        irregular: true,\n      },\n      \"fertility-window\": { v: 1, windows: [], suppressed: true },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "firstDay",
+                "views"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Without the fertile days only the periods are drawn, and a view that is not dates is never drawn.",
+          "warning": "Incomplete snippet: `win` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,46 @@
+{
+  "components": {
+    "setup-cyclesetup": {
+      "id": "setup-cyclesetup",
+      "name": "CycleSetup",
+      "path": "../web/src/features/setup/components/cycle-setup.stories.tsx",
+      "import": "import { CycleSetup } from './cycle-setup.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "setup-cyclesetup--default": {
+          "id": "setup-cyclesetup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CycleSetup today=\"2026-12-09\" onSave={fn()} />;",
+          "template": [
+            "const Default = () => <CycleSetup",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": " today=\"2026-12-09\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": " onSave={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "onSave"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Three steps. Next stays off until she says how regular her cycle is. \"I don't know\" replaces the numbers with a\nnote and keeps typical figures, and the other two show a stepper for the days between periods and for the days\nof bleeding. The date of the last period is optional, and a date in the future is refused. Saving hands back the\nprofile and the date."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

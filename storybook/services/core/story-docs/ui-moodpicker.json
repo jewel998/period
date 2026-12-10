@@ -1,0 +1,108 @@
+{
+  "components": {
+    "ui-moodpicker": {
+      "id": "ui-moodpicker",
+      "name": "MoodPicker",
+      "path": "../../packages/ui/src/components/mood-picker.stories.tsx",
+      "import": "import { MoodPicker } from './mood-picker.tsx';\nimport { defaultHumanTraits } from '@period/core/utils/profile/human-traits';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-moodpicker--default": {
+          "id": "ui-moodpicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Controlled\n  avatar={{ class: \"human\", traits: defaultHumanTraits(\"male\") }}\n  value=\"calm\"\n  onChange={fn()}\n/>;",
+          "template": [
+            "const Default = () => <Controlled",
+            {
+              "kind": "attr",
+              "arg": "avatar",
+              "text": "\n  avatar={{ class: \"human\", traits: defaultHumanTraits(\"male\") }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"calm\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "avatar",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Pick one mood a day, with a tap or the arrow keys. Set `value` to null to see nothing chosen."
+        },
+        "ui-moodpicker--variants": {
+          "id": "ui-moodpicker--variants",
+          "name": "Variants",
+          "snippet": "const Variants = (args) => <div className=\"flex flex-col gap-4\">\n  <MoodPicker\n    avatar={{ class: \"human\", traits: defaultHumanTraits(\"male\") }}\n    onChange={fn()}\n    value={null}\n    label=\"Nothing chosen\"\n  />\n  {MOOD_CATEGORIES.map((mood) => (\n    <MoodPicker key={mood} {...args} value={mood} label={`Chosen: ${mood}`} />\n  ))}\n  <MoodPicker\n    onChange={fn()}\n    avatar={{ class: \"human\", traits: defaultHumanTraits(\"female\") }}\n    value=\"calm\"\n    label=\"A different face\"\n  />\n</div>;",
+          "template": [
+            "const Variants = (args) => <div className=\"flex flex-col gap-4\">\n  <MoodPicker",
+            {
+              "kind": "attr",
+              "arg": "avatar",
+              "text": "\n    avatar={{ class: \"human\", traits: defaultHumanTraits(\"male\") }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label",
+                "avatar",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    value={null}\n    label=\"Nothing chosen\"\n  />\n  {MOOD_CATEGORIES.map((mood) => (\n    <MoodPicker key={mood} {...args} value={mood} label={`Chosen: ${mood}`} />\n  ))}\n  <MoodPicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "avatar",
+                "value",
+                "label",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n    avatar={{ class: \"human\", traits: defaultHumanTraits(\"female\") }}\n    value=\"calm\"\n    label=\"A different face\"\n  />\n</div>;"
+          ],
+          "description": "Nothing chosen yet, and each of the five moods chosen, on two different faces."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

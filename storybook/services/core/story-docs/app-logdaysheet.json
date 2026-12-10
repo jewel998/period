@@ -1,0 +1,135 @@
+{
+  "components": {
+    "app-logdaysheet": {
+      "id": "app-logdaysheet",
+      "name": "LogDaySheet",
+      "path": "../web/src/components/log-day-sheet.stories.tsx",
+      "import": "import { LogDaySheet } from './log-day-sheet.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "app-logdaysheet--default": {
+          "id": "app-logdaysheet--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo\n  isOpen={false}\n  onOpenChange={fn()}\n  today=\"2026-12-09\"\n  logged={[]}\n  onSave={fn()}\n  onClear={fn()}\n/>;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n  today=\"2026-12-09\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "logged",
+              "text": "\n  logged={[]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n  onSave={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "today",
+                "logged",
+                "onSave",
+                "onClear"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "Opens with today and a medium flow. A day in the future is refused. Saving a heavy day that was the first\nof a period hands back the entry with how many days before it the period started, and \"No bleeding\" clears a day. The sheet closes after saving."
+        },
+        "app-logdaysheet--variants": {
+          "id": "app-logdaysheet--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <Demo\n  isOpen={false}\n  onOpenChange={fn()}\n  today=\"2026-12-09\"\n  logged={[{ date: \"2026-12-07\", flow: \"heavy\" }]}\n  onSave={fn()}\n  onClear={fn()}\n/>;",
+          "template": [
+            "const Variants = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n  today=\"2026-12-09\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "logged",
+              "text": "\n  logged={[{ date: \"2026-12-07\", flow: \"heavy\" }]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n  onSave={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClear",
+              "text": "\n  onClear={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "today",
+                "logged",
+                "onSave",
+                "onClear"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "A day next to days she already logged is part of that period, so the sheet does not ask when the period started:\nit fills in what is between on its own."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

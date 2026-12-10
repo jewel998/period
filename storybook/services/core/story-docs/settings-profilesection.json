@@ -1,0 +1,46 @@
+{
+  "components": {
+    "settings-profilesection": {
+      "id": "settings-profilesection",
+      "name": "ProfileSection",
+      "path": "../web/src/features/settings/components/profile-section.stories.tsx",
+      "import": "import { ProfileSection } from './profile-section.tsx';\nimport { defaultHumanTraits } from '@period/core/utils/profile/human-traits';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "settings-profilesection--default": {
+          "id": "settings-profilesection--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ProfileSection\n    profile={{\n      displayName: \"Sam\",\n      avatar: { class: \"human\", traits: defaultHumanTraits(\"female\") },\n      birthday: \"1999-04-02\",\n      tracksCycle: true,\n    }}\n    onChange={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ProfileSection",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n      displayName: \"Sam\",\n      avatar: { class: \"human\", traits: defaultHumanTraits(\"female\") },\n      birthday: \"1999-04-02\",\n      tracksCycle: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Rename (Save name is off until the name changes, and an empty name is refused), turn cycle tracking off, and\nchange the avatar in a sheet. Every change goes up through one callback with the whole profile."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

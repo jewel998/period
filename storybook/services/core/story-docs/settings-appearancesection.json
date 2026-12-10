@@ -1,0 +1,219 @@
+{
+  "components": {
+    "settings-appearancesection": {
+      "id": "settings-appearancesection",
+      "name": "AppearanceSection",
+      "path": "../web/src/features/settings/components/appearance-section.stories.tsx",
+      "import": "import { AppearanceSection } from './appearance-section.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "settings-appearancesection--default": {
+          "id": "settings-appearancesection--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AppearanceSection\n    mode=\"system\"\n    theme={null}\n    palettes={[\n      { id: \"lavender\", name: \"Lavender\", swatch: \"#7f56d9\" },\n      { id: \"rose\", name: \"Rose\", swatch: \"#d9577a\" },\n      { id: \"sage\", name: \"Sage\", swatch: \"#4f8a6f\" },\n    ]}\n    adaptive=\"off\"\n    discreet={false}\n    customSeed={null}\n    view={{\n      decision: { themeId: \"lavender\", reason: \"off\" },\n      loggedToday: null,\n      evidenceCycles: null,\n    }}\n    onMode={fn()}\n    onTheme={fn()}\n    onAdaptive={fn()}\n    onDiscreet={fn()}\n    onCustomSeed={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AppearanceSection",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"system\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "text": "\n    theme={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "palettes",
+              "text": "\n    palettes={[\n      { id: \"lavender\", name: \"Lavender\", swatch: \"#7f56d9\" },\n      { id: \"rose\", name: \"Rose\", swatch: \"#d9577a\" },\n      { id: \"sage\", name: \"Sage\", swatch: \"#4f8a6f\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "adaptive",
+              "text": "\n    adaptive=\"off\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discreet",
+              "text": "\n    discreet={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "customSeed",
+              "text": "\n    customSeed={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={{\n      decision: { themeId: \"lavender\", reason: \"off\" },\n      loggedToday: null,\n      evidenceCycles: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMode",
+              "text": "\n    onMode={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onTheme",
+              "text": "\n    onTheme={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAdaptive",
+              "text": "\n    onAdaptive={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDiscreet",
+              "text": "\n    onDiscreet={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCustomSeed",
+              "text": "\n    onCustomSeed={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mode",
+                "theme",
+                "palettes",
+                "adaptive",
+                "discreet",
+                "customSeed",
+                "view",
+                "onMode",
+                "onTheme",
+                "onAdaptive",
+                "onDiscreet",
+                "onCustomSeed"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Pick light, dark or the device's setting, a palette, and whether colours follow how she feels. The default palette\nis shown as chosen until she picks another, and \"Why this colour?\" explains today's palette in words that never\nname a predicted mood."
+        },
+        "settings-appearancesection--variants": {
+          "id": "settings-appearancesection--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <AppearanceSection\n    mode=\"system\"\n    theme={null}\n    palettes={[\n      { id: \"lavender\", name: \"Lavender\", swatch: \"#7f56d9\" },\n      { id: \"rose\", name: \"Rose\", swatch: \"#d9577a\" },\n      { id: \"sage\", name: \"Sage\", swatch: \"#4f8a6f\" },\n    ]}\n    adaptive=\"logged+predicted\"\n    discreet={false}\n    customSeed={null}\n    view={{\n      decision: { themeId: \"ocean\", reason: \"predicted\", confidence: \"high\" },\n      loggedToday: null,\n      evidenceCycles: 5,\n    }}\n    onMode={fn()}\n    onTheme={fn()}\n    onAdaptive={fn()}\n    onDiscreet={fn()}\n    onCustomSeed={fn()}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <AppearanceSection",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"system\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "text": "\n    theme={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "palettes",
+              "text": "\n    palettes={[\n      { id: \"lavender\", name: \"Lavender\", swatch: \"#7f56d9\" },\n      { id: \"rose\", name: \"Rose\", swatch: \"#d9577a\" },\n      { id: \"sage\", name: \"Sage\", swatch: \"#4f8a6f\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "adaptive",
+              "text": "\n    adaptive=\"logged+predicted\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discreet",
+              "text": "\n    discreet={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "customSeed",
+              "text": "\n    customSeed={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={{\n      decision: { themeId: \"ocean\", reason: \"predicted\", confidence: \"high\" },\n      loggedToday: null,\n      evidenceCycles: 5,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMode",
+              "text": "\n    onMode={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onTheme",
+              "text": "\n    onTheme={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAdaptive",
+              "text": "\n    onAdaptive={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDiscreet",
+              "text": "\n    onDiscreet={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCustomSeed",
+              "text": "\n    onCustomSeed={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mode",
+                "theme",
+                "palettes",
+                "adaptive",
+                "discreet",
+                "customSeed",
+                "view",
+                "onMode",
+                "onTheme",
+                "onAdaptive",
+                "onDiscreet",
+                "onCustomSeed"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The explanation for a colour that came from a logged mood, and for one that came from her own pattern."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
