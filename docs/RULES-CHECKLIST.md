@@ -91,32 +91,33 @@ The expected results for the read and grant cases come from `packages/core/src/c
 
 ## Friends
 
-| #   | Who                                  | Request                                                                       | Expected | Result |
-| --- | ------------------------------------ | ----------------------------------------------------------------------------- | -------- | ------ |
-| 42  | A                                    | get, update `friend-cards/A`                                                  | allow    |        |
-| 43  | F                                    | get `friend-cards/A`                                                          | allow    |        |
-| 44  | C                                    | get `friend-cards/A`                                                          | deny     |        |
-| 45  | A                                    | update `friend-lists/A` with 21 entries in `friendUids`                       | deny     |        |
-| 46  | F                                    | update `friend-cards/A`, or get `friend-lists/A`                              | deny     |        |
-| 47  | F                                    | get `friend-presence/A` when `lastSeen` is under 5 minutes old                | allow    |        |
-| 48  | F                                    | get `friend-presence/A` when `lastSeen` is over 5 minutes old                 | deny     |        |
-| 49  | A                                    | get `friend-presence/A` when `lastSeen` is old                                | allow    |        |
-| 50  | C                                    | get `friend-presence/A`                                                       | deny     |        |
-| 51  | A                                    | write `friend-presence/A` with `lastSeen` equal to the server time            | allow    |        |
-| 52  | A                                    | write `friend-presence/A` with `lastSeen` an hour in the future               | deny     |        |
-| 53  | A                                    | write `friend-presence/A` with the offline marker time                        | allow    |        |
-| 54  | F                                    | write `friend-presence/A`                                                     | deny     |        |
-| 55  | A                                    | remove F from `friend-lists/A`, then F gets `friend-presence/A`               | deny     |        |
-| 56  | A                                    | create `friendRequests/A_<hash>` with `fromEmail` equal to A's verified email | allow    |        |
-| 57  | A                                    | create a request with a different `fromEmail`, or `status` accepted           | deny     |        |
-| 58  | A                                    | create the same request id a second time                                      | deny     |        |
-| 59  | F signed in as the `toEmail` address | query `friendRequests` where `toEmail` equals their email                     | allow    |        |
-| 60  | C                                    | get that request, or query for another person's `toEmail`                     | deny     |        |
-| 61  | F                                    | update the request `status` to accepted, declined or blocked                  | allow    |        |
-| 62  | F                                    | update the request `fromEmail` or `toEmail`                                   | deny     |        |
-| 63  | A                                    | delete the request while `pending`                                            | allow    |        |
-| 64  | A                                    | delete the request after F blocked it                                         | deny     |        |
-| 65  | F                                    | delete the request                                                            | allow    |        |
+| #   | Who                                  | Request                                                                          | Expected | Result |
+| --- | ------------------------------------ | -------------------------------------------------------------------------------- | -------- | ------ |
+| 42  | A                                    | get, update `friend-cards/A`                                                     | allow    |        |
+| 43  | F                                    | get `friend-cards/A`                                                             | allow    |        |
+| 44  | C                                    | get `friend-cards/A`                                                             | deny     |        |
+| 45  | A                                    | update `friend-lists/A` with 21 entries in `friendUids`                          | deny     |        |
+| 46  | F                                    | update `friend-cards/A`, or get `friend-lists/A`                                 | deny     |        |
+| 47  | F                                    | get `friend-presence/A` when `lastSeen` is under 5 minutes old                   | allow    |        |
+| 48  | F                                    | get `friend-presence/A` when `lastSeen` is 0 or hours old (she is not here)      | allow    |        |
+| 49  | A                                    | get `friend-presence/A` when `lastSeen` is old                                   | allow    |        |
+| 50  | C                                    | get `friend-presence/A`                                                          | deny     |        |
+| 51  | A                                    | write `friend-presence/A` with `lastSeen` equal to the server time               | allow    |        |
+| 52  | A                                    | write `friend-presence/A` with `lastSeen` an hour in the future                  | deny     |        |
+| 53  | A                                    | write `friend-presence/A` with the offline marker time and a `mood` and `moodAt` | allow    |        |
+| 53a | A                                    | write `friend-presence/A` with `moodAt` an hour in the future                    | deny     |        |
+| 54  | F                                    | write `friend-presence/A`                                                        | deny     |        |
+| 55  | A                                    | remove F from `friend-lists/A`, then F gets `friend-presence/A`                  | deny     |        |
+| 56  | A                                    | create `friendRequests/A_<hash>` with `fromEmail` equal to A's verified email    | allow    |        |
+| 57  | A                                    | create a request with a different `fromEmail`, or `status` accepted              | deny     |        |
+| 58  | A                                    | create the same request id a second time                                         | deny     |        |
+| 59  | F signed in as the `toEmail` address | query `friendRequests` where `toEmail` equals their email                        | allow    |        |
+| 60  | C                                    | get that request, or query for another person's `toEmail`                        | deny     |        |
+| 61  | F                                    | update the request `status` to accepted, declined or blocked                     | allow    |        |
+| 62  | F                                    | update the request `fromEmail` or `toEmail`                                      | deny     |        |
+| 63  | A                                    | delete the request while `pending`                                               | allow    |        |
+| 64  | A                                    | delete the request after F blocked it                                            | deny     |        |
+| 65  | F                                    | delete the request                                                               | allow    |        |
 
 ## Last checks
 
