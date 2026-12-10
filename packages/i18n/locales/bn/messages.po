@@ -308,12 +308,12 @@ msgid "Buzz cut"
 msgstr "ছোট করে ছাঁটা চুল"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:34
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:76
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:108
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:77
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
 msgid "Calendar"
 msgstr "ক্যালেন্ডার"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:79
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:80
 msgid "Calendar is off"
 msgstr "ক্যালেন্ডার বন্ধ আছে"
 
@@ -433,6 +433,10 @@ msgstr "রং আপনার মেজাজ অনুসরণ করছে �
 #: ../../apps/web/src/features/settings/components/account-section.tsx:86
 msgid "Combine them"
 msgstr "একসঙ্গে মেলান"
+
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:26
+msgid "Coming up"
+msgstr "সামনে যা আসছে"
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:93
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
@@ -605,6 +609,10 @@ msgstr "আমার ডেটা ডাউনলোড করুন"
 msgid "Downturned eyes"
 msgstr "নিচু-কোণের চোখ"
 
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:42
+msgid "Each period is a guess from your own cycles, and the ones further ahead are wider guesses."
+msgstr "প্রতিটি পিরিয়ড আপনার নিজের চক্র থেকে করা অনুমান, আর যেগুলি আরও দূরে সেগুলির অনুমান আরও বিস্তৃত।"
+
 #: ../../apps/web/src/features/insights/constants/phase-names.ts:11
 msgid "Early before your next period"
 msgstr "পরবর্তী পিরিয়ডের আগে, শুরুর দিকে"
@@ -763,6 +771,10 @@ msgstr "চুলের রং"
 #: ../ui/src/components/avatar-builder.tsx:200
 msgid "Hair style"
 msgstr "চুলের স্টাইল"
+
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:36
+msgid "Half the time: {half}. Nine in ten: {most}."
+msgstr "অর্ধেক ক্ষেত্রে: {half}। দশটির মধ্যে নয়টিতে: {most}।"
 
 #: ../ui/src/constants/trait-messages.ts:9
 msgid "Happy"
@@ -1092,7 +1104,7 @@ msgstr "এক-পাতার চোখ"
 
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:113
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
 msgid "Month"
 msgstr "মাস"
@@ -1146,7 +1158,7 @@ msgstr "নতুন দিন: {newDayCount}। নতুন মেজাজ: {
 msgid "Next"
 msgstr "পরবর্তী"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:125
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:126
 msgid "Next month"
 msgstr "পরের মাস"
 
@@ -1331,6 +1343,10 @@ msgstr "পিরিয়ড"
 msgid "Period (expected)"
 msgstr "পিরিয়ড (প্রত্যাশিত)"
 
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:35
+msgid "Period around {around}"
+msgstr "পিরিয়ড প্রায় {around}"
+
 #: ../../apps/web/src/features/today/components/forecast-overview.tsx:136
 msgid "Period day"
 msgstr "পিরিয়ডের দিন"
@@ -1409,7 +1425,7 @@ msgstr "গর্ভবতী"
 msgid "Preview mood"
 msgstr "মেজাজ প্রিভিউ"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:116
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:117
 msgid "Previous month"
 msgstr "আগের মাস"
 
@@ -1833,7 +1849,7 @@ msgstr "ঠিকানাটি পুরোনো হতে পারে, অ�
 msgid "The app is saved on this device and works without a connection."
 msgstr "অ্যাপটি এই ডিভাইসে সেভ করা আছে এবং ইন্টারনেট ছাড়াই চলে।"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:81
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:82
 msgid "The calendar is for tracking a cycle"
 msgstr "ক্যালেন্ডার চক্র ট্র্যাক করার জন্য"
 
@@ -2214,7 +2230,7 @@ msgstr "আপনার সর্বোচ্চ ২০ জন বন্ধু �
 msgid "You can share with up to five people at a time. Stop one to invite another."
 msgstr "একসঙ্গে সর্বোচ্চ পাঁচজনের সঙ্গে শেয়ার করা যায়। নতুন আমন্ত্রণ জানাতে একজনকে থামান।"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:84
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:85
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:56
 msgid "You can turn cycle tracking on in Settings whenever you like."
 msgstr "যখন খুশি সেটিংসে চক্র ট্র্যাকিং চালু করতে পারবেন।"
@@ -2299,8 +2315,8 @@ msgstr "আপনার ডেটা অ্যাকাউন্টে সেভ
 msgid "Your invite is ready. It only opens for {email}, and it is good for 7 days."
 msgstr "আপনার আমন্ত্রণ তৈরি। এটি শুধু {email}-এর জন্য খোলে, আর ৭ দিন পর্যন্ত চলবে।"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:77
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:78
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:110
 msgid "Your logged and expected days, month by month."
 msgstr "মাসের পর মাস আপনার লগ করা ও প্রত্যাশিত দিন।"
 

@@ -308,12 +308,12 @@ msgid "Buzz cut"
 msgstr "Buzz cut"
 
 #: ../../apps/web/src/components/bottom-nav.tsx:34
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:76
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:108
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:77
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
 msgid "Calendar"
 msgstr "Calendar"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:79
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:80
 msgid "Calendar is off"
 msgstr "Calendar is off"
 
@@ -433,6 +433,10 @@ msgstr "Colours do not follow your mood, so the app wears your own palette."
 #: ../../apps/web/src/features/settings/components/account-section.tsx:86
 msgid "Combine them"
 msgstr "Combine them"
+
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:26
+msgid "Coming up"
+msgstr "Coming up"
 
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:93
 #: ../../apps/web/src/features/onboarding/components/profile-step.tsx:126
@@ -605,6 +609,10 @@ msgstr "Download my data"
 msgid "Downturned eyes"
 msgstr "Downturned eyes"
 
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:42
+msgid "Each period is a guess from your own cycles, and the ones further ahead are wider guesses."
+msgstr "Each period is a guess from your own cycles, and the ones further ahead are wider guesses."
+
 #: ../../apps/web/src/features/insights/constants/phase-names.ts:11
 msgid "Early before your next period"
 msgstr "Early before your next period"
@@ -763,6 +771,10 @@ msgstr "Hair colour"
 #: ../ui/src/components/avatar-builder.tsx:200
 msgid "Hair style"
 msgstr "Hair style"
+
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:36
+msgid "Half the time: {half}. Nine in ten: {most}."
+msgstr "Half the time: {half}. Nine in ten: {most}."
 
 #: ../ui/src/constants/trait-messages.ts:9
 msgid "Happy"
@@ -1092,7 +1104,7 @@ msgstr "Monolid eyes"
 
 #: ../../apps/web/src/components/date-selects.tsx:38
 #: ../../apps/web/src/components/date-selects.tsx:39
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:112
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:113
 #: ../../apps/web/src/features/onboarding/components/age-gate.tsx:75
 msgid "Month"
 msgstr "Month"
@@ -1146,7 +1158,7 @@ msgstr "New days: {newDayCount}. New moods: {newMoodCount}. Days you already log
 msgid "Next"
 msgstr "Next"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:125
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:126
 msgid "Next month"
 msgstr "Next month"
 
@@ -1331,6 +1343,10 @@ msgstr "Period"
 msgid "Period (expected)"
 msgstr "Period (expected)"
 
+#: ../../apps/web/src/features/calendar/components/coming-up.tsx:35
+msgid "Period around {around}"
+msgstr "Period around {around}"
+
 #: ../../apps/web/src/features/today/components/forecast-overview.tsx:136
 msgid "Period day"
 msgstr "Period day"
@@ -1409,7 +1425,7 @@ msgstr "Pregnant"
 msgid "Preview mood"
 msgstr "Preview mood"
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:116
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:117
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -1833,7 +1849,7 @@ msgstr "The address may be old, or mistyped."
 msgid "The app is saved on this device and works without a connection."
 msgstr "The app is saved on this device and works without a connection."
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:81
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:82
 msgid "The calendar is for tracking a cycle"
 msgstr "The calendar is for tracking a cycle"
 
@@ -2214,7 +2230,7 @@ msgstr "You can have up to 20 friends. Remove one to add another."
 msgid "You can share with up to five people at a time. Stop one to invite another."
 msgstr "You can share with up to five people at a time. Stop one to invite another."
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:84
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:85
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:56
 msgid "You can turn cycle tracking on in Settings whenever you like."
 msgstr "You can turn cycle tracking on in Settings whenever you like."
@@ -2299,8 +2315,8 @@ msgstr "Your data is saved to your account and kept in step across your devices.
 msgid "Your invite is ready. It only opens for {email}, and it is good for 7 days."
 msgstr "Your invite is ready. It only opens for {email}, and it is good for 7 days."
 
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:77
-#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:109
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:78
+#: ../../apps/web/src/features/calendar/components/calendar-screen.tsx:110
 msgid "Your logged and expected days, month by month."
 msgstr "Your logged and expected days, month by month."
 
