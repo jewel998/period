@@ -52,8 +52,14 @@ intervals, and today's date. Output: one `Forecast` object. The function is pure
    without any special rule. If less than 5% of the probability remains and nothing was logged, the
    period was due and missed, which is step 11.
 7. **Start dates.** Likely range = middle 50% of the probability, possible range = middle 90%. The
-   cycle after next adds another independent cycle length, so ranges widen with distance. Three cycles
-   are forecast. The calendar draws three bands for the next period: the usual length from the median start
+   cycle after next adds another independent cycle length, so ranges widen with distance. The forecast
+   reaches about six months (183 days, and at least three periods, at most twelve): a period is forecast while its median
+   start is inside the horizon. An irregular cycle is forecast three periods ahead and no more, because the backtest
+   shows its ranges stop holding (section 7, "Six months ahead"). One part of the spread does **not** average out:
+   the doubt about her usual length (step 4) is the same in every cycle, so it adds up with the number of cycles,
+   `k` of it for `k` periods ahead, and not `sqrt(k)`. Variance for the `k`th period is `k·σ² + k²·δ²`, where `δ` is
+   that doubt; the first period is unchanged, and for later ones the extra `k(k−1)·δ²` is added as a normal shift. The
+   calendar draws three bands for the next period: the usual length from the median start
    (likely), the days the start could shift to in the middle 50% (possible), and the middle 90% drawn very
    lightly (less likely). The middle 50% alone holds the true start only about half the time (section 7), so the
    calendar draws the 90% range as well. A day is called a likely fertile day only when its own chance is 50% or
@@ -66,8 +72,10 @@ intervals, and today's date. Output: one `Forecast` object. The function is pure
    This puts most of the uncertainty where Bull 2019 found it, in the follicular phase.
 9. **Fertile window as a probability for each day.** A day is fertile when ovulation falls on it or
    in the following five days, so the probability is the sum of ovulation probability over those six
-   days. Days at 50% or more are **likely**, 15% or more are **possible**. This is computed for the
-   current cycle and the next one.
+   days. Days at 50% or more are **likely**, 15% or more are **possible**. This is computed for every cycle
+   in the horizon, and a window is left out when its best day is below 30% for this cycle and the next, or below
+   50% for any later one: far out the chances are spread so thin that a window of only possible days would shade the
+   calendar and say nothing.
 10. **Period length.** The same blend with a prior of 2 cycles, shown as an expected length and a 90%
     range of 1 to 14 days.
 11. **A period that was due and never logged.** When under 5% of the probability remains (the end of the
@@ -181,6 +189,48 @@ What the numbers say, plainly:
   ones and 29% of irregular ones, and when shown it contains the true ovulation day 86%, 71% and 38% of
   the time. The "likely" label is right 61% of the time for a typical person. **That is not high
   enough to use the app to avoid pregnancy**, which is why the app never claims a safe day.
+
+### Six months ahead
+
+`pnpm --filter @period/core exec node scripts/backtest-ahead.ts` scores the same simulated people for each of the next
+six periods. The middle 90% should hold the true start about nine times in ten at every distance, and it does for regular
+and typical people, which is what the shared-doubt term in step 7 is for. **Without it**, the 90% range held the true
+start 77% of the time for a typical person six periods ahead and 72% for a variable one. With it, 89% and 84%.
+
+| Person       | Periods ahead | n   | Error (days) | Likely range holds | Possible range holds | Likely width | Possible width |
+| ------------ | ------------- | --- | ------------ | ------------------ | -------------------- | ------------ | -------------- |
+| very regular | 1             | 840 | 1.4          | 66%                | 96%                  | 2.5          | 7.2            |
+| very regular | 3             | 840 | 2.9          | 70%                | 97%                  | 6.5          | 16.1           |
+| very regular | 6             | 838 | 5.0          | 66%                | 97%                  | 11.6         | 28.5           |
+| typical      | 1             | 840 | 2.8          | 54%                | 84%                  | 4.5          | 11.7           |
+| typical      | 3             | 840 | 5.8          | 53%                | 85%                  | 10.4         | 26.4           |
+| typical      | 6             | 517 | 8.6          | 52%                | 86%                  | 14.4         | 35.7           |
+| variable     | 1             | 840 | 4.4          | 49%                | 81%                  | 6.5          | 16.4           |
+| variable     | 3             | 840 | 9.0          | 47%                | 82%                  | 14.8         | 36.8           |
+| variable     | 6             | 380 | 13.5         | 36%                | 75%                  | 15.8         | 39.0           |
+| short cycle  | 1             | 840 | 1.9          | 62%                | 91%                  | 3.5          | 8.6            |
+| short cycle  | 3             | 840 | 4.0          | 59%                | 92%                  | 7.6          | 19.6           |
+| short cycle  | 6             | 806 | 7.0          | 56%                | 91%                  | 13.1         | 32.4           |
+
+Plainly:
+
+- **Six months out the answer is a range, not a date.** For a typical person the middle half of the chances spans 14 days
+  by the sixth period and the middle 90% spans 36. The error of the median start is 8.6 days. This is why the calendar draws only the
+  next periods, and a "Coming up" list gives every period with both ranges.
+- **The calendar draws a later period only while its ranges are narrow enough** (`CALENDAR_*_MAX_SPAN_DAYS` in
+  `cycle-limits.ts`, defaults chosen from the widths above): the best-guess run needs a middle half of 6 days or less, the
+  shifted days 8 or less, the widest range 16 or less. A very regular cycle keeps its bands for two or three
+  periods, a typical one draws the next period in full and the shifted days of the second, and a variable one draws
+  the next period only.
+- **For variable people the 90% range holds 69 to 75% of the time at 4 to 6 periods.** This is the same shortfall as
+  for their next period (81%), made a little larger by distance, and it is not fixed. Irregular cycles are cut off at
+  three periods for this reason. The people left in the later rows of the table are those the engine did not call irregular
+  at that moment, so those rows describe a better-behaved group than the first ones.
+- **Fertile windows beyond the next cycle** appear only when a day reaches 50% (`FERTILE_MIN_PEAK_LATER`). The backtest
+  above does not score them.
+- **Shared views and the calendar file** stay at three periods and two fertile windows (`SHARED_FORECAST_CYCLES`,
+  `SHARED_FERTILE_WINDOWS`, and the file's three periods): the security rules cap a shared view at three cycles, and a
+  calendar app shows one exact date, which only the nearer periods can fairly claim.
 
 ## 8. What this does not prove
 
