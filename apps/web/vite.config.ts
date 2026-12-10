@@ -5,7 +5,7 @@ import { lingui } from "@lingui/vite-plugin";
 import { periodThemes } from "@period/tokens/node/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { type Plugin, defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const linguiConfig = fileURLToPath(
@@ -23,6 +23,32 @@ function brandInHtml() {
     name: "brand-in-html",
     transformIndexHtml: (html: string) =>
       html.replaceAll("%APP_NAME%", brand.name).replaceAll("%APP_DESCRIPTION%", brand.description),
+  };
+}
+
+/**
+ * Adds Chrome's WebMCP origin trial key to the page when `VITE_WEBMCP_ORIGIN_TRIAL` is set, so an AI assistant in the
+ * browser can use the app's tools without the visitor turning on a flag. The key is public and tied to one origin. With
+ * none set, nothing is added and the tools still work in a browser where WebMCP is switched on.
+ */
+function webMcpTrial(): Plugin {
+  let key = "";
+  return {
+    name: "webmcp-origin-trial",
+    configResolved: (config) => {
+      const value: unknown = config.env.VITE_WEBMCP_ORIGIN_TRIAL;
+      key = typeof value === "string" ? value : "";
+    },
+    transformIndexHtml: () =>
+      key
+        ? [
+            {
+              tag: "meta",
+              attrs: { "http-equiv": "origin-trial", content: key },
+              injectTo: "head-prepend",
+            },
+          ]
+        : [],
   };
 }
 
@@ -90,6 +116,7 @@ export default defineConfig({
     lingui({ macroTransform: true, configPath: linguiConfig }),
     periodThemes(),
     brandInHtml(),
+    webMcpTrial(),
     pwa,
   ],
 });

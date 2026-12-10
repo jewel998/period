@@ -4,6 +4,7 @@ import { Outlet } from "@tanstack/react-router";
 import { useApplyPrefs } from "../hooks/use-apply-prefs.ts";
 import { useClockSync } from "../hooks/use-clock-sync.ts";
 import { useRouteFocus } from "../hooks/use-route-focus.ts";
+import { useWebMcp } from "../hooks/use-webmcp.ts";
 import { BottomNav } from "./bottom-nav.tsx";
 
 /**
@@ -13,6 +14,7 @@ import { BottomNav } from "./bottom-nav.tsx";
 export function AppShell() {
   useClockSync();
   useApplyPrefs();
+  useWebMcp();
   const announcement = useRouteFocus();
   return (
     <div className="flex min-h-dvh flex-col">
