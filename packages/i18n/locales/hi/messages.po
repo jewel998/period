@@ -1421,6 +1421,10 @@ msgstr "बैंगनी"
 msgid "Read the forecast aloud"
 msgstr "अनुमान ज़ोर से पढ़ें"
 
+#: ../../apps/web/src/features/today/components/today-screen.tsx:139
+msgid "Reading aloud did not start. Check that your phone is not on silent and that a voice for your language is downloaded in its settings."
+msgstr "ज़ोर से पढ़ना शुरू नहीं हुआ। देखें कि आपका फ़ोन साइलेंट पर तो नहीं है, और आपकी भाषा की आवाज़ फ़ोन की सेटिंग्स में डाउनलोड है।"
+
 #: ../ui/src/constants/trait-messages.ts:36
 msgid "Red"
 msgstr "लाल"
@@ -1637,7 +1641,7 @@ msgstr "त्वचा का रंग 8"
 msgid "Skin tone 9"
 msgstr "त्वचा का रंग 9"
 
-#: ../../apps/web/src/components/app-shell.tsx:23
+#: ../../apps/web/src/components/app-shell.tsx:25
 msgid "Skip to the content"
 msgstr "सीधे कंटेंट पर जाएँ"
 

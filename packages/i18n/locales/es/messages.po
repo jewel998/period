@@ -1421,6 +1421,10 @@ msgstr "Morado"
 msgid "Read the forecast aloud"
 msgstr "Escuchar el pronóstico en voz alta"
 
+#: ../../apps/web/src/features/today/components/today-screen.tsx:139
+msgid "Reading aloud did not start. Check that your phone is not on silent and that a voice for your language is downloaded in its settings."
+msgstr "La lectura en voz alta no se inició. Comprueba que tu teléfono no esté en silencio y que la voz de tu idioma esté descargada en los ajustes."
+
 #: ../ui/src/constants/trait-messages.ts:36
 msgid "Red"
 msgstr "Rojo"
@@ -1637,7 +1641,7 @@ msgstr "Tono de piel 8"
 msgid "Skin tone 9"
 msgstr "Tono de piel 9"
 
-#: ../../apps/web/src/components/app-shell.tsx:23
+#: ../../apps/web/src/components/app-shell.tsx:25
 msgid "Skip to the content"
 msgstr "Saltar al contenido"
 

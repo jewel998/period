@@ -1421,6 +1421,10 @@ msgstr "বেগুনি"
 msgid "Read the forecast aloud"
 msgstr "পূর্বাভাস জোরে পড়ে শোনান"
 
+#: ../../apps/web/src/features/today/components/today-screen.tsx:139
+msgid "Reading aloud did not start. Check that your phone is not on silent and that a voice for your language is downloaded in its settings."
+msgstr "জোরে পড়া শুরু হয়নি। দেখুন আপনার ফোন সাইলেন্টে আছে কি না, এবং আপনার ভাষার ভয়েস ফোনের সেটিংসে ডাউনলোড করা আছে কি না।"
+
 #: ../ui/src/constants/trait-messages.ts:36
 msgid "Red"
 msgstr "লাল"
@@ -1637,7 +1641,7 @@ msgstr "ত্বকের রং 8"
 msgid "Skin tone 9"
 msgstr "ত্বকের রং 9"
 
-#: ../../apps/web/src/components/app-shell.tsx:23
+#: ../../apps/web/src/components/app-shell.tsx:25
 msgid "Skip to the content"
 msgstr "মূল বিষয়বস্তুতে যান"
 
