@@ -11,6 +11,7 @@ import { Restoring } from "../features/onboarding/components/restoring.tsx";
 import { useAgeGate } from "../features/onboarding/hooks/use-age-gate.ts";
 import { usePresenceHeartbeat } from "../features/people/hooks/use-presence-heartbeat.ts";
 import { usePublishViews } from "../features/people/hooks/use-publish-views.ts";
+import { useShareFriends } from "../features/people/hooks/use-share-friends.ts";
 import { CycleSetup } from "../features/setup/components/cycle-setup.tsx";
 import { useAuth, useRegisterAuth } from "../hooks/use-auth.ts";
 import { retryOwnerSync, useRegisterOwnerSync } from "../hooks/use-owner-sync.ts";
@@ -41,6 +42,12 @@ function PresenceHeartbeat() {
   return null;
 }
 
+/** Puts the people who accept her invites on her list of friends. It draws nothing. */
+function ShareFriends() {
+  useShareFriends();
+  return null;
+}
+
 /** The app once the age screen is passed: the query client and the router with the five tabs. */
 function Routed() {
   const [queryClient] = useState(() => new QueryClient());
@@ -49,6 +56,7 @@ function Routed() {
     <QueryClientProvider client={queryClient}>
       <PublishViews />
       <PresenceHeartbeat />
+      <ShareFriends />
       <RouterProvider router={router} />
     </QueryClientProvider>
   );

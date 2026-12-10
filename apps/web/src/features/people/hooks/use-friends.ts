@@ -4,6 +4,7 @@ import type { FriendProblem, FriendRequestRecord } from "@period/data/services/f
 import { avatarToDoc } from "@period/data/utils/owner-documents";
 import type { StripFriend } from "@period/ui/components/friend-strip";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { useSessionStore } from "../../../stores/session-store.ts";
@@ -17,9 +18,56 @@ interface FriendsRead {
 }
 
 /**
- * Her friends, the requests to her and the requests from her. Friends are read on demand, and again every minute
- * while the screen is open and visible, because a listener would bill a read to every friend on every heartbeat.
- * Before each read, a request someone accepted is picked up, so both sides end up with the other on their list.
+ * Her friends as the strip draws them, and how many are still waiting to add her back. They are read on demand, and
+ * again every minute while the screen is open and visible, because a listener would bill a read to every friend on every
+ * heartbeat. Before each read, a request someone accepted is picked up, so both sides end up with the other on their list.
+ * Every screen that shows friends reads the same list, so it is read once.
+ */
+export function useFriendList() {
+  const service = useFriendService();
+  const uid = useSessionStore((s) => s.user?.uid ?? null);
+  return useQuery({
+    queryKey: ["friends", uid, "list"],
+    enabled: service !== null,
+    refetchInterval: FRIEND_REFRESH_SECONDS * 1000,
+    queryFn: async (): Promise<FriendsRead> => {
+      if (!service) return { friends: [], waiting: 0 };
+      await service.settleSent().catch(() => false);
+      const found = await service.friends();
+      return {
+        friends: found.friends.flatMap((f) => {
+          const friend = stripFriend(f.uid, f.card, f.presence);
+          return friend ? [friend] : [];
+        }),
+        waiting: found.waiting,
+      };
+    },
+  });
+}
+
+/**
+ * Puts someone on her list with no request, and reads the list again once they are on it. It is for a person she has just
+ * shared with or been shared with.
+ */
+export function useBefriend() {
+  const service = useFriendService();
+  const uid = useSessionStore((s) => s.user?.uid ?? null);
+  const queryClient = useQueryClient();
+  // The same function until the service or the person changes, so an effect that uses it runs only then.
+  return useCallback(
+    async (otherUid: string): Promise<"added" | "full" | "failed"> => {
+      if (!service) return "failed";
+      const result = await service.befriend(otherUid);
+      if (result === "added") void queryClient.invalidateQueries({ queryKey: ["friends", uid] });
+      return result;
+    },
+    [service, uid, queryClient],
+  );
+}
+
+/**
+ * Her friends, the requests to her and the requests from her, and what she can do about each. A change shows at once
+ * and is confirmed by reading again in the background.
  */
 export function useFriends() {
   const service = useFriendService();
@@ -40,23 +88,7 @@ export function useFriends() {
     void queryClient.invalidateQueries({ queryKey: key });
   };
 
-  const friends = useQuery({
-    queryKey: listKey,
-    enabled: service !== null,
-    refetchInterval: FRIEND_REFRESH_SECONDS * 1000,
-    queryFn: async () => {
-      if (!service) return { friends: [], waiting: 0 };
-      await service.settleSent().catch(() => false);
-      const found = await service.friends();
-      return {
-        friends: found.friends.flatMap((f) => {
-          const friend = stripFriend(f.uid, f.card, f.presence);
-          return friend ? [friend] : [];
-        }),
-        waiting: found.waiting,
-      };
-    },
-  });
+  const friends = useFriendList();
 
   const incoming = useQuery({
     queryKey: incomingKey,

@@ -11,6 +11,7 @@ import { ScreenIntro } from "../../../components/screen-intro.tsx";
 import { SignInProblem } from "../../../components/sign-in-problem.tsx";
 import { useAuth } from "../../../hooks/use-auth.ts";
 import { SCOPE_NAMES } from "../constants/scope-names.ts";
+import { useBefriend } from "../hooks/use-friends.ts";
 import { useShareService } from "../hooks/use-share-service.ts";
 import { tokenFromHash } from "../utils/invite-link.ts";
 
@@ -24,6 +25,7 @@ export function JoinScreen() {
   const navigate = useNavigate();
   const auth = useAuth();
   const service = useShareService();
+  const befriend = useBefriend();
   const [token] = useState(() => tokenFromHash(window.location.hash));
   const [answer, setAnswer] = useState<"working" | "failed" | null>(null);
 
@@ -53,8 +55,11 @@ export function JoinScreen() {
     if (!token || !service) return;
     setAnswer("working");
     const result = await service.accept(token);
-    if (result.ok) await navigate({ to: "/people" });
-    else setAnswer("failed");
+    if (result.ok) {
+      // Whoever shares with her is also her friend, with no request. The other side adds her when they next open the app.
+      void befriend(result.ownerUid);
+      await navigate({ to: "/people" });
+    } else setAnswer("failed");
   }
 
   const looked = invite.data;

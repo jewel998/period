@@ -6,6 +6,7 @@ import { IconButton } from "@period/ui/components/icon-button";
 import { MoodPicker } from "@period/ui/components/mood-picker";
 import { Surface } from "@period/ui/components/surface";
 import { getRouteApi } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import { LogDaySheet } from "../../../components/log-day-sheet.tsx";
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
@@ -26,13 +27,18 @@ import { MoodColourNote } from "./mood-colour-note.tsx";
 const FALLBACK_AVATAR = { class: "human", traits: defaultHumanTraits("non-binary") } as const;
 const route = getRouteApi("/");
 
+type TodayScreenProps = {
+  /** Her friends, drawn under the mood picker. The app passes them in, because a screen does not reach into another. */
+  friends?: ReactNode;
+};
+
 /**
  * Today: the date, how she feels (first, so it is one tap from opening the app, and saved for the day), what the cycle
  * forecast says and a way to log a day (for someone who tracks a cycle). Someone who does not track a cycle sees the mood
  * picker alone. The log sheet is in the
  * address (`?sheet=log`), so the back button closes it.
  */
-export function TodayScreen() {
+export function TodayScreen({ friends }: TodayScreenProps) {
   const { t, i18n } = useLingui();
   const today = useClockStore((s) => s.today);
   const { profile } = useProfile();
@@ -79,6 +85,8 @@ export function TodayScreen() {
           />
         )}
       </Surface>
+
+      {friends}
 
       {tracks && forecast && (
         <ForecastOverview

@@ -8,6 +8,7 @@ import {
 import { AppShell } from "../components/app-shell.tsx";
 import { NotFound } from "../components/not-found.tsx";
 import { searchSchema } from "../schemas/search.ts";
+import { TodayRoute } from "./today-route.tsx";
 
 export type RouterContext = { queryClient: QueryClient };
 
@@ -21,10 +22,7 @@ const todayRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
   validateSearch: searchSchema,
-  component: lazyRouteComponent(
-    () => import("../features/today/components/today-screen.tsx"),
-    "TodayScreen",
-  ),
+  component: TodayRoute,
 });
 
 const calendarRoute = createRoute({
