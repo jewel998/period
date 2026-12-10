@@ -197,12 +197,12 @@ describe("friends", () => {
     await b.answer(request, "accepted");
     await a.settleSent();
 
-    await b.beat({ lastSeenMs: NOW, mood: "happy" });
+    await b.beat({ lastSeenMs: NOW, mood: "happy", moodAtMs: NOW });
     const [friend] = (await a.friends()).friends;
     expect(friend).toMatchObject({
       uid: "ben",
       card: { displayName: "Ben" },
-      presence: { lastSeenMs: NOW, mood: "happy" },
+      presence: { lastSeenMs: NOW, mood: "happy", moodAtMs: NOW },
     });
   });
 
@@ -215,7 +215,7 @@ describe("friends", () => {
     if (!request) throw new Error("no request");
     await b.answer(request, "accepted");
     await a.settleSent();
-    await a.beat({ lastSeenMs: NOW, mood: "happy" });
+    await a.beat({ lastSeenMs: NOW, mood: "happy", moodAtMs: NOW });
     for (const path of [friendCardPath("asha"), friendPresencePath("asha")]) {
       expect(JSON.stringify(store.serverDoc(path))).not.toContain("friendUids");
       expect(JSON.stringify(store.serverDoc(path))).not.toContain("ben");
@@ -289,12 +289,40 @@ describe("friends", () => {
   it("writes nothing for a heartbeat when she has no friends, and an offline one when she hides", async () => {
     const { asha: a, store } = setup();
     await a.saveCard(asha);
-    await a.beat({ lastSeenMs: NOW, mood: null });
+    await a.beat({ lastSeenMs: NOW, mood: null, moodAtMs: null });
     expect(store.serverDoc(friendPresencePath("asha"))).toBeNull();
 
     await store.commit([{ path: friendListPath("asha"), data: { friendUids: ["ben"] } }]);
-    await a.beat({ lastSeenMs: 0, mood: null });
+    await a.beat({ lastSeenMs: 0, mood: null, moodAtMs: null });
     expect(store.serverDoc(friendPresencePath("asha"))).toMatchObject({ lastSeen: 0, mood: null });
+  });
+
+  it("keeps her mood readable when she is not here, and reads an older document whose mood had no time", async () => {
+    const { asha: a, ben: b, store } = setup();
+    await a.saveCard(asha);
+    await b.saveCard(ben);
+    await a.send("ben@example.com", asha);
+    const [request] = await b.incoming();
+    if (!request) throw new Error("no request");
+    await b.answer(request, "accepted");
+    await a.settleSent();
+
+    // She has left the app: the dot is gone, the mood she shared stays, with the time it was written.
+    await b.beat({ lastSeenMs: 0, mood: "low", moodAtMs: NOW - 1000 });
+    const [away] = (await a.friends()).friends;
+    expect(away?.presence).toEqual({ lastSeenMs: 0, mood: "low", moodAtMs: NOW - 1000 });
+
+    // A document written before moods had their own time is as fresh as its last beat.
+    await store.commit([{ path: friendPresencePath("ben"), data: {}, delete: true }]);
+    await store.commit([
+      { path: friendPresencePath("ben"), data: { v: 1, lastSeen: NOW - 5000, mood: "happy" } },
+    ]);
+    const [older] = (await a.friends()).friends;
+    expect(older?.presence).toEqual({
+      lastSeenMs: NOW - 5000,
+      mood: "happy",
+      moodAtMs: NOW - 5000,
+    });
   });
 });
 

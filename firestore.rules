@@ -445,15 +445,20 @@ service cloud.firestore {
       return signedIn()
         && request.auth.uid in get(/databases/$(database)/documents/friend-lists/$(uid)).data.friendUids;
     }
-    // `lastSeen` is 0 for "appearing offline", or a time near the server's, so a client cannot claim to be online for ever.
+    // `lastSeen` is 0 for "appearing offline" or not here, or a time near the server's, so a client cannot claim to be
+    // online for ever. `moodAt` is when the mood was written, near the server's time too, so a mood cannot be made to look
+    // fresh for ever. The mood stays readable whether or not she is online.
     function validPresence(d) {
-      return d.keys().hasOnly(['v', 'lastSeen', 'mood'])
+      return d.keys().hasOnly(['v', 'lastSeen', 'mood', 'moodAt'])
         && d.keys().hasAll(['v', 'lastSeen', 'mood'])
         && d.v is int
         && d.lastSeen is int
         && (d.lastSeen == 0
             || (d.lastSeen > request.time.toMillis() - 600000 && d.lastSeen < request.time.toMillis() + 600000))
-        && (d.mood == null || d.mood in ['happy', 'calm', 'energetic', 'low', 'irritable']);
+        && (d.mood == null || d.mood in ['happy', 'calm', 'energetic', 'low', 'irritable'])
+        && (!('moodAt' in d) || d.moodAt == null
+            || (d.moodAt is int && d.moodAt > request.time.toMillis() - 600000
+                && d.moodAt < request.time.toMillis() + 600000));
     }
     function validNewFriendRequest(d) {
       return d.keys().hasOnly(['v', 'fromUid', 'fromEmail', 'fromName', 'fromAvatar', 'toEmail', 'status',
@@ -479,15 +484,14 @@ service cloud.firestore {
       allow create, update: if isOwner(uid) && validCard(incoming());
       allow delete: if isOwner(uid);
     }
-    // The time check is a backstop: a read after five minutes is refused. A copy already in someone's cache is not
-    // checked again, so the app also hides the mood once the window has passed.
     match /friend-lists/{uid} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid) && validFriendList(incoming());
     }
     match /friend-presence/{uid} {
-      allow get: if isOwner(uid)
-        || (isFriendOf(uid) && request.time.toMillis() < resource.data.lastSeen + 300000);
+      // A friend reads it at any time. Whether she is online is judged from `lastSeen` by the app, and how fresh a mood is
+      // from `moodAt`, so the mood she shared stays visible to her friends when she is not here.
+      allow get: if isOwner(uid) || isFriendOf(uid);
       allow list: if false;
       allow create, update: if isOwner(uid) && validPresence(incoming());
       allow delete: if isOwner(uid);

@@ -42,7 +42,8 @@ const avatar: AvatarData = {
 /**
  * One person, four viewers. Change her mood, her two switches and how long ago her app was last open,
  * and see what each person is shown. Partners and guardians never see a mood. A friend sees the
- * logged mood only while she is online. Offline, everyone sees the calm face.
+ * mood she shared whether or not she is online, for a day, and the online dot only while she is. Her "Appear offline"
+ * switch takes away the dot and not the mood.
  */
 export const Board: StoryObj<Args> = {
   args: {
@@ -82,8 +83,10 @@ export const Board: StoryObj<Args> = {
       {
         who: "A friend",
         why: friend.online
-          ? "Online: today's logged mood if she shares it"
-          : "Offline: the calm face, no dot, no mood",
+          ? "Online: the dot, and today's logged mood if she shares it"
+          : friend.mood
+            ? "Not online: no dot, and the mood she shared stays"
+            : "Not online: no dot, and no mood to show",
         mood: friend.mood,
       },
     ];

@@ -119,7 +119,10 @@ function toRequest(id: string, data: DocData): FriendRequestRecord | null {
 function toPresence(data: DocData | null): Presence | null {
   if (!data || typeof data.lastSeen !== "number") return null;
   const mood = MOOD_CATEGORIES.find((m) => m === data.mood) ?? null;
-  return { lastSeenMs: data.lastSeen, mood };
+  // A document from before moods had their own time is as fresh as its last beat.
+  const moodAtMs =
+    mood === null ? null : typeof data.moodAt === "number" ? data.moodAt : data.lastSeen;
+  return { lastSeenMs: data.lastSeen, mood, moodAtMs };
 }
 
 /** A call the server refused is not the same as no network, and each is told to her in its own words. */
@@ -433,7 +436,7 @@ export function createFriendService(ports: FriendServicePorts) {
         .catch(() => false),
 
     /**
-     * Writes the heartbeat. `presence.lastSeenMs` is 0 when she appears offline. With no friends there is nobody to
+     * Writes the heartbeat. `presence.lastSeenMs` is 0 when she appears offline or is not here, and her mood stays. With no friends there is nobody to
      * read it, so nothing is written.
      */
     beat: async (presence: Presence): Promise<boolean> => {
@@ -443,7 +446,12 @@ export function createFriendService(ports: FriendServicePorts) {
         await store.commit([
           {
             path: friendPresencePath(uid),
-            data: { v: 1, lastSeen: presence.lastSeenMs, mood: presence.mood },
+            data: {
+              v: 1,
+              lastSeen: presence.lastSeenMs,
+              mood: presence.mood,
+              moodAt: presence.moodAtMs,
+            },
           },
         ]);
         return true;

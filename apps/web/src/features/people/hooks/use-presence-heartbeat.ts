@@ -46,14 +46,13 @@ export function usePresenceHeartbeat(): void {
     let stopped = false;
 
     const beat = (visible: boolean) => {
-      const presence = visible
-        ? buildPresence({
-            nowMs: Date.now(),
-            appearOffline,
-            shareMood,
-            loggedMoodToday: loggedMood,
-          })
-        : { lastSeenMs: 0, mood: null };
+      // In the background she is no longer here, so the online dot goes, but the mood she shared stays for her friends.
+      const presence = buildPresence({
+        nowMs: Date.now(),
+        appearOffline: appearOffline || !visible,
+        shareMood,
+        loggedMoodToday: loggedMood,
+      });
       void service.beat(presence);
     };
     const visible = () => document.visibilityState === "visible";

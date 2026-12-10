@@ -34,15 +34,15 @@ type BoardArgs = {
   miraMood: MoodCategory | "none";
   /** How long ago Sam last sent a heartbeat. The strip treats anything past the window as offline. */
   samMinutesAgo: number;
-  /** What an old cached document still says about Sam's mood. It must never show once he is offline. */
+  /** The mood Sam shared. It shows while it is fresh, a day, whether or not he is online. */
   samCachedMood: MoodCategory | "none";
   showAdd: boolean;
 };
 
 /**
- * Toggle online and offline, change moods, and slide how long ago a friend was last seen. Past
- * the 5 minute window the friend turns to the calm face with no dot and no mood, even if the cached
- * data still holds a mood. That is the rule the app relies on.
+ * Toggle online and offline, change moods, and slide how long ago a friend was last seen. Past the 5 minute window the
+ * friend loses the online dot, and keeps the mood they shared. A mood is shown for a day after it was written. That is
+ * the rule the app relies on.
  */
 export const PresenceBoard: StoryObj<BoardArgs> = {
   args: {
@@ -68,12 +68,20 @@ export const PresenceBoard: StoryObj<BoardArgs> = {
       {
         id: "dev",
         identity: identity("Dev", "male", { hair: "short", skin: "tone-3" }),
-        presence: { lastSeenMs: devOnline ? NOW - 20_000 : 0, mood: mood(devMood) },
+        presence: {
+          lastSeenMs: devOnline ? NOW - 20_000 : 0,
+          mood: mood(devMood),
+          moodAtMs: mood(devMood) ? NOW - 20_000 : null,
+        },
       },
       {
         id: "mira",
         identity: identity("Mira", "female", { hair: "buns", hairColor: "black", skin: "tone-6" }),
-        presence: { lastSeenMs: miraOnline ? NOW - 40_000 : 0, mood: mood(miraMood) },
+        presence: {
+          lastSeenMs: miraOnline ? NOW - 40_000 : 0,
+          mood: mood(miraMood),
+          moodAtMs: mood(miraMood) ? NOW - 40_000 : null,
+        },
       },
       {
         id: "sam",
@@ -82,7 +90,11 @@ export const PresenceBoard: StoryObj<BoardArgs> = {
           hairColor: "auburn",
           freckles: "heavy",
         }),
-        presence: { lastSeenMs: NOW - samMinutesAgo * 60_000, mood: mood(samCachedMood) },
+        presence: {
+          lastSeenMs: NOW - samMinutesAgo * 60_000,
+          mood: mood(samCachedMood),
+          moodAtMs: mood(samCachedMood) ? NOW - samMinutesAgo * 60_000 : null,
+        },
       },
     ];
     return (
@@ -95,9 +107,8 @@ export const PresenceBoard: StoryObj<BoardArgs> = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("img", { name: "Dev, online, Energetic" })).toBeVisible();
     await expect(canvas.getByRole("img", { name: "Mira, online" })).toBeVisible();
-    // Sam last sent a heartbeat 12 minutes ago, so he is offline: calm face, no dot, and the mood his
-    // cached document still holds is not shown.
-    await expect(canvas.getByRole("img", { name: "Sam, offline" })).toBeVisible();
+    // Sam last sent a heartbeat 12 minutes ago, so he is offline: no dot, and the mood he shared is still shown.
+    await expect(canvas.getByRole("img", { name: "Sam, offline, Low" })).toBeVisible();
     await expect(canvasElement.querySelectorAll("[data-online]")).toHaveLength(2);
     await expect(canvas.getByRole("button", { name: "Add a friend" })).toBeVisible();
   },
@@ -113,10 +124,10 @@ const friend = (
 ): StripFriend => ({
   id,
   identity: identity(name, gender, patch),
-  presence: { lastSeenMs, mood: m },
+  presence: { lastSeenMs, mood: m, moodAtMs: m ? lastSeenMs : null },
 });
 
-/** No friends yet, only offline friends, and a mix of online friends in different moods. */
+/** No friends yet, offline friends (the mood they shared stays for a day, then goes), and online friends in moods. */
 export const Variants: StoryObj<typeof meta> = {
   render: () => {
     return (

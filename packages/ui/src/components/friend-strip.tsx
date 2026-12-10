@@ -23,8 +23,8 @@ type FriendStripProps = {
 };
 
 /**
- * Friends in a row. An online friend shows their mood and a dot. An offline friend shows the calm
- * face, no dot and no mood, whatever an old cached presence still says (`viewFriend` decides).
+ * Friends in a row. An online friend shows a dot. The mood a friend shared shows whether or not they are online, for a
+ * day after they wrote it, and a friend with no fresh mood shows the calm face (`viewFriend` decides).
  */
 export function FriendStrip({ friends, nowMs, onAdd }: FriendStripProps) {
   const { t, i18n } = useLingui();
@@ -35,11 +35,13 @@ export function FriendStrip({ friends, nowMs, onAdd }: FriendStripProps) {
         const view = viewFriend(friend.identity, friend.presence, nowMs);
         const name = view.identity.displayName;
         const moodName = view.mood ? _(MOOD_NAMES[view.mood]) : "";
-        const spoken = !view.online
-          ? t`${name}, offline`
-          : view.mood
+        const spoken = view.online
+          ? view.mood
             ? t`${name}, online, ${moodName}`
-            : t`${name}, online`;
+            : t`${name}, online`
+          : view.mood
+            ? t`${name}, offline, ${moodName}`
+            : t`${name}, offline`;
         return (
           <li key={friend.id} className="flex min-h-16 w-14 flex-col items-center gap-0.5">
             <Avatar

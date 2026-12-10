@@ -14,7 +14,7 @@ const meta = {
       {
         id: "ben",
         identity: { displayName: "Ben", avatar: { class: "animal", character: "fox" } },
-        presence: { lastSeenMs: NOW - 60_000, mood: "happy" },
+        presence: { lastSeenMs: NOW - 60_000, mood: "happy", moodAtMs: NOW - 60_000 },
       },
       {
         id: "cai",
