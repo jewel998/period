@@ -12,10 +12,12 @@ import { useClockStore } from "../../../stores/clock-store.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { useSessionStore } from "../../../stores/session-store.ts";
 import { readAppFirebaseConfig } from "../../../utils/app-firebase-config.ts";
+import { firstWeekday } from "../../../utils/first-weekday.ts";
 import { useFriends } from "../hooks/use-friends.ts";
 import { useShares } from "../hooks/use-shares.ts";
 import { useSupportSignal } from "../hooks/use-support-signal.ts";
 import { inviteLink } from "../utils/invite-link.ts";
+import { hasSharedCalendar, sharedWindows } from "../utils/shared-calendar.ts";
 import { avatarFromIdentity, nameFromIdentity, viewLines } from "../utils/view-lines.ts";
 import { AddFriendForm } from "./add-friend-form.tsx";
 import { FriendRequestsCard } from "./friend-requests-card.tsx";
@@ -24,6 +26,7 @@ import { InviteForm, type InviteInput } from "./invite-form.tsx";
 import { InviteLinkCard } from "./invite-link-card.tsx";
 import { PeopleSkeleton } from "./people-skeletons.tsx";
 import { ShareCard } from "./share-card.tsx";
+import { SharedCalendar } from "./shared-calendar.tsx";
 import { SharedWithMeCard } from "./shared-with-me-card.tsx";
 import { SupportSignalCard } from "./support-signal-card.tsx";
 
@@ -105,9 +108,14 @@ export function PeopleScreen() {
   const friends = useFriends();
   const seeMood = usePrefsStore((s) => s.friendsSeeMood);
   const appearOffline = usePrefsStore((s) => s.appearOffline);
+  const weekStart = usePrefsStore((s) => s.weekStart);
   const setPrefs = usePrefsStore((s) => s.set);
   const [inviting, setInviting] = useState(false);
   const [addingFriend, setAddingFriend] = useState(false);
+  // The person whose calendar is open, by the id of the share.
+  const [viewing, setViewing] = useState<string | null>(null);
+  const watched = (shares.withMe.data ?? []).find((s) => s.share.id === viewing) ?? null;
+  const watchedName = nameFromIdentity(watched?.views.identity) ?? t`Someone`;
   const [created, setCreated] = useState<{ link: string; email: string } | null>(null);
   // Who is online is judged at the time the friends were read.
   const [openedAt] = useState(() => Date.now());
@@ -264,6 +272,9 @@ export function PeopleScreen() {
                   name={nameFromIdentity(views.identity) ?? t`Someone`}
                   avatar={avatarFromIdentity(views.identity)}
                   lines={viewLines(views, i18n.locale, today)}
+                  onOpenCalendar={
+                    hasSharedCalendar(sharedWindows(views)) ? () => setViewing(share.id) : undefined
+                  }
                   onLeave={() => shares.leave(share)}
                 />
               ))}
@@ -318,6 +329,23 @@ export function PeopleScreen() {
             return problem ? friendProblemText(problem, friendWords) : null;
           }}
         />
+      </BottomSheet>
+
+      <BottomSheet
+        isOpen={watched !== null}
+        onOpenChange={(open) => {
+          if (!open) setViewing(null);
+        }}
+        title={t`${watchedName}'s calendar`}
+        closeLabel={t`Close`}
+      >
+        {watched && (
+          <SharedCalendar
+            views={watched.views}
+            today={today}
+            firstDay={weekStart ?? firstWeekday(i18n.locale)}
+          />
+        )}
       </BottomSheet>
 
       <BottomSheet

@@ -7,8 +7,8 @@ import type { DayEntry, Flow } from "@period/core/types/day-entry";
 import type { LocalDate } from "@period/core/types/local-date";
 import type { CalendarDayState } from "@period/core/utils/cycle/calendar-day";
 
+import { DAY_STATE_NAMES } from "../../../constants/day-state-names.ts";
 import { formatCivilDate } from "../../../utils/format-date.ts";
-import { DAY_STATE_NAMES } from "../constants/day-state-names.ts";
 
 const FLOW_NAMES: Record<Flow, MessageDescriptor> = {
   spotting: msg`Spotting`,

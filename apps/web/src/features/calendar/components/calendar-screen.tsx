@@ -8,8 +8,11 @@ import { Surface } from "@period/ui/components/surface";
 import { getRouteApi } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
+import { Legend } from "../../../components/legend.tsx";
 import { LogDaySheet } from "../../../components/log-day-sheet.tsx";
+import { MonthGrid } from "../../../components/month-grid.tsx";
 import { ScreenIntro } from "../../../components/screen-intro.tsx";
+import { LEGEND_STATES } from "../../../constants/day-state-names.ts";
 import { useForecast } from "../../../hooks/use-forecast.ts";
 import { useProfile } from "../../../hooks/use-profile.ts";
 import { useClockStore } from "../../../stores/clock-store.ts";
@@ -17,12 +20,9 @@ import { useCycleStore } from "../../../stores/cycle-store.ts";
 import { predictor } from "../../../stores/predictor.ts";
 import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { firstWeekday } from "../../../utils/first-weekday.ts";
-import { LEGEND_STATES } from "../constants/day-state-names.ts";
-import { shiftMonth } from "../utils/month-grid.ts";
+import { shiftMonth } from "../../../utils/month-grid.ts";
 import { ComingUp } from "./coming-up.tsx";
 import { DaySheet } from "./day-sheet.tsx";
-import { Legend } from "./legend.tsx";
-import { MonthGrid } from "./month-grid.tsx";
 
 const route = getRouteApi("/calendar");
 

@@ -1,7 +1,7 @@
 import type { LocalDate } from "@period/core/types/local-date";
 import { addDays, toEpochDay } from "@period/core/utils/date/local-date";
 
-import { daysInMonth } from "../../../utils/date-parts.ts";
+import { daysInMonth } from "./date-parts.ts";
 
 export interface GridDay {
   date: LocalDate;

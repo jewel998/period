@@ -6,8 +6,8 @@ import { addDays } from "@period/core/utils/date/local-date";
 import { useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
-import { formatCivilDate } from "../../../utils/format-date.ts";
 import { DAY_STATE_CLASSES, DAY_STATE_NAMES } from "../constants/day-state-names.ts";
+import { formatCivilDate } from "../utils/format-date.ts";
 import { firstOfMonth, lastOfMonth, monthWeeks } from "../utils/month-grid.ts";
 
 type MonthGridProps = {
