@@ -1,3 +1,4 @@
+import { FORECAST_CYCLES } from "@period/core/constants/cycle-limits";
 import type { Forecast } from "@period/core/types/forecast";
 import type { LocalDate } from "@period/core/types/local-date";
 import { addDays, diffDays } from "@period/core/utils/date/local-date";
@@ -68,7 +69,9 @@ export function buildCalendarFile(input: {
   if (forecast.status !== "ok" || forecast.nextStarts.length === 0) return null;
 
   const lines: string[] = [];
-  for (const start of forecast.nextStarts) {
+  // A calendar app shows one exact date, so only the periods whose dates are fairly firm go in. Later ones are in the app,
+  // with their ranges.
+  for (const start of forecast.nextStarts.slice(0, FORECAST_CYCLES)) {
     lines.push(
       ...event({
         uid: `period-start-${start.median}@period.app`,

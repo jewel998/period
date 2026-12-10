@@ -19,15 +19,16 @@ import { usePrefsStore } from "../../../stores/prefs-store.ts";
 import { firstWeekday } from "../../../utils/first-weekday.ts";
 import { LEGEND_STATES } from "../constants/day-state-names.ts";
 import { shiftMonth } from "../utils/month-grid.ts";
+import { ComingUp } from "./coming-up.tsx";
 import { DaySheet } from "./day-sheet.tsx";
 import { Legend } from "./legend.tsx";
 import { MonthGrid } from "./month-grid.tsx";
 
 const route = getRouteApi("/calendar");
 
-/** How far back the calendar goes: as far as a day can be logged. Ahead, the forecast's next cycles. */
+/** How far back the calendar goes: as far as a day can be logged. Ahead, as far as the forecast reaches, about six months. */
 const MONTHS_BACK = 12;
-const MONTHS_AHEAD = 3;
+const MONTHS_AHEAD = 7;
 
 const monthIndex = (m: { year: number; month: number }) => m.year * 12 + m.month;
 
@@ -141,6 +142,8 @@ export function CalendarScreen() {
       </Surface>
 
       <Legend states={LEGEND_STATES} />
+
+      <ComingUp starts={forecast.nextStarts} />
 
       <DaySheet
         isOpen={sheet === "day"}
