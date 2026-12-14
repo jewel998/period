@@ -1,4 +1,5 @@
 import { cx } from "@period/components/utils/cx";
+import { Fragment } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
 
 import type { IconName } from "../constants/icon-paths.ts";
@@ -18,18 +19,21 @@ type IconToggleGroupProps<T extends string> = {
   value: T;
   onChange: (value: T) => void;
   options: readonly IconToggleOption<T>[];
+  /** Spreads the choices over the full width with a thin divider between them. */
+  divided?: boolean;
 };
 
 /**
  * A few choices as icon buttons in one bordered group, only one of them on. It is a radio group, so the arrow keys move
  * between them. The chosen one is filled solid and the others are plain, so the difference is one of weight and not only of hue,
- * and each has its name in a tooltip.
+ * and each has its name in a tooltip. With `divided` the group fills the width and a thin line separates the choices.
  */
 export function IconToggleGroup<T extends string>({
   label,
   value,
   onChange,
   options,
+  divided = false,
 }: IconToggleGroupProps<T>) {
   return (
     <RadioGroup
@@ -37,25 +41,33 @@ export function IconToggleGroup<T extends string>({
       value={value}
       onChange={(next) => onChange(next as T)}
       orientation="horizontal"
-      className="inline-flex w-fit gap-0.5 rounded-xl bg-primary p-0.5 ring-1 ring-primary"
+      className={cx(
+        "rounded-xl bg-primary p-0.5 ring-1 ring-primary",
+        divided ? "flex w-full items-center" : "inline-flex w-fit gap-0.5",
+      )}
     >
-      {options.map((option) => (
-        <Radio
-          key={option.value}
-          value={option.value}
-          aria-label={option.label}
-          className={({ isSelected, isFocusVisible }) =>
-            cx(
-              "relative grid min-h-11 min-w-14 cursor-pointer place-items-center rounded-[10px] px-3 transition duration-100 ease-linear",
-              isSelected ? "bg-brand-solid text-white" : "text-secondary hover:bg-primary_hover",
-              isFocusVisible && "outline-2 outline-offset-2 outline-brand",
-            )
-          }
-        >
-          <Tooltip text={option.label} className="grid place-items-center">
-            <Icon name={option.icon} className="size-5" />
-          </Tooltip>
-        </Radio>
+      {options.map((option, index) => (
+        <Fragment key={option.value}>
+          {divided && index > 0 && (
+            <span aria-hidden="true" className="h-6 border-s border-primary" />
+          )}
+          <Radio
+            value={option.value}
+            aria-label={option.label}
+            className={({ isSelected, isFocusVisible }) =>
+              cx(
+                "relative grid min-h-11 cursor-pointer place-items-center rounded-[10px] transition duration-100 ease-linear",
+                divided ? "min-w-0 flex-1 px-1" : "min-w-14 px-3",
+                isSelected ? "bg-brand-solid text-white" : "text-secondary hover:bg-primary_hover",
+                isFocusVisible && "outline-2 outline-offset-2 outline-brand",
+              )
+            }
+          >
+            <Tooltip text={option.label} className="grid place-items-center">
+              <Icon name={option.icon} className={divided ? "size-6" : "size-5"} />
+            </Tooltip>
+          </Radio>
+        </Fragment>
       ))}
     </RadioGroup>
   );

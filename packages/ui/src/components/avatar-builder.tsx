@@ -30,6 +30,7 @@ import {
 } from "../constants/trait-messages.ts";
 import { Avatar } from "./avatar.tsx";
 import { IconButton } from "./icon-button.tsx";
+import { IconToggleGroup, type IconToggleOption } from "./icon-toggle-group.tsx";
 import { Icon } from "./icon.tsx";
 import { MoodPicker } from "./mood-picker.tsx";
 import { type Option, OptionGrid } from "./option-grid.tsx";
@@ -45,6 +46,13 @@ type AvatarBuilderProps = {
 
 type HairGroup = keyof typeof HAIR_GROUPS;
 const HAIR_GROUP_KEYS = Object.keys(HAIR_GROUPS) as HairGroup[];
+const HAIR_GROUP_ICONS: Record<HairGroup, IconName> = {
+  "very-short": "hair-very-short",
+  short: "hair-short",
+  medium: "hair-medium",
+  long: "hair-long",
+  "tied-up": "hair-tied-up",
+};
 
 type TabId = "hair" | "face" | "eyes" | "look";
 const TAB_ICONS: Record<TabId, IconName> = {
@@ -88,14 +96,10 @@ export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBu
     null,
   );
   const hairGroup = browsed?.forHair === traits.hair ? browsed.group : hairGroupOf(traits.hair);
-  const groupOptions: Option<HairGroup>[] = HAIR_GROUP_KEYS.map((group) => ({
+  const groupOptions: IconToggleOption<HairGroup>[] = HAIR_GROUP_KEYS.map((group) => ({
     value: group,
     label: _(HAIR_GROUP_NAMES[group]),
-    preview: (
-      <span className="px-0.5 pt-3 text-center text-xs font-medium">
-        {_(HAIR_GROUP_NAMES[group])}
-      </span>
-    ),
+    icon: HAIR_GROUP_ICONS[group],
   }));
 
   const set = <K extends keyof HumanTraits>(key: K, value: HumanTraits[K]) =>
@@ -219,12 +223,12 @@ export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBu
         </TabList>
 
         <TabPanel id="hair" className="flex flex-col gap-3 outline-none">
-          <OptionGrid
+          <IconToggleGroup
             label={t`Hair length`}
             value={hairGroup}
             options={groupOptions}
             onChange={(group) => setBrowsed({ group, forHair: traits.hair })}
-            columns={5}
+            divided
           />
           <OptionGrid
             label={t`Hair style`}
