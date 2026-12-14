@@ -1,5 +1,5 @@
 import { cx } from "@period/components/utils/cx";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Radio, RadioGroup } from "react-aria-components";
 
 import type { IconName } from "../constants/icon-paths.ts";
@@ -10,8 +10,7 @@ export type IconToggleOption<T extends string> = {
   value: T;
   /** The choice's name, read by a screen reader and shown as a tooltip. */
   label: string;
-  icon: IconName;
-};
+} & ({ icon: IconName; preview?: never } | { preview: ReactNode; icon?: never });
 
 type IconToggleGroupProps<T extends string> = {
   /** What the group chooses, read by a screen reader. */
@@ -64,7 +63,11 @@ export function IconToggleGroup<T extends string>({
             }
           >
             <Tooltip text={option.label} className="grid place-items-center">
-              <Icon name={option.icon} className={divided ? "size-6" : "size-5"} />
+              {option.icon === undefined ? (
+                option.preview
+              ) : (
+                <Icon name={option.icon} className="size-5" />
+              )}
             </Tooltip>
           </Radio>
         </Fragment>

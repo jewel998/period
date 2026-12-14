@@ -46,12 +46,13 @@ type AvatarBuilderProps = {
 
 type HairGroup = keyof typeof HAIR_GROUPS;
 const HAIR_GROUP_KEYS = Object.keys(HAIR_GROUPS) as HairGroup[];
-const HAIR_GROUP_ICONS: Record<HairGroup, IconName> = {
-  "very-short": "hair-very-short",
-  short: "hair-short",
-  medium: "hair-medium",
-  long: "hair-long",
-  "tied-up": "hair-tied-up",
+/** The style drawn on each length button, so the button shows what that length looks like. */
+const HAIR_GROUP_SAMPLES: Record<HairGroup, HumanTraits["hair"]> = {
+  "very-short": "buzz",
+  short: "short",
+  medium: "bob",
+  long: "long",
+  "tied-up": "buns",
 };
 
 type TabId = "hair" | "face" | "eyes" | "look";
@@ -99,7 +100,14 @@ export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBu
   const groupOptions: IconToggleOption<HairGroup>[] = HAIR_GROUP_KEYS.map((group) => ({
     value: group,
     label: _(HAIR_GROUP_NAMES[group]),
-    icon: HAIR_GROUP_ICONS[group],
+    preview: (
+      <Avatar
+        avatar={{ class: "human", traits: withTrait(traits, "hair", HAIR_GROUP_SAMPLES[group]) }}
+        mood="calm"
+        size={40}
+        focus="head"
+      />
+    ),
   }));
 
   const set = <K extends keyof HumanTraits>(key: K, value: HumanTraits[K]) =>
