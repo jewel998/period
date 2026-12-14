@@ -131,7 +131,7 @@ msgstr "১ জন বন্ধু অ্যাপ খুললে এখান�
 msgid "A gap that looks like a missed log or like spotting is left out, so it does not skew the average."
 msgstr "মিস হওয়া লগ বা স্পটিংয়ের মতো মনে হলে সেই ব্যবধান বাদ দেওয়া হয়, যাতে গড় এলোমেলো না হয়।"
 
-#: ../ui/src/components/avatar-builder.tsx:280
+#: ../ui/src/components/avatar-builder.tsx:311
 msgid "A look only sets a starting hairstyle. Every choice stays yours to change."
 msgstr "লুক শুধু একটি শুরুর চুলের স্টাইল ঠিক করে। সব পছন্দ বদলানোর অধিকার আপনারই থাকে।"
 
@@ -171,7 +171,7 @@ msgstr "বন্ধু যোগ করুন"
 msgid "Add to my calendar"
 msgstr "আমার ক্যালেন্ডারে যোগ করুন"
 
-#: ../ui/src/constants/trait-messages.ts:23
+#: ../ui/src/constants/trait-messages.ts:24
 msgid "Afro puff"
 msgstr "আফ্রো পাফ"
 
@@ -183,11 +183,11 @@ msgstr "পিরিয়ডের পরে"
 msgid "All of it is already in your calendar, so nothing would change."
 msgstr "এসবই আগে থেকে আপনার ক্যালেন্ডারে আছে, তাই কিছু বদলাবে না।"
 
-#: ../ui/src/constants/trait-messages.ts:72
+#: ../ui/src/constants/trait-messages.ts:92
 msgid "Almond eyes"
 msgstr "বাদাম-আকৃতির চোখ"
 
-#: ../ui/src/constants/trait-messages.ts:84
+#: ../ui/src/constants/trait-messages.ts:104
 msgid "Amber eyes"
 msgstr "অ্যাম্বার চোখ"
 
@@ -216,7 +216,7 @@ msgstr "অফলাইন দেখান"
 msgid "Appearance"
 msgstr "চেহারা"
 
-#: ../ui/src/constants/trait-messages.ts:93
+#: ../ui/src/constants/trait-messages.ts:113
 msgid "Arched brows"
 msgstr "বাঁকানো ভুরু"
 
@@ -224,11 +224,11 @@ msgstr "বাঁকানো ভুরু"
 msgid "Ask for support"
 msgstr "সহায়তা চান"
 
-#: ../ui/src/constants/trait-messages.ts:35
+#: ../ui/src/constants/trait-messages.ts:55
 msgid "Auburn"
 msgstr "তামাটে লালচে"
 
-#: ../ui/src/components/avatar-builder.tsx:177
+#: ../ui/src/components/avatar-builder.tsx:196
 msgid "Avatar choices"
 msgstr "অবতারের পছন্দ"
 
@@ -241,15 +241,15 @@ msgstr "পেছনে"
 msgid "Back to Today"
 msgstr "আজকে ফিরে যান"
 
-#: ../ui/src/constants/trait-messages.ts:17
+#: ../ui/src/constants/trait-messages.ts:18
 msgid "Bald"
 msgstr "টাক"
 
-#: ../ui/src/constants/trait-messages.ts:32
+#: ../ui/src/constants/trait-messages.ts:52
 msgid "Black"
 msgstr "কালো"
 
-#: ../ui/src/constants/trait-messages.ts:81
+#: ../ui/src/constants/trait-messages.ts:101
 msgid "Black eyes"
 msgstr "কালো চোখ"
 
@@ -262,23 +262,27 @@ msgstr "ব্লক করুন"
 msgid "Block {0}"
 msgstr "{0}-কে ব্লক করুন"
 
-#: ../ui/src/constants/trait-messages.ts:37
+#: ../ui/src/constants/trait-messages.ts:57
 msgid "Blonde"
 msgstr "স্বর্ণকেশী"
 
-#: ../ui/src/constants/trait-messages.ts:39
+#: ../ui/src/constants/trait-messages.ts:59
 msgid "Blue"
 msgstr "নীল"
 
-#: ../ui/src/constants/trait-messages.ts:87
+#: ../ui/src/constants/trait-messages.ts:107
 msgid "Blue eyes"
 msgstr "নীল চোখ"
 
-#: ../ui/src/constants/trait-messages.ts:20
+#: ../ui/src/constants/trait-messages.ts:21
 msgid "Bob"
 msgstr "বব"
 
-#: ../ui/src/constants/trait-messages.ts:26
+#: ../ui/src/constants/trait-messages.ts:35
+msgid "Bob with fringe"
+msgstr "ফ্রিঞ্জ সহ বব"
+
+#: ../ui/src/constants/trait-messages.ts:27
 msgid "Braids"
 msgstr "বেণি"
 
@@ -286,15 +290,15 @@ msgstr "বেণি"
 msgid "Bring your days in from another app or from a file. Nothing leaves this device, and days you already logged are never changed."
 msgstr "অন্য অ্যাপ বা ফাইল থেকে আপনার দিনগুলি আনুন। কিছুই এই ডিভাইসের বাইরে যায় না, আর আপনি আগে যে দিনগুলি লিখেছেন সেগুলি কখনও বদলায় না।"
 
-#: ../ui/src/constants/trait-messages.ts:34
+#: ../ui/src/constants/trait-messages.ts:54
 msgid "Brown"
 msgstr "বাদামি"
 
-#: ../ui/src/constants/trait-messages.ts:83
+#: ../ui/src/constants/trait-messages.ts:103
 msgid "Brown eyes"
 msgstr "বাদামি চোখ"
 
-#: ../ui/src/components/avatar-builder.tsx:264
+#: ../ui/src/components/avatar-builder.tsx:295
 msgid "Brows"
 msgstr "ভুরু"
 
@@ -303,11 +307,11 @@ msgstr "ভুরু"
 msgid "Build a face"
 msgstr "মুখ বানান"
 
-#: ../ui/src/constants/trait-messages.ts:24
+#: ../ui/src/constants/trait-messages.ts:25
 msgid "Buns"
 msgstr "খোঁপা"
 
-#: ../ui/src/constants/trait-messages.ts:18
+#: ../ui/src/constants/trait-messages.ts:19
 msgid "Buzz cut"
 msgstr "ছোট করে ছাঁটা চুল"
 
@@ -321,7 +325,7 @@ msgstr "ক্যালেন্ডার"
 msgid "Calendar is off"
 msgstr "ক্যালেন্ডার বন্ধ আছে"
 
-#: ../ui/src/constants/trait-messages.ts:10
+#: ../ui/src/constants/trait-messages.ts:11
 msgid "Calm"
 msgstr "শান্ত"
 
@@ -333,7 +337,7 @@ msgstr "বাতিল"
 msgid "Cancel the invite"
 msgstr "আমন্ত্রণ বাতিল করুন"
 
-#: ../ui/src/constants/trait-messages.ts:115
+#: ../ui/src/constants/trait-messages.ts:135
 msgid "Cat"
 msgstr "বিড়াল"
 
@@ -478,9 +482,17 @@ msgstr "অ্যাপের ঠিকানা কপি করুন"
 msgid "Copy the link"
 msgstr "লিংক কপি করুন"
 
-#: ../ui/src/constants/trait-messages.ts:22
+#: ../ui/src/constants/trait-messages.ts:30
+msgid "Crew cut"
+msgstr "ক্রু কাট"
+
+#: ../ui/src/constants/trait-messages.ts:23
 msgid "Curly"
 msgstr "কোঁকড়া"
+
+#: ../ui/src/constants/trait-messages.ts:38
+msgid "Curtain fringe"
+msgstr "কার্টেন ফ্রিঞ্জ"
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:73
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:104
@@ -519,11 +531,11 @@ msgstr "চক্র একেকজনের একেক রকম, এটা 
 msgid "Dark"
 msgstr "ডার্ক"
 
-#: ../ui/src/constants/trait-messages.ts:33
+#: ../ui/src/constants/trait-messages.ts:53
 msgid "Dark brown"
 msgstr "গাঢ় বাদামি"
 
-#: ../ui/src/constants/trait-messages.ts:82
+#: ../ui/src/constants/trait-messages.ts:102
 msgid "Dark brown eyes"
 msgstr "গাঢ় বাদামি চোখ"
 
@@ -579,7 +591,7 @@ msgstr "প্রত্যাখ্যান করুন"
 msgid "Decline {0}"
 msgstr "{0}-কে প্রত্যাখ্যান করুন"
 
-#: ../ui/src/constants/trait-messages.ts:118
+#: ../ui/src/constants/trait-messages.ts:138
 msgid "Deer"
 msgstr "হরিণ"
 
@@ -627,7 +639,7 @@ msgstr "স্প্রেডশিট হিসেবে ডাউনলোড 
 msgid "Download my data"
 msgstr "আমার ডেটা ডাউনলোড করুন"
 
-#: ../ui/src/constants/trait-messages.ts:75
+#: ../ui/src/constants/trait-messages.ts:95
 msgid "Downturned eyes"
 msgstr "নিচু-কোণের চোখ"
 
@@ -639,7 +651,7 @@ msgstr "প্রতিটি পিরিয়ড আপনার নিজে
 msgid "Early before your next period"
 msgstr "পরবর্তী পিরিয়ডের আগে, শুরুর দিকে"
 
-#: ../ui/src/constants/trait-messages.ts:11
+#: ../ui/src/constants/trait-messages.ts:12
 msgid "Energetic"
 msgstr "উদ্যমী"
 
@@ -652,27 +664,27 @@ msgstr "অন্যদের যে নাম দেখাতে চান ত�
 msgid "Everything is kept on this device only. You can take a copy or remove it all."
 msgstr "সবকিছু শুধু এই ডিভাইসেই থাকে। আপনি একটি কপি নিতে পারেন, অথবা সব মুছে ফেলতে পারেন।"
 
-#: ../ui/src/components/avatar-builder.tsx:258
+#: ../ui/src/components/avatar-builder.tsx:289
 msgid "Eye colour"
 msgstr "চোখের রং"
 
-#: ../ui/src/components/avatar-builder.tsx:251
+#: ../ui/src/components/avatar-builder.tsx:282
 msgid "Eye shape"
 msgstr "চোখের আকৃতি"
 
-#: ../ui/src/components/avatar-builder.tsx:152
+#: ../ui/src/components/avatar-builder.tsx:171
 msgid "Eyes"
 msgstr "চোখ"
 
-#: ../ui/src/components/avatar-builder.tsx:151
+#: ../ui/src/components/avatar-builder.tsx:170
 msgid "Face"
 msgstr "মুখ"
 
-#: ../ui/src/components/avatar-builder.tsx:229
+#: ../ui/src/components/avatar-builder.tsx:260
 msgid "Facial hair"
 msgstr "মুখের লোম"
 
-#: ../ui/src/components/avatar-builder.tsx:241
+#: ../ui/src/components/avatar-builder.tsx:272
 msgid "Facial hair colour"
 msgstr "মুখের লোমের রং"
 
@@ -681,7 +693,7 @@ msgstr "মুখের লোমের রং"
 msgid "Fairly regular"
 msgstr "মোটামুটি নিয়মিত"
 
-#: ../ui/src/constants/trait-messages.ts:58
+#: ../ui/src/constants/trait-messages.ts:78
 msgid "Feminine"
 msgstr "মেয়েলি"
 
@@ -732,11 +744,11 @@ msgstr "ফ্লো"
 msgid "Forecast: {confidenceWord}"
 msgstr "পূর্বাভাস: {confidenceWord}"
 
-#: ../ui/src/constants/trait-messages.ts:113
+#: ../ui/src/constants/trait-messages.ts:133
 msgid "Fox"
 msgstr "শেয়াল"
 
-#: ../ui/src/components/avatar-builder.tsx:222
+#: ../ui/src/components/avatar-builder.tsx:253
 msgid "Freckles"
 msgstr "তিল-ছিটে"
 
@@ -758,39 +770,43 @@ msgstr "বন্ধু এবং যাদের সঙ্গে আপনি �
 msgid "Friends can see my mood"
 msgstr "বন্ধুরা আমার মেজাজ দেখতে পারে"
 
-#: ../ui/src/constants/trait-messages.ts:109
+#: ../ui/src/constants/trait-messages.ts:129
 msgid "Full beard"
 msgstr "পুরো দাড়ি"
 
-#: ../ui/src/constants/trait-messages.ts:108
+#: ../ui/src/constants/trait-messages.ts:128
 msgid "Goatee"
 msgstr "ছাগলদাড়ি"
 
-#: ../ui/src/constants/trait-messages.ts:41
+#: ../ui/src/constants/trait-messages.ts:61
 msgid "Green"
 msgstr "সবুজ"
 
-#: ../ui/src/constants/trait-messages.ts:86
+#: ../ui/src/constants/trait-messages.ts:106
 msgid "Green eyes"
 msgstr "সবুজ চোখ"
 
-#: ../ui/src/constants/trait-messages.ts:38
+#: ../ui/src/constants/trait-messages.ts:58
 msgid "Grey"
 msgstr "ধূসর"
 
-#: ../ui/src/constants/trait-messages.ts:88
+#: ../ui/src/constants/trait-messages.ts:108
 msgid "Grey eyes"
 msgstr "ধূসর চোখ"
 
-#: ../ui/src/components/avatar-builder.tsx:150
+#: ../ui/src/components/avatar-builder.tsx:169
 msgid "Hair"
 msgstr "চুল"
 
-#: ../ui/src/components/avatar-builder.tsx:207
+#: ../ui/src/components/avatar-builder.tsx:238
 msgid "Hair colour"
 msgstr "চুলের রং"
 
-#: ../ui/src/components/avatar-builder.tsx:200
+#: ../ui/src/components/avatar-builder.tsx:219
+msgid "Hair length"
+msgstr "চুলের দৈর্ঘ্য"
+
+#: ../ui/src/components/avatar-builder.tsx:226
 msgid "Hair style"
 msgstr "চুলের স্টাইল"
 
@@ -798,7 +814,7 @@ msgstr "চুলের স্টাইল"
 msgid "Half the time: {half}. Nine in ten: {most}."
 msgstr "অর্ধেক ক্ষেত্রে: {half}। দশটির মধ্যে নয়টিতে: {most}।"
 
-#: ../ui/src/constants/trait-messages.ts:9
+#: ../ui/src/constants/trait-messages.ts:10
 msgid "Happy"
 msgstr "খুশি"
 
@@ -806,11 +822,11 @@ msgstr "খুশি"
 msgid "Happy House"
 msgstr "Happy House"
 
-#: ../ui/src/constants/trait-messages.ts:85
+#: ../ui/src/constants/trait-messages.ts:105
 msgid "Hazel eyes"
 msgstr "হ্যাজেল চোখ"
 
-#: ../ui/src/constants/trait-messages.ts:28
+#: ../ui/src/constants/trait-messages.ts:29
 msgid "Headscarf"
 msgstr "স্কার্ফ"
 
@@ -935,7 +951,7 @@ msgstr "আমন্ত্রণ"
 msgid "Invite someone"
 msgstr "কাউকে আমন্ত্রণ জানান"
 
-#: ../ui/src/constants/trait-messages.ts:13
+#: ../ui/src/constants/trait-messages.ts:14
 msgid "Irritable"
 msgstr "খিটখিটে"
 
@@ -985,7 +1001,7 @@ msgstr "ভাষা ও ক্যালেন্ডার"
 msgid "Language default"
 msgstr "ভাষার ডিফল্ট"
 
-#: ../ui/src/constants/trait-messages.ts:71
+#: ../ui/src/constants/trait-messages.ts:91
 msgid "Large eyes"
 msgstr "বড় চোখ"
 
@@ -1024,7 +1040,7 @@ msgstr "লাইট"
 msgid "Light flow"
 msgstr "হালকা ফ্লো"
 
-#: ../ui/src/constants/trait-messages.ts:65
+#: ../ui/src/constants/trait-messages.ts:85
 msgid "Light freckles"
 msgstr "হালকা তিল-ছিটে"
 
@@ -1037,7 +1053,7 @@ msgstr "লাইট বা ডার্ক"
 msgid "Loading"
 msgstr "লোড হচ্ছে"
 
-#: ../ui/src/constants/trait-messages.ts:27
+#: ../ui/src/constants/trait-messages.ts:28
 msgid "Locs"
 msgstr "ডেডলক"
 
@@ -1067,17 +1083,22 @@ msgstr "এই দিনটি লগ করুন"
 msgid "Logged, and my pattern"
 msgstr "লগ করা, এবং আমার প্যাটার্ন"
 
-#: ../ui/src/constants/trait-messages.ts:21
+#: ../ui/src/constants/trait-messages.ts:22
+#: ../ui/src/constants/trait-messages.ts:47
 msgid "Long"
 msgstr "লম্বা"
+
+#: ../ui/src/constants/trait-messages.ts:36
+msgid "Long bob"
+msgstr "লম্বা বব"
 
 #: ../ui/src/components/range-stepper.tsx:24
 msgid "Longest"
 msgstr "সবচেয়ে লম্বা"
 
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:111
-#: ../ui/src/components/avatar-builder.tsx:153
-#: ../ui/src/components/avatar-builder.tsx:274
+#: ../ui/src/components/avatar-builder.tsx:172
+#: ../ui/src/components/avatar-builder.tsx:305
 msgid "Look"
 msgstr "লুক"
 
@@ -1089,7 +1110,7 @@ msgstr "আপনার আমন্ত্রণ দেখা হচ্ছে…
 msgid "Looking for your details"
 msgstr "আপনার তথ্য খোঁজা হচ্ছে"
 
-#: ../ui/src/constants/trait-messages.ts:12
+#: ../ui/src/constants/trait-messages.ts:13
 msgid "Low"
 msgstr "মন খারাপ"
 
@@ -1109,15 +1130,16 @@ msgstr "আমার নিজের রং থেকে প্যালেট �
 msgid "Make an invite link"
 msgstr "আমন্ত্রণ লিংক বানান"
 
-#: ../ui/src/constants/trait-messages.ts:66
+#: ../ui/src/constants/trait-messages.ts:86
 msgid "Many freckles"
 msgstr "অনেক তিল-ছিটে"
 
-#: ../ui/src/constants/trait-messages.ts:59
+#: ../ui/src/constants/trait-messages.ts:79
 msgid "Masculine"
 msgstr "পুরুষালি"
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:124
+#: ../ui/src/constants/trait-messages.ts:46
 msgid "Medium"
 msgstr "মাঝারি"
 
@@ -1133,7 +1155,7 @@ msgstr "মাঝারি: কিছুটা ইতিহাস আছে, আ
 msgid "Monday"
 msgstr "সোমবার"
 
-#: ../ui/src/constants/trait-messages.ts:77
+#: ../ui/src/constants/trait-messages.ts:97
 msgid "Monolid eyes"
 msgstr "এক-পাতার চোখ"
 
@@ -1157,7 +1179,7 @@ msgstr "চক্র জুড়ে মেজাজ"
 msgid "Mostly based on the numbers you gave, until there is more history."
 msgstr "আরও ইতিহাস না হওয়া পর্যন্ত মূলত আপনার দেওয়া সংখ্যার ওপর ভিত্তি করে।"
 
-#: ../ui/src/constants/trait-messages.ts:107
+#: ../ui/src/constants/trait-messages.ts:127
 msgid "Moustache"
 msgstr "গোঁফ"
 
@@ -1173,11 +1195,11 @@ msgstr "আমার লগ করা মেজাজ"
 msgid "Name"
 msgstr "নাম"
 
-#: ../ui/src/constants/trait-messages.ts:73
+#: ../ui/src/constants/trait-messages.ts:93
 msgid "Narrow eyes"
 msgstr "সরু চোখ"
 
-#: ../ui/src/constants/trait-messages.ts:60
+#: ../ui/src/constants/trait-messages.ts:80
 msgid "Neutral"
 msgstr "নিরপেক্ষ"
 
@@ -1212,11 +1234,11 @@ msgstr "রক্তপাত নেই"
 msgid "No days of bleeding found."
 msgstr "রক্তপাতের কোনো দিন পাওয়া যায়নি।"
 
-#: ../ui/src/constants/trait-messages.ts:105
+#: ../ui/src/constants/trait-messages.ts:125
 msgid "No facial hair"
 msgstr "মুখে লোম নেই"
 
-#: ../ui/src/constants/trait-messages.ts:64
+#: ../ui/src/constants/trait-messages.ts:84
 msgid "No freckles"
 msgstr "তিল-ছিটে নেই"
 
@@ -1322,15 +1344,15 @@ msgstr "গ্রহণ করতে এই লিঙ্কটি খুলু�
 msgid "Open your browser's menu."
 msgstr "আপনার ব্রাউজারের মেনু খুলুন।"
 
-#: ../ui/src/constants/trait-messages.ts:117
+#: ../ui/src/constants/trait-messages.ts:137
 msgid "Otter"
 msgstr "ভোঁদড়"
 
-#: ../ui/src/constants/trait-messages.ts:114
+#: ../ui/src/constants/trait-messages.ts:134
 msgid "Owl"
 msgstr "পেঁচা"
 
-#: ../ui/src/constants/trait-messages.ts:116
+#: ../ui/src/constants/trait-messages.ts:136
 msgid "Panda"
 msgstr "পান্ডা"
 
@@ -1444,7 +1466,15 @@ msgstr "একটি প্রাণী বেছে নিন"
 msgid "Pick how you feel on Today each day. After a few cycles you will see how your mood moves with your cycle."
 msgstr "প্রতিদিন আজ পাতায় আপনার কেমন লাগছে তা বেছে নিন। কয়েকটি চক্রের পর দেখতে পাবেন আপনার মেজাজ চক্রের সঙ্গে কীভাবে বদলায়।"
 
-#: ../ui/src/constants/trait-messages.ts:25
+#: ../ui/src/constants/trait-messages.ts:40
+msgid "Pigtails"
+msgstr "দুই বেণী"
+
+#: ../ui/src/constants/trait-messages.ts:33
+msgid "Pixie cut"
+msgstr "পিক্সি কাট"
+
+#: ../ui/src/constants/trait-messages.ts:26
 msgid "Ponytail"
 msgstr "পনিটেল"
 
@@ -1465,7 +1495,7 @@ msgid "Pregnant"
 msgstr "গর্ভবতী"
 
 #: ../../apps/web/src/components/avatar-picker.tsx:94
-#: ../ui/src/components/avatar-builder.tsx:172
+#: ../ui/src/components/avatar-builder.tsx:191
 msgid "Preview mood"
 msgstr "মেজাজ প্রিভিউ"
 
@@ -1474,9 +1504,13 @@ msgstr "মেজাজ প্রিভিউ"
 msgid "Previous month"
 msgstr "আগের মাস"
 
-#: ../ui/src/constants/trait-messages.ts:40
+#: ../ui/src/constants/trait-messages.ts:60
 msgid "Purple"
 msgstr "বেগুনি"
+
+#: ../ui/src/constants/trait-messages.ts:31
+msgid "Quiff"
+msgstr "কুইফ"
 
 #: ../../apps/web/src/features/today/components/today-screen.tsx:127
 msgid "Read the forecast aloud"
@@ -1486,7 +1520,7 @@ msgstr "পূর্বাভাস জোরে পড়ে শোনান"
 msgid "Reading aloud did not start. Check that your phone is not on silent and that a voice for your language is downloaded in its settings."
 msgstr "জোরে পড়া শুরু হয়নি। দেখুন আপনার ফোন সাইলেন্টে আছে কি না, এবং আপনার ভাষার ভয়েস ফোনের সেটিংসে ডাউনলোড করা আছে কি না।"
 
-#: ../ui/src/constants/trait-messages.ts:36
+#: ../ui/src/constants/trait-messages.ts:56
 msgid "Red"
 msgstr "লাল"
 
@@ -1524,11 +1558,11 @@ msgstr "এখন"
 msgid "Rough guess"
 msgstr "মোটামুটি অনুমান"
 
-#: ../ui/src/constants/trait-messages.ts:70
+#: ../ui/src/constants/trait-messages.ts:90
 msgid "Round eyes"
 msgstr "গোল চোখ"
 
-#: ../ui/src/constants/trait-messages.ts:100
+#: ../ui/src/constants/trait-messages.ts:120
 msgid "Same as hair"
 msgstr "চুলের মতোই"
 
@@ -1593,6 +1627,10 @@ msgstr "সেটিংস"
 msgid "Settings sections"
 msgstr "সেটিংসের বিভাগ"
 
+#: ../ui/src/constants/trait-messages.ts:37
+msgid "Shag"
+msgstr "শ্যাগ কাট"
+
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:66
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:58
 msgid "Share it…"
@@ -1611,9 +1649,14 @@ msgstr "শেয়ার করতে অ্যাকাউন্ট লাগ
 msgid "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 msgstr "নিজের চক্র শেয়ার করা তাঁদের জন্য যাঁরা চক্র ট্র্যাক করেন। তবুও অন্যরা আপনার সঙ্গে কী শেয়ার করে তা আপনি দেখতে পারবেন, আর বন্ধু যোগ করতে পারবেন।"
 
-#: ../ui/src/constants/trait-messages.ts:19
+#: ../ui/src/constants/trait-messages.ts:20
+#: ../ui/src/constants/trait-messages.ts:45
 msgid "Short"
 msgstr "ছোট"
+
+#: ../ui/src/constants/trait-messages.ts:34
+msgid "Short curls"
+msgstr "ছোট কোঁকড়া চুল"
 
 #: ../ui/src/components/range-stepper.tsx:24
 msgid "Shortest"
@@ -1623,6 +1666,10 @@ msgstr "সবচেয়ে ছোট"
 #: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:72
 msgid "Show as a table"
 msgstr "টেবিল হিসেবে দেখান"
+
+#: ../ui/src/constants/trait-messages.ts:32
+msgid "Side part"
+msgstr "সাইড সিঁথি"
 
 #: ../../apps/web/src/features/people/components/people-screen.tsx:190
 msgid "Sign in from Settings to add friends, or to see what someone shares with you. You choose who can see anything, and you can stop at any time."
@@ -1662,47 +1709,47 @@ msgstr "সাইন ইন করা ঐচ্ছিক। এতে আপন�
 msgid "Signing in…"
 msgstr "সাইন ইন হচ্ছে…"
 
-#: ../ui/src/components/avatar-builder.tsx:216
+#: ../ui/src/components/avatar-builder.tsx:247
 msgid "Skin tone"
 msgstr "ত্বকের রং"
 
-#: ../ui/src/constants/trait-messages.ts:45
+#: ../ui/src/constants/trait-messages.ts:65
 msgid "Skin tone 1, lightest"
 msgstr "ত্বকের রং 1, সবচেয়ে হালকা"
 
-#: ../ui/src/constants/trait-messages.ts:54
+#: ../ui/src/constants/trait-messages.ts:74
 msgid "Skin tone 10, deepest"
 msgstr "ত্বকের রং 10, সবচেয়ে গাঢ়"
 
-#: ../ui/src/constants/trait-messages.ts:46
+#: ../ui/src/constants/trait-messages.ts:66
 msgid "Skin tone 2"
 msgstr "ত্বকের রং 2"
 
-#: ../ui/src/constants/trait-messages.ts:47
+#: ../ui/src/constants/trait-messages.ts:67
 msgid "Skin tone 3"
 msgstr "ত্বকের রং 3"
 
-#: ../ui/src/constants/trait-messages.ts:48
+#: ../ui/src/constants/trait-messages.ts:68
 msgid "Skin tone 4"
 msgstr "ত্বকের রং 4"
 
-#: ../ui/src/constants/trait-messages.ts:49
+#: ../ui/src/constants/trait-messages.ts:69
 msgid "Skin tone 5"
 msgstr "ত্বকের রং 5"
 
-#: ../ui/src/constants/trait-messages.ts:50
+#: ../ui/src/constants/trait-messages.ts:70
 msgid "Skin tone 6"
 msgstr "ত্বকের রং 6"
 
-#: ../ui/src/constants/trait-messages.ts:51
+#: ../ui/src/constants/trait-messages.ts:71
 msgid "Skin tone 7"
 msgstr "ত্বকের রং 7"
 
-#: ../ui/src/constants/trait-messages.ts:52
+#: ../ui/src/constants/trait-messages.ts:72
 msgid "Skin tone 8"
 msgstr "ত্বকের রং 8"
 
-#: ../ui/src/constants/trait-messages.ts:53
+#: ../ui/src/constants/trait-messages.ts:73
 msgid "Skin tone 9"
 msgstr "ত্বকের রং 9"
 
@@ -1710,7 +1757,7 @@ msgstr "ত্বকের রং 9"
 msgid "Skip to the content"
 msgstr "মূল বিষয়বস্তুতে যান"
 
-#: ../ui/src/constants/trait-messages.ts:76
+#: ../ui/src/constants/trait-messages.ts:96
 msgid "Sleepy eyes"
 msgstr "ঘুমন্ত চোখ"
 
@@ -1792,11 +1839,11 @@ msgstr "শেয়ার করা বন্ধ করুন"
 msgid "Stopped"
 msgstr "বন্ধ করা হয়েছে"
 
-#: ../ui/src/constants/trait-messages.ts:92
+#: ../ui/src/constants/trait-messages.ts:112
 msgid "Straight brows"
 msgstr "সোজা ভুরু"
 
-#: ../ui/src/constants/trait-messages.ts:106
+#: ../ui/src/constants/trait-messages.ts:126
 msgid "Stubble"
 msgstr "খোঁচা খোঁচা দাড়ি"
 
@@ -1804,7 +1851,7 @@ msgstr "খোঁচা খোঁচা দাড়ি"
 msgid "Sunday"
 msgstr "রবিবার"
 
-#: ../ui/src/components/avatar-builder.tsx:163
+#: ../ui/src/components/avatar-builder.tsx:182
 msgid "Surprise me"
 msgstr "আমাকে চমকে দিন"
 
@@ -2011,11 +2058,11 @@ msgstr "তাঁদের একটি Google অ্যাকাউন্ট �
 msgid "They will see your name, your avatar and your address, and can accept, decline or block."
 msgstr "তাঁরা আপনার নাম, আপনার অবতার ও আপনার ঠিকানা দেখবেন, এবং গ্রহণ, প্রত্যাখ্যান বা ব্লক করতে পারবেন।"
 
-#: ../ui/src/constants/trait-messages.ts:94
+#: ../ui/src/constants/trait-messages.ts:114
 msgid "Thick brows"
 msgstr "মোটা ভুরু"
 
-#: ../ui/src/constants/trait-messages.ts:95
+#: ../ui/src/constants/trait-messages.ts:115
 msgid "Thin brows"
 msgstr "পাতলা ভুরু"
 
@@ -2071,6 +2118,10 @@ msgstr "এতে এই ডিভাইসের ডেটা সরে যা�
 msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 msgstr "এতে আপনার প্রোফাইল, চক্র, লগ করা প্রতিটি দিন এবং সেটিংস এই ডিভাইস থেকে মুছে যাবে। এটি ফেরানো যাবে না, তাই কপি চাইলে আগে ডাউনলোড করে নিন।"
 
+#: ../ui/src/constants/trait-messages.ts:48
+msgid "Tied up"
+msgstr "বাঁধা চুল"
+
 #: ../../apps/web/src/components/month-grid.tsx:139
 msgid "today"
 msgstr "আজ"
@@ -2088,6 +2139,10 @@ msgstr "আজ তিনি দুই পিরিয়ডের মাঝখ�
 #: ../../apps/web/src/features/people/utils/view-lines.ts:80
 msgid "Today they are on their period."
 msgstr "আজ তাঁর পিরিয়ড চলছে।"
+
+#: ../ui/src/constants/trait-messages.ts:39
+msgid "Top knot"
+msgstr "টপ নট"
 
 #: ../../apps/web/src/features/onboarding/components/restoring.tsx:64
 msgid "Try again"
@@ -2108,7 +2163,7 @@ msgstr "সাধারণ"
 msgid "Update now"
 msgstr "এখনই আপডেট করুন"
 
-#: ../ui/src/constants/trait-messages.ts:74
+#: ../ui/src/constants/trait-messages.ts:94
 msgid "Upturned eyes"
 msgstr "উপরমুখী চোখ"
 
@@ -2152,6 +2207,10 @@ msgstr "বদলায়"
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:54
 msgid "Very irregular"
 msgstr "খুবই অনিয়মিত"
+
+#: ../ui/src/constants/trait-messages.ts:44
+msgid "Very short"
+msgstr "খুব ছোট"
 
 #. placeholder {0}: request.email
 #: ../../apps/web/src/features/people/components/friend-requests-card.tsx:97

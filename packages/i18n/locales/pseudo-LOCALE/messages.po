@@ -131,7 +131,7 @@ msgstr ""
 msgid "A gap that looks like a missed log or like spotting is left out, so it does not skew the average."
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:280
+#: ../ui/src/components/avatar-builder.tsx:311
 msgid "A look only sets a starting hairstyle. Every choice stays yours to change."
 msgstr ""
 
@@ -171,7 +171,7 @@ msgstr ""
 msgid "Add to my calendar"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:23
+#: ../ui/src/constants/trait-messages.ts:24
 msgid "Afro puff"
 msgstr ""
 
@@ -183,11 +183,11 @@ msgstr ""
 msgid "All of it is already in your calendar, so nothing would change."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:72
+#: ../ui/src/constants/trait-messages.ts:92
 msgid "Almond eyes"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:84
+#: ../ui/src/constants/trait-messages.ts:104
 msgid "Amber eyes"
 msgstr ""
 
@@ -216,7 +216,7 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:93
+#: ../ui/src/constants/trait-messages.ts:113
 msgid "Arched brows"
 msgstr ""
 
@@ -224,11 +224,11 @@ msgstr ""
 msgid "Ask for support"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:35
+#: ../ui/src/constants/trait-messages.ts:55
 msgid "Auburn"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:177
+#: ../ui/src/components/avatar-builder.tsx:196
 msgid "Avatar choices"
 msgstr ""
 
@@ -241,15 +241,15 @@ msgstr ""
 msgid "Back to Today"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:17
+#: ../ui/src/constants/trait-messages.ts:18
 msgid "Bald"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:32
+#: ../ui/src/constants/trait-messages.ts:52
 msgid "Black"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:81
+#: ../ui/src/constants/trait-messages.ts:101
 msgid "Black eyes"
 msgstr ""
 
@@ -262,23 +262,27 @@ msgstr ""
 msgid "Block {0}"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:37
+#: ../ui/src/constants/trait-messages.ts:57
 msgid "Blonde"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:39
+#: ../ui/src/constants/trait-messages.ts:59
 msgid "Blue"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:87
+#: ../ui/src/constants/trait-messages.ts:107
 msgid "Blue eyes"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:20
+#: ../ui/src/constants/trait-messages.ts:21
 msgid "Bob"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:26
+#: ../ui/src/constants/trait-messages.ts:35
+msgid "Bob with fringe"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:27
 msgid "Braids"
 msgstr ""
 
@@ -286,15 +290,15 @@ msgstr ""
 msgid "Bring your days in from another app or from a file. Nothing leaves this device, and days you already logged are never changed."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:34
+#: ../ui/src/constants/trait-messages.ts:54
 msgid "Brown"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:83
+#: ../ui/src/constants/trait-messages.ts:103
 msgid "Brown eyes"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:264
+#: ../ui/src/components/avatar-builder.tsx:295
 msgid "Brows"
 msgstr ""
 
@@ -303,11 +307,11 @@ msgstr ""
 msgid "Build a face"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:24
+#: ../ui/src/constants/trait-messages.ts:25
 msgid "Buns"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:18
+#: ../ui/src/constants/trait-messages.ts:19
 msgid "Buzz cut"
 msgstr ""
 
@@ -321,7 +325,7 @@ msgstr ""
 msgid "Calendar is off"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:10
+#: ../ui/src/constants/trait-messages.ts:11
 msgid "Calm"
 msgstr ""
 
@@ -333,7 +337,7 @@ msgstr ""
 msgid "Cancel the invite"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:115
+#: ../ui/src/constants/trait-messages.ts:135
 msgid "Cat"
 msgstr ""
 
@@ -478,8 +482,16 @@ msgstr ""
 msgid "Copy the link"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:22
+#: ../ui/src/constants/trait-messages.ts:30
+msgid "Crew cut"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:23
 msgid "Curly"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:38
+msgid "Curtain fringe"
 msgstr ""
 
 #: ../../apps/web/src/features/insights/components/insights-screen.tsx:73
@@ -519,11 +531,11 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:33
+#: ../ui/src/constants/trait-messages.ts:53
 msgid "Dark brown"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:82
+#: ../ui/src/constants/trait-messages.ts:102
 msgid "Dark brown eyes"
 msgstr ""
 
@@ -579,7 +591,7 @@ msgstr ""
 msgid "Decline {0}"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:118
+#: ../ui/src/constants/trait-messages.ts:138
 msgid "Deer"
 msgstr ""
 
@@ -627,7 +639,7 @@ msgstr ""
 msgid "Download my data"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:75
+#: ../ui/src/constants/trait-messages.ts:95
 msgid "Downturned eyes"
 msgstr ""
 
@@ -639,7 +651,7 @@ msgstr ""
 msgid "Early before your next period"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:11
+#: ../ui/src/constants/trait-messages.ts:12
 msgid "Energetic"
 msgstr ""
 
@@ -652,27 +664,27 @@ msgstr ""
 msgid "Everything is kept on this device only. You can take a copy or remove it all."
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:258
+#: ../ui/src/components/avatar-builder.tsx:289
 msgid "Eye colour"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:251
+#: ../ui/src/components/avatar-builder.tsx:282
 msgid "Eye shape"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:152
+#: ../ui/src/components/avatar-builder.tsx:171
 msgid "Eyes"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:151
+#: ../ui/src/components/avatar-builder.tsx:170
 msgid "Face"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:229
+#: ../ui/src/components/avatar-builder.tsx:260
 msgid "Facial hair"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:241
+#: ../ui/src/components/avatar-builder.tsx:272
 msgid "Facial hair colour"
 msgstr ""
 
@@ -681,7 +693,7 @@ msgstr ""
 msgid "Fairly regular"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:58
+#: ../ui/src/constants/trait-messages.ts:78
 msgid "Feminine"
 msgstr ""
 
@@ -732,11 +744,11 @@ msgstr ""
 msgid "Forecast: {confidenceWord}"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:113
+#: ../ui/src/constants/trait-messages.ts:133
 msgid "Fox"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:222
+#: ../ui/src/components/avatar-builder.tsx:253
 msgid "Freckles"
 msgstr ""
 
@@ -758,39 +770,43 @@ msgstr ""
 msgid "Friends can see my mood"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:109
+#: ../ui/src/constants/trait-messages.ts:129
 msgid "Full beard"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:108
+#: ../ui/src/constants/trait-messages.ts:128
 msgid "Goatee"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:41
+#: ../ui/src/constants/trait-messages.ts:61
 msgid "Green"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:86
+#: ../ui/src/constants/trait-messages.ts:106
 msgid "Green eyes"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:38
+#: ../ui/src/constants/trait-messages.ts:58
 msgid "Grey"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:88
+#: ../ui/src/constants/trait-messages.ts:108
 msgid "Grey eyes"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:150
+#: ../ui/src/components/avatar-builder.tsx:169
 msgid "Hair"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:207
+#: ../ui/src/components/avatar-builder.tsx:238
 msgid "Hair colour"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:200
+#: ../ui/src/components/avatar-builder.tsx:219
+msgid "Hair length"
+msgstr ""
+
+#: ../ui/src/components/avatar-builder.tsx:226
 msgid "Hair style"
 msgstr ""
 
@@ -798,7 +814,7 @@ msgstr ""
 msgid "Half the time: {half}. Nine in ten: {most}."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:9
+#: ../ui/src/constants/trait-messages.ts:10
 msgid "Happy"
 msgstr ""
 
@@ -806,11 +822,11 @@ msgstr ""
 msgid "Happy House"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:85
+#: ../ui/src/constants/trait-messages.ts:105
 msgid "Hazel eyes"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:28
+#: ../ui/src/constants/trait-messages.ts:29
 msgid "Headscarf"
 msgstr ""
 
@@ -935,7 +951,7 @@ msgstr ""
 msgid "Invite someone"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:13
+#: ../ui/src/constants/trait-messages.ts:14
 msgid "Irritable"
 msgstr ""
 
@@ -985,7 +1001,7 @@ msgstr ""
 msgid "Language default"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:71
+#: ../ui/src/constants/trait-messages.ts:91
 msgid "Large eyes"
 msgstr ""
 
@@ -1024,7 +1040,7 @@ msgstr ""
 msgid "Light flow"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:65
+#: ../ui/src/constants/trait-messages.ts:85
 msgid "Light freckles"
 msgstr ""
 
@@ -1037,7 +1053,7 @@ msgstr ""
 msgid "Loading"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:27
+#: ../ui/src/constants/trait-messages.ts:28
 msgid "Locs"
 msgstr ""
 
@@ -1067,8 +1083,13 @@ msgstr ""
 msgid "Logged, and my pattern"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:21
+#: ../ui/src/constants/trait-messages.ts:22
+#: ../ui/src/constants/trait-messages.ts:47
 msgid "Long"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:36
+msgid "Long bob"
 msgstr ""
 
 #: ../ui/src/components/range-stepper.tsx:24
@@ -1076,8 +1097,8 @@ msgid "Longest"
 msgstr ""
 
 #: ../../apps/web/src/features/settings/components/settings-screen.tsx:111
-#: ../ui/src/components/avatar-builder.tsx:153
-#: ../ui/src/components/avatar-builder.tsx:274
+#: ../ui/src/components/avatar-builder.tsx:172
+#: ../ui/src/components/avatar-builder.tsx:305
 msgid "Look"
 msgstr ""
 
@@ -1089,7 +1110,7 @@ msgstr ""
 msgid "Looking for your details"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:12
+#: ../ui/src/constants/trait-messages.ts:13
 msgid "Low"
 msgstr ""
 
@@ -1109,15 +1130,16 @@ msgstr ""
 msgid "Make an invite link"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:66
+#: ../ui/src/constants/trait-messages.ts:86
 msgid "Many freckles"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:59
+#: ../ui/src/constants/trait-messages.ts:79
 msgid "Masculine"
 msgstr ""
 
 #: ../../apps/web/src/components/log-day-sheet.tsx:124
+#: ../ui/src/constants/trait-messages.ts:46
 msgid "Medium"
 msgstr ""
 
@@ -1133,7 +1155,7 @@ msgstr ""
 msgid "Monday"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:77
+#: ../ui/src/constants/trait-messages.ts:97
 msgid "Monolid eyes"
 msgstr ""
 
@@ -1157,7 +1179,7 @@ msgstr ""
 msgid "Mostly based on the numbers you gave, until there is more history."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:107
+#: ../ui/src/constants/trait-messages.ts:127
 msgid "Moustache"
 msgstr ""
 
@@ -1173,11 +1195,11 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:73
+#: ../ui/src/constants/trait-messages.ts:93
 msgid "Narrow eyes"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:60
+#: ../ui/src/constants/trait-messages.ts:80
 msgid "Neutral"
 msgstr ""
 
@@ -1212,11 +1234,11 @@ msgstr ""
 msgid "No days of bleeding found."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:105
+#: ../ui/src/constants/trait-messages.ts:125
 msgid "No facial hair"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:64
+#: ../ui/src/constants/trait-messages.ts:84
 msgid "No freckles"
 msgstr ""
 
@@ -1322,15 +1344,15 @@ msgstr ""
 msgid "Open your browser's menu."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:117
+#: ../ui/src/constants/trait-messages.ts:137
 msgid "Otter"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:114
+#: ../ui/src/constants/trait-messages.ts:134
 msgid "Owl"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:116
+#: ../ui/src/constants/trait-messages.ts:136
 msgid "Panda"
 msgstr ""
 
@@ -1444,7 +1466,15 @@ msgstr ""
 msgid "Pick how you feel on Today each day. After a few cycles you will see how your mood moves with your cycle."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:25
+#: ../ui/src/constants/trait-messages.ts:40
+msgid "Pigtails"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:33
+msgid "Pixie cut"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:26
 msgid "Ponytail"
 msgstr ""
 
@@ -1465,7 +1495,7 @@ msgid "Pregnant"
 msgstr ""
 
 #: ../../apps/web/src/components/avatar-picker.tsx:94
-#: ../ui/src/components/avatar-builder.tsx:172
+#: ../ui/src/components/avatar-builder.tsx:191
 msgid "Preview mood"
 msgstr ""
 
@@ -1474,8 +1504,12 @@ msgstr ""
 msgid "Previous month"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:40
+#: ../ui/src/constants/trait-messages.ts:60
 msgid "Purple"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:31
+msgid "Quiff"
 msgstr ""
 
 #: ../../apps/web/src/features/today/components/today-screen.tsx:127
@@ -1486,7 +1520,7 @@ msgstr ""
 msgid "Reading aloud did not start. Check that your phone is not on silent and that a voice for your language is downloaded in its settings."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:36
+#: ../ui/src/constants/trait-messages.ts:56
 msgid "Red"
 msgstr ""
 
@@ -1524,11 +1558,11 @@ msgstr ""
 msgid "Rough guess"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:70
+#: ../ui/src/constants/trait-messages.ts:90
 msgid "Round eyes"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:100
+#: ../ui/src/constants/trait-messages.ts:120
 msgid "Same as hair"
 msgstr ""
 
@@ -1593,6 +1627,10 @@ msgstr ""
 msgid "Settings sections"
 msgstr ""
 
+#: ../ui/src/constants/trait-messages.ts:37
+msgid "Shag"
+msgstr ""
+
 #: ../../apps/web/src/features/people/components/add-friend-form.tsx:66
 #: ../../apps/web/src/features/people/components/invite-link-card.tsx:58
 msgid "Share it…"
@@ -1611,8 +1649,13 @@ msgstr ""
 msgid "Sharing your cycle is for people who track one. You can still see what others share with you, and add friends."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:19
+#: ../ui/src/constants/trait-messages.ts:20
+#: ../ui/src/constants/trait-messages.ts:45
 msgid "Short"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:34
+msgid "Short curls"
 msgstr ""
 
 #: ../ui/src/components/range-stepper.tsx:24
@@ -1622,6 +1665,10 @@ msgstr ""
 #: ../../apps/web/src/features/insights/components/cycle-lengths.tsx:62
 #: ../../apps/web/src/features/insights/components/mood-by-phase.tsx:72
 msgid "Show as a table"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:32
+msgid "Side part"
 msgstr ""
 
 #: ../../apps/web/src/features/people/components/people-screen.tsx:190
@@ -1662,47 +1709,47 @@ msgstr ""
 msgid "Signing in…"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:216
+#: ../ui/src/components/avatar-builder.tsx:247
 msgid "Skin tone"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:45
+#: ../ui/src/constants/trait-messages.ts:65
 msgid "Skin tone 1, lightest"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:54
+#: ../ui/src/constants/trait-messages.ts:74
 msgid "Skin tone 10, deepest"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:46
+#: ../ui/src/constants/trait-messages.ts:66
 msgid "Skin tone 2"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:47
+#: ../ui/src/constants/trait-messages.ts:67
 msgid "Skin tone 3"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:48
+#: ../ui/src/constants/trait-messages.ts:68
 msgid "Skin tone 4"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:49
+#: ../ui/src/constants/trait-messages.ts:69
 msgid "Skin tone 5"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:50
+#: ../ui/src/constants/trait-messages.ts:70
 msgid "Skin tone 6"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:51
+#: ../ui/src/constants/trait-messages.ts:71
 msgid "Skin tone 7"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:52
+#: ../ui/src/constants/trait-messages.ts:72
 msgid "Skin tone 8"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:53
+#: ../ui/src/constants/trait-messages.ts:73
 msgid "Skin tone 9"
 msgstr ""
 
@@ -1710,7 +1757,7 @@ msgstr ""
 msgid "Skip to the content"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:76
+#: ../ui/src/constants/trait-messages.ts:96
 msgid "Sleepy eyes"
 msgstr ""
 
@@ -1792,11 +1839,11 @@ msgstr ""
 msgid "Stopped"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:92
+#: ../ui/src/constants/trait-messages.ts:112
 msgid "Straight brows"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:106
+#: ../ui/src/constants/trait-messages.ts:126
 msgid "Stubble"
 msgstr ""
 
@@ -1804,7 +1851,7 @@ msgstr ""
 msgid "Sunday"
 msgstr ""
 
-#: ../ui/src/components/avatar-builder.tsx:163
+#: ../ui/src/components/avatar-builder.tsx:182
 msgid "Surprise me"
 msgstr ""
 
@@ -2011,11 +2058,11 @@ msgstr ""
 msgid "They will see your name, your avatar and your address, and can accept, decline or block."
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:94
+#: ../ui/src/constants/trait-messages.ts:114
 msgid "Thick brows"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:95
+#: ../ui/src/constants/trait-messages.ts:115
 msgid "Thin brows"
 msgstr ""
 
@@ -2071,6 +2118,10 @@ msgstr ""
 msgid "This removes your profile, your cycle, every logged day and your settings from this device. It cannot be undone, so download a copy first if you want one."
 msgstr ""
 
+#: ../ui/src/constants/trait-messages.ts:48
+msgid "Tied up"
+msgstr ""
+
 #: ../../apps/web/src/components/month-grid.tsx:139
 msgid "today"
 msgstr ""
@@ -2087,6 +2138,10 @@ msgstr ""
 
 #: ../../apps/web/src/features/people/utils/view-lines.ts:80
 msgid "Today they are on their period."
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:39
+msgid "Top knot"
 msgstr ""
 
 #: ../../apps/web/src/features/onboarding/components/restoring.tsx:64
@@ -2108,7 +2163,7 @@ msgstr ""
 msgid "Update now"
 msgstr ""
 
-#: ../ui/src/constants/trait-messages.ts:74
+#: ../ui/src/constants/trait-messages.ts:94
 msgid "Upturned eyes"
 msgstr ""
 
@@ -2151,6 +2206,10 @@ msgstr ""
 
 #: ../../apps/web/src/features/settings/components/cycle-section.tsx:54
 msgid "Very irregular"
+msgstr ""
+
+#: ../ui/src/constants/trait-messages.ts:44
+msgid "Very short"
 msgstr ""
 
 #. placeholder {0}: request.email
