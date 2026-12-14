@@ -1,5 +1,8 @@
-import { HUMAN_TRAITS } from "../../constants/avatars.ts";
+import { HAIR_GROUPS, HUMAN_TRAITS } from "../../constants/avatars.ts";
 import type { HumanTraits } from "../../types/profile.ts";
+
+type HairGroup = keyof typeof HAIR_GROUPS;
+const GROUPS = Object.keys(HAIR_GROUPS) as HairGroup[];
 
 type TraitKey = keyof HumanTraits;
 type Options = { [K in TraitKey]: readonly HumanTraits[K][] };
@@ -23,6 +26,11 @@ export function isValidHumanTraits(value: unknown): value is HumanTraits {
   const keys = Object.keys(record);
   if (keys.length !== KEYS.length) return false;
   return KEYS.every((key) => (OPTIONS[key] as readonly unknown[]).includes(record[key]));
+}
+
+/** The length group a hairstyle belongs to. */
+export function hairGroupOf(hair: HumanTraits["hair"]): HairGroup {
+  return GROUPS.find((group) => (HAIR_GROUPS[group] as readonly string[]).includes(hair))!;
 }
 
 /**

@@ -34,6 +34,17 @@ export const HUMAN_TRAITS = {
     "braids",
     "locs",
     "headscarf",
+    "crew",
+    "quiff",
+    "sidepart",
+    "pixie",
+    "shortcurls",
+    "bobfringe",
+    "lob",
+    "shag",
+    "curtain",
+    "topknot",
+    "pigtails",
   ],
   hairColor: [
     "black",
@@ -80,6 +91,18 @@ export const HUMAN_TRAITS = {
     "green",
   ],
 } as const;
+
+/**
+ * The hairstyles grouped by length, in the order the builder shows them. Every hairstyle is in exactly one
+ * group, and a group is only a way to browse: it is not stored and changes no drawing.
+ */
+export const HAIR_GROUPS = {
+  "very-short": ["bald", "buzz", "crew"],
+  short: ["short", "sidepart", "quiff", "pixie", "shortcurls"],
+  medium: ["bob", "bobfringe", "lob", "shag", "curly", "puff"],
+  long: ["long", "curtain", "braids", "locs"],
+  "tied-up": ["ponytail", "pigtails", "buns", "topknot", "headscarf"],
+} as const satisfies Record<string, readonly (typeof HUMAN_TRAITS.hair)[number][]>;
 
 export const MIN_AGE = 16;
 export const DISPLAY_NAME_MAX = 40;

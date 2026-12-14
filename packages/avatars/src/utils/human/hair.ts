@@ -38,6 +38,42 @@ const SCARF =
   "M6 70C2 28 30 6 60 6C90 6 118 28 114 70C114 92 106 106 92 113C80 118 70 119 60 119C50 119 40 118 28 113C14 106 6 92 6 70ZM60 38C84 38 100 48 100 62C100 78 94 90 84 95C77 99 68 100 60 100C52 100 43 99 36 95C26 90 20 78 20 62C20 48 36 38 60 38Z";
 const SCARF_FOLD = "M30 106C44 113 76 113 90 106";
 
+/** A flat top with a straight hairline, cut close at the sides. */
+const CREW_CAP =
+  "M14 62C10 30 28 14 46 14C54 12 66 12 74 14C92 14 110 30 106 62C104 52 100 44 96 38C84 41 72 38 60 38C48 38 36 41 24 38C20 44 16 52 14 62Z";
+/** Height swept up and back from the front. */
+const QUIFF_CAP =
+  "M13 62C8 36 24 18 44 14C50 4 76 0 94 10C108 18 112 40 107 62C105 52 100 44 94 40C82 42 72 36 58 38C46 40 38 44 30 40C22 44 16 52 13 62Z";
+/** Short at the left of the parting, swept across the forehead from the right. */
+const SIDEPART_CAP =
+  "M13 62C9 32 32 14 62 14C92 14 112 32 107 62C106 56 103 50 98 46C88 52 68 50 52 38C48 42 40 42 30 40C22 44 16 52 13 62Z";
+const SIDEPART_LINE = "M52 38C50 30 48 24 44 16";
+/** Cut close at the nape and ears, long on top and swept across the forehead. */
+const PIXIE_CAP =
+  "M13 80C7 42 30 14 60 14C90 14 113 42 107 80C106 72 104 66 100 62C100 54 98 48 94 44C80 50 60 54 38 52C32 52 26 54 22 60C18 64 15 72 13 80Z";
+/** A blunt fringe cut straight across. */
+const BANGS_CAP =
+  "M13 66C9 34 32 15 60 15C88 15 111 34 107 66C106 60 104 55 100 52C80 56 40 56 20 52C16 55 14 60 13 66Z";
+/** Reaches the shoulders and flicks out at the ends. */
+const LOB_BACK =
+  "M10 66C6 30 32 12 60 12C88 12 114 30 110 66C113 82 114 96 112 106C106 110 98 108 90 100L30 100C22 108 14 110 8 106C6 96 7 82 10 66Z";
+/** Layers cut short and choppy, ending in points. */
+const SHAG_BACK =
+  "M10 66C6 30 32 12 60 12C88 12 114 30 110 66C113 80 114 92 112 100C108 98 106 102 106 106C102 100 98 100 96 104C92 98 88 98 86 96L34 96C32 98 28 98 24 104C22 100 18 100 14 106C14 102 12 98 8 100C6 92 7 80 10 66Z";
+const SHAG_CAP =
+  "M13 66C9 34 32 15 60 15C88 15 111 34 107 66C106 58 102 50 98 46C96 52 92 54 88 52C86 48 82 44 78 44C76 50 72 54 68 52C66 48 62 46 60 46C58 46 54 48 52 52C48 54 44 50 42 44C38 44 34 48 32 52C28 54 24 52 22 46C18 50 14 58 13 66Z";
+/** Parted in the middle, falling to each side of the face. */
+const CURTAIN_LEFT =
+  "M60 15C32 15 9 34 13 66C14 76 16 84 16 92C22 78 30 62 42 48C52 38 58 28 60 15Z";
+const CURTAIN_RIGHT =
+  "M60 15C88 15 111 34 107 66C106 76 104 84 104 92C98 78 90 62 78 48C68 38 62 28 60 15Z";
+const TOPKNOT_CAP =
+  "M14 62C12 34 34 20 60 20C86 20 108 34 106 62C104 52 100 44 96 40C84 43 74 38 60 40C46 38 36 43 24 40C20 44 16 50 14 62Z";
+const PIGTAIL_LEFT =
+  "M26 38C10 40 2 62 5 86C6 98 12 106 19 102C23 94 20 82 24 68C27 58 30 48 32 42Z";
+const PIGTAIL_RIGHT =
+  "M94 38C110 40 118 62 115 86C114 98 108 106 101 102C97 94 100 82 96 68C93 58 90 48 88 42Z";
+
 type Circle = readonly [x: number, y: number, r: number];
 const PUFF_RING: readonly Circle[] = [
   [30, 34, 20],
@@ -58,6 +94,19 @@ const CURL_RING: readonly Circle[] = [
   [106, 60, 11],
   [16, 80, 8],
   [104, 80, 8],
+];
+
+/** Tight curls that sit close to the head, with a row over the forehead. */
+const COIL_RING: readonly Circle[] = [
+  [60, 24, 11],
+  [42, 27, 11],
+  [78, 27, 11],
+  [26, 37, 11],
+  [94, 37, 11],
+  [17, 51, 10],
+  [103, 51, 10],
+  [13, 65, 8],
+  [107, 65, 8],
 ];
 
 interface Paint {
@@ -154,6 +203,73 @@ function layers(style: Style, p: Paint): HairLayers {
           loc(85, 62, 44, p),
         ],
         front: cap(SWEPT),
+      };
+    case "crew":
+      return { back: [], front: cap(CREW_CAP) };
+    case "quiff":
+      return { back: [], front: cap(QUIFF_CAP) };
+    case "sidepart":
+      return {
+        back: [],
+        front: [
+          ...cap(SIDEPART_CAP),
+          path(SIDEPART_LINE, {
+            fill: "none",
+            stroke: p.line,
+            "stroke-width": 1.6,
+            "stroke-linecap": "round",
+          }),
+        ],
+      };
+    case "pixie":
+      return { back: [], front: cap(PIXIE_CAP) };
+    case "shortcurls":
+      return {
+        back: blob(COIL_RING, p.back, p.line),
+        front: [
+          outlined(CURLY_CAP, p.fill, p.line),
+          circle(44, 32, 1.8, { fill: p.shine, opacity: 0.8 }),
+          circle(66, 30, 1.8, { fill: p.shine, opacity: 0.8 }),
+          circle(84, 34, 1.8, { fill: p.shine, opacity: 0.8 }),
+        ],
+      };
+    case "bobfringe":
+      return { back: [outlined(BOB_BACK, p.back, p.line)], front: cap(BANGS_CAP) };
+    case "lob":
+      return {
+        back: [outlined(LOB_BACK, p.back, p.line)],
+        front: cap(SWEPT),
+      };
+    case "shag":
+      return { back: [outlined(SHAG_BACK, p.back, p.line)], front: cap(SHAG_CAP) };
+    case "curtain":
+      return {
+        back: [outlined(LONG_BACK, p.back, p.line)],
+        front: [
+          outlined(CURTAIN_LEFT, p.fill, p.line),
+          outlined(CURTAIN_RIGHT, p.fill, p.line),
+          ...shine(p.shine),
+        ],
+      };
+    case "topknot":
+      return {
+        back: blob([[60, 16, 13]], p.back, p.line),
+        front: cap(TOPKNOT_CAP),
+      };
+    case "pigtails":
+      return {
+        back: [outlined(PIGTAIL_LEFT, p.back, p.line), outlined(PIGTAIL_RIGHT, p.back, p.line)],
+        front: [
+          ...cap(PARTED),
+          ...[28, 92].map((x) =>
+            ellipse(x, 41, 5.5, 3.6, {
+              fill: p.shine,
+              stroke: p.line,
+              "stroke-width": 1.4,
+              transform: `rotate(${x < 60 ? -35 : 35} ${x} 41)`,
+            }),
+          ),
+        ],
       };
     case "headscarf":
       return {

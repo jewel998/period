@@ -1,5 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
+import type { HAIR_GROUPS } from "@period/core/constants/avatars";
 import type { HumanTraits, MoodCategory, PresetCharacter } from "@period/core/types/profile";
 
 /** Names for every option the avatar builder offers. Each is translated where it is shown. */
@@ -26,6 +27,25 @@ export const HAIR_NAMES: Names<"hair"> = {
   braids: msg`Braids`,
   locs: msg`Locs`,
   headscarf: msg`Headscarf`,
+  crew: msg`Crew cut`,
+  quiff: msg`Quiff`,
+  sidepart: msg`Side part`,
+  pixie: msg`Pixie cut`,
+  shortcurls: msg`Short curls`,
+  bobfringe: msg`Bob with fringe`,
+  lob: msg`Long bob`,
+  shag: msg`Shag`,
+  curtain: msg`Curtain fringe`,
+  topknot: msg`Top knot`,
+  pigtails: msg`Pigtails`,
+};
+
+export const HAIR_GROUP_NAMES: Record<keyof typeof HAIR_GROUPS, MessageDescriptor> = {
+  "very-short": msg`Very short`,
+  short: msg`Short`,
+  medium: msg`Medium`,
+  long: msg`Long`,
+  "tied-up": msg`Tied up`,
 };
 
 export const HAIR_COLOR_NAMES: Names<"hairColor"> = {

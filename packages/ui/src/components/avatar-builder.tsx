@@ -3,13 +3,15 @@ import { useLingui } from "@lingui/react/macro";
 import { EYE_HEX, HAIR_HEX, SKIN_HEX } from "@period/avatars/constants/human-palette";
 import type { AvatarFocus } from "@period/avatars/types/avatar-focus";
 import { cx } from "@period/components/utils/cx";
-import { HUMAN_TRAITS } from "@period/core/constants/avatars";
+import { HAIR_GROUPS, HUMAN_TRAITS } from "@period/core/constants/avatars";
 import type { HumanTraits, MoodCategory } from "@period/core/types/profile";
 import {
   applyLook,
+  hairGroupOf,
   randomHumanTraits,
   traitOptions,
 } from "@period/core/utils/profile/human-traits";
+import { useState } from "react";
 import { Tab, TabList, TabPanel, Tabs } from "react-aria-components";
 
 import type { IconName } from "../constants/icon-paths.ts";
@@ -22,6 +24,7 @@ import {
   FRECKLE_NAMES,
   GENDER_NAMES,
   HAIR_COLOR_NAMES,
+  HAIR_GROUP_NAMES,
   HAIR_NAMES,
   SKIN_NAMES,
 } from "../constants/trait-messages.ts";
@@ -39,6 +42,9 @@ type AvatarBuilderProps = {
   mood: MoodCategory;
   onMoodChange: (mood: MoodCategory) => void;
 };
+
+type HairGroup = keyof typeof HAIR_GROUPS;
+const HAIR_GROUP_KEYS = Object.keys(HAIR_GROUPS) as HairGroup[];
 
 type TabId = "hair" | "face" | "eyes" | "look";
 const TAB_ICONS: Record<TabId, IconName> = {
@@ -69,12 +75,28 @@ type PreviewStyle = {
 
 /**
  * The face builder. Ten choices over four icon tabs, a large preview you can set to any mood, and
- * a dice button that picks a random face. Controlled: it holds no state of its own, so the parent
+ * a dice button that picks a random face. Controlled: apart from which hair length is open, it holds no state, so the parent
  * decides what "Done" means.
  */
 export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBuilderProps) {
   const { t, i18n } = useLingui();
   const _ = (descriptor: MessageDescriptor) => i18n._(descriptor);
+
+  // The length group being browsed. It follows the chosen hairstyle, and a tap on a group shows that group's styles
+  // until the hairstyle changes by any other route, such as the dice.
+  const [browsed, setBrowsed] = useState<{ group: HairGroup; forHair: HumanTraits["hair"] } | null>(
+    null,
+  );
+  const hairGroup = browsed?.forHair === traits.hair ? browsed.group : hairGroupOf(traits.hair);
+  const groupOptions: Option<HairGroup>[] = HAIR_GROUP_KEYS.map((group) => ({
+    value: group,
+    label: _(HAIR_GROUP_NAMES[group]),
+    preview: (
+      <span className="px-0.5 pt-3 text-center text-xs font-medium">
+        {_(HAIR_GROUP_NAMES[group])}
+      </span>
+    ),
+  }));
 
   const set = <K extends keyof HumanTraits>(key: K, value: HumanTraits[K]) =>
     onChange(withTrait(traits, key, value));
@@ -87,8 +109,9 @@ export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBu
     key: K,
     names: Record<HumanTraits[K], MessageDescriptor>,
     style: PreviewStyle,
+    values: readonly HumanTraits[K][] = traitOptions(key),
   ): Option<HumanTraits[K]>[] {
-    return traitOptions(key).map((v) => {
+    return values.map((v) => {
       const shown = withTrait(traits, key, v);
       return {
         value: v,
@@ -197,9 +220,21 @@ export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBu
 
         <TabPanel id="hair" className="flex flex-col gap-3 outline-none">
           <OptionGrid
+            label={t`Hair length`}
+            value={hairGroup}
+            options={groupOptions}
+            onChange={(group) => setBrowsed({ group, forHair: traits.hair })}
+            columns={5}
+          />
+          <OptionGrid
             label={t`Hair style`}
             value={traits.hair}
-            options={previews("hair", HAIR_NAMES, { focus: "head", size: 56 })}
+            options={previews(
+              "hair",
+              HAIR_NAMES,
+              { focus: "head", size: 56 },
+              HAIR_GROUPS[hairGroup],
+            )}
             onChange={(v) => set("hair", v)}
             columns={4}
           />

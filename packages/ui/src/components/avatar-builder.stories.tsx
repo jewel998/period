@@ -76,7 +76,14 @@ export const Interactive: Story = {
     const traits = () => canvas.getByTestId("traits").textContent ?? "";
 
     await userEvent.click(canvas.getByRole("tab", { name: "Hair" }));
-    await userEvent.click(canvas.getByRole("radio", { name: "Curly" }));
+    // The styles are grouped by length. The group of the current style (long) is open, so open medium to find curly.
+    const styles = () => canvas.getByRole("radiogroup", { name: "Hair style" });
+    await expect(
+      within(styles()).getByRole("radio", { name: "Curtain fringe" }),
+    ).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("radio", { name: "Medium" }));
+    await expect(within(styles()).queryByRole("radio", { name: "Curtain fringe" })).toBeNull();
+    await userEvent.click(within(styles()).getByRole("radio", { name: "Curly" }));
     await userEvent.click(canvas.getByRole("radio", { name: "Blue" }));
     await userEvent.click(canvas.getByRole("tab", { name: "Face" }));
     await userEvent.click(canvas.getByRole("radio", { name: "Skin tone 9" }));

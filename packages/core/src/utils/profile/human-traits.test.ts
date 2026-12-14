@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { HUMAN_TRAITS } from "../../constants/avatars.ts";
+import { HAIR_GROUPS, HUMAN_TRAITS } from "../../constants/avatars.ts";
 import { createRandom } from "../simulate/persona.ts";
 import {
   countHumanCombinations,
@@ -8,6 +8,7 @@ import {
   applyLook,
   defaultHumanTraits,
   encodeHumanTraits,
+  hairGroupOf,
   isValidHumanTraits,
   randomHumanTraits,
 } from "./human-traits.ts";
@@ -15,9 +16,9 @@ import {
 describe("the human avatar builder", () => {
   it("offers millions of combinations", () => {
     // hair, hair colour, skin, gender, freckles, eyes, eye colour, brows, facial hair, facial hair colour
-    const expected = 12 * 10 * 10 * 3 * 3 * 8 * 8 * 4 * 5 * 11;
+    const expected = 23 * 10 * 10 * 3 * 3 * 8 * 8 * 4 * 5 * 11;
     expect(countHumanCombinations()).toBe(expected);
-    expect(countHumanCombinations()).toBe(152_064_000);
+    expect(countHumanCombinations()).toBe(291_456_000);
   });
 
   it("never gives a random feminine look facial hair, but does give it to others", () => {
@@ -29,6 +30,14 @@ describe("the human avatar builder", () => {
     const others = faces.filter((traits) => traits.gender !== "female");
     const seen = new Set(others.map((traits) => traits.facialHair));
     expect([...seen].toSorted()).toEqual([...HUMAN_TRAITS.facialHair].toSorted());
+  });
+
+  it("puts every hairstyle in exactly one length group", () => {
+    const grouped = Object.values(HAIR_GROUPS).flat();
+    expect([...grouped].toSorted()).toEqual([...HUMAN_TRAITS.hair].toSorted());
+    for (const hair of HUMAN_TRAITS.hair) {
+      expect((HAIR_GROUPS[hairGroupOf(hair)] as readonly string[]).includes(hair)).toBe(true);
+    }
   });
 
   it("has no duplicate option in any list", () => {
