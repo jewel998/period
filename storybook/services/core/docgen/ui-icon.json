@@ -1,0 +1,255 @@
+{
+  "components": {
+    "ui-icon": {
+      "id": "ui-icon",
+      "path": "../../packages/ui/src/components/icon.stories.tsx",
+      "name": "Icon",
+      "description": "A line icon. It is always hidden from screen readers: the control around it carries the name, so\nan icon on its own never needs one. For a control that is only an icon, use `IconButton`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Icon",
+        "exportName": "Icon",
+        "filePath": "../../packages/ui/src/components/icon.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"back\" | \"ban\" | \"calendar\" | \"check\" | \"dice\" | \"dots\" | \"download\" | \"drop\" | \"edit\" | \"eye\" | \"eye-off\" | \"face\" | \"flow-heavy\" | \"flow-light\" | \"flow-medium\" | \"flow-none\" | \"flow-spotting\" | \"hair\" | \"heart\" | \"insights\" | \"minus\" | \"monitor\" | \"moon\" | \"next\" | \"palette\" | \"people\" | \"person\" | \"plus\" | \"question\" | \"send\" | \"settings\" | \"shield\" | \"smile\" | \"stop\" | \"sun\" | \"today\" | \"trash\" | \"upload\" | \"volume\" | \"x\"",
+              "value": [
+                {
+                  "value": "\"back\""
+                },
+                {
+                  "value": "\"ban\""
+                },
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"dice\""
+                },
+                {
+                  "value": "\"dots\""
+                },
+                {
+                  "value": "\"download\""
+                },
+                {
+                  "value": "\"drop\""
+                },
+                {
+                  "value": "\"edit\""
+                },
+                {
+                  "value": "\"eye\""
+                },
+                {
+                  "value": "\"eye-off\""
+                },
+                {
+                  "value": "\"face\""
+                },
+                {
+                  "value": "\"flow-heavy\""
+                },
+                {
+                  "value": "\"flow-light\""
+                },
+                {
+                  "value": "\"flow-medium\""
+                },
+                {
+                  "value": "\"flow-none\""
+                },
+                {
+                  "value": "\"flow-spotting\""
+                },
+                {
+                  "value": "\"hair\""
+                },
+                {
+                  "value": "\"heart\""
+                },
+                {
+                  "value": "\"insights\""
+                },
+                {
+                  "value": "\"minus\""
+                },
+                {
+                  "value": "\"monitor\""
+                },
+                {
+                  "value": "\"moon\""
+                },
+                {
+                  "value": "\"next\""
+                },
+                {
+                  "value": "\"palette\""
+                },
+                {
+                  "value": "\"people\""
+                },
+                {
+                  "value": "\"person\""
+                },
+                {
+                  "value": "\"plus\""
+                },
+                {
+                  "value": "\"question\""
+                },
+                {
+                  "value": "\"send\""
+                },
+                {
+                  "value": "\"settings\""
+                },
+                {
+                  "value": "\"shield\""
+                },
+                {
+                  "value": "\"smile\""
+                },
+                {
+                  "value": "\"stop\""
+                },
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"today\""
+                },
+                {
+                  "value": "\"trash\""
+                },
+                {
+                  "value": "\"upload\""
+                },
+                {
+                  "value": "\"volume\""
+                },
+                {
+                  "value": "\"x\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "../../packages/ui/src/components/icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/icon.tsx"
+              }
+            ]
+          },
+          "filled": {
+            "name": "filled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Tints the inside of closed shapes, such as the drops of the flow icons.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IconProps",
+              "fileName": "../../packages/ui/src/components/icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/icon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"back\" | \"ban\" | \"calendar\" | \"check\" | \"dice\" | \"dots\" | \"download\" | \"drop\" | \"edit\" | \"eye\" | \"eye-off\" | \"face\" | \"flow-heavy\" | \"flow-light\" | \"flow-medium\" | \"flow-none\" | \"flow-spotting\" | \"hair\" | \"heart\" | \"insights\" | \"minus\" | \"monitor\" | \"moon\" | \"next\" | \"palette\" | \"people\" | \"person\" | \"plus\" | \"question\" | \"send\" | \"settings\" | \"shield\" | \"smile\" | \"stop\" | \"sun\" | \"today\" | \"trash\" | \"upload\" | \"volume\" | \"x\"",
+            "name": "enum",
+            "value": [
+              "back",
+              "ban",
+              "calendar",
+              "check",
+              "dice",
+              "dots",
+              "download",
+              "drop",
+              "edit",
+              "eye",
+              "eye-off",
+              "face",
+              "flow-heavy",
+              "flow-light",
+              "flow-medium",
+              "flow-none",
+              "flow-spotting",
+              "hair",
+              "heart",
+              "insights",
+              "minus",
+              "monitor",
+              "moon",
+              "next",
+              "palette",
+              "people",
+              "person",
+              "plus",
+              "question",
+              "send",
+              "settings",
+              "shield",
+              "smile",
+              "stop",
+              "sun",
+              "today",
+              "trash",
+              "upload",
+              "volume",
+              "x"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"back\" | \"ban\" | \"calendar\" | \"check\" | \"dice\" | \"dots\" | \"download\" | \"drop\" | \"edit\" | \"eye\" | \"eye-off\" | \"face\" | \"flow-heavy\" | \"flow-light\" | \"flow-medium\" | \"flow-none\" | \"flow-spotting\" | \"hair\" | \"heart\" | \"insights\" | \"minus\" | \"monitor\" | \"moon\" | \"next\" | \"palette\" | \"people\" | \"person\" | \"plus\" | \"question\" | \"send\" | \"settings\" | \"shield\" | \"smile\" | \"stop\" | \"sun\" | \"today\" | \"trash\" | \"upload\" | \"volume\" | \"x\""
+            }
+          }
+        },
+        "filled": {
+          "name": "filled",
+          "description": "Tints the inside of closed shapes, such as the drops of the flow icons.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

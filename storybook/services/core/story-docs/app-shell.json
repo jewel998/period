@@ -1,0 +1,22 @@
+{
+  "components": {
+    "app-shell": {
+      "id": "app-shell",
+      "name": "Shell",
+      "path": "../web/src/components/app-shell.stories.tsx",
+      "import": "import { QueryClientProvider } from '@tanstack/react-query';\nimport { RouterProvider } from '@tanstack/react-router';",
+      "stories": {
+        "app-shell--default": {
+          "id": "app-shell--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Harness />;",
+          "template": [
+            "const Default = () => <Harness />;"
+          ],
+          "description": "Press a tab: the screen changes, the new heading takes focus, the tab is marked as the current page,\nand the change is announced. The test walks every tab."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

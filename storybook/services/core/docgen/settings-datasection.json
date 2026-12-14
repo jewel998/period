@@ -1,0 +1,329 @@
+{
+  "components": {
+    "settings-datasection": {
+      "id": "settings-datasection",
+      "path": "../web/src/features/settings/components/data-section.stories.tsx",
+      "name": "DataSection",
+      "description": "Your data: a download of everything, and deleting everything from this device after a confirmation.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataSection",
+        "exportName": "DataSection",
+        "filePath": "../web/src/features/settings/components/data-section.tsx",
+        "props": {
+          "signedIn": {
+            "name": "signedIn",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Signed in: her account keeps its own copy, and the text says so.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "onExport": {
+            "name": "onExport",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Gives her a file with everything the app keeps.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "onExportCsv": {
+            "name": "onExportCsv",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Gives her a spreadsheet of her days, which other apps and sheets can open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Today, and what is logged, so a file can be checked against it before anything is saved.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "loggedDays": {
+            "name": "loggedDays",
+            "required": true,
+            "type": {
+              "name": "readonly DayEntry[]",
+              "element": {
+                "name": "DayEntry"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "loggedMoods": {
+            "name": "loggedMoods",
+            "required": true,
+            "type": {
+              "name": "readonly MoodLog[]",
+              "element": {
+                "name": "MoodLog"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "onImport": {
+            "name": "onImport",
+            "required": false,
+            "type": {
+              "name": "(days: DayEntry[], moods: MoodLog[]) => { days: number; moods: number; }"
+            },
+            "description": "Saves days and moods from a file, leaving every day already logged as it is. It says how many were added. Left out\nfor someone who does not track a cycle, who has no use for it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "onCalendarFile": {
+            "name": "onCalendarFile",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Gives her a calendar file with the next periods and fertile days. Left out when there is no forecast.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          },
+          "onDelete": {
+            "name": "onDelete",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Removes everything from this device. Only called after she confirms.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataSectionProps",
+              "fileName": "../web/src/features/settings/components/data-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/data-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "signedIn": {
+          "name": "signedIn",
+          "description": "Signed in: her account keeps its own copy, and the text says so.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onExport": {
+          "name": "onExport",
+          "description": "Gives her a file with everything the app keeps.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onExportCsv": {
+          "name": "onExportCsv",
+          "description": "Gives her a spreadsheet of her days, which other apps and sheets can open.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "Today, and what is logged, so a file can be checked against it before anything is saved.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "loggedDays": {
+          "name": "loggedDays",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly DayEntry[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DayEntry"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DayEntry[]"
+            }
+          }
+        },
+        "loggedMoods": {
+          "name": "loggedMoods",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly MoodLog[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MoodLog"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MoodLog[]"
+            }
+          }
+        },
+        "onImport": {
+          "name": "onImport",
+          "description": "Saves days and moods from a file, leaving every day already logged as it is. It says how many were added. Left out\nfor someone who does not track a cycle, who has no use for it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(days: DayEntry[], moods: MoodLog[]) => { days: number; moods: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "(days: DayEntry[], moods: MoodLog[]) => { days: number; moods: number; }"
+            }
+          }
+        },
+        "onCalendarFile": {
+          "name": "onCalendarFile",
+          "description": "Gives her a calendar file with the next periods and fertile days. Left out when there is no forecast.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onDelete": {
+          "name": "onDelete",
+          "description": "Removes everything from this device. Only called after she confirms.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

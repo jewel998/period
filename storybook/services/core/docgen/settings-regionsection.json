@@ -1,0 +1,192 @@
+{
+  "components": {
+    "settings-regionsection": {
+      "id": "settings-regionsection",
+      "path": "../web/src/features/settings/components/region-section.stories.tsx",
+      "name": "RegionSection",
+      "description": "Her language, and her calendar's first day of the week. By default the device decides, and these override it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RegionSection",
+        "exportName": "RegionSection",
+        "filePath": "../web/src/features/settings/components/region-section.tsx",
+        "props": {
+          "weekStart": {
+            "name": "weekStart",
+            "required": true,
+            "type": {
+              "name": "number | null"
+            },
+            "description": "The day the week starts on, 1 (Monday) to 7 (Sunday), or `null` to follow the language.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegionSectionProps",
+              "fileName": "../web/src/features/settings/components/region-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/region-section.tsx"
+              }
+            ]
+          },
+          "onWeekStart": {
+            "name": "onWeekStart",
+            "required": true,
+            "type": {
+              "name": "(weekStart: number | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegionSectionProps",
+              "fileName": "../web/src/features/settings/components/region-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/region-section.tsx"
+              }
+            ]
+          },
+          "lang": {
+            "name": "lang",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "The language she chose, or `null` to follow the device.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegionSectionProps",
+              "fileName": "../web/src/features/settings/components/region-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/region-section.tsx"
+              }
+            ]
+          },
+          "languages": {
+            "name": "languages",
+            "required": true,
+            "type": {
+              "name": "readonly { id: string; nativeName: string; }[]",
+              "element": {
+                "name": "{ id: string; nativeName: string; }"
+              }
+            },
+            "description": "The languages the app is ready in, each by its own name. Fewer than two means there is nothing to choose.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegionSectionProps",
+              "fileName": "../web/src/features/settings/components/region-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/region-section.tsx"
+              }
+            ]
+          },
+          "onLang": {
+            "name": "onLang",
+            "required": true,
+            "type": {
+              "name": "(lang: string | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegionSectionProps",
+              "fileName": "../web/src/features/settings/components/region-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/region-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "weekStart": {
+          "name": "weekStart",
+          "description": "The day the week starts on, 1 (Monday) to 7 (Sunday), or `null` to follow the language.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "number | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            }
+          }
+        },
+        "onWeekStart": {
+          "name": "onWeekStart",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(weekStart: number | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(weekStart: number | null) => void"
+            }
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "The language she chose, or `null` to follow the device.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "languages": {
+          "name": "languages",
+          "description": "The languages the app is ready in, each by its own name. Fewer than two means there is nothing to choose.",
+          "type": {
+            "required": true,
+            "raw": "readonly { id: string; nativeName: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; nativeName: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; nativeName: string; }[]"
+            }
+          }
+        },
+        "onLang": {
+          "name": "onLang",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(lang: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(lang: string | null) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

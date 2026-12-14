@@ -1,0 +1,224 @@
+{
+  "components": {
+    "onboarding-agegate": {
+      "id": "onboarding-agegate",
+      "path": "../web/src/features/onboarding/components/age-gate.stories.tsx",
+      "name": "AgeGate",
+      "description": "A neutral age screen: it asks for a birth month and year without saying which age is allowed.\nThe month and year are lists that open under the field, so they look the same on every device.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AgeGate",
+        "exportName": "AgeGate",
+        "filePath": "../web/src/features/onboarding/components/age-gate.tsx",
+        "props": {
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "YearMonth"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgeGateProps",
+              "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+              }
+            ]
+          },
+          "onPassed": {
+            "name": "onPassed",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgeGateProps",
+              "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+              }
+            ]
+          },
+          "onBlocked": {
+            "name": "onBlocked",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgeGateProps",
+              "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+              }
+            ]
+          },
+          "onSignIn": {
+            "name": "onSignIn",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Signs in with Google, for someone who already has an account and so has nothing to answer here: her account holds\nher details. Left out when this copy of the app has no account to sign in to.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AgeGateProps",
+              "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+              }
+            ]
+          },
+          "signingIn": {
+            "name": "signingIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The sign-in window is open.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AgeGateProps",
+              "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+              }
+            ]
+          },
+          "signInFailure": {
+            "name": "signInFailure",
+            "required": false,
+            "type": {
+              "name": "SignInFailure | null | undefined"
+            },
+            "description": "Why the last sign-in did not happen, shown under its button.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "AgeGateProps",
+              "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/age-gate.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "YearMonth"
+          },
+          "table": {
+            "type": {
+              "summary": "YearMonth"
+            }
+          }
+        },
+        "onPassed": {
+          "name": "onPassed",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onBlocked": {
+          "name": "onBlocked",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onSignIn": {
+          "name": "onSignIn",
+          "description": "Signs in with Google, for someone who already has an account and so has nothing to answer here: her account holds\nher details. Left out when this copy of the app has no account to sign in to.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "signingIn": {
+          "name": "signingIn",
+          "description": "The sign-in window is open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "signInFailure": {
+          "name": "signInFailure",
+          "description": "Why the last sign-in did not happen, shown under its button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SignInFailure | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SignInFailure | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "components": {
+    "insights-cyclelengths": {
+      "id": "insights-cyclelengths",
+      "path": "../web/src/features/insights/components/cycle-lengths.stories.tsx",
+      "name": "CycleLengths",
+      "description": "How long each cycle was, as bars with their numbers beside them, and the average with the shortest and longest.\nThe bars carry no dates: a screen reader still hears when each cycle started, and the table lists them. Every value\nis also in the table, which she can switch to and which is remembered, so the chart is never the only way to read\nit. Cycles that were skipped or split by a missed log are left out, and the note says so.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CycleLengths",
+        "exportName": "CycleLengths",
+        "filePath": "../web/src/features/insights/components/cycle-lengths.tsx",
+        "props": {
+          "lengths": {
+            "name": "lengths",
+            "required": true,
+            "type": {
+              "name": "readonly CycleLength[]",
+              "element": {
+                "name": "CycleLength"
+              }
+            },
+            "description": "The finished cycles, oldest first. Only the most recent are drawn.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleLengthsProps",
+              "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": true,
+            "type": {
+              "name": "Summary | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleLengthsProps",
+              "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+              }
+            ]
+          },
+          "asTable": {
+            "name": "asTable",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the numbers as a table instead of a chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleLengthsProps",
+              "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+              }
+            ]
+          },
+          "onAsTable": {
+            "name": "onAsTable",
+            "required": true,
+            "type": {
+              "name": "(asTable: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CycleLengthsProps",
+              "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/cycle-lengths.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "lengths": {
+          "name": "lengths",
+          "description": "The finished cycles, oldest first. Only the most recent are drawn.",
+          "type": {
+            "required": true,
+            "raw": "readonly CycleLength[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CycleLength"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CycleLength[]"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Summary | null"
+          },
+          "table": {
+            "type": {
+              "summary": "Summary | null"
+            }
+          }
+        },
+        "asTable": {
+          "name": "asTable",
+          "description": "Show the numbers as a table instead of a chart.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onAsTable": {
+          "name": "onAsTable",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(asTable: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(asTable: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

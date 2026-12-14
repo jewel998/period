@@ -1,0 +1,18 @@
+{
+  "components": {
+    "onboarding-ageblocked": {
+      "id": "onboarding-ageblocked",
+      "path": "../web/src/features/onboarding/components/age-blocked.stories.tsx",
+      "name": "AgeBlocked",
+      "description": "Shown after the age screen blocks a visitor. Kind and final: there is no way around it here.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AgeBlocked",
+        "exportName": "AgeBlocked",
+        "filePath": "../web/src/features/onboarding/components/age-blocked.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "components": {
+    "ui-squircle-corners": {
+      "id": "ui-squircle-corners",
+      "name": "Squirclecorners",
+      "path": "../../packages/ui/src/components/squircle.stories.tsx",
+      "import": "import { Avatar } from './avatar.tsx';\nimport { Button } from '@period/components/base/buttons/button';\nimport { FriendStrip } from './friend-strip.tsx';\nimport { IconButton } from './icon-button.tsx';\nimport { MoodPicker } from './mood-picker.tsx';\nimport { Surface } from './surface.tsx';",
+      "stories": {
+        "ui-squircle-corners--squircle": {
+          "id": "ui-squircle-corners--squircle",
+          "name": "Squircle",
+          "snippet": "const Squircle = () => (\n  <div className=\"flex w-96 flex-col gap-4 p-4\">\n    <Surface aria-label=\"A surface\">\n      <div className=\"surface-inner bg-secondary p-3 text-sm text-secondary\">\n        A surface and its inner corner\n      </div>\n    </Surface>\n    <div className=\"flex items-center gap-3\">\n      <Button>An Untitled UI button</Button>\n      <IconButton icon=\"plus\" label=\"Add\" />\n      <IconButton icon=\"check\" label=\"Confirm\" variant=\"solid\" />\n    </div>\n    <div className=\"flex items-center gap-3\">\n      <Avatar avatar={{ class: \"human\", traits }} mood=\"happy\" size={72} online />\n      <div className=\"size-14 rounded-2xl bg-brand-solid\" aria-hidden=\"true\" />\n      <div className=\"h-8 w-20 rounded-full bg-tertiary\" aria-hidden=\"true\" />\n      <div\n        data-testid=\"full\"\n        className=\"size-14 rounded-full bg-brand-solid\"\n        aria-hidden=\"true\"\n      />\n    </div>\n    <MoodPicker avatar={{ class: \"human\", traits }} value=\"calm\" onChange={() => {}} />\n    <FriendStrip\n      nowMs={1_800_000_000_000}\n      friends={[\n        {\n          id: \"a\",\n          identity: { displayName: \"Dev\", avatar: { class: \"human\", traits } },\n          presence: null,\n        },\n      ]}\n    />\n  </div>\n);",
+          "template": [
+            "const Squircle = () => (\n  <div className=\"flex w-96 flex-col gap-4 p-4\">\n    <Surface aria-label=\"A surface\">\n      <div className=\"surface-inner bg-secondary p-3 text-sm text-secondary\">\n        A surface and its inner corner\n      </div>\n    </Surface>\n    <div className=\"flex items-center gap-3\">\n      <Button>An Untitled UI button</Button>\n      <IconButton icon=\"plus\" label=\"Add\" />\n      <IconButton icon=\"check\" label=\"Confirm\" variant=\"solid\" />\n    </div>\n    <div className=\"flex items-center gap-3\">\n      <Avatar avatar={{ class: \"human\", traits }} mood=\"happy\" size={72} online />\n      <div className=\"size-14 rounded-2xl bg-brand-solid\" aria-hidden=\"true\" />\n      <div className=\"h-8 w-20 rounded-full bg-tertiary\" aria-hidden=\"true\" />\n      <div\n        data-testid=\"full\"\n        className=\"size-14 rounded-full bg-brand-solid\"\n        aria-hidden=\"true\"\n      />\n    </div>\n    <MoodPicker avatar={{ class: \"human\", traits }} value=\"calm\" onChange={() => {}} />\n    <FriendStrip\n      nowMs={1_800_000_000_000}\n      friends={[\n        {\n          id: \"a\",\n          identity: { displayName: \"Dev\", avatar: { class: \"human\", traits } },\n          presence: null,\n        },\n      ]}\n    />\n  </div>\n);"
+          ],
+          "description": "Rounded things from our own components and from Untitled UI, side by side. The test then looks at every\nbox in the canvas that has any radius and fails if one of its corners is not a squircle. It fails if the\nbase rule in brand.css goes missing, and it also catches a component that overrides it. `rounded-full`\ncounts too: the avatar and the dots follow the same rule."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

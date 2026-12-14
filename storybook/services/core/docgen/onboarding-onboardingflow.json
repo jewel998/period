@@ -1,0 +1,118 @@
+{
+  "components": {
+    "onboarding-onboardingflow": {
+      "id": "onboarding-onboardingflow",
+      "path": "../web/src/features/onboarding/components/onboarding-flow.stories.tsx",
+      "name": "OnboardingFlow",
+      "description": "The two steps after the age screen: about you, then your avatar. The first step keeps its answers\nwhen the person comes back from the second. Focus moves to the heading at each step change.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OnboardingFlow",
+        "exportName": "OnboardingFlow",
+        "filePath": "../web/src/features/onboarding/components/onboarding-flow.tsx",
+        "props": {
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OnboardingFlowProps",
+              "fileName": "../web/src/features/onboarding/components/onboarding-flow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/onboarding-flow.tsx"
+              }
+            ]
+          },
+          "onFinish": {
+            "name": "onFinish",
+            "required": true,
+            "type": {
+              "name": "(profile: UserProfile) => void"
+            },
+            "description": "Called once with the finished profile.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OnboardingFlowProps",
+              "fileName": "../web/src/features/onboarding/components/onboarding-flow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/onboarding-flow.tsx"
+              }
+            ]
+          },
+          "onTooYoung": {
+            "name": "onTooYoung",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "The birthday is under the minimum age, so the app blocks as the age screen does.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OnboardingFlowProps",
+              "fileName": "../web/src/features/onboarding/components/onboarding-flow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/onboarding-flow.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFinish": {
+          "name": "onFinish",
+          "description": "Called once with the finished profile.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(profile: UserProfile) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(profile: UserProfile) => void"
+            }
+          }
+        },
+        "onTooYoung": {
+          "name": "onTooYoung",
+          "description": "The birthday is under the minimum age, so the app blocks as the age screen does.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

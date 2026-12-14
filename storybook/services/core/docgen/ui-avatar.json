@@ -1,0 +1,335 @@
+{
+  "components": {
+    "ui-avatar": {
+      "id": "ui-avatar",
+      "path": "../../packages/ui/src/components/avatar.stories.tsx",
+      "name": "Avatar",
+      "description": "Any avatar in any mood. The drawing comes from `@period/avatars` and is memoised per face and mood.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "Avatar",
+        "filePath": "../../packages/ui/src/components/avatar.tsx",
+        "props": {
+          "avatar": {
+            "name": "avatar",
+            "required": true,
+            "type": {
+              "name": "Avatar"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "mood": {
+            "name": "mood",
+            "required": true,
+            "type": {
+              "name": "\"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\" | null"
+            },
+            "description": "`null` draws the calm face.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width and height in pixels.",
+            "defaultValue": {
+              "value": "64"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "online": {
+            "name": "online",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A green dot in the corner, for a friend who is online.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The name read to a screen reader, for example \"Dev\". The mood is added. Leave it out when the\nname is already written next to the avatar, and the drawing is hidden from screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "speakMood": {
+            "name": "speakMood",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Add the mood to the spoken name. Turn off when the label already says it, or must not.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "focus": {
+            "name": "focus",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"full\" | \"head\" | \"eyes\" | \"brows\" | \"lower-face\" | \"cheeks\"",
+              "value": [
+                {
+                  "value": "\"full\""
+                },
+                {
+                  "value": "\"head\""
+                },
+                {
+                  "value": "\"eyes\""
+                },
+                {
+                  "value": "\"brows\""
+                },
+                {
+                  "value": "\"lower-face\""
+                },
+                {
+                  "value": "\"cheeks\""
+                }
+              ]
+            },
+            "description": "Crops a built face to one feature, so a small preview shows what an option changes.",
+            "defaultValue": {
+              "value": "\"full\""
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "../../packages/ui/src/components/avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/avatar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "avatar": {
+          "name": "avatar",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Avatar"
+          },
+          "table": {
+            "type": {
+              "summary": "Avatar"
+            }
+          }
+        },
+        "mood": {
+          "name": "mood",
+          "description": "`null` draws the calm face.",
+          "type": {
+            "required": true,
+            "name": "enum",
+            "value": [
+              "happy",
+              "calm",
+              "energetic",
+              "low",
+              "irritable",
+              null
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\" | null"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Width and height in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "64"
+            }
+          }
+        },
+        "online": {
+          "name": "online",
+          "description": "A green dot in the corner, for a friend who is online.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The name read to a screen reader, for example \"Dev\". The mood is added. Leave it out when the\nname is already written next to the avatar, and the drawing is hidden from screen readers.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "speakMood": {
+          "name": "speakMood",
+          "description": "Add the mood to the spoken name. Turn off when the label already says it, or must not.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "focus": {
+          "name": "focus",
+          "description": "Crops a built face to one feature, so a small preview shows what an option changes.",
+          "type": {
+            "required": false,
+            "raw": "\"full\" | \"head\" | \"eyes\" | \"brows\" | \"lower-face\" | \"cheeks\"",
+            "name": "enum",
+            "value": [
+              "full",
+              "head",
+              "eyes",
+              "brows",
+              "lower-face",
+              "cheeks"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | \"head\" | \"eyes\" | \"brows\" | \"lower-face\" | \"cheeks\""
+            },
+            "defaultValue": {
+              "summary": "\"full\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

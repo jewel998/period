@@ -1,0 +1,1 @@
+import{i as e}from"./index-BQ_0Mm8j.js";var t=()=>e(e=>e.view);export{t};

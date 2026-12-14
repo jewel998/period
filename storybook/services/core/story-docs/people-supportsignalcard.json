@@ -1,0 +1,107 @@
+{
+  "components": {
+    "people-supportsignalcard": {
+      "id": "people-supportsignalcard",
+      "name": "SupportSignalCard",
+      "path": "../web/src/features/people/components/support-signal-card.stories.tsx",
+      "import": "import { SupportSignalCard } from './support-signal-card.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-supportsignalcard--default": {
+          "id": "people-supportsignalcard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SupportSignalCard\n    count={2}\n    sent={false}\n    onSend={fn(() => Promise.resolve(true))}\n    onWithdraw={fn(() => Promise.resolve(true))}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SupportSignalCard",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    count={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sent",
+              "text": "\n    sent={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSend",
+              "text": "\n    onSend={fn(() => Promise.resolve(true))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onWithdraw",
+              "text": "\n    onWithdraw={fn(() => Promise.resolve(true))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "sent",
+                "onSend",
+                "onWithdraw"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "One tap tells the people who have it on. No reason goes with it."
+        },
+        "people-supportsignalcard--variants": {
+          "id": "people-supportsignalcard--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <SupportSignalCard\n    count={2}\n    sent\n    onSend={fn(() => Promise.resolve(true))}\n    onWithdraw={fn(() => Promise.resolve(false))}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <SupportSignalCard",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": "\n    count={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sent",
+              "text": "\n    sent",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSend",
+              "text": "\n    onSend={fn(() => Promise.resolve(true))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onWithdraw",
+              "text": "\n    onWithdraw={fn(() => Promise.resolve(false))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "sent",
+                "onSend",
+                "onWithdraw"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "After it is sent it can be taken back. A failure is said in words."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

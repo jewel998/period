@@ -1,0 +1,84 @@
+{
+  "components": {
+    "insights-cyclelengths": {
+      "id": "insights-cyclelengths",
+      "name": "CycleLengths",
+      "path": "../web/src/features/insights/components/cycle-lengths.stories.tsx",
+      "import": "import { CycleLengths } from './cycle-lengths.tsx';\nimport { summarise } from '../utils/cycle-stats.ts';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "insights-cyclelengths--default": {
+          "id": "insights-cyclelengths--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <CycleLengths\n    lengths={[\n      { start: \"2026-03-02\", length: 28 },\n      { start: \"2026-03-30\", length: 30 },\n      { start: \"2026-04-29\", length: 27 },\n      { start: \"2026-05-26\", length: 33 },\n      { start: \"2026-06-28\", length: 29 },\n    ]}\n    summary={summarise(lengths.map((l) => l.length))}\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};",
+          "template": [
+            "const Default = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <CycleLengths",
+            {
+              "kind": "attr",
+              "arg": "lengths",
+              "text": "\n    lengths={[\n      { start: \"2026-03-02\", length: 28 },\n      { start: \"2026-03-30\", length: 30 },\n      { start: \"2026-04-29\", length: 27 },\n      { start: \"2026-05-26\", length: 33 },\n      { start: \"2026-06-28\", length: 29 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={summarise(lengths.map((l) => l.length))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asTable",
+                "onAsTable",
+                "lengths",
+                "summary"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};"
+          ],
+          "description": "The average and the extremes, one bar for each cycle, and a table with the same numbers.",
+          "warning": "Incomplete snippet: `lengths` could not be resolved statically."
+        },
+        "insights-cyclelengths--variants": {
+          "id": "insights-cyclelengths--variants",
+          "name": "Variants",
+          "snippet": "const Variants = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <CycleLengths\n    lengths={[]}\n    summary={null}\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};",
+          "template": [
+            "const Variants = (args) => {\n  const [asTable, setAsTable] = useState(args.asTable);\n  return <CycleLengths",
+            {
+              "kind": "attr",
+              "arg": "lengths",
+              "text": "\n    lengths={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asTable",
+                "onAsTable",
+                "lengths",
+                "summary"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    asTable={asTable}\n    onAsTable={setAsTable}\n  />;\n};"
+          ],
+          "description": "Before there are two logged starts there is nothing to chart, and it says what to do."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

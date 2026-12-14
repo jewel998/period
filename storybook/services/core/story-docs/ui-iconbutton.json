@@ -1,0 +1,69 @@
+{
+  "components": {
+    "ui-iconbutton": {
+      "id": "ui-iconbutton",
+      "name": "IconButton",
+      "path": "../../packages/ui/src/components/icon-button.stories.tsx",
+      "import": "import { IconButton } from './icon-button.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-iconbutton--default": {
+          "id": "ui-iconbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <IconButton icon=\"plus\" label=\"Add a friend\" variant=\"plain\" onPress={fn()} />\n);",
+          "template": [
+            "const Default = () => (\n  <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"plus\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Add a friend\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"plain\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "variant",
+                "onPress"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Press it with a click or the keyboard. Every icon button is at least 44 by 44 pixels."
+        },
+        "ui-iconbutton--variants": {
+          "id": "ui-iconbutton--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex gap-2\">\n      <IconButton icon=\"x\" label=\"It has not come yet\" />\n      <IconButton icon=\"edit\" label=\"It started another day\" />\n      <IconButton icon=\"plus\" label=\"Add a friend\" />\n    </div>\n    <div className=\"flex gap-2\">\n      <IconButton icon=\"check\" label=\"Yes, it started on 3 December\" variant=\"solid\" />\n      <IconButton icon=\"send\" label=\"Send the invite\" variant=\"solid\" />\n    </div>\n    <div className=\"flex gap-2\">\n      <IconButton icon=\"plus\" label=\"Add a friend, unavailable\" isDisabled />\n      <IconButton icon=\"check\" label=\"Confirm, unavailable\" variant=\"solid\" isDisabled />\n    </div>\n  </div>\n);",
+          "template": [
+            "const Variants = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex gap-2\">\n      <IconButton icon=\"x\" label=\"It has not come yet\" />\n      <IconButton icon=\"edit\" label=\"It started another day\" />\n      <IconButton icon=\"plus\" label=\"Add a friend\" />\n    </div>\n    <div className=\"flex gap-2\">\n      <IconButton icon=\"check\" label=\"Yes, it started on 3 December\" variant=\"solid\" />\n      <IconButton icon=\"send\" label=\"Send the invite\" variant=\"solid\" />\n    </div>\n    <div className=\"flex gap-2\">\n      <IconButton icon=\"plus\" label=\"Add a friend, unavailable\" isDisabled />\n      <IconButton icon=\"check\" label=\"Confirm, unavailable\" variant=\"solid\" isDisabled />\n    </div>\n  </div>\n);"
+          ],
+          "description": "Plain, solid and disabled, with a few of the icons."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

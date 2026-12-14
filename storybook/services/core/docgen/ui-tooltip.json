@@ -1,0 +1,187 @@
+{
+  "components": {
+    "ui-tooltip": {
+      "id": "ui-tooltip",
+      "path": "../../packages/ui/src/components/tooltip.stories.tsx",
+      "name": "Tooltip",
+      "description": "The one tooltip of the app. It wraps whatever it explains, and shows a small label with an arrow above it (or below,\nwhen there is no room), when a\nmouse is over it, when something inside it has keyboard focus, or (with `tap`) when it is tapped. Escape, a second\ntap, or a press anywhere else puts it away. When it only repeats the control's name it is hidden from a screen reader, and when it adds to the name it is the\ncontrol's description.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tooltip",
+        "exportName": "Tooltip",
+        "filePath": "../../packages/ui/src/components/tooltip.tsx",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "What it says. When the control inside is named by it (an icon button, an option), pass the control as plain\nchildren and the tooltip only repeats the name for the eye. When the control has a name of its own and the tooltip\nadds to it, pass a function: it receives an id to give the control as `aria-describedby`, and the tooltip becomes\nits description for a screen reader.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "../../packages/ui/src/components/tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/tooltip.tsx"
+              }
+            ]
+          },
+          "tap": {
+            "name": "tap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Also open and close it by tapping what is inside, for a picture that only explains itself. Leave it off when the\nthing inside does something when tapped, such as a button or an option: those show the tooltip for a pointer\nand for keyboard focus, and a tap just does what the control does.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "../../packages/ui/src/components/tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/tooltip.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "../../packages/ui/src/components/tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/tooltip.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "../../packages/ui/src/components/tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/tooltip.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode | ((describedBy: string | undefined) => ReactNode)"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "../../packages/ui/src/components/tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/tooltip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "What it says. When the control inside is named by it (an icon button, an option), pass the control as plain\nchildren and the tooltip only repeats the name for the eye. When the control has a name of its own and the tooltip\nadds to it, pass a function: it receives an id to give the control as `aria-describedby`, and the tooltip becomes\nits description for a screen reader.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tap": {
+          "name": "tap",
+          "description": "Also open and close it by tapping what is inside, for a picture that only explains itself. Leave it off when the\nthing inside does something when tapped, such as a button or an option: those show the tooltip for a pointer\nand for keyboard focus, and a tap just does what the control does.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode | ((describedBy: string | undefined) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((describedBy: string | undefined) => ReactNode)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

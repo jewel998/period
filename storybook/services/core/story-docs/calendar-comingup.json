@@ -1,0 +1,39 @@
+{
+  "components": {
+    "calendar-comingup": {
+      "id": "calendar-comingup",
+      "name": "ComingUp",
+      "path": "../web/src/features/calendar/components/coming-up.stories.tsx",
+      "import": "import { ComingUp } from './coming-up.tsx';",
+      "stories": {
+        "calendar-comingup--default": {
+          "id": "calendar-comingup--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ComingUp\n    starts={[0, 1, 2, 3, 4, 5].map((i) => {\n      const day = 14 + i * 28;\n      const date = (offset: number) => {\n        const at = new Date(Date.UTC(2026, 11, 1 + day + offset));\n        return at.toISOString().slice(0, 10);\n      };\n      return {\n        cycle: i + 1,\n        median: date(0),\n        likely: { from: date(-2 - i), to: date(2 + i) },\n        possible: { from: date(-5 - 3 * i), to: date(5 + 3 * i) },\n      };\n    })}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ComingUp",
+            {
+              "kind": "attr",
+              "arg": "starts",
+              "text": "\n    starts={[0, 1, 2, 3, 4, 5].map((i) => {\n      const day = 14 + i * 28;\n      const date = (offset: number) => {\n        const at = new Date(Date.UTC(2026, 11, 1 + day + offset));\n        return at.toISOString().slice(0, 10);\n      };\n      return {\n        cycle: i + 1,\n        median: date(0),\n        likely: { from: date(-2 - i), to: date(2 + i) },\n        possible: { from: date(-5 - 3 * i), to: date(5 + 3 * i) },\n      };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "starts"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "One row for each period the forecast reaches, about six months, each with the date to plan round and two ranges that\nwiden further out. With no periods, nothing is drawn."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

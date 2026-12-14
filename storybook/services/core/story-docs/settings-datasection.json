@@ -1,0 +1,177 @@
+{
+  "components": {
+    "settings-datasection": {
+      "id": "settings-datasection",
+      "name": "DataSection",
+      "path": "../web/src/features/settings/components/data-section.stories.tsx",
+      "import": "import { DataSection } from './data-section.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "settings-datasection--default": {
+          "id": "settings-datasection--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataSection\n    signedIn={false}\n    onExport={fn()}\n    onExportCsv={fn()}\n    onCalendarFile={fn()}\n    onDelete={fn()}\n    today=\"2026-12-10\"\n    loggedDays={[{ date: \"2026-12-02\", flow: \"heavy\" }]}\n    loggedMoods={[]}\n    onImport={fn(() => ({ days: 2, moods: 0 }))}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataSection",
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onExport",
+              "text": "\n    onExport={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onExportCsv",
+              "text": "\n    onExportCsv={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCalendarFile",
+              "text": "\n    onCalendarFile={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDelete",
+              "text": "\n    onDelete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today=\"2026-12-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loggedDays",
+              "text": "\n    loggedDays={[{ date: \"2026-12-02\", flow: \"heavy\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loggedMoods",
+              "text": "\n    loggedMoods={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onImport",
+              "text": "\n    onImport={fn(() => ({ days: 2, moods: 0 }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "signedIn",
+                "onExport",
+                "onExportCsv",
+                "onCalendarFile",
+                "onDelete",
+                "today",
+                "loggedDays",
+                "loggedMoods",
+                "onImport"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Download is one press. Delete asks first, and \"Keep my data\" leaves everything alone."
+        },
+        "settings-datasection--variants": {
+          "id": "settings-datasection--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <DataSection\n    signedIn={false}\n    onExport={fn()}\n    onExportCsv={fn()}\n    onCalendarFile={fn()}\n    onDelete={fn()}\n    today=\"2026-12-10\"\n    loggedDays={[{ date: \"2026-12-02\", flow: \"heavy\" }]}\n    loggedMoods={[]}\n    onImport={fn(() => ({ days: 2, moods: 0 }))}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <DataSection",
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onExport",
+              "text": "\n    onExport={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onExportCsv",
+              "text": "\n    onExportCsv={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCalendarFile",
+              "text": "\n    onCalendarFile={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDelete",
+              "text": "\n    onDelete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today=\"2026-12-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loggedDays",
+              "text": "\n    loggedDays={[{ date: \"2026-12-02\", flow: \"heavy\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loggedMoods",
+              "text": "\n    loggedMoods={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onImport",
+              "text": "\n    onImport={fn(() => ({ days: 2, moods: 0 }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "signedIn",
+                "onExport",
+                "onExportCsv",
+                "onCalendarFile",
+                "onDelete",
+                "today",
+                "loggedDays",
+                "loggedMoods",
+                "onImport"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Importing: choose a file, see what was found and how much is new, then add it. A day that is already logged stays as\nit is, so the one on the 2nd is not counted."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

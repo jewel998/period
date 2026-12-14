@@ -1,0 +1,39 @@
+{
+  "components": {
+    "people-inviteform": {
+      "id": "people-inviteform",
+      "name": "InviteForm",
+      "path": "../web/src/features/people/components/invite-form.stories.tsx",
+      "import": "import { InviteForm } from './invite-form.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-inviteform--default": {
+          "id": "people-inviteform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InviteForm onCreate={fn(async () => null)} />;",
+          "template": [
+            "const Default = () => <InviteForm",
+            {
+              "kind": "attr",
+              "arg": "onCreate",
+              "text": " onCreate={fn(async () => null)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onCreate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Inviting someone: their Google address, what she calls them, how they are related and what they can see. The\nfertile days are never ticked to begin with, and ticking the phase ticks the period window it needs. An address that\nis not one is refused before anything is made."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

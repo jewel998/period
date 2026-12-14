@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){let t=new Intl.DateTimeFormat(e,{month:`long`,timeZone:`UTC`});return Array.from({length:12},(e,n)=>t.format(Date.UTC(2e3,n,1)))}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

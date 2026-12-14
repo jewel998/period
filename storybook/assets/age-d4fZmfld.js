@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e,t,n){return r(t)>r({year:e.year+n,month:e.month})}function n(e){return Array.from({length:101},(t,n)=>e.year-n)}var r;function i(){return(i=e((()=>{r=e=>e.year*12+e.month})))()}export{i as n,t as r,n as t};

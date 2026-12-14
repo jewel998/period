@@ -1,0 +1,60 @@
+{
+  "components": {
+    "calendar-comingup": {
+      "id": "calendar-comingup",
+      "path": "../web/src/features/calendar/components/coming-up.stories.tsx",
+      "name": "ComingUp",
+      "description": "The periods the forecast expects over the next months, for planning a trip or a week. Each says one date to plan\nround, and then two ranges: where the start falls half the time, and where it falls nine times in ten. The ranges\nwiden with each period, and that is the point: the list is honest about how little is known further out. The calendar\nabove draws only the periods whose chances are narrow enough to shade.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ComingUp",
+        "exportName": "ComingUp",
+        "filePath": "../web/src/features/calendar/components/coming-up.tsx",
+        "props": {
+          "starts": {
+            "name": "starts",
+            "required": true,
+            "type": {
+              "name": "readonly StartForecast[]",
+              "element": {
+                "name": "StartForecast"
+              }
+            },
+            "description": "The forecast periods, nearest first, as far ahead as the forecast reaches.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComingUpProps",
+              "fileName": "../web/src/features/calendar/components/coming-up.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/coming-up.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "starts": {
+          "name": "starts",
+          "description": "The forecast periods, nearest first, as far ahead as the forecast reaches.",
+          "type": {
+            "required": true,
+            "raw": "readonly StartForecast[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StartForecast"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StartForecast[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

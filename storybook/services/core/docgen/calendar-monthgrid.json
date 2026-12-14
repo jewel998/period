@@ -1,0 +1,280 @@
+{
+  "components": {
+    "calendar-monthgrid": {
+      "id": "calendar-monthgrid",
+      "path": "../web/src/components/month-grid.stories.tsx",
+      "name": "MonthGrid",
+      "description": "One month as a grid of days. Each day is a button named by its full date and its state in words\n(\"Wednesday 9 December 2026, period, logged, today\"), and every state also has its own pattern, so\ncolour is never the only cue. One day is a tab stop. Arrow keys move by a day or a week, Home and End\ngo to the first and last day, and Page up and Page down change month.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MonthGrid",
+        "exportName": "MonthGrid",
+        "filePath": "../web/src/components/month-grid.tsx",
+        "props": {
+          "year": {
+            "name": "year",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "month": {
+            "name": "month",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "1 to 12.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "firstDay": {
+            "name": "firstDay",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "1 (Monday) to 7 (Sunday).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "stateOf": {
+            "name": "stateOf",
+            "required": true,
+            "type": {
+              "name": "(date: string) => CalendarDayState"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "hasEntry": {
+            "name": "hasEntry",
+            "required": true,
+            "type": {
+              "name": "(date: string) => boolean"
+            },
+            "description": "Whether anything is logged for the day. Shown as a small dot on days that are not logged periods.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": true,
+            "type": {
+              "name": "(date: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          },
+          "onStep": {
+            "name": "onStep",
+            "required": true,
+            "type": {
+              "name": "(step: 1 | -1) => void"
+            },
+            "description": "Page up and page down ask for the month before or after.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MonthGridProps",
+              "fileName": "../web/src/components/month-grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/month-grid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "month": {
+          "name": "month",
+          "description": "1 to 12.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "firstDay": {
+          "name": "firstDay",
+          "description": "1 (Monday) to 7 (Sunday).",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "stateOf": {
+          "name": "stateOf",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(date: string) => CalendarDayState"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: string) => CalendarDayState"
+            }
+          }
+        },
+        "hasEntry": {
+          "name": "hasEntry",
+          "description": "Whether anything is logged for the day. Shown as a small dot on days that are not logged periods.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(date: string) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: string) => boolean"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(date: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: string) => void"
+            }
+          }
+        },
+        "onStep": {
+          "name": "onStep",
+          "description": "Page up and page down ask for the month before or after.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(step: 1 | -1) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(step: 1 | -1) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

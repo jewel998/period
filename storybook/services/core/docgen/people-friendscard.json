@@ -1,0 +1,325 @@
+{
+  "components": {
+    "people-friendscard": {
+      "id": "people-friendscard",
+      "path": "../web/src/features/people/components/friends-card.stories.tsx",
+      "name": "FriendsCard",
+      "description": "Her friends, in a row, with who is online and the mood they logged today. A friend sees her name, her avatar, whether\nshe is online and, while she is, the mood she logged today. Never anything about her cycle. Two switches control it,\nand a friend can be removed at any time.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FriendsCard",
+        "exportName": "FriendsCard",
+        "filePath": "../web/src/features/people/components/friends-card.tsx",
+        "props": {
+          "friends": {
+            "name": "friends",
+            "required": true,
+            "type": {
+              "name": "readonly StripFriend[]",
+              "element": {
+                "name": "StripFriend"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "nowMs": {
+            "name": "nowMs",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The current time in milliseconds, which decides who is online.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "onAdd": {
+            "name": "onAdd",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": true,
+            "type": {
+              "name": "(id: string) => unknown"
+            },
+            "description": "Removing a friend may take a moment. Its button shows a spinner meanwhile.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "seeMood": {
+            "name": "seeMood",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Friends can see the mood she logged today, while she is online.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "onSeeMood": {
+            "name": "onSeeMood",
+            "required": true,
+            "type": {
+              "name": "(on: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "appearOffline": {
+            "name": "appearOffline",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Friends see her as offline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "onAppearOffline": {
+            "name": "onAppearOffline",
+            "required": true,
+            "type": {
+              "name": "(on: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          },
+          "waiting": {
+            "name": "waiting",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Friends she has accepted who have not yet added her back, so they cannot be shown yet.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "FriendsCardProps",
+              "fileName": "../web/src/features/people/components/friends-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/friends-card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "friends": {
+          "name": "friends",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly StripFriend[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StripFriend"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StripFriend[]"
+            }
+          }
+        },
+        "nowMs": {
+          "name": "nowMs",
+          "description": "The current time in milliseconds, which decides who is online.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onAdd": {
+          "name": "onAdd",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Removing a friend may take a moment. Its button shows a spinner meanwhile.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => unknown"
+            }
+          }
+        },
+        "seeMood": {
+          "name": "seeMood",
+          "description": "Friends can see the mood she logged today, while she is online.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onSeeMood": {
+          "name": "onSeeMood",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(on: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(on: boolean) => void"
+            }
+          }
+        },
+        "appearOffline": {
+          "name": "appearOffline",
+          "description": "Friends see her as offline.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onAppearOffline": {
+          "name": "onAppearOffline",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(on: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(on: boolean) => void"
+            }
+          }
+        },
+        "waiting": {
+          "name": "waiting",
+          "description": "Friends she has accepted who have not yet added her back, so they cannot be shown yet.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}

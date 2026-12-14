@@ -1,0 +1,182 @@
+{
+  "components": {
+    "components-bottomsheet": {
+      "id": "components-bottomsheet",
+      "path": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.stories.tsx",
+      "name": "BottomSheet",
+      "description": "A sheet that rises from the bottom of the screen, built on Vaul. It can be dragged down to close, and a\nquick flick closes it too. It is also a modal dialog: a labelled title, a visible close button, focus kept\ninside while it is open, Escape or a tap outside to close, and focus returned to what opened it. Lists\ninside it, such as a `Select`, open within the sheet, so choosing from one does not count as leaving it.\nFlat, with no shadow: a dim layer behind it separates it from the page.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BottomSheet",
+        "exportName": "BottomSheet",
+        "filePath": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomSheetProps",
+              "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomSheetProps",
+              "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The sheet's name, shown at the top and read out when it opens.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomSheetProps",
+              "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The name of the close button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomSheetProps",
+              "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BottomSheetProps",
+              "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "The sheet's name, shown at the top and read out when it opens.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "The name of the close button.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

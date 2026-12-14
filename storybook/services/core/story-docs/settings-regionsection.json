@@ -1,0 +1,43 @@
+{
+  "components": {
+    "settings-regionsection": {
+      "id": "settings-regionsection",
+      "name": "RegionSection",
+      "path": "../web/src/features/settings/components/region-section.stories.tsx",
+      "import": "import { RegionSection } from './region-section.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "settings-regionsection--default": {
+          "id": "settings-regionsection--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [weekStart, setWeekStart] = useState(args.weekStart);\n  const [lang, setLang] = useState(args.lang);\n  return (\n    <RegionSection\n      languages={[\n        { id: \"en\", nativeName: \"English\" },\n        { id: \"hi\", nativeName: \"हिन्दी\" },\n        { id: \"bn\", nativeName: \"বাংলা\" },\n      ]}\n      lang={lang}\n      onLang={(next) => {\n        setLang(next);\n        args.onLang(next);\n      }}\n      weekStart={weekStart}\n      onWeekStart={(next) => {\n        setWeekStart(next);\n        args.onWeekStart(next);\n      }}\n    />\n  );\n};",
+          "template": [
+            "const Default = (args) => {\n  const [weekStart, setWeekStart] = useState(args.weekStart);\n  const [lang, setLang] = useState(args.lang);\n  return (\n    <RegionSection",
+            {
+              "kind": "attr",
+              "arg": "languages",
+              "text": "\n      languages={[\n        { id: \"en\", nativeName: \"English\" },\n        { id: \"hi\", nativeName: \"हिन्दी\" },\n        { id: \"bn\", nativeName: \"বাংলা\" },\n      ]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lang",
+                "onLang",
+                "weekStart",
+                "onWeekStart",
+                "languages"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      lang={lang}\n      onLang={(next) => {\n        setLang(next);\n        args.onLang(next);\n      }}\n      weekStart={weekStart}\n      onWeekStart={(next) => {\n        setWeekStart(next);\n        args.onWeekStart(next);\n      }}\n    />\n  );\n};"
+          ],
+          "description": "The language and the first day of the week follow the device until she picks, and \"System\" or \"Language default\" goes back."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

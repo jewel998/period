@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,i as n,r,t as i}from"./resolve-BzMHs904.js";function a(e,t){let i={};if(t===`light`)for(let t of n)i[`--color-brand-${t}`]=e.scale[t];return e.solid!==c&&(i[`--color-bg-brand-solid`]=`var(--color-brand-${e.solid})`,i[`--color-bg-brand-solid_hover`]=`var(--color-brand-${r(e.solid,t===`light`?1:-1)})`),i}function o(e,t){return`${e} {\n${Object.entries(t).map(([e,t])=>`  ${e}: ${t};`).join(`
+`)}\n}`}function s(e){let t=`[data-theme="${e.id}"]`,n=[o(t,a(e,`light`))],r=a(e,`dark`);return Object.keys(r).length>0&&n.push(o(`${t}.dark-mode`,r)),n.join(`
+`)}var c;function l(){return(l=e((()=>{t(),i(),c=`600`})))()}l();export{s as themeToCss,a as themeToVars};

@@ -1,0 +1,158 @@
+{
+  "components": {
+    "ui-moodpicker": {
+      "id": "ui-moodpicker",
+      "path": "../../packages/ui/src/components/mood-picker.stories.tsx",
+      "name": "MoodPicker",
+      "description": "Choose today's mood by tapping your own face in it. Each button is named with the mood word, so the\nmood never depends on reading the drawing.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MoodPicker",
+        "exportName": "MoodPicker",
+        "filePath": "../../packages/ui/src/components/mood-picker.tsx",
+        "props": {
+          "avatar": {
+            "name": "avatar",
+            "required": true,
+            "type": {
+              "name": "Avatar"
+            },
+            "description": "Whose face is shown in each mood.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodPickerProps",
+              "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "\"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\" | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodPickerProps",
+              "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(mood: \"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\") => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodPickerProps",
+              "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The group's name for a screen reader. Defaults to \"Mood\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodPickerProps",
+              "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/mood-picker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "avatar": {
+          "name": "avatar",
+          "description": "Whose face is shown in each mood.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Avatar"
+          },
+          "table": {
+            "type": {
+              "summary": "Avatar"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "enum",
+            "value": [
+              "happy",
+              "calm",
+              "energetic",
+              "low",
+              "irritable",
+              null
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\" | null"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(mood: \"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\") => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(mood: \"happy\" | \"calm\" | \"energetic\" | \"low\" | \"irritable\") => void"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The group's name for a screen reader. Defaults to \"Mood\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

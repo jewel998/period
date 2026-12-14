@@ -1,0 +1,22 @@
+{
+  "components": {
+    "components-bottomsheet": {
+      "id": "components-bottomsheet",
+      "name": "BottomSheet",
+      "path": "../../packages/components/src/components/base/bottom-sheet/bottom-sheet.stories.tsx",
+      "import": "import { BottomSheet } from './bottom-sheet.tsx';\nimport { Select } from '../select/select.tsx';",
+      "stories": {
+        "components-bottomsheet--default": {
+          "id": "components-bottomsheet--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo />;",
+          "template": [
+            "const Default = () => <Demo />;"
+          ],
+          "description": "Open it, read its title, choose from a list inside it (the sheet must stay open), then close it with the\nbutton, and focus returns to what opened it. It can also be dragged down to close."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

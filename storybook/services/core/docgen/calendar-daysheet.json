@@ -1,0 +1,450 @@
+{
+  "components": {
+    "calendar-daysheet": {
+      "id": "calendar-daysheet",
+      "path": "../web/src/features/calendar/components/day-sheet.stories.tsx",
+      "name": "DaySheet",
+      "description": "One day of the calendar: what the day is, what was logged for it, and what she can do about it. A day\ninside an assumed period asks the question before anything else, as a plain choice, because the app is\nonly guessing there. Days that have not happened yet can be read but not logged.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DaySheet",
+        "exportName": "DaySheet",
+        "filePath": "../web/src/features/calendar/components/day-sheet.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "date": {
+            "name": "date",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "The day shown. The sheet draws nothing without one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "state": {
+            "name": "state",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"logged-period\" | \"assumed-period\" | \"likely-period\" | \"possible-period\" | \"less-likely-period\" | \"fertile-likely\" | \"fertile-possible\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"logged-period\""
+                },
+                {
+                  "value": "\"assumed-period\""
+                },
+                {
+                  "value": "\"likely-period\""
+                },
+                {
+                  "value": "\"possible-period\""
+                },
+                {
+                  "value": "\"less-likely-period\""
+                },
+                {
+                  "value": "\"fertile-likely\""
+                },
+                {
+                  "value": "\"fertile-possible\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "entry": {
+            "name": "entry",
+            "required": true,
+            "type": {
+              "name": "DayEntry | undefined"
+            },
+            "description": "What is logged for the day, if anything.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "assumedStart": {
+            "name": "assumedStart",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "When the day is part of an assumed period, the day that period is assumed to have started.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "startsHere": {
+            "name": "startsHere",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The day is where a period counts as starting. A start she marked that the app ignored does not count.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "onLog": {
+            "name": "onLog",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Opens the log sheet for this day.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "onConfirmStart": {
+            "name": "onConfirmStart",
+            "required": true,
+            "type": {
+              "name": "(at: string) => void"
+            },
+            "description": "She says the assumed period did start on `at`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          },
+          "onNotStarted": {
+            "name": "onNotStarted",
+            "required": true,
+            "type": {
+              "name": "(at: string) => void"
+            },
+            "description": "She says the assumed period has not started yet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DaySheetProps",
+              "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/calendar/components/day-sheet.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "date": {
+          "name": "date",
+          "description": "The day shown. The sheet draws nothing without one.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "state": {
+          "name": "state",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"logged-period\" | \"assumed-period\" | \"likely-period\" | \"possible-period\" | \"less-likely-period\" | \"fertile-likely\" | \"fertile-possible\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "logged-period",
+              "assumed-period",
+              "likely-period",
+              "possible-period",
+              "less-likely-period",
+              "fertile-likely",
+              "fertile-possible",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"logged-period\" | \"assumed-period\" | \"likely-period\" | \"possible-period\" | \"less-likely-period\" | \"fertile-likely\" | \"fertile-possible\" | \"none\""
+            }
+          }
+        },
+        "entry": {
+          "name": "entry",
+          "description": "What is logged for the day, if anything.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "DayEntry | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DayEntry | undefined"
+            }
+          }
+        },
+        "assumedStart": {
+          "name": "assumedStart",
+          "description": "When the day is part of an assumed period, the day that period is assumed to have started.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "startsHere": {
+          "name": "startsHere",
+          "description": "The day is where a period counts as starting. A start she marked that the app ignored does not count.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onLog": {
+          "name": "onLog",
+          "description": "Opens the log sheet for this day.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onConfirmStart": {
+          "name": "onConfirmStart",
+          "description": "She says the assumed period did start on `at`.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(at: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(at: string) => void"
+            }
+          }
+        },
+        "onNotStarted": {
+          "name": "onNotStarted",
+          "description": "She says the assumed period has not started yet.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(at: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(at: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "components": {
+    "app-logdaysheet": {
+      "id": "app-logdaysheet",
+      "path": "../web/src/components/log-day-sheet.stories.tsx",
+      "name": "LogDaySheet",
+      "description": "Logs one day: which day and how much bleeding. It asks when the period began only when the day would begin one of its\nown, and not when it sits next to days that are already logged. The first day of a\nperiod is never asked: it is worked out from the days that have flow, so a day cannot be called a start by hand. The fields\nstart fresh each time the sheet opens, on today with a medium flow, or on the day and entry it is given. \"No bleeding\" clears the day.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LogDaySheet",
+        "exportName": "LogDaySheet",
+        "filePath": "../web/src/components/log-day-sheet.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "date": {
+            "name": "date",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The day to start on. Today when left out.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "entry": {
+            "name": "entry",
+            "required": false,
+            "type": {
+              "name": "DayEntry"
+            },
+            "description": "What is already logged for that day, so the form starts on it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "logged": {
+            "name": "logged",
+            "required": true,
+            "type": {
+              "name": "readonly DayEntry[]",
+              "element": {
+                "name": "DayEntry"
+              }
+            },
+            "description": "Every day she has logged, so the form knows when this day belongs to a period it already has.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": true,
+            "type": {
+              "name": "(entry: DayEntry, startedDaysAgo: number) => void"
+            },
+            "description": "Saves the day, replacing whatever was logged for it. `startedDaysAgo` is how many days before it the period began,\nfor days that were not logged as they happened, and the caller logs those days too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          },
+          "onClear": {
+            "name": "onClear",
+            "required": true,
+            "type": {
+              "name": "(date: string) => void"
+            },
+            "description": "Removes whatever was logged for the day.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogDaySheetProps",
+              "fileName": "../web/src/components/log-day-sheet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/components/log-day-sheet.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "date": {
+          "name": "date",
+          "description": "The day to start on. Today when left out.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "entry": {
+          "name": "entry",
+          "description": "What is already logged for that day, so the form starts on it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DayEntry"
+          },
+          "table": {
+            "type": {
+              "summary": "DayEntry"
+            }
+          }
+        },
+        "logged": {
+          "name": "logged",
+          "description": "Every day she has logged, so the form knows when this day belongs to a period it already has.",
+          "type": {
+            "required": true,
+            "raw": "readonly DayEntry[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DayEntry"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DayEntry[]"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "Saves the day, replacing whatever was logged for it. `startedDaysAgo` is how many days before it the period began,\nfor days that were not logged as they happened, and the caller logs those days too.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(entry: DayEntry, startedDaysAgo: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(entry: DayEntry, startedDaysAgo: number) => void"
+            }
+          }
+        },
+        "onClear": {
+          "name": "onClear",
+          "description": "Removes whatever was logged for the day.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(date: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

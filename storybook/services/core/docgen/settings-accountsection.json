@@ -1,0 +1,447 @@
+{
+  "components": {
+    "settings-accountsection": {
+      "id": "settings-accountsection",
+      "path": "../web/src/features/settings/components/account-section.stories.tsx",
+      "name": "AccountSection",
+      "description": "Her account. Signing in is optional: the app works fully without it, and everything stays on this device. Signed in,\nher data is also kept in her account, so another device shows the same. When the device and the account both\nalready have data, nothing happens until she chooses how to bring them together, and the choice that replaces\nwhat is on the device asks once more. A failed sign-in always gets a sentence that says what she can do, and\nclosing the window is not treated as an error.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AccountSection",
+        "exportName": "AccountSection",
+        "filePath": "../web/src/features/settings/components/account-section.tsx",
+        "props": {
+          "availability": {
+            "name": "availability",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"checking\" | \"ready\" | \"not-set-up\"",
+              "value": [
+                {
+                  "value": "\"checking\""
+                },
+                {
+                  "value": "\"ready\""
+                },
+                {
+                  "value": "\"not-set-up\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"unknown\" | \"signed-out\" | \"signing-in\" | \"signed-in\"",
+              "value": [
+                {
+                  "value": "\"unknown\""
+                },
+                {
+                  "value": "\"signed-out\""
+                },
+                {
+                  "value": "\"signing-in\""
+                },
+                {
+                  "value": "\"signed-in\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "email": {
+            "name": "email",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "failure": {
+            "name": "failure",
+            "required": true,
+            "type": {
+              "name": "SignInFailure | null"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "online": {
+            "name": "online",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "sync": {
+            "name": "sync",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"restoring\" | \"unreadable\" | \"offline\" | \"needs-choice\" | \"syncing\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"restoring\""
+                },
+                {
+                  "value": "\"unreadable\""
+                },
+                {
+                  "value": "\"offline\""
+                },
+                {
+                  "value": "\"needs-choice\""
+                },
+                {
+                  "value": "\"syncing\""
+                }
+              ]
+            },
+            "description": "Where the sync with her account is, once she is signed in.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "pending": {
+            "name": "pending",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Changes sent and not yet taken by the account.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "syncFailed": {
+            "name": "syncFailed",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the account has refused or missed a change. The change itself is still on this device.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "onSignIn": {
+            "name": "onSignIn",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "Each of these may take a moment. The button that started it shows a spinner meanwhile.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "onSignOut": {
+            "name": "onSignOut",
+            "required": true,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          },
+          "onChoose": {
+            "name": "onChoose",
+            "required": true,
+            "type": {
+              "name": "(choice: OwnerSyncChoice) => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountSectionProps",
+              "fileName": "../web/src/features/settings/components/account-section.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/settings/components/account-section.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "availability": {
+          "name": "availability",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"checking\" | \"ready\" | \"not-set-up\"",
+            "name": "enum",
+            "value": [
+              "checking",
+              "ready",
+              "not-set-up"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"checking\" | \"ready\" | \"not-set-up\""
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"unknown\" | \"signed-out\" | \"signing-in\" | \"signed-in\"",
+            "name": "enum",
+            "value": [
+              "unknown",
+              "signed-out",
+              "signing-in",
+              "signed-in"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"unknown\" | \"signed-out\" | \"signing-in\" | \"signed-in\""
+            }
+          }
+        },
+        "email": {
+          "name": "email",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "failure": {
+          "name": "failure",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SignInFailure | null"
+          },
+          "table": {
+            "type": {
+              "summary": "SignInFailure | null"
+            }
+          }
+        },
+        "online": {
+          "name": "online",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "sync": {
+          "name": "sync",
+          "description": "Where the sync with her account is, once she is signed in.",
+          "type": {
+            "required": true,
+            "raw": "\"idle\" | \"restoring\" | \"unreadable\" | \"offline\" | \"needs-choice\" | \"syncing\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "restoring",
+              "unreadable",
+              "offline",
+              "needs-choice",
+              "syncing"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"restoring\" | \"unreadable\" | \"offline\" | \"needs-choice\" | \"syncing\""
+            }
+          }
+        },
+        "pending": {
+          "name": "pending",
+          "description": "Changes sent and not yet taken by the account.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "syncFailed": {
+          "name": "syncFailed",
+          "description": "Whether the account has refused or missed a change. The change itself is still on this device.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onSignIn": {
+          "name": "onSignIn",
+          "description": "Each of these may take a moment. The button that started it shows a spinner meanwhile.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        },
+        "onSignOut": {
+          "name": "onSignOut",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        },
+        "onChoose": {
+          "name": "onChoose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(choice: OwnerSyncChoice) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(choice: OwnerSyncChoice) => unknown"
+            }
+          }
+        }
+      }
+    }
+  }
+}

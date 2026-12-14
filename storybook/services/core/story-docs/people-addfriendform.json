@@ -1,0 +1,78 @@
+{
+  "components": {
+    "people-addfriendform": {
+      "id": "people-addfriendform",
+      "name": "AddFriendForm",
+      "path": "../web/src/features/people/components/add-friend-form.stories.tsx",
+      "import": "import { AddFriendForm } from './add-friend-form.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "people-addfriendform--default": {
+          "id": "people-addfriendform--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AddFriendForm\n    appLink=\"https://jewel998.github.io/period/\"\n    onSend={fn((_email: string): Promise<string | null> => Promise.resolve(null))}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AddFriendForm",
+            {
+              "kind": "attr",
+              "arg": "appLink",
+              "text": "\n    appLink=\"https://jewel998.github.io/period/\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSend",
+              "text": "\n    onSend={fn((_email: string): Promise<string | null> => Promise.resolve(null))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "appLink",
+                "onSend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An address, then the request. Nothing is emailed, so she is offered the app's address to pass on."
+        },
+        "people-addfriendform--variants": {
+          "id": "people-addfriendform--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <AddFriendForm\n    appLink=\"https://jewel998.github.io/period/\"\n    onSend={fn((_email: string) => Promise.resolve(\"You already asked this person.\"))}\n  />\n);",
+          "template": [
+            "const Variants = () => (\n  <AddFriendForm",
+            {
+              "kind": "attr",
+              "arg": "appLink",
+              "text": "\n    appLink=\"https://jewel998.github.io/period/\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSend",
+              "text": "\n    onSend={fn((_email: string) => Promise.resolve(\"You already asked this person.\"))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "appLink",
+                "onSend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

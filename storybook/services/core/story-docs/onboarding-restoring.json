@@ -1,0 +1,107 @@
+{
+  "components": {
+    "onboarding-restoring": {
+      "id": "onboarding-restoring",
+      "name": "Restoring",
+      "path": "../web/src/features/onboarding/components/restoring.stories.tsx",
+      "import": "import { Restoring } from './restoring.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "onboarding-restoring--default": {
+          "id": "onboarding-restoring--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Restoring onSkip={fn()} offerAfterMs={50} />;",
+          "template": [
+            "const Default = () => <Restoring",
+            {
+              "kind": "attr",
+              "arg": "onSkip",
+              "text": " onSkip={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "offerAfterMs",
+              "text": " offerAfterMs={50}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSkip",
+                "offerAfterMs"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "It says what it is doing. After a long wait it offers a way to set up without the account."
+        },
+        "onboarding-restoring--variants": {
+          "id": "onboarding-restoring--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => <div className=\"flex flex-col gap-4\">\n  <Restoring\n    onSkip={fn()}\n    offerAfterMs={12_000}\n    problem=\"offline\"\n    onRetry={fn()}\n  />\n  <Restoring\n    onSkip={fn()}\n    offerAfterMs={12_000}\n    problem=\"unreadable\"\n    onRetry={fn()}\n  />\n</div>;",
+          "template": [
+            "const Variants = () => <div className=\"flex flex-col gap-4\">\n  <Restoring",
+            {
+              "kind": "attr",
+              "arg": "onSkip",
+              "text": "\n    onSkip={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "offerAfterMs",
+              "text": "\n    offerAfterMs={12_000}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "problem",
+                "onRetry",
+                "onSkip",
+                "offerAfterMs"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    problem=\"offline\"\n    onRetry={fn()}\n  />\n  <Restoring",
+            {
+              "kind": "attr",
+              "arg": "onSkip",
+              "text": "\n    onSkip={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "offerAfterMs",
+              "text": "\n    offerAfterMs={12_000}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "problem",
+                "onRetry",
+                "onSkip",
+                "offerAfterMs"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    problem=\"unreadable\"\n    onRetry={fn()}\n  />\n</div>;"
+          ],
+          "description": "When the account cannot be used, she is told why and can try again or set up without it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

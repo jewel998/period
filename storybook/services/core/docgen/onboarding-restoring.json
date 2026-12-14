@@ -1,0 +1,169 @@
+{
+  "components": {
+    "onboarding-restoring": {
+      "id": "onboarding-restoring",
+      "path": "../web/src/features/onboarding/components/restoring.stories.tsx",
+      "name": "Restoring",
+      "description": "Shown while her account is checked for her details, right after she signs in on a new device. If the account has\nthem, the age question and the setup are skipped. If it takes a long time, she is offered a way to carry on without.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Restoring",
+        "exportName": "Restoring",
+        "filePath": "../web/src/features/onboarding/components/restoring.tsx",
+        "props": {
+          "onSkip": {
+            "name": "onSkip",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "She would rather set up fresh than wait.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RestoringProps",
+              "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+              }
+            ]
+          },
+          "problem": {
+            "name": "problem",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"offline\" | \"unreadable\"",
+              "value": [
+                {
+                  "value": "\"offline\""
+                },
+                {
+                  "value": "\"unreadable\""
+                }
+              ]
+            },
+            "description": "Why the account could not be used: it could not be reached, or it holds her details and they could not be read.\nLeft out while the account is simply being looked at.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RestoringProps",
+              "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => unknown"
+            },
+            "description": "Looks at the account again. It may take a moment, and the button shows a spinner meanwhile.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RestoringProps",
+              "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+              }
+            ]
+          },
+          "offerAfterMs": {
+            "name": "offerAfterMs",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How long to wait before offering a way out, in milliseconds.",
+            "defaultValue": {
+              "value": "12_000"
+            },
+            "parent": {
+              "name": "RestoringProps",
+              "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/onboarding/components/restoring.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onSkip": {
+          "name": "onSkip",
+          "description": "She would rather set up fresh than wait.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "problem": {
+          "name": "problem",
+          "description": "Why the account could not be used: it could not be reached, or it holds her details and they could not be read.\nLeft out while the account is simply being looked at.",
+          "type": {
+            "required": false,
+            "raw": "\"offline\" | \"unreadable\"",
+            "name": "enum",
+            "value": [
+              "offline",
+              "unreadable"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"offline\" | \"unreadable\""
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "Looks at the account again. It may take a moment, and the button shows a spinner meanwhile.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "() => unknown"
+            }
+          }
+        },
+        "offerAfterMs": {
+          "name": "offerAfterMs",
+          "description": "How long to wait before offering a way out, in milliseconds.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "12_000"
+            }
+          }
+        }
+      }
+    }
+  }
+}

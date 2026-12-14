@@ -1,0 +1,18 @@
+{
+  "components": {
+    "app-screenskeleton": {
+      "id": "app-screenskeleton",
+      "path": "../web/src/components/screen-skeleton.stories.tsx",
+      "name": "ScreenSkeleton",
+      "description": "What a screen shows while its code is being fetched: the title, the line under it and two cards, about the size they\nwill be, so the tab bar and the page do not move when the screen arrives.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScreenSkeleton",
+        "exportName": "ScreenSkeleton",
+        "filePath": "../web/src/components/screen-skeleton.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

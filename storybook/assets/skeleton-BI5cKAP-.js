@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-DclU3Yl9.js";import{n,t as r}from"./cx-B37MmK0Z.js";function i({className:e}){return(0,a.jsx)(`div`,{"aria-hidden":`true`,className:r(`skeleton rounded-lg`,e)})}var a;function o(){return(o=e((()=>{n(),a=t()})))()}export{o as n,i as t};

@@ -1,0 +1,118 @@
+{
+  "components": {
+    "insights-moodbyphase": {
+      "id": "insights-moodbyphase",
+      "path": "../web/src/features/insights/components/mood-by-phase.stories.tsx",
+      "name": "MoodByPhase",
+      "description": "How she has felt in each part of her cycle, as the share of each mood, from the same profile that the mood\npredictor learns. A part of the cycle with too few logs says so instead of drawing a guess. The bars carry no\nnumbers: each part shows its share in a tooltip on hover, focus or tap. The table view has every percentage, and\nevery mood has a name in the key.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MoodByPhase",
+        "exportName": "MoodByPhase",
+        "filePath": "../web/src/features/insights/components/mood-by-phase.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "MoodProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodByPhaseProps",
+              "fileName": "../web/src/features/insights/components/mood-by-phase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/mood-by-phase.tsx"
+              }
+            ]
+          },
+          "asTable": {
+            "name": "asTable",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the numbers as a table instead of a chart.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodByPhaseProps",
+              "fileName": "../web/src/features/insights/components/mood-by-phase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/mood-by-phase.tsx"
+              }
+            ]
+          },
+          "onAsTable": {
+            "name": "onAsTable",
+            "required": true,
+            "type": {
+              "name": "(asTable: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MoodByPhaseProps",
+              "fileName": "../web/src/features/insights/components/mood-by-phase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/insights/components/mood-by-phase.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MoodProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "MoodProfile"
+            }
+          }
+        },
+        "asTable": {
+          "name": "asTable",
+          "description": "Show the numbers as a table instead of a chart.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onAsTable": {
+          "name": "onAsTable",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(asTable: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(asTable: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

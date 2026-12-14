@@ -1,0 +1,124 @@
+{
+  "components": {
+    "ui-sectiontabs": {
+      "id": "ui-sectiontabs",
+      "path": "../../packages/ui/src/components/section-tabs.stories.tsx",
+      "name": "SectionTabs",
+      "description": "Splits a long screen into a few named parts, one shown at a time. Arrow keys move between the tabs, the tab\nnames are always words, and only the open part is in the page, so a screen reader meets one part and not all\nof them. For a screen that is long, this is easier to scan than one scroll.\n\nThe tabs are drawn as folder tabs on a line. The open tab has an outline on its top and sides with rounded top\ncorners, the line breaks under it, and its lower corners curve out into the line. The others have only the line.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SectionTabs",
+        "exportName": "SectionTabs",
+        "filePath": "../../packages/ui/src/components/section-tabs.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Names the set of tabs for a screen reader, for example \"Settings sections\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionTabsProps",
+              "fileName": "../../packages/ui/src/components/section-tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/section-tabs.tsx"
+              }
+            ]
+          },
+          "tabs": {
+            "name": "tabs",
+            "required": true,
+            "type": {
+              "name": "readonly SectionTab[]",
+              "element": {
+                "name": "SectionTab"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionTabsProps",
+              "fileName": "../../packages/ui/src/components/section-tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/section-tabs.tsx"
+              }
+            ]
+          },
+          "defaultTab": {
+            "name": "defaultTab",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The tab shown first. The first tab when left out.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionTabsProps",
+              "fileName": "../../packages/ui/src/components/section-tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/section-tabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Names the set of tabs for a screen reader, for example \"Settings sections\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tabs": {
+          "name": "tabs",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly SectionTab[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SectionTab"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SectionTab[]"
+            }
+          }
+        },
+        "defaultTab": {
+          "name": "defaultTab",
+          "description": "The tab shown first. The first tab when left out.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

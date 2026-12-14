@@ -1,0 +1,1 @@
+import{Sn as e,ut as t}from"./index-BQ_0Mm8j.js";var n=e();function r({title:e,children:r}){return(0,n.jsxs)(`header`,{className:`flex flex-col gap-2`,children:[(0,n.jsx)(t,{children:e}),(0,n.jsx)(`p`,{className:`text-md text-tertiary`,children:r})]})}export{r as t};

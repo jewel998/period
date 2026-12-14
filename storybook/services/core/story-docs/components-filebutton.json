@@ -1,0 +1,54 @@
+{
+  "components": {
+    "components-filebutton": {
+      "id": "components-filebutton",
+      "name": "FileButton",
+      "path": "../../packages/components/src/components/base/buttons/file-button.stories.tsx",
+      "import": "import { FileButton } from '@period/components/base/buttons/file-button';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "components-filebutton--default": {
+          "id": "components-filebutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FileButton accept={[\".csv\", \".json\"]} onSelect={fn()}>\n    Choose a file\n  </FileButton>\n);",
+          "template": [
+            "const Default = () => (\n  <FileButton",
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": " accept={[\".csv\", \".json\"]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": " onSelect={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "accept",
+                "onSelect",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Choose a file",
+              "space": "\n    "
+            },
+            "\n  </FileButton>\n);"
+          ],
+          "description": "It is a button, and the file she picks comes back to `onSelect`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,258 @@
+{
+  "components": {
+    "ui-stepper": {
+      "id": "ui-stepper",
+      "path": "../../packages/ui/src/components/stepper.stories.tsx",
+      "name": "Stepper",
+      "description": "A long form made into short steps: one idea at a time, a progress bar with the step's name, and Back and\nNext. Every step keeps its answers when she goes back, because the content lives in the parent. The title\nof each new step takes focus, so a screen reader starts reading from it. Nothing is lost by stepping back.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stepper",
+        "exportName": "Stepper",
+        "filePath": "../../packages/ui/src/components/stepper.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Names the whole flow for a screen reader, for example \"Your cycle\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          },
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "readonly Step[]",
+              "element": {
+                "name": "Step"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          },
+          "finishLabel": {
+            "name": "finishLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The last step's button, for example \"Save\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          },
+          "onFinish": {
+            "name": "onFinish",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          },
+          "isFinishDisabled": {
+            "name": "isFinishDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Stops the last step from finishing, for example while the answers are not valid.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A line under the last step's button, for example \"Saved\". Announced politely.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "../../packages/ui/src/components/stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/stepper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Names the whole flow for a screen reader, for example \"Your cycle\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Step[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Step"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Step[]"
+            }
+          }
+        },
+        "finishLabel": {
+          "name": "finishLabel",
+          "description": "The last step's button, for example \"Save\".",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFinish": {
+          "name": "onFinish",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "isFinishDisabled": {
+          "name": "isFinishDisabled",
+          "description": "Stops the last step from finishing, for example while the answers are not valid.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "A line under the last step's button, for example \"Saved\". Announced politely.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

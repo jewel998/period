@@ -1,0 +1,46 @@
+{
+  "components": {
+    "people-invitelinkcard": {
+      "id": "people-invitelinkcard",
+      "name": "InviteLinkCard",
+      "path": "../web/src/features/people/components/invite-link-card.stories.tsx",
+      "import": "import { InviteLinkCard } from './invite-link-card.tsx';",
+      "stories": {
+        "people-invitelinkcard--default": {
+          "id": "people-invitelinkcard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <InviteLinkCard\n    link=\"https://jewel998.github.io/period/join#0123456789abcdef0123456789abcdef\"\n    email=\"ben@example.com\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <InviteLinkCard",
+            {
+              "kind": "attr",
+              "arg": "link",
+              "text": "\n    link=\"https://jewel998.github.io/period/join#0123456789abcdef0123456789abcdef\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "email",
+              "text": "\n    email=\"ben@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "link",
+                "email"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The link to hand over, who it opens for and for how long, and a way to copy it. Nothing is sent anywhere."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

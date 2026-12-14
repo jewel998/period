@@ -1,0 +1,31 @@
+{
+  "components": {
+    "app-screenskeleton": {
+      "id": "app-screenskeleton",
+      "name": "ScreenSkeleton",
+      "path": "../web/src/components/screen-skeleton.stories.tsx",
+      "import": "import { ScreenSkeleton } from './screen-skeleton.tsx';",
+      "stories": {
+        "app-screenskeleton--default": {
+          "id": "app-screenskeleton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ScreenSkeleton />;",
+          "template": [
+            "const Default = () => <ScreenSkeleton",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Shown while a screen's code loads. A screen reader hears \"Loading\", and the shapes are only a picture."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

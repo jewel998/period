@@ -1,0 +1,84 @@
+{
+  "components": {
+    "people-invitelinkcard": {
+      "id": "people-invitelinkcard",
+      "path": "../web/src/features/people/components/invite-link-card.stories.tsx",
+      "name": "InviteLinkCard",
+      "description": "The invite link, to hand over herself: nothing is sent anywhere. It only opens for the Google account with the\naddress she typed, so a link that leaks is no use to anyone else. It can be copied, or shared with the phone's own\nshare sheet where there is one.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InviteLinkCard",
+        "exportName": "InviteLinkCard",
+        "filePath": "../web/src/features/people/components/invite-link-card.tsx",
+        "props": {
+          "link": {
+            "name": "link",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The whole link, with the secret part after the `#`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InviteLinkCardProps",
+              "fileName": "../web/src/features/people/components/invite-link-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/invite-link-card.tsx"
+              }
+            ]
+          },
+          "email": {
+            "name": "email",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The address she typed, so she can see who it is for.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InviteLinkCardProps",
+              "fileName": "../web/src/features/people/components/invite-link-card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../web/src/features/people/components/invite-link-card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "link": {
+          "name": "link",
+          "description": "The whole link, with the secret part after the `#`.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "email": {
+          "name": "email",
+          "description": "The address she typed, so she can see who it is for.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

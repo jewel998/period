@@ -1,0 +1,92 @@
+{
+  "components": {
+    "today-moodcolournote": {
+      "id": "today-moodcolournote",
+      "name": "MoodColourNote",
+      "path": "../web/src/features/today/components/mood-colour-note.stories.tsx",
+      "import": "import { MoodColourNote } from './mood-colour-note.tsx';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "today-moodcolournote--default": {
+          "id": "today-moodcolournote--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MoodColourNote resting={false} onNotToday={fn()} onUseMood={fn()} />\n);",
+          "template": [
+            "const Default = () => (\n  <MoodColourNote",
+            {
+              "kind": "attr",
+              "arg": "resting",
+              "text": " resting={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNotToday",
+              "text": " onNotToday={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onUseMood",
+              "text": " onUseMood={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "resting",
+                "onNotToday",
+                "onUseMood"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "One tap puts her own colours back for today, and once they are back, one tap returns the mood colours."
+        },
+        "today-moodcolournote--variants": {
+          "id": "today-moodcolournote--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n  <MoodColourNote resting onNotToday={fn()} onUseMood={fn()} />\n);",
+          "template": [
+            "const Variants = () => (\n  <MoodColourNote",
+            {
+              "kind": "attr",
+              "arg": "resting",
+              "text": " resting",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNotToday",
+              "text": " onNotToday={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onUseMood",
+              "text": " onUseMood={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "resting",
+                "onNotToday",
+                "onUseMood"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

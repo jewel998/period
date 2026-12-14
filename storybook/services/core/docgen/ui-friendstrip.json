@@ -1,0 +1,125 @@
+{
+  "components": {
+    "ui-friendstrip": {
+      "id": "ui-friendstrip",
+      "path": "../../packages/ui/src/components/friend-strip.stories.tsx",
+      "name": "FriendStrip",
+      "description": "Friends in a row. An online friend shows a dot. The mood a friend shared shows whether or not they are online, for a\nday after they wrote it, and a friend with no fresh mood shows the calm face (`viewFriend` decides).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FriendStrip",
+        "exportName": "FriendStrip",
+        "filePath": "../../packages/ui/src/components/friend-strip.tsx",
+        "props": {
+          "friends": {
+            "name": "friends",
+            "required": true,
+            "type": {
+              "name": "readonly StripFriend[]",
+              "element": {
+                "name": "StripFriend"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendStripProps",
+              "fileName": "../../packages/ui/src/components/friend-strip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/friend-strip.tsx"
+              }
+            ]
+          },
+          "nowMs": {
+            "name": "nowMs",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The current time in milliseconds. Passed in, so the strip is the same wherever it is drawn.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendStripProps",
+              "fileName": "../../packages/ui/src/components/friend-strip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/friend-strip.tsx"
+              }
+            ]
+          },
+          "onAdd": {
+            "name": "onAdd",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FriendStripProps",
+              "fileName": "../../packages/ui/src/components/friend-strip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "../../packages/ui/src/components/friend-strip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "friends": {
+          "name": "friends",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly StripFriend[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StripFriend"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StripFriend[]"
+            }
+          }
+        },
+        "nowMs": {
+          "name": "nowMs",
+          "description": "The current time in milliseconds. Passed in, so the strip is the same wherever it is drawn.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onAdd": {
+          "name": "onAdd",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}
