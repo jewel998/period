@@ -104,7 +104,7 @@ export function AvatarBuilder({ traits, onChange, mood, onMoodChange }: AvatarBu
       <Avatar
         avatar={{ class: "human", traits: withTrait(traits, "hair", HAIR_GROUP_SAMPLES[group]) }}
         mood="calm"
-        size={40}
+        size={44}
         focus="head"
       />
     ),

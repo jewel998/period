@@ -57,7 +57,11 @@ export function IconToggleGroup<T extends string>({
               cx(
                 "relative grid min-h-11 cursor-pointer place-items-center rounded-[10px] transition duration-100 ease-linear",
                 divided ? "min-w-0 flex-1 px-1" : "min-w-14 px-3",
-                isSelected ? "bg-brand-solid text-white" : "text-secondary hover:bg-primary_hover",
+                isSelected
+                  ? option.preview
+                    ? "bg-secondary ring-2 ring-brand ring-inset"
+                    : "bg-brand-solid text-white"
+                  : "text-secondary hover:bg-primary_hover",
                 isFocusVisible && "outline-2 outline-offset-2 outline-brand",
               )
             }
