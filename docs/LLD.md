@@ -141,10 +141,10 @@ Each document carries an `updatedAt` map per field, so two devices merge setting
   mouth, in flat colour with no shadows or gradients. The head is round on top, widest at the eyes, with a
   soft jaw and a wide, flat chin. Hair has flat oval highlights and an outline in a darker shade of its own
   colour. The traits are:
-  hair style (12: bald, buzz, short, bob, long, curly, puff, buns, ponytail, braids, locs, headscarf), hair colour (10),
+  hair style (23, shown in five length groups in the builder: very short, short, medium, long and tied up. Bald, buzz, crew cut; short, side part, quiff, pixie cut, short curls; bob, bob with fringe, long bob, shag, curly, afro puff; long, curtain fringe, braids, locs; ponytail, pigtails, buns, top knot, headscarf), hair colour (10),
   skin tone (10), gender look (3: female, male, non-binary), freckles (3), eye shape (8: round, large,
   almond, narrow, upturned, downturned, sleepy, monolid), eye colour (8), brows (4), facial hair (5) and facial hair colour (11: the same as the hair, or any hair
-  colour). That is **152,064,000 combinations** (`countHumanCombinations`, tested). The headscarf takes the hair colour. Facial hair is drawn in the hair colour on the head by default (`match`)
+  colour). That is **291,456,000 combinations** (`countHumanCombinations`, tested). The headscarf takes the hair colour. Facial hair is drawn in the hair colour on the head by default (`match`)
   and can take a colour of its own. Brows are never dyed, so they use a natural brown when the hair is dyed.
   - **Built to suit many faces.** The ten skin tones run from porcelain through golden, olive and warm
     brown to deep brown, each with its own cheek colour. Eye shape, brows, eye colour and the twelve
